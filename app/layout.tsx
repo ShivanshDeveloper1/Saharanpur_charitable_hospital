@@ -19,9 +19,12 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.yourdomain.com"),
+  metadataBase: new URL("https://www.schari.in"),
   title: "Medical Center | Expert Healthcare",
   description: "Providing top-quality medical care and patient services.",
+verification: {
+  google: "h-v60cdLG4mQAWBiNDuNNnOXDYgI-ITfsrYcET0AKf4",
+}
 };
 
 
