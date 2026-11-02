@@ -28,7 +28,7 @@ export const doctorsData: Doctor[] = [
     name: "Dr. Saamarthya Gupta",
     slug: "dr-saamarthya-gupta",
     specialty: "Orthopedics / Joint Replacement",
-    image: "/doctors/samarthya_gupta_orthopedic_surgen.webp",
+    image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
     Experience: "10 years +",
     Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
     consultationFee: "₹100",

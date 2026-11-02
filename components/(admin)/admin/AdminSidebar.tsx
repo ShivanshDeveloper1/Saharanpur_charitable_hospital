@@ -28,26 +28,9 @@ const navItems = [
     href: "/admin/blogs/new",
     icon: PenSquare,
   },
-  {
-    label: "Local SEO",
-    href: "/admin/local-seo",
-    icon: MapPin,
-  },
-  {
-    label: "SEO Skills & Prompts",
-    href: "/admin/skills",
-    icon: Brain,
-  },
-  {
-    label: "Content Planner",
-    href: "/admin/planner",
-    icon: CalendarDays,
-  },
-  {
-    label: "Settings",
-    href: "/admin/settings",
-    icon: Settings,
-  },
+  
+ 
+
 ];
 
 export default function AdminSidebar() {

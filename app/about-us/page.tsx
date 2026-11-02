@@ -1,12 +1,12 @@
-// app/about/page.jsx  (Next.js App Router + Tailwind CSS)
+// app/about/page.jsx (Next.js App Router + Tailwind CSS)
 // Change everything inside CONFIG below. The page layout does not need to change.
 
 const CONFIG = {
-  name: "Shivansh Hospital",
+  name: "Saharanpur Charitable Hospital and Research Institute",
   tagline: "Affordable healthcare and exceptional multi-speciality care, close to home.",
   phone: "+91 7618550475",
   emergencyPhone: "+91 7618550475",
-  founded: "2026",
+  founded: "2024",
   stats: [
     { value: "24/7", label: "Emergency & ICU" },
     { value: "5+", label: "Expert Specialists" },
@@ -16,17 +16,10 @@ const CONFIG = {
   locations: [
     {
       name: "Dehradun Chowk",
-      address: "Dehradun Chowk, Saharanpur, Uttar Pradesh",
+      address: "Dehradun Chowk, Nehru Road, Saharanpur, Uttar Pradesh",
       timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
       phone: "+91 7618550475",
       image: "photo-1538108149393-fbbd81895907",
-    },
-    {
-      name: "Delhi Road",
-      address: "Delhi Road, Saharanpur, Uttar Pradesh",
-      timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
-      phone: "+91 7618550475",
-      image: "photo-1586773860418-d37222d8fce3",
     },
   ],
   departments: [
@@ -41,14 +34,12 @@ const CONFIG = {
   values: [
     ["Affordable & Transparent", "High-quality healthcare with fixed, transparent pricing and no compromise on patient care."],
     ["Ethical & Compassionate", "We offer personal, compassionate care ensuring no patient is ever wronged."],
-    ["Always Reachable", "Doctors and staff available day and night, at both locations."],
+    ["Always Reachable", "Doctors and staff available day and night."],
   ],
   team: [
-    { name: "Dr. Saamarthya Gupta", role: "Orthopaedics (MBBS, MS, FIJR, Gold Medallist)", image: "photo-1612349317150-e413f6a5b16d" },
-    { name: "Dr. Rajendran Pillai", role: "General Medicine (MBBS, MD)", image: "photo-1559839734-2b71ea197ec2" },
-    { name: "Dr. Javeria Fatimah", role: "Gynaecology (MBBS, DGO)", image: "photo-1594824476967-48c8b964273f" },
-    { name: "Dr. Ratnakar", role: "General Surgery (MBBS, MS)", image: "photo-1537368910025-700350fe46c7" },
-    { name: "Dr. Surekha Meena", role: "Paediatrics (MBBS, DCH, DNB)", image: "photo-1576091160399-112ba8d25d1d" },
+    { name: "Dr. Samarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
+    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "photo-1573496359142-b8d87734a5a2" },
+    
   ],
   // Unsplash photo ids. If any image shows broken, swap the id with another from unsplash.com.
   images: {
@@ -61,11 +52,13 @@ const CONFIG = {
 };
 
 const img = (id, w = 1200) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+ id.startsWith("/")
+    ? id
+    : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const metadata = {
   title: `About Us | ${CONFIG.name}`,
-  description: `${CONFIG.name} is a multi-speciality hospital at Dehradun Chowk and Delhi Road.`,
+  description: `${CONFIG.name} is a multi-speciality hospital located at Dehradun Chowk, Nehru Road, Saharanpur.`,
 };
 
 export default function AboutPage() {
@@ -80,8 +73,8 @@ export default function AboutPage() {
             Care that treats you like family, backed by every speciality under one roof.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#35545A]">
-            {CONFIG.name} is a multi-speciality hospital serving the city from two locations,
-            Dehradun Chowk and Delhi Road. Experienced doctors, modern equipment and an
+            {CONFIG.name} is a multi-speciality hospital serving the city from
+            Dehradun Chowk, Nehru Road. Experienced doctors, modern equipment, and an
             emergency team that is always on call.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -152,17 +145,41 @@ export default function AboutPage() {
             <p>
               {CONFIG.name} started in {CONFIG.founded} with a simple goal: people should not
               have to travel to a big city for good treatment. Today we offer more than
-              a dozen specialities, a 24-hour emergency unit, ICU and an in-house
+              a dozen specialities, a 24-hour emergency unit, ICU, and an in-house
               diagnostic lab.
             </p>
             <p>
-              Our mission is to give every patient accurate diagnosis, honest advice and
-              respectful care, at a cost that families can manage.
+              Led by Dr. Samarth Gupta and CEO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
+              respectful care at a cost that families can manage.
             </p>
             <p>
-              Whether you visit our Dehradun Chowk or Delhi Road branch, you meet the same
-              standards, the same doctors and the same attention to detail.
+              Conveniently located at Dehradun Chowk, Nehru Road, Saharanpur, we provide uncompromising standards of care and modern medical facilities.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* TEAM SECTION */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Leadership & Medical Team
+          </h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {CONFIG.team.map((member) => (
+              <div key={member.name} className="overflow-hidden rounded-2xl border border-[#D5E5E3] bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img(member.image, 600)}
+                  alt={member.name}
+                  className="aspect-square w-full object-cover"
+                />
+                <div className="p-5">
+                  <h3 className="text-xl font-semibold">{member.name}</h3>
+                  <p className="mt-1 text-sm text-[#35545A]">{member.role}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -171,11 +188,11 @@ export default function AboutPage() {
       <section className="bg-[#EEF6F5] py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Our locations, one standard of care
+            Our Location
           </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 grid gap-8 md:grid-cols-1">
             {CONFIG.locations.map((l) => (
-              <article key={l.name} className="overflow-hidden rounded-3xl bg-white">
+              <article key={l.name} className="overflow-hidden rounded-3xl bg-white max-w-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={img(l.image, 1000)}
@@ -195,7 +212,7 @@ export default function AboutPage() {
                     </a>
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${CONFIG.name} ${l.name}`
+                        `${CONFIG.name} ${l.address}`
                       )}`}
                       target="_blank"
                       rel="noreferrer"
@@ -218,8 +235,7 @@ export default function AboutPage() {
             Specialities we offer
           </h2>
           <p className="mt-4 max-w-sm leading-relaxed text-[#35545A]">
-            Most treatments are available at both branches. Call us if you are unsure which
-            doctor to see.
+            Call us if you are unsure which doctor to see for your health concerns.
           </p>
         </div>
         <ul className="divide-y divide-[#D5E5E3] border-y border-[#D5E5E3]">
@@ -249,8 +265,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-  
-
       {/* CTA */}
       <section className="relative isolate overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -265,7 +279,7 @@ export default function AboutPage() {
             Need to see a doctor?
           </h2>
           <p className="mt-4 text-white/80">
-            Book online or call the branch nearest to you. Emergency care is open 24 hours.
+            Book online or call us directly. Emergency care is open 24 hours.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a

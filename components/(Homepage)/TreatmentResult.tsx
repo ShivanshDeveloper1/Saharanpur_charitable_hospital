@@ -108,7 +108,7 @@ const TreatmentResults = () => {
         />
         <BeforeAfterSlider 
           beforeImage="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80" 
-          afterImage="/doctors/samarthya_gupta_orthopedic_surgen.webp" 
+          afterImage="/testimonials/samarthya_sir_testimonial.jpeg" 
         />
       </div>
 

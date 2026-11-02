@@ -149,7 +149,8 @@ const ValueWeProvide = () => {
         <div className="p-6 flex items-center justify-center bg-bg-light">
           <div className="relative w-full h-[480px] lg:h-full min-h-[380px]  rounded-2xl overflow-hidden shadow-sm">
             <Image
-              src="/testimonials/samarthya_sir_testimonial.jpeg"
+              src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
+              
               alt="Medical facility and equipment"
               fill
               className="object-cover hover:scale-105 transition-transform duration-500"
