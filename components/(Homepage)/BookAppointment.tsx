@@ -12,17 +12,52 @@ export default function BookingSection() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
-  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  setLoading(true);
+  setError('');
+
+  try {
+    const response = await fetch('/api/booking', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Something went wrong.');
+    }
+
+    setSubmitted(true);
+
+    setFormData({
+      fullName: '',
+      phone: '',
+      date: '',
+      service: '',
+      message: '',
+    });
+
+    setTimeout(() => setSubmitted(false), 5000);
+
+  } catch (error) {
+    setError(error.message || 'Unable to submit your request.');
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <section className="bg-background py-16 px-4 sm:px-6 lg:px-8 font-sans" id='Book_appointment'>
       <div className="max-w-7xl mx-auto">
@@ -178,11 +213,20 @@ export default function BookingSection() {
                 <div className="pt-2">
                   <button
                     type="submit"
+                    disabled={loading}
                     className="w-full sm:w-auto px-8 h-12 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-medium rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    Book Now
+                    {loading ? 'Submitting...':'Book Now'}
                   </button>
                 </div>
+
+
+                {error && (
+  <p className="text-red-500 text-sm" role="alert">
+    {error}
+  </p>
+)}
+
               </form>
             )}
           </div>

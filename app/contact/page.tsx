@@ -17,22 +17,45 @@ export default function ContactPages() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [sent, setSent] = useState<{ name: string; email: string } | null>(null)
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>
-    setStatus('sending')
-    try {
-      // await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) })
-      await new Promise((r) => setTimeout(r, 1000))
-      setSent({ name: data.name.split(' ')[0], email: data.email })
-      form.reset()
-      setStatus('idle')
-    } catch {
-      setStatus('error')
-    }
-  }
+async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
 
+  const form = e.currentTarget;
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  ) as Record<string, string>;
+
+  setStatus('sending');
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Failed to send message.');
+    }
+
+    setSent({
+      name: data.name.split(' ')[0],
+      email: data.email,
+    });
+
+    form.reset();
+    setStatus('idle');
+
+  } catch (error) {
+    console.error('Contact form error:', error);
+    setStatus('error');
+  }
+}
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
