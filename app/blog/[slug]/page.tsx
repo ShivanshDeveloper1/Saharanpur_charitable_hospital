@@ -13,7 +13,8 @@ import RelatedArticlesSidebar from '@/components/(Blog)/RelatedArticlesSidebar'
 import { getSafeImageUrl } from '@/lib/image-utils'
 import { Calendar, Clock, User, ShieldCheck, ChevronRight, Layers, ArrowLeft } from 'lucide-react'
 
-export const revalidate = 60
+// export const revalidate = 60
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{

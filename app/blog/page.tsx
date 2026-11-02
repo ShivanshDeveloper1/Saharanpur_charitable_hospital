@@ -8,7 +8,8 @@ import { BLOG_POSTS } from '@/data/BlogData'
 import { SITE } from '@/lib/site'
 import { getSafeImageUrl } from '@/lib/image-utils'
 
-export const revalidate = 60 // Revalidate cache every 60 seconds
+// export const revalidate = 60 // Revalidate cache every 60 seconds
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Health & Medical Insights | Clinical Guides & Tips',
