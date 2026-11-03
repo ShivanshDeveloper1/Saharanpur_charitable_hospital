@@ -1,4 +1,5 @@
 // data/stories.ts
+// data/stories.ts
 export interface Story {
   id: string;
   name: string;
@@ -12,62 +13,65 @@ export const STORIES_DATA = {
   // Far Left Card
   farLeft: {
     id: "1",
-    name: "माधवी यादव",
-    title: "1000+",
-    subtitle: "मरीजों ने सर्जरी से बचने का यह तरीका चुना",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600",
-    videoUrl:'https://in.pinterest.com/pin/326581410506442519/'
+    name: "Chirag Rathi",
+    // title: "A Successful Orthopedic Surgery Case",
+    subtitle: "A Successful Orthopedic Surgery Case",
+    image: "/testimonials/samarthya_sir_testimonial.jpeg",
+    videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684538/testimonail-2_gwl4sw.mp4'
   },
-  
+
   // Left Column (Stacked)
   leftColumn: [
     {
       id: "2",
-      name: "अमेलिया",
-      title: "ग्लूकोमा का रामबाण इलाज!",
-      subtitle: "AFRICA से INDIA आकर मिला फायदा",
-      image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=600",
+      name: "Simran",
+      title: "",
+      subtitle: "Dehradun se Saharanpur aakar mila behtar ilaaj",
+      image: "https://images.unsplash.com/photo-1660067262025-271603ac1283?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     },
     {
       id: "3",
-      name: "अंजुमे",
-      title: "स्पेन से आईं",
-      subtitle: "आँखों के आयुर्वेदिक उपचार के लिए।",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=600",
+      name: "Urmila",
+      title: "Paharpur se aayi hain",
+      subtitle: "Ghutno ke dard ka mila ilaaj",
+      image: "/testimonials/urmila_saharanpur_charitable_hospital.png",
+      videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684557/testimonial-1_aas8za.mp4'
     },
   ],
 
   // Featured Center Card
   centerFeatured: {
     id: "4",
-    name: "डॉ. महेंद्र सिंह बासु",
-    title: "आंखों की सभी बीमारियां ठीक करें डॉ. बासु के साथ!",
-    image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600",
+    name: "Dr. Saamarthya Gupta",
+    title: "Orthopedic Doctor",
+      subtitle: "Ghutno ki har pareshani ke ilaaj ke liye Dr. Saamarthya Gupta se milein",
+    image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
   },
 
   // Right Column (Stacked)
-  rightColumn: [
-    {
-      id: "5",
-      name: "मोहम्मद दिलशाद",
-      title: "मैक्युलर डिजनरेशन में सुधार संभव है?",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600",
-    },
-    {
-      id: "6",
-      name: "सुमन",
-      title: "आँख में खुजली और सर में दर्द होता है?",
-      subtitle: "DR. BASU EYE CARE CENTRE के ट्रीटमेंट से मिला स्थायी लाभ",
-      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=600",
-    },
-  ],
-
-  // Far Right Card
-  farRight: {
-    id: "7",
-    name: "वीर सिंह यादव",
-    title: "10 साल",
-    subtitle: "का ग्लूकोमा ठीक? असली मरीज की कहानी",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=600",
+rightColumn: [
+  {
+    id: "5",
+    name: "Mohammad Dilshad",
+    title: "Mere ghutno ke dard mein kaafi pareshani thi.",
+    subtitle: "Treatment ke baad mujhe kaafi rahat mili.",
+    image: "https://images.unsplash.com/photo-1781106784036-8c6a4842a37d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
+  {
+    id: "6",
+    name: "Suman",
+    title: "Ab chalne-phirne mein pehle se behtar mehsoos hota hai.",
+    subtitle: "Hospital mein achhi dekhbhal aur treatment mila.",
+    image: "https://images.unsplash.com/photo-1618559850638-2aed8a8e8cdc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+],
+
+// Far Right Card
+farRight: {
+  id: "7",
+  name: "Veer Singh Yadav",
+  title: "10 saal se ghutno ke dard se pareshan tha.",
+  subtitle: "Treatment ke baad meri daily life mein sudhaar aaya.",
+  image: "https://plus.unsplash.com/premium_photo-1691030254390-aa56b22e6a45?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+},
 };

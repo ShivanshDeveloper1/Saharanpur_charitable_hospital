@@ -69,7 +69,7 @@ const handleSubmit = async (e) => {
               {/* Phone & Address */}
               <div className="mb-6">
                 <a href="tel:95684557656" className="text-2xl sm:text-3xl font-bold text-text-dark hover:text-accent-red transition">
-                  (+91) 7618550475
+                  (+91) 8928872030
                 </a>
                 <p className="text-text-muted mt-1 text-sm sm:text-base">
                   Saharanpur  ,247001

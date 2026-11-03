@@ -3,8 +3,8 @@
 export const SITE = {
   name: "Saharanpur Charitable Hospital",
   url: "https://www.yourdomain.com",
-  phone: "+917618550475", // used in tel: links
-  phoneDisplay: "+91 7618550475",
+  phone: "+918928872030", // used in tel: links
+  phoneDisplay: "+91 8928872030",
   email: "info@yourdomain.com",
   address: {
     street: "Your street address",

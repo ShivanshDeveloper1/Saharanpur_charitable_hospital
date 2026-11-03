@@ -41,7 +41,7 @@ const Navbar = () => {
           </div>
 
           <a
-            href="tel:+917618550475"
+            href="tel:+918928872030"
             className="shrink-0 rounded-full bg-accent-red px-4 py-1.5 text-xs font-bold text-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md active:scale-95 sm:px-6 sm:py-2 sm:text-base"
           >
             Call Now

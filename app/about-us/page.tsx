@@ -4,8 +4,8 @@
 const CONFIG = {
   name: "Saharanpur Charitable Hospital and Research Institute",
   tagline: "Affordable healthcare and exceptional multi-speciality care, close to home.",
-  phone: "+91 7618550475",
-  emergencyPhone: "+91 7618550475",
+  phone: "+91 8928872030",
+  emergencyPhone: "+91 8928872030",
   founded: "2024",
   stats: [
     { value: "24/7", label: "Emergency & ICU" },
@@ -18,7 +18,7 @@ const CONFIG = {
       name: "Dehradun Chowk",
       address: "Dehradun Chowk, Nehru Road, Saharanpur, Uttar Pradesh",
       timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
-      phone: "+91 7618550475",
+      phone: "+91 8928872030",
       image: "photo-1538108149393-fbbd81895907",
     },
   ],

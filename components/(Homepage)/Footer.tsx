@@ -124,7 +124,13 @@ export default function Footer() {
             {/* Hospital Logo */}
             <div className="flex items-center space-x-3 mb-2">
               <div className="relative w-12 h-12 bg-primary-dark rounded-full flex items-center justify-center text-white font-bold text-xl shadow-sm">
-               S
+               <Image
+  src="/saharanpur_charitable_logo.jpg"
+  alt="Saharanpur Charitable Hospital Logo"
+  width={48}
+  height={48}
+  className="w-12 h-12 object-contain rounded-full"
+/>
               </div>
               <div>
                 <span className="block text-2xl font-black tracking-wide text-primary-dark leading-none">
@@ -256,7 +262,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-200/60 text-center text-xs text-text-muted">
-          <p>© {new Date().getFullYear()} Medigram Super Speciality Hospital. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Saharanpur Charitable Hospital. All Rights Reserved.</p>
         </div>
 
       </div>

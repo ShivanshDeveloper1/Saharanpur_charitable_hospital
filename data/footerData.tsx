@@ -5,29 +5,28 @@ export interface FooterLink {
 
 export const footerData = {
   hospitalInfo: {
-    name: "Saharanpur Charitable Hospital",
+    name: "Saharanpur Charitable Hospital and Research Institute",
     address: "Jail Chungi, Saharanpur, Uttar Pradesh 247001",
     landmark: "Near I.P.S Home",
-    phone: "+91-8511775579",
-    email: "shivanshsingh4539@gmail.com",
-    logoUrl: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=300&auto=format&fit=crop", // Replace with your logo path (e.g. /logo.png)
+    phone: "+91-8928872030",
+    email: "saharanpurcharitablehospital@gmail.com4539@gmail.com",
+    logoUrl: "/saharanpur_charitable_logo.jpg",
   },
   usefulLinks: [
     { name: "Home", href: "/" },
-    { name: "About us", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Vision & Mission", href: "/vision-mission" },
+    { name: "About Us", href: "/about-us" },
+    { name: "Contact Us", href: "/contact" },
+    { name: "Doctors", href: "/#doctors-section" },
   ],
   ourServices: [
-    { name: "Patients Visitors", href: "/patients-visitors" },
-    { name: "Find a Doctors", href: "/doctors" },
-    { name: "Admission Procedure", href: "/admission-procedure" },
-    { name: "Health Package", href: "/health-packages" },
+    { name: "Orthopedics", href: "/services/orthopedics" },
+    { name: "Gynecology", href: "/services/gynecology" },
+    { name: "Pediatrics", href: "/services/pediatrics" },
+    { name: "General Physician", href: "/services/general-physician" },
+    { name: "Urology", href: "/services/urology" },
   ],
   newsEvents: [
-    { name: "Career", href: "/career" },
     { name: "Blog", href: "/blog" },
-    { name: "Video Gallery", href: "/video-gallery" },
     { name: "Contact Us", href: "/contact" },
   ],
   socialLinks: [
@@ -46,14 +45,9 @@ export const footerData = {
     {
       id: "instagram",
       name: "Instagram",
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/schari.hospital",
       bgClass: "bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]",
     },
-    {
-      id: "linkedin",
-      name: "LinkedIn",
-      href: "https://linkedin.com",
-      bgClass: "bg-[#0077b5]",
-    },
+   
   ],
 };

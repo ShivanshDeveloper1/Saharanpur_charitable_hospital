@@ -8,7 +8,7 @@ export default function MobileCallButton() {
 
       {/* Single Phone Button opening Dialer */}
       <a
-        href="tel:+917618550475" // Replace with your actual phone number
+        href="tel:+918928872030" // Replace with your actual phone number
         aria-label="Call Now"
         className="relative flex items-center justify-center w-14 h-14 bg-blue-600 text-white rounded-full shadow-2xl active:scale-95 transition-transform"
       >
