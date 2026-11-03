@@ -16,7 +16,7 @@ const CONFIG = {
   locations: [
     {
       name: "Dehradun Chowk",
-      address: "Dehradun Chowk, Nehru Road, Saharanpur, Uttar Pradesh",
+      address: "Jail chungi , Dehradun Road,  Saharanpur, Uttar Pradesh",
       timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
       phone: "+91 8928872030",
       image: "photo-1538108149393-fbbd81895907",
@@ -38,7 +38,7 @@ const CONFIG = {
   ],
   team: [
     { name: "Dr. Samarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
-    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "photo-1573496359142-b8d87734a5a2" },
+    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/" },
     
   ],
   // Unsplash photo ids. If any image shows broken, swap the id with another from unsplash.com.
@@ -58,7 +58,7 @@ const img = (id, w = 1200) =>
 
 export const metadata = {
   title: `About Us | ${CONFIG.name}`,
-  description: `${CONFIG.name} is a multi-speciality hospital located at Dehradun Chowk, Nehru Road, Saharanpur.`,
+  description: `${CONFIG.name} is a multi-speciality hospital located at Jail Chungi Dehradun Road ,  Saharanpur.`,
 };
 
 export default function AboutPage() {
