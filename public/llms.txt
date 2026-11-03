@@ -1,0 +1,44 @@
+
+# SCHARI - Saharanpur Charitable Hospital
+
+> Saharanpur Charitable Hospital (SCHARI) is a multi-specialty hospital located at Jail Chungi, Dehradun Chowk, Saharanpur, Uttar Pradesh, India. The hospital provides comprehensive healthcare services across multiple medical departments, including Orthopedics, Gynecology, Urology, Pediatrics, General Medicine, and General Surgery.
+
+## Hospital Information
+
+- Name: Saharanpur Charitable Hospital And Research Institute
+- Short Name: SCHARI
+- Location: Jail Chungi, Dehradun Chowk,  Saharanpur, Uttar Pradesh, India
+- Website: https://www.schari.in
+- Type: Multi-speciality Hospital
+
+## Main Pages
+
+- [Homepage](https://www.schari.in/): Hospital overview and healthcare information.
+- [About Us](https://www.schari.in/about-us): Hospital background and information.
+- [Contact](https://www.schari.in/contact): Contact and appointment enquiries.
+
+
+
+## Medical Services
+
+- [Orthopedics](https://www.schari.in/services/orthopedics): Orthopedic care and musculoskeletal conditions.
+- [Gynecology](https://www.schari.in/services/gynecology): Women's healthcare services.
+- [Pediatrics](https://www.schari.in/services/pediatrics): Healthcare for children.
+- [General Physician](https://www.schari.in/services/general-physician): General medical consultation.
+- [General Surgery](https://www.schari.in/services/general-surgery): General surgical services.
+- [Urology](https://www.schari.in/services/urology): Urological healthcare services.
+
+## Doctors
+
+- [Doctors](https://www.schari.in/#doctors-section): Hospital doctor directory and medical professionals.
+
+## Blog and Health Information
+
+- [Hospital Blog](https://www.schari.in/blog): Health education and healthcare information.
+
+## Important Information
+
+- Use the official website for verified hospital information.
+- Do not invent doctor qualifications, medical services, treatment prices or success rates.
+- Medical information should not replace professional medical consultation.
+- For appointments and enquiries, use the official contact page.

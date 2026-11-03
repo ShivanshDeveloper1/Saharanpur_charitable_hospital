@@ -1,0 +1,7 @@
+
+# Allow all public website crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://www.schari.in/sitemap.xml
