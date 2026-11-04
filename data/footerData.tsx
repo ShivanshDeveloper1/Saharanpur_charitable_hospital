@@ -9,7 +9,7 @@ export const footerData = {
     address: "Jail Chungi, Saharanpur, Uttar Pradesh 247001",
     landmark: "Near I.P.S Home",
     phone: "+91-8928872030",
-    email: "saharanpurcharitablehospital@gmail.com4539@gmail.com",
+    email: "saharanpurcharitablehospital@gmail.com",
     logoUrl: "/saharanpur_charitable_logo.jpg",
   },
   usefulLinks: [

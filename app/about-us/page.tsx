@@ -15,7 +15,7 @@ const CONFIG = {
   ],
   locations: [
     {
-      name: "Dehradun Chowk",
+      name: "Saharanpur Charitable Hospital And Research Institute",
       address: "Jail chungi , Dehradun Road,  Saharanpur, Uttar Pradesh",
       timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
       phone: "+91 8928872030",
@@ -38,13 +38,13 @@ const CONFIG = {
   ],
   team: [
     { name: "Dr. Samarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
-    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/" },
+    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/nupur_mam.png" },
     
   ],
   // Unsplash photo ids. If any image shows broken, swap the id with another from unsplash.com.
   images: {
-    hero: "photo-1519494026892-80bbd2d6fd0d",
-    heroSmall: "photo-1576091160399-112ba8d25d1d",
+    hero: "/hospital_assets/charitable_hospital_saharanpur.avif",
+    heroSmall: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
     story1: "photo-1551076805-e1869033e561",
     story2: "photo-1579684385127-1ef15d508118",
     cta: "photo-1631217868264-e5b90bb7e133",
@@ -74,12 +74,12 @@ export default function AboutPage() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#35545A]">
             {CONFIG.name} is a multi-speciality hospital serving the city from
-            Dehradun Chowk, Nehru Road. Experienced doctors, modern equipment, and an
+            Jail Chungi Dehradun Road, Saharanpur. Experienced doctors, modern equipment, and an
             emergency team that is always on call.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="/appointment"
+              href="/#Book_appointment"
               className="rounded-full bg-[#0E6B6B] px-6 py-3 font-medium text-white transition hover:bg-[#0B5555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6B6B]"
             >
               Book an appointment
@@ -104,7 +104,7 @@ export default function AboutPage() {
           <img
             src={img(images.heroSmall, 600)}
             alt="Doctor with stethoscope"
-            className="absolute -bottom-6 -left-4 hidden aspect-square w-40 rounded-2xl border-4 border-white object-cover shadow-lg sm:block lg:-left-8 lg:w-48"
+            className="absolute -bottom-6 -left-4 hidden aspect-square w-40 rounded-2xl border-4 border-white object-cover shadow-lg sm:block lg:-left-8 lg:w-48 object-top"
           />
         </div>
       </section>
@@ -149,11 +149,11 @@ export default function AboutPage() {
               diagnostic lab.
             </p>
             <p>
-              Led by Dr. Samarth Gupta and CEO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
+              Led by Dr. Samarth Gupta and COO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
               respectful care at a cost that families can manage.
             </p>
             <p>
-              Conveniently located at Dehradun Chowk, Nehru Road, Saharanpur, we provide uncompromising standards of care and modern medical facilities.
+              Conveniently located at Jail Chungi , Dehradun Road Saharanpur, we provide uncompromising standards of care and modern medical facilities.
             </p>
           </div>
         </div>
@@ -283,7 +283,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
-              href="/appointment"
+              href="/#Book_appointment"
               className="rounded-full bg-white px-6 py-3 font-medium text-[#0F2A2E] hover:bg-[#E3F2EF]"
             >
               Book an appointment

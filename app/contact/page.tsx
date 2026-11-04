@@ -8,9 +8,9 @@ import { Mail, Clock, PhoneCall, Send, CheckCircle2, Loader2 } from 'lucide-reac
 const departments = ['Cardiology', 'Neurology', 'Pediatrics', 'General Consultation']
 
 const info = [
-  { icon: Mail, title: 'Email Us', text: 'support@hospital.com', href: 'mailto:support@hospital.com' },
-  { icon: Clock, title: 'Visiting Hours', text: 'Mon – Sat: 8 AM – 8 PM', sub: 'Sunday: Emergency only' },
-  { icon: PhoneCall, title: 'Emergency 24/7', text: '+1 (800) 555-1234', href: 'tel:+18005551234', red: true },
+  { icon: Mail, title: 'Email Us', text: 'saharanpurcharitablehospital@gmail.com', href: 'mailto:saharanpurcharitablehospital@gmail.com' },
+  { icon: Clock, title: 'Visiting Hours', text: 'Mon – Sun: 8 AM – 8 PM', sub: 'Sunday: Emergency only' },
+  { icon: PhoneCall, title: 'Emergency 24/7', text: '+8928872030', href: 'tel:+8928872030', red: true },
 ]
 
 export default function ContactPages() {
@@ -167,13 +167,13 @@ async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 
       {/* Map */}
       <section className="px-4 pb-16">
-        <iframe
-          title="Hospital location map"
-          src="https://www.google.com/maps?q=Sardhana,Uttar+Pradesh,India&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="mx-auto h-[320px] w-full max-w-6xl rounded-2xl border border-slate-200 md:h-[420px]"
-        />
+       <iframe
+  title="Saharanpur Charitable Hospital Location Map"
+  src="https://www.google.com/maps?q=Saharanpur+Charitable+Hospital,+Jail+Chungi,+Dehradun+Road,+Saharanpur,+Uttar+Pradesh+247001&output=embed"
+  loading="lazy"
+  referrerPolicy="no-referrer-when-downgrade"
+  className="mx-auto h-[320px] w-full max-w-6xl rounded-2xl border border-slate-200 md:h-[420px]"
+/>
       </section>
     </main>
   )

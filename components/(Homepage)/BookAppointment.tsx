@@ -82,15 +82,15 @@ const handleSubmit = async (e) => {
                 <div className="space-y-2 text-sm sm:text-base text-text-muted">
                   <div className="flex justify-between border-b border-slate-100 pb-2">
                     <span>Monday – Friday:</span>
-                    <span className="font-medium text-text-dark">8.00–17.00</span>
+                    <span className="font-medium text-text-dark">24/7</span>
                   </div>
                   <div className="flex justify-between border-b border-slate-100 pb-2">
                     <span>Saturday:</span>
-                    <span className="font-medium text-text-dark">9.30–17.30</span>
+                    <span className="font-medium text-text-dark">24/7</span>
                   </div>
                   <div className="flex justify-between pb-2">
                     <span>Sunday:</span>
-                    <span className="font-medium text-text-dark">9.30–15.00</span>
+                    <span className="font-medium text-text-dark">24/7</span>
                   </div>
                 </div>
               </div>
@@ -113,21 +113,35 @@ const handleSubmit = async (e) => {
               </div>
 
               {/* Open in Maps Floating Action Button */}
-              <div className="absolute bottom-3 left-3 z-20">
-                <a
-                  href="https://maps.google.com/?q=165+Canal+New+York+NY+10002"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-text-dark text-xs sm:text-sm font-semibold rounded-lg shadow-md hover:bg-slate-50 transition border border-slate-200"
-                >
-                  <svg className="w-4 h-4 text-accent-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                  Open in Maps
-                </a>
-              </div>
+           
+{/* Google Maps Embed */}
+<div className="relative rounded-xl overflow-hidden border border-slate-200 h-56 sm:h-64">
+  <iframe
+    title="Saharanpur Charitable Hospital Location"
+    src="https://www.google.com/maps?q=Saharanpur%20Charitable%20Hospital,%20Jail%20Chungi,%20Dehradun%20Road,%20Saharanpur,%20Uttar%20Pradesh%20247001&output=embed"
+    width="100%"
+    height="100%"
+    style={{ border: 0 }}
+    loading="lazy"
+    allowFullScreen
+    referrerPolicy="no-referrer-when-downgrade"
+  />
+
+  {/* Open in Maps Button */}
+  <a
+    href="https://www.google.com/maps/search/?api=1&query=Saharanpur+Charitable+Hospital+Jail+Chungi+Saharanpur"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-4 py-2 bg-white text-slate-900 text-sm font-semibold rounded-lg shadow-md hover:bg-slate-50 transition"
+  >
+    Open in Maps ↗
+  </a>
+</div>
+
             </div>
           </div>
+
+
 
           {}
           <div className="bg-surface rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100">

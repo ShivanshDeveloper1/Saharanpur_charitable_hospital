@@ -16,7 +16,7 @@ import {
 /*  Config – edit these in one place                                   */
 /* ------------------------------------------------------------------ */
 const HOSPITAL = {
-  email: 'support@hospital.com',
+  email: 'saharanpurcharitablehospital@gmail.com',
   phone: '+1 (800) 555-1234',
   phoneHref: 'tel:+18005551234',
   // Used for the map. Replace with your real address.

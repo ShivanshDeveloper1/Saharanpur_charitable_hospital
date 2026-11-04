@@ -7,7 +7,7 @@
 
 - Name: Saharanpur Charitable Hospital And Research Institute
 - Short Name: SCHARI
-- Location: Jail Chungi, Dehradun Chowk,  Saharanpur, Uttar Pradesh, India
+- Location: Jail Chungi, Dehradun Road,  Saharanpur, Uttar Pradesh, India
 - Website: https://www.schari.in
 - Type: Multi-speciality Hospital
 
