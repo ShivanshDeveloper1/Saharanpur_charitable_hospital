@@ -1,17 +1,8 @@
 import React from 'react';
-import { servicesData } from '@/data/servicesData'; // Adjust path to your servicesData file
+import type { Metadata } from 'next';
+import { servicesData } from '@/data/servicesData';
 import { notFound } from 'next/navigation';
 import SpecialtyPage from '@/components/(services)/EevrySubService';
-
-
-interface PageProps {
-  params: {
-    slug: string;
-    category: string;
-  };
-}
-
-// Helper to convert text to slug matching the card component
 
 const BASE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"

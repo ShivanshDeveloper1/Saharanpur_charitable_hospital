@@ -1,6 +1,29 @@
 
 import { Bone, User, Baby, Stethoscope, Activity } from 'lucide-react';
 
+export interface ProblemContent {
+  heading: string;
+  body: string;
+}
+
+export interface ProblemFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ProblemItem {
+  id: string;
+  slug: string;
+  track: string;
+  title: string;
+  description: string;
+  img: string;
+  keywords?: string[];
+  symptoms?: string[];
+  content?: ProblemContent[];
+  faqs?: ProblemFaq[];
+}
+
 export interface ServiceItem {
   id: number;
   slug: string;
@@ -8,9 +31,11 @@ export interface ServiceItem {
   subtitle: string;
   description: string;
   discount: string;
-  icon: any;
+  icon?: any;
   images: string[];
   tags: string[];
+  keywords?: string[];
+  doctorSlug?: string;
   doctor: {
     name: string;
     title: string;
@@ -20,19 +45,33 @@ export interface ServiceItem {
     image: string;
     badge: string;
   };
-  problems: {
-    id: string;
-    track: string;
+  problems: ProblemItem[];
+  why?: {
     title: string;
-    img:string;
-    description: string;
+    subtitle: string;
+    points: string[];
+  };
+  steps?: {
+    title: string;
+    items: {
+      title: string;
+      description: string;
+    }[];
+  };
+  testimonials?: {
+    name: string;
+    rating: number;
+    text: string;
+    location: string;
   }[];
-  
   faqs: {
     question: string;
     answer: string;
   }[];
 }
+
+export type Problem = ProblemItem;
+export type Service = ServiceItem;
 
 export const servicesData: ServiceItem[] = [
 {
@@ -159,7 +198,7 @@ export const servicesData: ServiceItem[] = [
 ],
     description:
       "Evaluation and treatment options for ACL and PCL injuries, knee instability, and sports-related ligament damage.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1597764690523-15bea4c581c9?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "A popping sound at the time of injury",
       "Rapid swelling within the first few hours",
@@ -235,7 +274,7 @@ export const servicesData: ServiceItem[] = [
 ],
     description:
       "Assessment and personalized treatment options for persistent back pain, disc problems, and spinal conditions.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Lower back pain lasting more than a few weeks",
       "Pain radiating down the leg",
@@ -480,7 +519,7 @@ export const servicesData: ServiceItem[] = [
         title: "High-Risk Pregnancy",
         description:
           "Continuous fetal monitoring and specialized maternal care support.",
-        img: "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
+        img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         symptoms: [
           "Blood pressure that rises during pregnancy",
           "Gestational diabetes diagnosis",
@@ -540,7 +579,7 @@ export const servicesData: ServiceItem[] = [
         title: "Fibroids & Ovarian Cysts",
         description:
           "Assessment and treatment planning for uterine fibroids and ovarian cysts.",
-        img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000&auto=format&fit=crop",
+        img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=1000&auto=format&fit=crop",
         symptoms: [
           "Heavy or prolonged menstrual bleeding",
           "Pelvic pressure or fullness",
@@ -704,7 +743,7 @@ export const servicesData: ServiceItem[] = [
     title: "Vaccination Schedules",
     description:
       "Complete WHO-compliant immunization tracking and administration.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1576766125468-a5d48274c5b4?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Missed or delayed vaccine doses",
       "Mild fever after a vaccination",
@@ -743,7 +782,7 @@ export const servicesData: ServiceItem[] = [
     track: "Respiratory",
     title: "Asthma & Allergies",
     description: "Pediatric pulmonary care and allergy management.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://plus.unsplash.com/premium_photo-1665201607553-5273418d69e2?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Wheezing or a whistling sound while breathing",
       "Cough that is worse at night or after play",
@@ -785,7 +824,7 @@ export const servicesData: ServiceItem[] = [
     title: "Newborn Health",
     description:
       "Health assessments, feeding guidance, and monitoring during early infancy.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1632053001332-2268cc09f738?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Yellowish skin or eyes (jaundice)",
       "Poor feeding or difficulty latching",
@@ -823,7 +862,7 @@ export const servicesData: ServiceItem[] = [
     title: "Growth Monitoring",
     description:
       "Regular assessment of height, weight, and developmental milestones.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1632053002928-1919605ee6f7?q=80&w=1178&auto=format&fit=crop",
     symptoms: [
       "Height or weight much lower or higher than other children of the same age",
       "Delayed sitting, walking, or talking",
@@ -928,7 +967,7 @@ testimonials: [],
     track: "Metabolic",
     title: "Diabetes & Blood Pressure",
     description: "Structured monitoring and medication management.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1631815583088-7d4b3e8e6ae2?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Increased thirst and frequent urination",
       "Unexplained tiredness or weight loss",
@@ -970,7 +1009,7 @@ testimonials: [],
     track: "Acute Care",
     title: "Fever & Infections",
     description: "Rapid diagnostic panels and targeted recovery therapies.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://plus.unsplash.com/premium_photo-1661595297918-ddeafaaf5b8a?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Fever with chills or sweating",
       "Body ache and severe fatigue",
@@ -1008,7 +1047,7 @@ testimonials: [],
     title: "Routine Health Checkups",
     description:
       "Health assessments and screening recommendations based on your age and risk factors.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "No recent health checkup in the last year",
       "Family history of diabetes, heart disease, or cancer",
@@ -1046,7 +1085,7 @@ testimonials: [],
     title: "Thyroid & Cholesterol Management",
     description:
       "Clinical evaluation and ongoing monitoring of thyroid function and cholesterol levels.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Unexplained weight gain or weight loss",
       "Tiredness, feeling cold, or feeling too hot",
@@ -1162,7 +1201,7 @@ testimonials: [],
     track: "Abdominal",
     title: "Hernia & Gallstones",
     description: "Advanced single-incision laparoscopic corrections.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "A bulge or lump in the groin or abdomen",
       "Discomfort that increases when coughing or lifting",
@@ -1205,7 +1244,7 @@ testimonials: [],
     title: "Piles & Fissures",
     description:
       "Evaluation and surgical treatment of piles, fissures, and related anorectal conditions.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Bright red blood while passing stool",
       "Pain during or after bowel movements",
@@ -1247,7 +1286,7 @@ testimonials: [],
     title: "Appendicitis",
     description:
       "Evaluation and surgical treatment planning for appendicitis, including laparoscopic approaches when appropriate.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop",
     symptoms: [
       "Pain starting near the navel and moving to the lower right abdomen",
       "Loss of appetite",
@@ -1289,7 +1328,7 @@ testimonials: [],
     title: "Gallbladder Surgery",
     description:
       "Assessment and treatment options for symptomatic gallstones and gallbladder conditions.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+    img: "https://plus.unsplash.com/premium_photo-1661373498613-b4120325346b?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Sudden pain in the upper right or middle abdomen",
       "Pain spreading to the back or right shoulder",
@@ -1588,6 +1627,6 @@ testimonials: [],
 ];
 
 export function getServiceBySlug(slug: string) {
-  return servicesData.find((s) => s.slug === slug) || servicesData[0];
+  return servicesData.find((s) => s.slug === slug);
 }
   

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { doctorsData } from '@/data/doctors'; // Your global doctor data source
+import { doctorsData, type Doctor } from '@/data/doctors'; // Your global doctor data source
 
 interface DoctorSpecialistProps {
   doctor?: Doctor;

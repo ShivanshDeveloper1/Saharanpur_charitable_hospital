@@ -10,8 +10,9 @@ interface ProblemItem {
   id: string;
   track: string;
   title: string;
-  slug:string;
+  slug: string;
   description: string;
+  img?: string;
   content?: ProblemContent[];
 }
 
@@ -63,7 +64,7 @@ const displayProblems = problems;
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {displayProblems.map((item, index) => {
             const isFeatured = index === 1;
-            const cardImage = defaultImages[index % defaultImages.length];
+            const cardImage = item.img || defaultImages[index % defaultImages.length];
             const categorySlug = createSlug(item.slug);
             const destinationUrl = `/services/${serviceSlug}/${categorySlug}`;
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import type { Service, Problem } from "@/data/services";
+import type { ServiceItem as Service, ProblemItem as Problem } from "@/data/servicesData";
 
 interface SpecialtyPageProps {
   service: Service;
@@ -29,6 +29,8 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
 
   // Use problem-specific FAQs if they exist, otherwise fall back to service FAQs
   const faqs = problem.faqs?.length ? problem.faqs : service.faqs ?? [];
+  const content = problem.content ?? [];
+  const symptoms = problem.symptoms ?? [];
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -46,7 +48,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
     alert("Thank you! Your appointment request has been submitted.");
   };
 
-  const heroImage = service.images?.[0] || problem.img;
+  const heroImage = problem.img || service.images?.[0];
 
   return (
     <div className="w-full min-h-screen bg-[#f8fafc] text-slate-800">
@@ -105,7 +107,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
               </h2>
 
               <div className="space-y-8">
-                {problem.content.map((section, index) => (
+                {content.map((section, index) => (
                   <div
                     key={section.heading}
                     className={`flex gap-4 ${
@@ -125,7 +127,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
                 ))}
               </div>
 
-              {problem.content.length > 2 && (
+              {content.length > 2 && (
                 <button
                   type="button"
                   onClick={() => setIsAboutExpanded((prev) => !prev)}
@@ -150,7 +152,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
                 Symptoms of {problem.title}
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {problem.symptoms.map((symptom) => (
+                {symptoms.map((symptom) => (
                   <li
                     key={symptom}
                     className="flex items-start gap-3 bg-slate-50 rounded-xl px-4 py-3 text-slate-700"
