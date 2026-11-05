@@ -37,7 +37,7 @@ const CONFIG = {
     ["Always Reachable", "Doctors and staff available day and night."],
   ],
   team: [
-    { name: "Dr. Samarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
+    { name: "Dr. Saamarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
     { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/nupur_mam.png" },
     
   ],
@@ -149,7 +149,7 @@ export default function AboutPage() {
               diagnostic lab.
             </p>
             <p>
-              Led by Dr. Samarth Gupta and COO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
+              Led by Dr. Saamarth Gupta and COO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
               respectful care at a cost that families can manage.
             </p>
             <p>
