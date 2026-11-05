@@ -9,7 +9,7 @@ const departments = ['Cardiology', 'Neurology', 'Pediatrics', 'General Consultat
 
 const info = [
   { icon: Mail, title: 'Email Us', text: 'saharanpurcharitablehospital@gmail.com', href: 'mailto:saharanpurcharitablehospital@gmail.com' },
-  { icon: Clock, title: 'Visiting Hours', text: 'Mon – Sun: 8 AM – 8 PM', sub: 'Sunday: Emergency only' },
+  { icon: Clock, title: 'Visiting Hours', text: 'Mon – Sun: 8 AM – 8 PM', sub: 'Sunday: 24/7' },
   { icon: PhoneCall, title: 'Emergency 24/7', text: '+8928872030', href: 'tel:+8928872030', red: true },
 ]
 

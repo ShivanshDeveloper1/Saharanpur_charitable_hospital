@@ -193,12 +193,11 @@ export default function DoctorSpecialist({
         <div className="mt-16 pt-6 border-t border-[#355775]/20 flex flex-wrap items-center justify-between text-xs font-mono text-text-muted gap-4">
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 bg-primary-dark"></span>
-            <span>SECTION: CLINICAL_FACULTY // REF 10-DOC</span>
+            <span>SECTION: CLINICAL_FACULTY </span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/#doctors-section" className="hover:text-text-dark cursor-pointer transition-colors">VIEW SURGICAL TEAM DIRECTORY</Link>
-            <span>/</span>
-            <span className="text-text-dark font-semibold">NEXT: WHY CHOOSE OUR HOSPITAL &rarr;</span>
+         
           </div>
         </div>
 
