@@ -31,11 +31,7 @@ export const navData: NavItem[] = [
     {
       label: "General Surgery",
       href: "/services/general-surgery",
-    },
-    {
-      label: "Urology",
-      href: "/services/urology",
-    },
+    }
   ],
 },
   {

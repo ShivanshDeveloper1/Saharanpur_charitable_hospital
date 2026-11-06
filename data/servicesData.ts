@@ -99,13 +99,13 @@ export const servicesData: ServiceItem[] = [
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],
     doctor: {
-      name: "Dr. Samarthya Gupta, MD",
-      title: "Senior Consultant Surgeon & Director of Adult Reconstruction",
-      qualification: "MBBS, MS (Orthopaedics), Fellowship in Joint Replacement & Arthroscopy",
-      experience: "18+ Years Subspecialized Joint Surgery",
+      name: "Dr. Saamarthya Gupta, MD",
+      title: "Senior Consultant Surgeon & Director of Saharanpur Charitable Hospital and Research Institute",
+      qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
+      experience: "10 years + of clinical practice",
       philosophy:
         "Dedicated to restoring natural biomechanics and pain-free mobility through precision-guided surgical techniques.",
-      image: "/doctors/samarthya_gupta_orthopedic_surgeon.webp",
+      image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
       badge: "CHIEF SURGEON",
     },
   problems: [
@@ -501,14 +501,14 @@ export const servicesData: ServiceItem[] = [
     ],
     tags: ["Maternity", "PCOS Care", "Laparoscopy"],
     doctor: {
-      name: "Dr. Ananya Sharma, MS",
+      name: " Dr. Javeria Fatimah, MBBS, DGO",
       title: "Senior Consultant Obstetrician & Gynecologist",
-      qualification: "AIIMS New Delhi Gold Medalist | DNB OB-GYN",
-      experience: "15+ Years Clinical Practice",
+      qualification: "MBBS, DGO (Gynaecology)",
+      experience: "8+ Years Clinical Practice",
       philosophy:
         "Empowering women's health with safe, evidence-based maternity and minimally invasive gynecological treatments.",
       image:
-        "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000&auto=format&fit=crop",
+        "/doctors/Javeria_Fatimah_ gynecologist.jpeg",
       badge: "SENIOR CONSULTANT",
     },
     problems: [
@@ -727,12 +727,12 @@ export const servicesData: ServiceItem[] = [
     ],
     tags: ["Vaccination", "Newborn Care", "Growth Monitoring"],
     doctor: {
-      name: "Dr. Rajesh Verma, MD",
-      title: "Chief Consultant Pediatrician & Neonatologist",
-      qualification: "MD Pediatrics (PGI Chandigarh)",
-      experience: "14+ Years Child Care",
+      name: "Dr. Surekha Meena, MBBS",
+      title: "Chief Consultant Pediatrician ",
+      qualification: "MBBS, DCH, DNB (Paediatrics)",
+      experience: "10 years + of clinical practice",
       philosophy: "Gentle, compassionate healthcare ensuring every child grows up healthy, strong, and resilient.",
-      image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1000&auto=format&fit=crop",
+      image: "/doctors/surekha_meena_paediatrics.jpeg",
       badge: "HEAD OF PEDIATRICS"
     },
     problems: [
@@ -952,12 +952,12 @@ testimonials: [],
     ],
     tags: ["Diabetes Care", "Hypertension", "Health Screening"],
     doctor: {
-      name: "Dr. Alok Mittal, MD",
-      title: "Senior Internal Medicine Specialist",
-      qualification: "MBBS, MD - Internal Medicine",
-      experience: "20+ Years Clinical Experience",
+      name: "Dr. Rajendran Pillai , MBBS",
+      title: "General Physician",
+      qualification: "MBBS, MD (General Medicine)",
+      experience: "40 years + of clinical practice",
       philosophy: "Early diagnosis and comprehensive lifestyle management for long-term chronic wellness.",
-      image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1000&auto=format&fit=crop",
+      image: "/doctors/rajendra_pillai_General Medicine.jpeg",
       badge: "INTERNAL MEDICINE"
     },
     problems: [
@@ -1186,12 +1186,12 @@ testimonials: [],
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
     doctor: {
-      name: "Dr. Vikram Malhotra, MS, FRCS",
+      name: "Dr. Ratnakar, MBBS, MS (general Surgery)",
       title: "Chief Laparoscopic & General Surgeon",
-      qualification: "MS General Surgery, FRCS (Edinburgh)",
+      qualification: "MS General Surgery",
       experience: "16+ Years Surgical Excellence",
       philosophy: "Precision surgery with minimal scars and rapid patient mobilization.",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
+      image: "/doctors/dr_ratnakar_general_surgery.jpeg",
       badge: "LEAD SURGEON"
     },
     problems: [
