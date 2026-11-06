@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import SpecialtyPage from '@/components/(services)/EevrySubService';
 
 const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in"
 ).replace(/\/+$/, "");
 
 interface PageProps {

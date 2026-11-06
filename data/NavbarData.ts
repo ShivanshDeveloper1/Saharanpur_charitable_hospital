@@ -38,6 +38,10 @@ export const navData: NavItem[] = [
     },
   ],
 },
+  {
+    label: 'Jobs',
+    href: '/jobs',
+  },
    {
     label: 'Contact',
     href: '/contact',

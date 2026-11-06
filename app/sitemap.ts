@@ -1,5 +1,6 @@
 
 import { navData } from "@/data/NavbarData";
+import { jobOpenings } from "../data/JobData";
 import type { MetadataRoute } from "next";
 
 const base = "https://www.schari.in";
@@ -27,13 +28,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/services",
     "/blog",
+    "/jobs",
   ];
+
+  const jobUrls = jobOpenings.map(job => `/jobs/${job.slug}`);
 
   // 4. Combine all URLs and remove duplicates
   const allUrls = [
     ...staticUrls,
     ...serviceUrls,
     ...doctorUrls,
+    ...jobUrls,
   ];
 
   const uniqueUrls = [...new Set(allUrls)];
