@@ -35,7 +35,7 @@ export const STORIES_DATA = {
       title: "Paharpur se aayi hain",
       subtitle: "Ghutno ke dard ka mila ilaaj",
       image: "/testimonials/urmila_saharanpur_charitable_hospital.png",
-      videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684557/testimonial-1_aas8za.mp4'
+      videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793948231/testimoanial_euvz1r.mp4'
     },
   ],
 
