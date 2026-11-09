@@ -201,12 +201,12 @@ const handleSubmit = async (e) => {
                       onChange={handleChange}
                       className="field bg-white cursor-pointer"
                     >
-                      <option value="" disabled>Select one...</option>
-                      <option value="Teeth Whitening">Teeth Whitening</option>
-                      <option value="Dental Implants">Dental Implants</option>
-                      <option value="Root Canal">Root Canal</option>
-                      <option value="Braces Treatment">Braces Treatment</option>
-                      <option value="Oral Surgery">Oral Surgery</option>
+                    <option value="" disabled>Select one...</option>
+<option value="Orthopedic">Orthopedic</option>
+<option value="General Physician">General Physician</option>
+<option value="General Surgery">General Surgery</option>
+<option value="Gynaecology & Obstetrics">Gynaecology & Obstetrics</option>
+<option value="Paediatrics">Paediatrics</option>
                     </select>
                   </div>
                 </div>
