@@ -51,7 +51,7 @@ export default function JobsPage() {
             Explore current healthcare, hospital and medical vacancies in Saharanpur. We are committed
             to building a caring and professional team for clinical, support and administration roles.
           </p>
-          <OpenPositions jobs={jobOpenings} />
+       
         </section>
 
         <section className="mb-8 rounded-[18px] border border-slate-200 bg-white p-6 shadow-sm">
