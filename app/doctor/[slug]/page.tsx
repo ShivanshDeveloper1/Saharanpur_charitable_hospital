@@ -1,61 +1,238 @@
-import React from 'react';
-import { Metadata } from 'next';
-import { doctorsData } from '@/data/doctors';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { doctorsData } from "@/data/doctors";
+import DoctorProfileClient from "@/components/(doctors)/DoctorDisclaimer";
+import DoctorFaq from "@/components/(doctors)/DoctorFaq";
 
-import DoctorProfileClient from '@/components/(doctors)/DoctorDisclaimer';
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
+const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 interface Props {
-  params: Promise<{
-    id: string;
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
 
-// ---------------------------------------------------------
-// Basic SEO: Dynamic Metadata Generation for Each Doctor
-// ---------------------------------------------------------
+export async function generateStaticParams() {
+  return doctorsData.map((d) => ({ slug: d.slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const doctor = doctorsData.find((d) => d.slug === slug);
-
   if (!doctor) {
     return {
-      title: 'Doctor Not Found | Saksham Hospital',
-      description: 'The requested doctor profile does not exist at Saksham Hospital, Saharanpur.',
+      title: `Doctor Not Found | ${HOSPITAL}`,
+      robots: { index: false },
     };
   }
 
+  const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
+  const title = `Dr. ${cleanName} – ${doctor.specialty} in Saharanpur | SCHARI`;
+  const description = `Book consultation with Dr. ${cleanName}, ${doctor.specialty} at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. OPD fee ₹100. Call +91 98370 45239.`;
+  const url = `${SITE}/doctor/${doctor.slug}`;
+  const ogImage = doctor.image.startsWith("http")
+    ? doctor.image
+    : `${SITE}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
+
   return {
-    title: `${doctor.name} - ${doctor.specialty} | Saksham Hospital`,
-    description: doctor.about || `Book an appointment with ${doctor.name} (${doctor.specialty}) at Saksham Hospital, Saharanpur. Check OPD timings, qualifications, and consultation fees.`,
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${doctor.name} - ${doctor.specialty} | Saksham Hospital`,
-      description: doctor.about || `Book an appointment with ${doctor.name} at Saksham Hospital.`,
-      images: [{ url: doctor.image }],
+      title,
+      description,
+      url,
+      type: "profile",
+      siteName: HOSPITAL,
+      images: [
+        {
+          url: ogImage,
+          width: 800,
+          height: 800,
+          alt: doctor.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
 
+function parseTimeTo24Hour(timeStr?: string): string {
+  if (!timeStr) return "09:00";
+  const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return timeStr.trim();
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const period = match[3].toUpperCase();
+  if (period === "PM" && hours < 12) hours += 12;
+  if (period === "AM" && hours === 12) hours = 0;
+  return `${hours.toString().padStart(2, "0")}:${minutes}`;
+}
+
+const SPECIALTY_SCHEMA_MAP: Record<string, string> = {
+  "dr-saamarthya-gupta": "https://schema.org/Orthopedic",
+  "dr-rajendran-pillai": "https://schema.org/GeneralPractice",
+  "dr-ratnakar": "https://schema.org/Surgical",
+  "dr-jaaveria-fatimah": "https://schema.org/Gynecologic",
+  "dr-surekha-meena": "https://schema.org/Pediatric",
+};
+
 export default async function DoctorProfilePage({ params }: Props) {
   const { slug } = await params;
   const doctor = doctorsData.find((d) => d.slug === slug);
+  if (!doctor) notFound();
 
+  const canonicalUrl = `${SITE}/doctor/${doctor.slug}`;
+  const ogImage = doctor.image.startsWith("http")
+    ? doctor.image
+    : `${SITE}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
-
-  if (!doctor) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)] text-[var(--foreground)] px-4">
-        <h1 className="text-2xl font-bold mb-2">Doctor Not Found</h1>
-        <p className="text-[var(--color-text-muted)] mb-4 text-center">The doctor profile you are looking for does not exist.</p>
-        <Link href="/#doctors-section" className="text-[var(--color-accent-red)] hover:underline font-medium">
-          &larr; Back to View All Doctors
-        </Link>
-      </div>
-    );
+  const openingHours = [];
+  if (doctor.opdTimings?.morning) {
+    const parts = doctor.opdTimings.morning.split("-");
+    if (parts.length === 2) {
+      openingHours.push({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: parseTimeTo24Hour(parts[0]),
+        closes: parseTimeTo24Hour(parts[1]),
+      });
+    }
+  }
+  if (doctor.opdTimings?.evening) {
+    const parts = doctor.opdTimings.evening.split("-");
+    if (parts.length === 2) {
+      openingHours.push({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: parseTimeTo24Hour(parts[0]),
+        closes: parseTimeTo24Hour(parts[1]),
+      });
+    }
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Physician",
+        "@id": `${canonicalUrl}#physician`,
+        name: doctor.name,
+        url: canonicalUrl,
+        image: ogImage,
+        medicalSpecialty: SPECIALTY_SCHEMA_MAP[doctor.slug] || doctor.specialty,
+        description: doctor.about,
+        telephone: "+919837045239",
+        priceRange: doctor.consultationFee || "₹100",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",
+          addressLocality: "Saharanpur",
+          addressRegion: "Uttar Pradesh",
+          postalCode: "247001",
+          addressCountry: "IN",
+        },
+        worksFor: {
+          "@type": "Hospital",
+          "@id": `${SITE}/#hospital`,
+          name: HOSPITAL,
+          url: SITE,
+          telephone: "+919837045239",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",
+            addressLocality: "Saharanpur",
+            addressRegion: "Uttar Pradesh",
+            postalCode: "247001",
+            addressCountry: "IN",
+          },
+        },
+        areaServed: [
+          "Saharanpur",
+          "Deoband",
+          "Nakur",
+          "Gangoh",
+          "Roorkee",
+          "Behat",
+        ],
+        ...(openingHours.length > 0 ? { openingHoursSpecification: openingHours } : {}),
+        knowsAbout: [
+          ...(doctor.conditionsTreated || []),
+          ...(doctor.proceduresOffered || []),
+        ],
+        availableService: {
+          "@type": "MedicalBusiness",
+          name: doctor.departmentName,
+          url: `${SITE}/services/${doctor.departmentSlug}`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Doctors",
+            item: `${SITE}/#doctors-section`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: doctor.name,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      ...(doctor.faqs && doctor.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: doctor.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
-   <DoctorProfileClient doctor={doctor ?? null} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <DoctorProfileClient doctor={doctor} />
+      <DoctorFaq doctor={doctor} />
+    </>
   );
 }

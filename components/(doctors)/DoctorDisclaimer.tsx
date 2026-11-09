@@ -2,9 +2,24 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  Phone,
+  MessageCircle,
+  MapPin,
+  Clock,
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  Languages,
+  FileText,
+  ShieldCheck,
+  Stethoscope,
+  ExternalLink,
+} from "lucide-react";
+import type { Doctor } from "@/data/doctors";
 
 interface DoctorProfileClientProps {
-  doctor: any;
+  doctor: Doctor;
 }
 
 export default function DoctorProfileClient({
@@ -29,124 +44,295 @@ export default function DoctorProfileClient({
     );
   }
 
+  const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
+  const whatsappMessage = encodeURIComponent(
+    `Hello, I would like to consult Dr. ${cleanName} (${doctor.specialty}) at Saharanpur Charitable Hospital.`
+  );
+
   return (
-    <div className="min-h-screen bg-[var(--background)] py-12 px-4 sm:px-6 lg:px-8 text-[var(--foreground)]">
+    <div className="min-h-screen bg-[var(--background)] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 text-[var(--foreground)]">
       <div className="max-w-7xl mx-auto bg-[var(--surface)] rounded-2xl shadow-xl overflow-hidden border border-slate-100">
 
         {/* Top Header Card */}
-        <div className="md:flex bg-[var(--color-primary-dark)] text-white p-8 items-center gap-8">
-          <img
-            src={doctor.image}
-            alt={doctor.name}
-            className="w-40 h-40 rounded-full object-cover border-4 border-white/20 shadow-md mx-auto md:mx-0 mb-6 md:mb-0"
-          />
-          <div className="text-center md:text-left">
-            <h1 className="text-3xl font-extrabold">{doctor.name}</h1>
-            <p className="text-blue-200 text-lg mt-1">{doctor.specialty}</p>
-            <div className="mt-4 inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg text-sm font-medium">
-              <span>⏱️ {doctor.Experience || "Professional"} Experience</span>
+        <div className="bg-[var(--color-primary-dark)] text-white p-6 sm:p-8 md:p-10 border-b border-white/10">
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+            <img
+              src={doctor.image}
+              alt={doctor.name}
+              className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-white/20 shadow-lg shrink-0"
+            />
+            <div className="text-center md:text-left flex-1">
+              <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-[var(--color-medical-blue)] mb-2">
+                <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
+                <span>Specialist Consultant</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                {doctor.name}
+              </h1>
+              <p className="text-blue-200 text-base sm:text-lg mt-1 font-medium">
+                {doctor.specialty}
+              </p>
+
+              {/* Badges row */}
+              <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                <span className="inline-flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+                  <Clock className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
+                  <span>{doctor.Experience || "10+ years"} Experience</span>
+                </span>
+
+                {doctor.languagesSpoken && doctor.languagesSpoken.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+                    <Languages className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
+                    <span>Speaks: {doctor.languagesSpoken.join(", ")}</span>
+                  </span>
+                )}
+
+                {doctor.registrationNumber && (
+                  <span className="inline-flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Reg. No: {doctor.registrationNumber}</span>
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-6 sm:p-8 lg:p-10">
 
-          {/* Main Info Columns */}
-          <div className="md:col-span-2 space-y-8">
+          {/* Main Content Columns (2 cols) */}
+          <div className="lg:col-span-2 space-y-8">
 
             {/* About Section */}
-            <div>
-              <h2 className="text-xl font-bold text-[var(--color-text-dark)] mb-3">
+            <section aria-labelledby="doctor-about-heading">
+              <h2
+                id="doctor-about-heading"
+                className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+              >
                 About {doctor.name}
               </h2>
-              <p className="text-[var(--color-text-muted)] leading-relaxed">
+              <p className="text-[var(--color-text-muted)] leading-relaxed text-sm sm:text-base">
                 {doctor.about ||
-                  "Profile details are being updated. Please contact the hospital for more information about this consultant."}
+                  "Senior medical consultant at Saharanpur Charitable Hospital and Research Institute, providing evidence-based patient diagnosis, comprehensive treatment plans, and continuous clinical care."}
               </p>
-            </div>
+            </section>
 
-            {/* Qualifications & Experience */}
-            <div>
-              <h2 className="text-xl font-bold text-[var(--color-text-dark)] mb-3">
-                Qualifications & Experience
+            {/* Qualifications & Professional Background */}
+            <section aria-labelledby="doctor-qualifications-heading">
+              <h2
+                id="doctor-qualifications-heading"
+                className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+              >
+                Qualifications & Clinical Experience
               </h2>
-              <div className="bg-[var(--background)] rounded-xl p-5 border border-slate-200 space-y-3">
+              <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200 space-y-4">
                 <div>
-                  <h4 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase">
-                    Qualifications
-                  </h4>
-                  <p className="text-[var(--color-text-dark)] font-medium">
+                  <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                    Degrees & Certifications
+                  </h3>
+                  <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
                     {doctor.Qualification || "MBBS, MD"}
                   </p>
                 </div>
                 <hr className="border-slate-200" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase">
-                    Experience
-                  </h4>
-                  <p className="text-[var(--color-text-dark)] font-medium">
-                    {doctor.Experience || "Professional experience"} of clinical practice
+                  <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                    Clinical Practice Experience
+                  </h3>
+                  <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
+                    {doctor.Experience || "Over a decade"} of dedicated medical practice
                   </p>
                 </div>
                 <hr className="border-slate-200" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase">
-                    Specialization
-                  </h4>
-                  <p className="text-[var(--color-text-dark)] font-medium">
+                  <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                    Department & Specialization
+                  </h3>
+                  <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
                     {doctor.specialty}
                   </p>
                 </div>
+                {doctor.registrationNumber && (
+                  <>
+                    <hr className="border-slate-200" />
+                    <div>
+                      <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                        Medical Council Registration
+                      </h3>
+                      <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
+                        {doctor.registrationNumber}
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
-            </div>
+            </section>
+
+            {/* Conditions Treated */}
+            {doctor.conditionsTreated && doctor.conditionsTreated.length > 0 && (
+              <section aria-labelledby="doctor-conditions-heading">
+                <h2
+                  id="doctor-conditions-heading"
+                  className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+                >
+                  Conditions Treated & Clinical Focus
+                </h2>
+                <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
+                  <p className="text-xs text-[var(--color-text-muted)] mb-3">
+                    Patients regularly consult Dr. {cleanName} for diagnosis and management of:
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    {doctor.conditionsTreated.map((condition, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-[var(--color-text-dark)] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium shadow-2xs"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{condition}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Procedures & Treatments Offered */}
+            {doctor.proceduresOffered && doctor.proceduresOffered.length > 0 && (
+              <section aria-labelledby="doctor-procedures-heading">
+                <h2
+                  id="doctor-procedures-heading"
+                  className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+                >
+                  Procedures & Clinical Services
+                </h2>
+                <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
+                  <p className="text-xs text-[var(--color-text-muted)] mb-3">
+                    Available procedures and therapies conducted with hospital facilities:
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    {doctor.proceduresOffered.map((procedure, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 bg-[var(--color-medical-blue)]/40 border border-blue-200 text-[var(--color-medical-line)] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold"
+                      >
+                        <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />
+                        <span>{procedure}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Department Internal Link Banner */}
+            {doctor.departmentSlug && doctor.departmentName && (
+              <section aria-labelledby="doctor-department-heading">
+                <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl p-6 sm:p-7 shadow-md border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                  <div className="space-y-1.5 max-w-xl">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-medical-blue)] uppercase tracking-wider">
+                      <Building2 className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
+                      <span>Associated Hospital Specialty</span>
+                    </div>
+                    <h3
+                      id="doctor-department-heading"
+                      className="text-lg sm:text-xl font-bold text-white"
+                    >
+                      Department of {doctor.departmentName}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Discover complete specialty treatments, diagnostic technologies, and patient recovery facilities available at Saharanpur Charitable Hospital.
+                    </p>
+                  </div>
+                  <Link
+                    href={`/services/${doctor.departmentSlug}`}
+                    className="inline-flex items-center justify-center gap-2 bg-[var(--color-accent-red)] hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition shrink-0"
+                  >
+                    <span>Explore Department</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </section>
+            )}
 
             {/* Contact Information */}
-            <div>
-              <h2 className="text-xl font-bold text-[var(--color-text-dark)] mb-3">
-                Contact Information
+            <section aria-labelledby="doctor-contact-heading">
+              <h2
+                id="doctor-contact-heading"
+                className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+              >
+                Hospital & OPD Location
               </h2>
-              <div className="bg-[var(--background)] rounded-xl p-5 border border-slate-200 space-y-3">
+              <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200 space-y-4">
                 <div>
-                  <h4 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase">
-                    Email
-                  </h4>
-                  <p className="text-[var(--color-text-dark)] font-medium">
-                    {doctor.email || "contact@sakshamhospital.com"}
+                  <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                    Hospital Name
+                  </h3>
+                  <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
+                    Saharanpur Charitable Hospital and Research Institute
                   </p>
                 </div>
                 <hr className="border-slate-200" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[var(--color-text-muted)] uppercase">
-                    Location
-                  </h4>
-                  <p className="text-[var(--color-text-dark)] font-medium">
-                    {doctor.location ||
-                      "Saharanpur Charitable Hospital, Near Officer's Colony, Delhi Road, Saharanpur, UP - 247001"}
+                  <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                    Address & Landmark
+                  </h3>
+                  <p className="text-[var(--color-text-dark)] font-medium text-sm sm:text-base">
+                    Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, PIN - 247001
                   </p>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Sidebar Booking Card */}
-          <div className="space-y-6">
-            <div className="bg-[var(--color-medical-blue)]/50 border border-blue-100 rounded-2xl p-6 shadow-sm">
-              <div className="text-center mb-4">
-                <span className="text-xs font-bold text-[var(--color-medical-line)] uppercase tracking-wider">
-                  Consultation Fee
-                </span>
-                <div className="text-3xl font-extrabold text-[var(--color-text-dark)] mt-1">
-                  {doctor.consultationFee || "₹500"}
+                <hr className="border-slate-200" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                      Official Email
+                    </h3>
+                    <a
+                      href="mailto:saharanpurcharitablehospital@gmail.com"
+                      className="text-[var(--color-accent-red)] hover:underline font-medium text-sm"
+                    >
+                      saharanpurcharitablehospital@gmail.com
+                    </a>
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
+                      OPD & Emergency Helpline
+                    </h3>
+                    <a
+                      href="tel:+919837045239"
+                      className="text-[var(--color-text-dark)] hover:text-[var(--color-accent-red)] font-semibold text-sm"
+                    >
+                      +91 98370 45239
+                    </a>
+                  </div>
                 </div>
               </div>
+            </section>
+          </div>
 
-              <div className="border-t border-blue-200 pt-4 mb-6">
-                <h4 className="text-sm font-bold text-[var(--color-text-dark)] mb-2">
-                  OPD Timings
-                </h4>
+          {/* Sidebar Booking & Conversion Card (1 col) */}
+          <div className="space-y-6">
+            <div className="bg-[var(--color-medical-blue)]/50 border border-blue-100 rounded-2xl p-6 shadow-sm sticky top-6">
+              <div className="text-center mb-5">
+                <span className="text-xs font-bold text-[var(--color-medical-line)] uppercase tracking-wider">
+                  OPD Consultation Fee
+                </span>
+                <div className="text-3xl sm:text-4xl font-extrabold text-[var(--color-text-dark)] mt-1">
+                  {doctor.consultationFee || "₹100"}
+                </div>
+                <p className="text-xs text-[var(--color-text-muted)] mt-1">
+                  Subsidized charitable hospital fee
+                </p>
+              </div>
+
+              {/* Timings */}
+              <div className="border-t border-blue-200 pt-4 mb-5">
+                <h3 className="text-sm font-bold text-[var(--color-text-dark)] mb-2 flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-[var(--color-accent-red)]" />
+                  <span>OPD Consultation Hours</span>
+                </h3>
                 {doctor.opdTimings?.morning && (
-                  <div className="text-xs text-[var(--color-text-muted)] mb-1">
+                  <div className="text-xs text-[var(--color-text-muted)] mb-1.5">
                     <span className="font-semibold text-[var(--color-text-dark)]">
                       Morning:
                     </span>{" "}
@@ -161,46 +347,76 @@ export default function DoctorProfileClient({
                     {doctor.opdTimings.evening}
                   </div>
                 )}
-                {!doctor.opdTimings?.morning &&
-                  !doctor.opdTimings?.evening && (
-                    <div className="text-xs text-[var(--color-text-muted)]">
-                      Available as per hospital schedule.
-                    </div>
-                  )}
+                {!doctor.opdTimings?.morning && !doctor.opdTimings?.evening && (
+                  <div className="text-xs text-[var(--color-text-muted)]">
+                    Available as per hospital OPD schedule.
+                  </div>
+                )}
               </div>
 
-              <button
-                onClick={() => router.push("/#Book_appointment")}
-                className="w-full bg-[var(--color-accent-red)] hover:bg-rose-700 text-white font-semibold py-3 px-4 rounded-xl shadow transition duration-200 mb-3 text-center block cursor-pointer"
-              >
-                Book Appointment
-              </button>
-            </div>
+              {/* Conversion CTAs */}
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => router.push("/#Book_appointment")}
+                  className="w-full bg-[var(--color-accent-red)] hover:bg-rose-700 text-white font-semibold py-3 px-4 rounded-xl shadow transition duration-200 text-center block cursor-pointer text-sm"
+                >
+                  Book OPD Appointment
+                </button>
 
-            <div className="text-center">
-              <Link
-                href="/#doctors-section"
-                className="inline-block text-sm font-medium text-[var(--color-accent-red)] hover:underline"
-              >
-                &larr; View All Doctors
-              </Link>
+                <a
+                  href="tel:+919837045239"
+                  className="w-full bg-white hover:bg-slate-50 text-[var(--color-text-dark)] border border-slate-300 font-semibold py-2.5 px-4 rounded-xl shadow-2xs transition duration-200 text-center flex items-center justify-center gap-2 text-sm"
+                >
+                  <Phone className="w-4 h-4 text-[var(--color-accent-red)]" />
+                  <span>Call +91 98370 45239</span>
+                </a>
+
+                <a
+                  href={`https://wa.me/918928872030?text=${whatsappMessage}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-2xs transition duration-200 text-center flex items-center justify-center gap-2 text-sm"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Consult via WhatsApp</span>
+                </a>
+
+                <a
+                  href="https://maps.google.com/?q=Saharanpur+Charitable+Hospital+Jail+Chungi+Dehradun+Road+Saharanpur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-slate-100 hover:bg-slate-200 text-[var(--color-text-dark)] font-medium py-2.5 px-4 rounded-xl transition duration-200 text-center flex items-center justify-center gap-2 text-xs"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
+                  <span>Get Directions (Dehradun Rd)</span>
+                </a>
+              </div>
+
+              {/* Back Link */}
+              <div className="text-center mt-5 pt-4 border-t border-blue-200">
+                <Link
+                  href="/#doctors-section"
+                  className="inline-block text-xs font-semibold text-[var(--color-accent-red)] hover:underline"
+                >
+                  &larr; View All Doctors & Specialists
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Footer disclaimer */}
-        <div className="bg-[var(--background)] p-6 text-xs text-[var(--color-text-muted)] border-t border-slate-200 text-center space-y-1">
+        <div className="bg-[var(--background)] p-6 text-xs text-[var(--color-text-muted)] border-t border-slate-200 text-center space-y-1.5">
           <p>
-            Medical information on this page is for general awareness and does
-            not replace a clinical consultation. Treatment decisions should be
-            made with a qualified doctor at Saksham Hospital.
+            Medical information on this page is for patient guidance and general awareness. It does not replace an in-person clinical examination. Medical decisions should be made with a qualified doctor at Saharanpur Charitable Hospital and Research Institute.
           </p>
           <p>
-            For emergencies, call{" "}
+            For emergency trauma or urgent surgical triage, call{" "}
             <strong className="text-[var(--color-text-dark)]">
               +91 98370 45239
             </strong>{" "}
-            or use hospital emergency services.
+            or visit the hospital emergency unit at Jail Chungi, Dehradun Road, Saharanpur (available 24/7).
           </p>
         </div>
       </div>
