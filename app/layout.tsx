@@ -5,6 +5,7 @@ import Navbar from "@/components/(Navbar)/Navbar";
 import { WhatsAppButton } from "@/components/(Homepage)/WhatsappButton";
 import MobileBottomBar from "@/components/(Homepage)/MobileBottomBar";
 import Footer from "@/components/(Homepage)/Footer";
+import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -171,6 +172,38 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans text-text-dark bg-bg-light">
+
+
+
+
+
+          <Script id="google-translate-init" strategy="afterInteractive">
+          {`
+            function googleTranslateElementInit() {
+              new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+              }, 'google_translate_element');
+            }
+          `}
+        </Script>
+        <Script
+          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
+
+
+
+
+
+
+
+
+
+
+
         <Navbar />
         <WhatsAppButton />
         <main className="flex-grow">{children}</main>

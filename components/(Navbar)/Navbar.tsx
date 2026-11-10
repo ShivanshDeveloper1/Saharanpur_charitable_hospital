@@ -46,6 +46,11 @@ const Navbar = () => {
           >
             Call Now
           </a>
+          
+       {/* Language selector */}
+
+
+
         </div>
       </div>
 
@@ -166,6 +171,8 @@ const Navbar = () => {
                 </div>
               );
             })}
+
+            <div id="google_translate_element"></div>
 
             <button onClick={()=> router.push('/#Book_appointment')} className="rounded-2xl bg-accent-red px-6 py-3 font-bold text-text-light shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-red/50 active:scale-95">
               Book Appointment
