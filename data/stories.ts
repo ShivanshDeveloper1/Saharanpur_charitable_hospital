@@ -17,7 +17,7 @@ export const STORIES_DATA = {
     // title: "A Successful Orthopedic Surgery Case",
     subtitle: "A Successful Orthopedic Surgery Case",
     image: "/testimonials/samarthya_sir_testimonial.jpeg",
-    videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684538/testimonail-2_gwl4sw.mp4'
+    // videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684538/testimonail-2_gwl4sw.mp4'
   },
 
   // Left Column (Stacked)
