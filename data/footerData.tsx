@@ -33,7 +33,7 @@ export const footerData = {
     {
       id: "facebook",
       name: "Facebook",
-      href: "https://facebook.com",
+      href: "https://www.facebook.com/profile.php?id=100093504943233# ",
       bgClass: "bg-[#3b5998]",
     },
     {

@@ -1,19 +1,20 @@
-"use client"
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { navData, NavItem } from "@/data/NavbarData";
 import { doctorsData } from "@/data/doctors";
 import MobileMenu from "./MobileMenu";
-import { useRouter } from "next/navigation";
 
 const Navbar = () => {
-  const router = useRouter()
+  const router = useRouter();
+
   return (
     <header className="w-full shadow-md">
       {/* Top Banner / Announcement Bar */}
       <div className="w-full border-b border-slate-200 bg-bg-light text-text-dark">
-        <div className="mx-auto flex min-h-12 max-w-7xl items-center justify-center gap-3 px-4 py-2 sm:gap-5">
-          <span className="text-center text-xs font-bold sm:text-base">
+        <div className="mx-auto flex min-h-12 max-w-7xl items-center justify-center gap-2 px-3 py-2 sm:gap-5 sm:px-4">
+          <span className="text-center text-[11px] font-bold sm:text-base">
             Purchase Today & Enjoy Up To 35% Off
           </span>
 
@@ -42,15 +43,10 @@ const Navbar = () => {
 
           <a
             href="tel:+918928872030"
-            className="shrink-0 rounded-full bg-accent-red px-4 py-1.5 text-xs font-bold text-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md active:scale-95 sm:px-6 sm:py-2 sm:text-base"
+            className="shrink-0 rounded-full bg-accent-red px-3 py-1.5 text-[11px] font-bold text-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md active:scale-95 sm:px-6 sm:py-2 sm:text-base"
           >
             Call Now
           </a>
-          
-       {/* Language selector */}
-
-
-
         </div>
       </div>
 
@@ -94,7 +90,7 @@ const Navbar = () => {
                   {/* Dropdown Menu for Items with Children */}
                   {item.children && (
                     /* Top-padding acts as an invisible bridge so hover never breaks */
-                  <div className="invisible pointer-events-none absolute left-0 top-full z-50 w-72 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100">
+                    <div className="invisible pointer-events-none absolute left-0 top-full z-50 w-72 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100">
                       <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl ring-1 ring-black/5">
                         {/* Top Accent Highlight Bar */}
                         <div className="-mx-2 -mt-2 mb-1 h-1 rounded-t-2xl bg-gradient-to-r from-accent-red via-red-500 to-amber-500" />
@@ -103,8 +99,11 @@ const Navbar = () => {
                           {isDoctorsMenu ? "Our Specialists" : "Medical Specialties"}
                         </div>
 
-                        {/* Conditional rendering for Doctors vs other dropdowns */}
-                        <div className={`flex flex-col gap-1 ${isDoctorsMenu ? "max-h-[380px] overflow-y-auto pr-1" : ""}`}>
+                        <div
+                          className={`flex flex-col gap-1 ${
+                            isDoctorsMenu ? "max-h-[380px] overflow-y-auto pr-1" : ""
+                          }`}
+                        >
                           {isDoctorsMenu ? (
                             <>
                               {doctorsData.map((doctor) => (
@@ -113,16 +112,15 @@ const Navbar = () => {
                                   href={`/doctor/${doctor.slug}`}
                                   className="group/item flex items-center gap-3 rounded-xl px-3 py-2 text-slate-700 transition-all duration-200 hover:bg-slate-50 hover:text-accent-red"
                                 >
-                                  {/* Doctor Image Avatar */}
                                   <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100">
                                     <Image
                                       src={doctor.image}
                                       alt={doctor.name}
                                       fill
+                                      sizes="36px"
                                       className="object-cover"
                                     />
                                   </div>
-                                  {/* Doctor Name & Specialty */}
                                   <div className="flex flex-col overflow-hidden">
                                     <span className="truncate text-xs font-bold text-slate-800 group-hover/item:text-accent-red">
                                       {doctor.name}
@@ -174,7 +172,10 @@ const Navbar = () => {
 
             <div id="google_translate_element"></div>
 
-            <button onClick={()=> router.push('/#Book_appointment')} className="rounded-2xl bg-accent-red px-6 py-3 font-bold text-text-light shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-red/50 active:scale-95">
+            <button
+              onClick={() => router.push("/#Book_appointment")}
+              className="rounded-2xl bg-accent-red px-6 py-3 font-bold text-text-light shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-red/50 active:scale-95"
+            >
               Book Appointment
             </button>
           </div>
