@@ -15,7 +15,7 @@ const Navbar = () => {
       <div className="w-full border-b border-slate-200 bg-bg-light text-text-dark">
         <div className="mx-auto flex min-h-12 max-w-7xl items-center justify-center gap-2 px-3 py-2 sm:gap-5 sm:px-4">
           <span className="text-center text-[11px] font-bold sm:text-base">
-            Purchase Today & Enjoy Up To 35% Off
+            Saharanpur Charitable Hospital & Research Institute
           </span>
 
           <div className="hidden w-16 shrink-0 animate-pulse sm:block">

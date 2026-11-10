@@ -140,7 +140,7 @@ export default function Footer() {
                   The Super Speciality Hospital
                 </span>
                 <span className="block text-[9px] font-semibold text-accent-red tracking-widest uppercase">
-                  We Care... He Cures
+                  Where Care Meets Healing
                 </span>
               </div>
             </div>
