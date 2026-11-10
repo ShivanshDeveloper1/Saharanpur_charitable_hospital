@@ -23,7 +23,7 @@ export const footerData = {
     { name: "Gynecology", href: "/services/gynecology" },
     { name: "Pediatrics", href: "/services/pediatrics" },
     { name: "General Physician", href: "/services/general-physician" },
-    { name: "Urology", href: "/services/urology" },
+    
   ],
   newsEvents: [
     { name: "Blog", href: "/blog" },
