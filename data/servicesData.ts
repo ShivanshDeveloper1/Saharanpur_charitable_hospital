@@ -92,7 +92,7 @@ export const servicesData: ServiceItem[] = [
       doctorSlug: "dr-saamarthya-gupta", 
     description:
       "Expert care for bones, joints, and orthopedic surgery in Saharanpur. Your trusted partner for better movement and a healthier life.",
-    discount: "20% OFF",
+    discount: "",
     images: [
       "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
