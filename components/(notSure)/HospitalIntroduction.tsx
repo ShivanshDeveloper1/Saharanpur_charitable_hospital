@@ -92,7 +92,7 @@ export default function HospitalIntroduction({ serviceTitle = "Orthopedics", sub
             </div>
 
             {/* Quick Feature Highlights */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
                 <span className="text-[10px] font-mono text-slate-400 block">UNIT 01</span>
                 <p className="text-xs font-bold text-white mt-1">Modular OT</p>
@@ -109,7 +109,7 @@ export default function HospitalIntroduction({ serviceTitle = "Orthopedics", sub
                 <span className="text-[10px] font-mono text-slate-400 block">UNIT 04</span>
                 <p className="text-xs font-bold text-white mt-1">Rehab Wing</p>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
