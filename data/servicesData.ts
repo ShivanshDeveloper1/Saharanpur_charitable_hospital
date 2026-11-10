@@ -494,7 +494,7 @@ export const servicesData: ServiceItem[] = [
       doctorSlug: "dr-jaaveria-fatimah", 
     description:
       "Specialized, compassionate care for women's health, wellness, and maternity services across all life stages.",
-    discount: "15% OFF",
+    discount: "",
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
@@ -719,7 +719,7 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Child Healthcare & Immunization",
     doctorSlug: "dr-surekha-meena", 
     description: "Expert medical care tailored for infants, children, and adolescents in a kid-friendly, comforting environment.",
-    discount: "Free Consultation",
+    discount: "",
     icon: Baby,
     images: [
       'https://plus.unsplash.com/premium_photo-1666299880508-bffece864e96?q=80&w=1171&auto=format&fit=crop',
@@ -944,7 +944,7 @@ testimonials: [],
     subtitle: "Primary Care & Preventative Health",
      doctorSlug: "dr-rajendran-pillai",
     description: "Primary care, comprehensive health screenings, and preventative medicine for chronic and acute illnesses.",
-    discount: "10% OFF",
+    discount: "",
     icon: Stethoscope,
     images: [
       'https://plus.unsplash.com/premium_photo-1673953509975-576678fa6710?q=80&w=1170&auto=format&fit=crop',
@@ -1178,7 +1178,7 @@ testimonials: [],
     subtitle: "Minimally Invasive Procedures",
      doctorSlug: "dr-ratnakar",
     description: "Advanced surgical procedures utilizing state-of-the-art minimally invasive and laparoscopic techniques.",
-    discount: "20% OFF",
+    discount: "",
     icon: Activity,
     images: [
       'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
