@@ -35,9 +35,8 @@ export default function DoctorsSection() {
           <div className="w-12 h-1 bg-accent-red mx-auto rounded-full mb-4" />
 
           <p className="text-sm sm:text-base text-text-light/70 max-w-xl mx-auto">
-            We Are 
-            <span className="font-bold text-text-light"> NABH</span> Hospital
-            in  Saharanpur
+          Expert Doctors.
+            <span className="font-bold text-text-light"> Advanced Care.</span> Saharanpur's Trusted Healthcare Destination.
           </p>
         </div>
 

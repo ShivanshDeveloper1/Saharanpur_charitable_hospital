@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Saharanpur Charitable Hospital (SCHARI) is a 24/7 multi-specialty hospital in Saharanpur providing expert care in Orthopedics, Gynecology, Urology, Pediatrics, General Medicine & Surgery.",
+    "Saharanpur Charitable Hospital (SCHARI) is a 24/7 multi-specialty hospital in Saharanpur providing expert care in Orthopedics, Gynecology, Pediatrics, General Medicine & Surgery.",
 
 keywords: [
     
@@ -94,7 +94,7 @@ keywords: [
     title:
       "Saharanpur Charitable Hospital | 24/7 Multi-Specialty Healthcare",
     description:
-      "Looking for quality healthcare in Saharanpur? Explore Orthopedics, Gynecology, Urology, Pediatrics and emergency care at Saharanpur Charitable Hospital. Open 24/7.",
+      "Looking for quality healthcare in Saharanpur? Explore Orthopedics, Gynecology,  Pediatrics and emergency care at Saharanpur Charitable Hospital. Open 24/7.",
     images: [
       {
         url: "/og-image.jpg", // Make sure to place a 1200x630px image in your public folder

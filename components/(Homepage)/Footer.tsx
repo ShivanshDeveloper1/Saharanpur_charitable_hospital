@@ -6,6 +6,103 @@ import { motion } from "framer-motion";
 import { FaFacebookF, FaYoutube, FaInstagram, FaLinkedinIn, FaArrowRight, FaStar } from "react-icons/fa6";
 import { footerData } from "@/data/footerData";
 
+
+const localBusinessSchema={
+
+    "@context": "https://schema.org",
+  "@type": ["MedicalOrganization", "Hospital", "LocalBusiness"],
+  "name": "Saharanpur Charitable Hospital and Research Institute",
+  "alternateName": "SCHARI",
+  "description": "Multispeciality hospital in Saharanpur offering Orthopedics, Gynecology, Pediatrics, General Physician, and more. Best hospital in Saharanpur for comprehensive healthcare.",
+  "url": "https://www.schari.in", // Your actual domain
+  "telephone": "+91-8928872030",
+  "email": "saharanpurcharitablehospital@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jail Chungi",
+    "addressLocality": "Saharanpur",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "247001",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 29.9667,  // Add actual coordinates
+    "longitude": 77.5500
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "24/7",
+ 
+    }
+  ],
+  "medicalSpecialty": [
+    "Orthopedics",
+    "Gynecology", 
+    "Pediatrics",
+    "General Medicine",
+    "Emergency Medicine"  // Add your 5th service
+  ],
+  "availableService": [
+    {
+      "@type": "MedicalService",
+      "name": "Orthopedics",
+      "description": "Comprehensive orthopedic care including joint replacement, trauma, and sports injuries",
+      "url": "https://saharanpurhospital.com/services/orthopedics"
+    },
+    // ... repeat for all 5 services
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=100093504943233",
+    "https://www.instagram.com/schari.hospital",
+    
+  ],
+  "priceRange": "₹₹",
+  "paymentAccepted": "Cash, Credit Card, Insurance, UPI",
+  "currenciesAccepted": "INR",
+  "areaServed": {
+    "@type": "City",
+    "name": "Saharanpur",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "Uttar Pradesh",
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "India"
+      }
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.5",  // Get actual from Google Reviews
+    "reviewCount": "127",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Render corresponding react-icon based on social media ID
 const renderSocialIcon = (id: string) => {
   switch (id) {
@@ -137,7 +234,7 @@ export default function Footer() {
                   Schari
                 </span>
                 <span className="block text-[10px] font-medium tracking-wider text-text-muted uppercase mt-0.5">
-                  The Super Speciality Hospital
+                  The MULTI SPECIALITY HOSPITAL
                 </span>
                 <span className="block text-[9px] font-semibold text-accent-red tracking-widest uppercase">
                   Where Care Meets Healing
@@ -259,6 +356,10 @@ export default function Footer() {
             </div>
           </motion.div>
         </motion.div>
+
+        {/* Add noew
+         */}
+         
 
         {/* Bottom Copyright Bar */}
         <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-200/60 text-center text-xs text-text-muted">

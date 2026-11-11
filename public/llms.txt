@@ -1,7 +1,7 @@
 
 # SCHARI - Saharanpur Charitable Hospital
 
- Saharanpur Charitable Hospital (SCHARI) is a multi-specialty hospital located at Jail Chungi, Dehradun Chowk, Saharanpur, Uttar Pradesh, India. The hospital provides comprehensive healthcare services across multiple medical departments, including Orthopedics, Gynecology, Urology, Pediatrics, General Medicine, and General Surgery.
+ Saharanpur Charitable Hospital (SCHARI) is a multi-specialty hospital located at Jail Chungi, Dehradun Chowk, Saharanpur, Uttar Pradesh, India. The hospital provides comprehensive healthcare services across multiple medical departments, including Orthopedics, Gynecology, Pediatrics, General Medicine, and General Surgery.
 
 ## Hospital Information
 
@@ -26,7 +26,7 @@
 - [Pediatrics](https://www.schari.in/services/pediatrics): Healthcare for children.
 - [General Physician](https://www.schari.in/services/general-physician): General medical consultation.
 - [General Surgery](https://www.schari.in/services/general-surgery): General surgical services.
-- [Urology](https://www.schari.in/services/urology): Urological healthcare services.
+
 
 ## Doctors
 

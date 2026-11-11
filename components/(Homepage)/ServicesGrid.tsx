@@ -82,7 +82,7 @@ export default function ServicesGrid() {
     transition={{ duration: 0.4 }}
     className="mx-auto max-w-xl text-base leading-7 text-text-muted sm:text-lg"
   >
-    Nine specialties, one trusted hospital — from routine
+    Five specialties, one trusted hospital — from routine
     checkups to critical emergency care.
   </motion.p>
 </motion.div>
