@@ -153,8 +153,8 @@ export default function Footer() {
         >
           <div className="absolute inset-0 z-0">
             <Image
-              src="/blog/footer.avif"
-              alt="Prioritize Your Health Today"
+              src="/blog/saharanpur_charitable_and_research_institute_hospital.png"
+              alt="Take Care of Yourself"
               fill
               priority
               sizes="(min-width: 1152px) 1152px, 100vw"
@@ -171,11 +171,11 @@ export default function Footer() {
 
           <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center space-y-4">
             <h2 className="text-3xl font-semibold tracking-tight text-text-light sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
-              Prioritize Your Health Today
+              Take Care of Yourself
+            
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-medical-blue/90 sm:text-[15px]">
-              Take the first step toward better wellbeing with comprehensive
-              healthcare tailored to your needs.
+              Your Trusted Destination for Quality Healthcare in Saharanpur
             </p>
 
             <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:gap-5">
