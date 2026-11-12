@@ -1,5 +1,4 @@
 // app/about/page.jsx (Next.js App Router + Tailwind CSS)
-// Change everything inside CONFIG below. The page layout does not need to change.
 
 const CONFIG = {
   name: "Saharanpur Charitable Hospital and Research Institute",
@@ -17,9 +16,9 @@ const CONFIG = {
     {
       name: "Saharanpur Charitable Hospital And Research Institute",
       address: "Jail chungi , Dehradun Road,  Saharanpur, Uttar Pradesh",
-      timing: "OPD: 9 AM – 8 PM · Emergency: 24 hours",
+      timing: "OPD: 24/7 · Emergency: 24 hours",
       phone: "+91 8928872030",
-      image: "photo-1538108149393-fbbd81895907",
+      image: "/hospital_assets/nicu_room_saharanpur_charitable_hospital.jpg",
     },
   ],
   departments: [
@@ -39,22 +38,8 @@ const CONFIG = {
   team: [
     { name: "Dr. Saamarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
     { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/nupur_mam.png" },
-    
   ],
-  // Unsplash photo ids. If any image shows broken, swap the id with another from unsplash.com.
-  images: {
-    hero: "/hospital_assets/charitable_hospital_saharanpur.avif",
-    heroSmall: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
-    story1: "photo-1551076805-e1869033e561",
-    story2: "photo-1579684385127-1ef15d508118",
-    cta: "photo-1631217868264-e5b90bb7e133",
-  },
 };
-
-const img = (id, w = 1200) =>
- id.startsWith("/")
-    ? id
-    : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const metadata = {
   title: `About Us | ${CONFIG.name}`,
@@ -62,8 +47,6 @@ export const metadata = {
 };
 
 export default function AboutPage() {
-  const { images } = CONFIG;
-
   return (
     <main className="bg-white text-[#0F2A2E]">
       {/* HERO */}
@@ -96,13 +79,13 @@ export default function AboutPage() {
         <div className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={img(images.hero, 1400)}
+            src="/hospital_assets/charitable_hospital_saharanpur.avif"
             alt="Hospital building and entrance"
             className="aspect-[4/5] w-full rounded-[2rem] object-cover sm:aspect-[5/5]"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={img(images.heroSmall, 600)}
+            src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
             alt="Doctor with stethoscope"
             className="absolute -bottom-6 -left-4 hidden aspect-square w-40 rounded-2xl border-4 border-white object-cover shadow-lg sm:block lg:-left-8 lg:w-48 object-top"
           />
@@ -126,13 +109,13 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={img(images.story1, 700)}
+            src="/hospital_assets/nicu_room_saharanpur_charitable_hospital.jpg"
             alt="Doctors discussing a patient's treatment"
             className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={img(images.story2, 700)}
+            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80"
             alt="Modern medical equipment"
             className="aspect-[3/4] w-full rounded-2xl object-cover"
           />
@@ -146,7 +129,7 @@ export default function AboutPage() {
               {CONFIG.name} started in {CONFIG.founded} with a simple goal: people should not
               have to travel to a big city for good treatment. Today we offer more than
               a dozen specialities, a 24-hour emergency unit, ICU, and an in-house
-              diagnostic lab.
+              lab.
             </p>
             <p>
               Led by Dr. Saamarth Gupta and COO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
@@ -170,7 +153,7 @@ export default function AboutPage() {
               <div key={member.name} className="overflow-hidden rounded-2xl border border-[#D5E5E3] bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={img(member.image, 600)}
+                  src={member.image}
                   alt={member.name}
                   className="aspect-square w-full object-cover"
                 />
@@ -195,7 +178,7 @@ export default function AboutPage() {
               <article key={l.name} className="overflow-hidden rounded-3xl bg-white max-w-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={img(l.image, 1000)}
+                  src={l.image}
                   alt={`${l.name} branch`}
                   className="aspect-[16/9] w-full object-cover"
                 />
@@ -269,7 +252,7 @@ export default function AboutPage() {
       <section className="relative isolate overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={img(images.cta, 1800)}
+          src="/hospital_assets/charitable_hospital_saharanpur.avif"
           alt=""
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />

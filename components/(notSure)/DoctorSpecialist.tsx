@@ -150,7 +150,7 @@ export default function DoctorSpecialist({
               <div className="border-t border-b border-[#355775]/20 py-3 mb-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-text-dark">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-primary-dark"></span>
-                  <span className="text-text-muted">SECOND OPINIONS:</span>
+                  {/* <span className="text-text-muted">SECOND OPINIONS:</span> */}
                   <span className="font-bold">[AVAILABLE WEEKLY]</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -164,10 +164,10 @@ export default function DoctorSpecialist({
             <div className="bg-primary-dark p-6 sm:p-8 border border-[#355775]/30 text-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5">
+                  {/* <div className="flex items-center gap-2 mb-1.5">
                     <span className="inline-block w-2 h-2 rounded-full bg-accent-red animate-ping"></span>
                     <span className="text-[11px] font-mono text-[#DCEAF2] tracking-wider uppercase font-semibold">NEXT AVAILABLE CLINIC: THIS WEEK</span>
-                  </div>
+                  </div> */}
                   <h4 className="text-lg sm:text-xl font-bold tracking-tight text-white uppercase">
                     SCHEDULE CONSULTATION WITH {doc.name}
                   </h4>
@@ -183,7 +183,7 @@ export default function DoctorSpecialist({
                   >
                     <span>VIEW PROFILE</span>
                   </Link>
-                  <span className="text-[10px] font-mono text-[#DCEAF2]/60 tracking-wider">NO REFERRAL REQUIRED</span>
+                  {/* <span className="text-[10px] font-mono text-[#DCEAF2]/60 tracking-wider">NO REFERRAL REQUIRED</span> */}
                 </div>
               </div>
             </div>
