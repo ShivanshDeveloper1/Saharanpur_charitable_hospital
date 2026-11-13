@@ -8,6 +8,7 @@ import ValueWeProvide from "@/components/(Homepage)/ValueWeProvide";
 import TreatmentResults from "@/components/(Homepage)/TreatmentResult";
 import ContactSection from "@/components/(Homepage)/ContactSection";
 import BookingSection from "@/components/(Homepage)/BookAppointment";
+import PatientTestimonials from "@/components/(Homepage)/Reviews";
 
 export default function Home() {
   return (
@@ -19,6 +20,8 @@ export default function Home() {
 
 <ServicesGrid />
 <TreatmentResults />
+<PatientTestimonials />
+     
 <ValueWeProvide  />
 <DoctorsSection />
 {/* <ContactSection /> */}

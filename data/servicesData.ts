@@ -96,6 +96,7 @@ export const servicesData: ServiceItem[] = [
     discount: "",
     images: [
       "/services/patient_test.jpg",
+      "/testimonials/samarthya_sir_testimonial.jpeg"
       // "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],

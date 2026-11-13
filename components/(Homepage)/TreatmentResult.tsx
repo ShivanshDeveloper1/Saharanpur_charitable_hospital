@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { ArrowRight, ArrowLeftRight } from 'lucide-react'
+import PatientTestimonials from './Reviews'
 
 // Before & After Slider Component
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
@@ -113,19 +114,10 @@ const TreatmentResults = () => {
       </div>
 
       {/* Elfsight Google Reviews Integration Section */}
-      <div className="max-w-6xl w-full mb-12">
-        <div className="elfsight-app-85634991-6fa5-4321-84a9-e6ad2f986228" data-elfsight-app-lazy></div>
-      </div>
+    
+       
 
-      {/* Bottom Action Section */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
-        <button className="bg-[var(--color-primary-dark)] cursor-pointer hover:opacity-90 text-[var(--color-text-light)] font-medium px-8 py-4 rounded-full flex items-center gap-2 shadow-md transition group">
-          <span>Book appointment</span>
-          <div className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-            <ArrowRight className="w-3.5 h-3.5 text-white" />
-          </div>
-        </button>
-      </div>
+
 
     </main>
   )
