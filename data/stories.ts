@@ -9,34 +9,36 @@ export interface Story {
   videoUrl?: string; // Add your video path here later
 }
 
+
+
+
 export const STORIES_DATA = {
   // Far Left Card
   farLeft: {
-    id: "1",
-    name: "Chirag Rathi",
-    // title: "A Successful Orthopedic Surgery Case",
-    subtitle: "A Successful Orthopedic Surgery Case",
-    image: "/testimonials/samarthya_sir_testimonial.jpeg",
-    // videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793684538/testimonail-2_gwl4sw.mp4'
-  },
-
-  // Left Column (Stacked)
-  leftColumn: [
-    {
       id: "2",
       name: "Simran",
       title: "",
       subtitle: "Dehradun se Saharanpur aakar mila behtar ilaaj",
       image: "https://images.unsplash.com/photo-1660067262025-271603ac1283?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     },
+
+  // Left Column (Stacked)
+  leftColumn: [
+  {
+    id: "1",
+    name: "Chirag Rathi",
+    // title: "A Successful Orthopedic Surgery Case",
+    subtitle: "A Successful Orthopedic Surgery Case",
+    image: "/testimonials/samarthya_sir_testimonial.jpeg",
+    videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1794558840/posting_fmryjw.mp4'
+  },
     {
-      id: "3",
-      name: "Urmila",
-      title: "Paharpur se aayi hain",
-      subtitle: "Ghutno ke dard ka mila ilaaj",
-      image: "/testimonials/urmila_saharanpur_charitable_hospital.png",
-      videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793948231/testimoanial_euvz1r.mp4'
-    },
+    id: "5",
+    name: "Mohammad Dilshad",
+    title: "Mere ghutno ke dard mein kaafi pareshani thi.",
+    subtitle: "Treatment ke baad mujhe kaafi rahat mili.",
+    image: "https://images.unsplash.com/photo-1781106784036-8c6a4842a37d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
   ],
 
   // Featured Center Card
@@ -50,13 +52,14 @@ export const STORIES_DATA = {
 
   // Right Column (Stacked)
 rightColumn: [
-  {
-    id: "5",
-    name: "Mohammad Dilshad",
-    title: "Mere ghutno ke dard mein kaafi pareshani thi.",
-    subtitle: "Treatment ke baad mujhe kaafi rahat mili.",
-    image: "https://images.unsplash.com/photo-1781106784036-8c6a4842a37d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  },
+   {
+      id: "3",
+      name: "Urmila",
+      title: "Paharpur se aayi hain",
+      subtitle: "Ghutno ke dard ka mila ilaaj",
+      image: "/testimonials/urmila_saharanpur_charitable_hospital.png",
+      videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793948231/testimoanial_euvz1r.mp4'
+    },
   {
     id: "6",
     name: "Suman",

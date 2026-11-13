@@ -14,36 +14,44 @@ const PatientStories = () => {
           </h1> 
         </div> 
 
-        {/* Responsive Grid Layout */} 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 items-center"> 
-          {/* 1. Far Left Card */} 
-          <div className="flex flex-col justify-center h-full"> 
+        {/* Responsive Grid Layout: 1 col on mobile, 5 cols on laptop */} 
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-center"> 
+          
+          {/* 1. Far Left Card (Hidden on mobile, visible on laptop) */} 
+          <div className="hidden md:flex flex-col justify-center h-full"> 
             <StoryCard story={STORIES_DATA.farLeft} /> 
           </div> 
 
           {/* 2. Left Stacked Column */} 
           <div className="flex flex-col gap-6"> 
-            {STORIES_DATA.leftColumn.map((story) => ( 
-              <StoryCard key={story.id} story={story} /> 
+            {/* Show only the first item on mobile, both on laptop */} 
+            {STORIES_DATA.leftColumn.map((story, index) => ( 
+              <div key={story.id} className={`${index > 0 ? "hidden md:flex flex-col" : "flex flex-col"}`}>
+                <StoryCard story={story} /> 
+              </div>
             ))} 
           </div> 
 
-          {/* 3. Center Featured Card (Taller) */} 
+          {/* 3. Center Featured Card (Always shown - forms the 3rd item on mobile) */} 
           <div className="flex flex-col justify-center h-full"> 
             <StoryCard story={STORIES_DATA.centerFeatured} isFeatured /> 
           </div> 
 
           {/* 4. Right Stacked Column */} 
           <div className="flex flex-col gap-6"> 
-            {STORIES_DATA.rightColumn.map((story) => ( 
-              <StoryCard key={story.id} story={story} /> 
+            {/* Show only the first item on mobile, both on laptop */} 
+            {STORIES_DATA.rightColumn.map((story, index) => ( 
+              <div key={story.id} className={`${index > 0 ? "hidden md:flex flex-col" : "flex flex-col"}`}>
+                <StoryCard story={story} /> 
+              </div>
             ))} 
           </div> 
 
-          {/* 5. Far Right Card */} 
-          <div className="flex flex-col justify-center h-full"> 
+          {/* 5. Far Right Card (Hidden on mobile, visible on laptop) */} 
+          <div className="hidden md:flex flex-col justify-center h-full"> 
             <StoryCard story={STORIES_DATA.farRight} /> 
           </div> 
+
         </div> 
       </div> 
     </main> 
