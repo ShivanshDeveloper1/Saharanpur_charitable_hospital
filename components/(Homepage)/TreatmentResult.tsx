@@ -108,7 +108,7 @@ const TreatmentResults = () => {
           afterImage="/hospital_assets/charitable_hospital_saharanpur.avif" 
         />
         <BeforeAfterSlider 
-          beforeImage="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&auto=format&fit=crop&q=80" 
+          beforeImage="/services/patient_test.jpg" 
           afterImage="/testimonials/samarthya_sir_testimonial.jpeg" 
         />
       </div>
