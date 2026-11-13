@@ -103,7 +103,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
             {/* ABOUT / STEP BY STEP CONTENT */}
             <section className="space-y-8">
               <h2 className="text-2xl md:text-3xl font-semibold text-slate-900">
-                About {problem.title}
+                About {problem.title} in Saharanpur
               </h2>
 
               <div className="space-y-8">
@@ -301,6 +301,25 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
                         “{doctor.philosophy}”
                       </p>
                     )}
+
+                    {/* KNOW MORE LINK */}
+                    {
+                      doctor.url && (
+                        <div className="mt-4">
+                          <Link  href={doctor.url}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 hover:text-pink-700 transition-colors group"
+            >Know More
+            <span className="transition-transform duration-200 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>   
+
+                          </div>
+                      )
+                    }
+
+
+
                   </div>
                 </div>
               </section>

@@ -44,6 +44,7 @@ export interface ServiceItem {
     philosophy: string;
     image: string;
     badge: string;
+    url:string;
   };
   problems: ProblemItem[];
   why?: {
@@ -91,11 +92,11 @@ export const servicesData: ServiceItem[] = [
     ],
       doctorSlug: "dr-saamarthya-gupta", 
     description:
-      "Expert care for bones, joints, and orthopedic surgery in Saharanpur. Your trusted partner for better movement and a healthier life.",
+      "Looking for orthopedic care in Saharanpur? Explore orthopedic consultation and treatment at Saharanpur Charitable Hospital, with specialist care for bone, joint and spine conditions.",
     discount: "",
     images: [
-      "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
+      "/services/patient_test.jpg",
+      // "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],
     doctor: {
@@ -107,6 +108,7 @@ export const servicesData: ServiceItem[] = [
         "Dedicated to restoring natural biomechanics and pain-free mobility through precision-guided surgical techniques.",
       image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
       badge: "CHIEF SURGEON",
+      url: "/doctor/dr-saamarthya-gupta", 
     },
   problems: [
   {
@@ -114,15 +116,18 @@ export const servicesData: ServiceItem[] = [
     slug: "knee-pain-arthritis",
     track: "Reconstructive",
     keywords: [
+  "osteoarthritis knee treatment",
   "knee pain doctor in Saharanpur",
   "knee arthritis treatment Saharanpur",
-  "knee replacement cost in Saharanpur",
-  "osteoarthritis knee treatment",
+  "ghutne ke dard ka doctor Saharanpur",
+  "knee replacement Saharanpur",
+  "orthopedic doctor Saharanpur",
+  
 ],
     title: "Knee Pain & Arthritis",
     description:
-      "Comprehensive evaluation and treatment options for knee pain, osteoarthritis, and advanced knee joint damage.",
-    img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
+      "Ghutne mein dard, sujan ya stairs chadhne mein takleef? Saharanpur mein orthopedic specialist se jaanch karwayein. Pehle non-surgical options, phir zarurat ho to surgery ki baat .",
+    img: "/services/kneePain_saharanpur_charitable_hospital.png",
     symptoms: [
       "Pain while walking or climbing stairs",
       "Stiffness after sitting or resting",
@@ -155,6 +160,11 @@ export const servicesData: ServiceItem[] = [
         heading: "When Should You Consult a Knee Pain Specialist?",
         body: "Consider consulting an orthopedic specialist if knee pain keeps returning, walking becomes difficult, swelling persists, or medication and home care are not providing adequate relief. If you are searching for a knee pain doctor or knee arthritis treatment in Saharanpur, SCHARI offers an opportunity to have your symptoms assessed and discuss suitable treatment options with its orthopedic team. Book a consultation to understand the cause of your pain and your next steps.",
       },
+  
+{
+  heading: "How to Choose a Knee Specialist in Saharanpur",
+  body: "A doctor's qualifications, experience, and willingness to review and explain your complete medical reports are all important factors. At SCHARI, Dr. Saamarthya Gupta carefully evaluates knee and joint problems and explains the available treatment options before proceeding. Book an appointment for a consultation and remember to bring your previous X-rays or MRI reports."
+}
     ],
     faqs: [
       {
@@ -417,7 +427,7 @@ export const servicesData: ServiceItem[] = [
       title: "Why Choose Our Orthopedic Unit",
       subtitle: "Expert joint and bone care, planned around your recovery",
       points: [
-        "Subspecialized surgeons with over 18 years of joint surgery experience",
+        "Subspecialized surgeons with over 10 years of joint surgery experience",
         "Minimally invasive techniques for faster recovery and less scarring",
         "Complete care from diagnosis and imaging to rehabilitation",
         "Personalized treatment plans, with non-surgical options considered first",
@@ -504,12 +514,13 @@ export const servicesData: ServiceItem[] = [
       name: " Dr. Javeria Fatimah, MBBS, DGO",
       title: "Senior Consultant Obstetrician & Gynecologist",
       qualification: "MBBS, DGO (Gynaecology)",
-      experience: "8+ Years Clinical Practice",
+      experience: "8+ Years Experience",
       philosophy:
         "Empowering women's health with safe, evidence-based maternity and minimally invasive gynecological treatments.",
       image:
         "/doctors/Javeria_Fatimah_ gynecologist.jpeg",
       badge: "SENIOR CONSULTANT",
+      url:"/doctor/dr-jaaveria-fatimah"
     },
     problems: [
       {
@@ -637,8 +648,8 @@ export const servicesData: ServiceItem[] = [
       title: "Why Choose Our Women's Health Unit",
       subtitle: "Compassionate, evidence-based care at every life stage",
       points: [
-        "AIIMS-trained specialist with over 15 years of clinical practice",
-        "State-of-the-art ultrasound and continuous fetal monitoring",
+        "Experienced specialist with over 8+ years of clinical practice",
+        "Good ultrasound and continuous fetal monitoring",
         "Minimally invasive laparoscopic options for gynecological conditions",
         "Private, respectful consultations that respect your choices",
       ],
@@ -722,8 +733,7 @@ export const servicesData: ServiceItem[] = [
     discount: "",
     icon: Baby,
     images: [
-      'https://plus.unsplash.com/premium_photo-1666299880508-bffece864e96?q=80&w=1171&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1632053002928-1919605ee6f7?q=80&w=1178&auto=format&fit=crop'
+     '/services/padiatrics_saharanpur_charitable_hospital.webp',
     ],
     tags: ["Vaccination", "Newborn Care", "Growth Monitoring"],
     doctor: {
@@ -733,7 +743,8 @@ export const servicesData: ServiceItem[] = [
       experience: "10 years + of clinical practice",
       philosophy: "Gentle, compassionate healthcare ensuring every child grows up healthy, strong, and resilient.",
       image: "/doctors/surekha_meena_paediatrics.jpeg",
-      badge: "HEAD OF PEDIATRICS"
+      badge: "HEAD OF PEDIATRICS",
+      url:"/doctor/dr-surekha-meena"
     },
     problems: [
    {
@@ -743,7 +754,7 @@ export const servicesData: ServiceItem[] = [
     title: "Vaccination Schedules",
     description:
       "Complete WHO-compliant immunization tracking and administration.",
-    img: "https://images.unsplash.com/photo-1576766125468-a5d48274c5b4?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/vaccination_shedule.webp",
     symptoms: [
       "Missed or delayed vaccine doses",
       "Mild fever after a vaccination",
@@ -782,7 +793,7 @@ export const servicesData: ServiceItem[] = [
     track: "Respiratory",
     title: "Asthma & Allergies",
     description: "Pediatric pulmonary care and allergy management.",
-    img: "https://plus.unsplash.com/premium_photo-1665201607553-5273418d69e2?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/asthmaandallergies_sahranpur.webp",
     symptoms: [
       "Wheezing or a whistling sound while breathing",
       "Cough that is worse at night or after play",
@@ -824,7 +835,7 @@ export const servicesData: ServiceItem[] = [
     title: "Newborn Health",
     description:
       "Health assessments, feeding guidance, and monitoring during early infancy.",
-    img: "https://images.unsplash.com/photo-1632053001332-2268cc09f738?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/newBornBabie_sahranpurCharitableHospital.png",
     symptoms: [
       "Yellowish skin or eyes (jaundice)",
       "Poor feeding or difficulty latching",
@@ -862,7 +873,7 @@ export const servicesData: ServiceItem[] = [
     title: "Growth Monitoring",
     description:
       "Regular assessment of height, weight, and developmental milestones.",
-    img: "https://images.unsplash.com/photo-1632053002928-1919605ee6f7?q=80&w=1178&auto=format&fit=crop",
+    img: "/services/growthAndMontitoring.jpg",
     symptoms: [
       "Height or weight much lower or higher than other children of the same age",
       "Delayed sitting, walking, or talking",
@@ -899,7 +910,7 @@ export const servicesData: ServiceItem[] = [
   title: "Why Choose Our Pediatric Care",
   subtitle: "Gentle, expert care for every stage of childhood",
   points: [
-    "Experienced pediatrician and neonatologist with 14+ years of child care",
+    "Experienced pediatrician  with 10+ years of child care",
     "Complete immunization and growth monitoring under one roof",
     "Kid-friendly, comforting environment",
     "Clear guidance for parents at every visit",
@@ -958,7 +969,8 @@ testimonials: [],
       experience: "40 years + of clinical practice",
       philosophy: "Early diagnosis and comprehensive lifestyle management for long-term chronic wellness.",
       image: "/doctors/rajendra_pillai_General Medicine.jpeg",
-      badge: "INTERNAL MEDICINE"
+      badge: "INTERNAL MEDICINE",
+      url:"/doctor/dr-rajendran-pillai"
     },
     problems: [
      {
@@ -967,7 +979,7 @@ testimonials: [],
     track: "Metabolic",
     title: "Diabetes & Blood Pressure",
     description: "Structured monitoring and medication management.",
-    img: "https://images.unsplash.com/photo-1631815583088-7d4b3e8e6ae2?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/dibaties_bloodPressure_sahranpurCharitableHospital.jpg",
     symptoms: [
       "Increased thirst and frequent urination",
       "Unexplained tiredness or weight loss",
@@ -1085,7 +1097,7 @@ testimonials: [],
     title: "Thyroid & Cholesterol Management",
     description:
       "Clinical evaluation and ongoing monitoring of thyroid function and cholesterol levels.",
-    img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/Thyroid_and_Cholesterol_Management_sahranpur_charitable_hospital.webp",
     symptoms: [
       "Unexplained weight gain or weight loss",
       "Tiredness, feeling cold, or feeling too hot",
@@ -1121,7 +1133,7 @@ testimonials: [],
     title: "Why Choose Our Physician Care",
     subtitle: "Complete primary care, planned around your long-term health",
     points: [
-      "Senior internal medicine specialist with over 20 years of clinical experience",
+      "Senior internal medicine specialist with over 40+ years of clinical experience",
       "One doctor for acute illnesses and long-term conditions like diabetes and hypertension",
       "Evidence-based screening tailored to your age and risk factors",
       "Clear explanations and regular follow-up so you stay in control of your health",
@@ -1181,18 +1193,20 @@ testimonials: [],
     discount: "",
     icon: Activity,
     images: [
-      'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
-      'https://plus.unsplash.com/premium_photo-1664304348972-8deac29e27c8?q=80&w=1016&auto=format&fit=crop'
+      // 'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
+      // 'https://plus.unsplash.com/premium_photo-1664304348972-8deac29e27c8?q=80&w=1016&auto=format&fit=crop'
+      '/services/general_surgery_saharanpurCharitable_hospital.jpg'
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
     doctor: {
       name: "Dr. Ratnakar, MBBS, MS (general Surgery)",
       title: "Chief Laparoscopic & General Surgeon",
       qualification: "MS General Surgery",
-      experience: "16+ Years Surgical Excellence",
+      experience: "10+ Years Surgical Excellence",
       philosophy: "Precision surgery with minimal scars and rapid patient mobilization.",
       image: "/doctors/dr_ratnakar_general_surgery.jpeg",
-      badge: "LEAD SURGEON"
+      badge: "LEAD SURGEON",
+      url:"/doctor/dr-ratnakar"
     },
     problems: [
     {
@@ -1328,7 +1342,7 @@ testimonials: [],
     title: "Gallbladder Surgery",
     description:
       "Assessment and treatment options for symptomatic gallstones and gallbladder conditions.",
-    img: "https://plus.unsplash.com/premium_photo-1661373498613-b4120325346b?q=80&w=1000&auto=format&fit=crop",
+    img: "/services/Gallblader.jpeg",
     symptoms: [
       "Sudden pain in the upper right or middle abdomen",
       "Pain spreading to the back or right shoulder",
@@ -1364,7 +1378,7 @@ testimonials: [],
     title: "Why Choose Our Surgical Unit",
     subtitle: "Safe, modern surgery with a focus on faster recovery",
     points: [
-      "Senior surgeon with over 16 years of surgical experience and FRCS qualification",
+      "Senior surgeon with over 10+ years of surgical experience and FRCS qualification",
       "Minimally invasive laparoscopic options where appropriate",
       "Clear advice on whether you need surgery or can be treated without it",
       "Complete care from diagnosis and surgery to follow-up",

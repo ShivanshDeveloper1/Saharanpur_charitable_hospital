@@ -52,7 +52,7 @@ export async function generateMetadata({
   
 
   const url = `${BASE_URL}/services/${service.slug}`;
-  const title = `${service.title} in Saharanpur | Saharanpur Charitable Hospital`;
+  const title = `${service.title} in Saharanpur | Best ${service.title} Hospital Near me`;
   const description = service.description;
   const image = service.images?.[0];
 
