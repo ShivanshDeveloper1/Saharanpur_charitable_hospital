@@ -1190,13 +1190,14 @@ testimonials: [],
     title: "General Surgery",
     subtitle: "Minimally Invasive Procedures",
      doctorSlug: "dr-ratnakar",
-    description: "Advanced surgical procedures utilizing state-of-the-art minimally invasive and laparoscopic techniques.",
+    description: "Advanced surgical procedures for effective treatment and better patient outcomes.",
     discount: "",
     icon: Activity,
     images: [
       // 'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
       // 'https://plus.unsplash.com/premium_photo-1664304348972-8deac29e27c8?q=80&w=1016&auto=format&fit=crop'
-      '/services/general_surgery_saharanpurCharitable_hospital.jpg'
+      '/services/general_surgery_saharanpurCharitable_hospital.jpg',
+      '/services/general-surgery-department-saharanpur-charitable-hospital.jpg'
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
     doctor: {

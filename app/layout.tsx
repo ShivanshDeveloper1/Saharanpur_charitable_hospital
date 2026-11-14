@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Saharanpur Charitable Hospital (SCHARI) is a 24/7 multi-specialty hospital in Saharanpur providing expert care in Orthopedics, Gynecology, Pediatrics, General Medicine & Surgery.",
 
 keywords: [
-    
+  "Hospital near me",
     "Saharanpur Charitable Hospital",
     "SCHARI Saharanpur",
     "best hospital in Saharanpur",

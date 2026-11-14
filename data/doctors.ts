@@ -237,7 +237,7 @@ export const doctorsData: Doctor[] = [
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Compassionate gynaecologist specializing in maternal care, high-risk pregnancies, adolescent health, and laparoscopic gynaecological procedures.",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
-    registrationNumber: null,
+    // registrationNumber: "75259",
     departmentSlug: "gynecology",
     departmentName: "Gynecology & Obstetrics",
     conditionsTreated: [

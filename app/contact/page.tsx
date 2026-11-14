@@ -1,180 +1,235 @@
-'use client'
+import type { Metadata } from 'next';
+import HospitalContact from '@/components/(contact)/HospitalContact';
 
-import { useState } from 'react'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { Mail, Clock, PhoneCall, Send, CheckCircle2, Loader2 } from 'lucide-react'
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
+const PHONE = '+91 89288 72030';
+const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 
-const departments = ['Cardiology', 'Neurology', 'Pediatrics', 'General Consultation']
-
-const info = [
-  { icon: Mail, title: 'Email Us', text: 'saharanpurcharitablehospital@gmail.com', href: 'mailto:saharanpurcharitablehospital@gmail.com' },
-  { icon: Clock, title: 'Visiting Hours', text: 'Mon – Sun: 24/7', sub: 'Sunday: 24/7' },
-  { icon: PhoneCall, title: 'Emergency 24/7', text: '+8928872030', href: 'tel:+8928872030', red: true },
-]
-
-export default function ContactPages() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
-  const [sent, setSent] = useState<{ name: string; email: string } | null>(null)
-
-async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault();
-
-  const form = e.currentTarget;
-
-  const data = Object.fromEntries(
-    new FormData(form).entries()
-  ) as Record<string, string>;
-
-  setStatus('sending');
-
-  try {
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+export const metadata: Metadata = {
+  title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+  description:
+    'Contact Saharanpur Charitable Hospital & Research Institute, Jail Chungi, Dehradun Road, Saharanpur. 24/7 Emergency & OPD, appointments, Google Maps directions, and multi-specialty care. Call +91 89288 72030.',
+  keywords: [
+    'Saharanpur Charitable Hospital',
+    'Hospital in Saharanpur',
+    'Contact Saharanpur Charitable Hospital',
+    'Hospital near me',
+    'Best hospital in Saharanpur',
+    'Hospital address in Saharanpur',
+    'Book appointment at hospital in Saharanpur',
+    '24/7 hospital in Saharanpur',
+    'Emergency hospital near me Saharanpur',
+    'Dehradun Road hospital Saharanpur',
+    'Jail Chungi hospital Saharanpur',
+  ],
+  alternates: {
+    canonical: `${SITE}/contact`,
+  },
+  openGraph: {
+    title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+    description:
+      'Contact Saharanpur Charitable Hospital & Research Institute for 24/7 emergency care, OPD consultations, and appointments at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
+    url: `${SITE}/contact`,
+    type: 'website',
+    siteName: HOSPITAL_NAME,
+    locale: 'en_IN',
+    images: [
+      {
+        url: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+        width: 1200,
+        height: 630,
+        alt: 'Saharanpur Charitable Hospital and Research Institute Building',
       },
-      body: JSON.stringify(data),
-    });
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+    description:
+      '24/7 emergency care, OPD doctor consultations, and hospital appointments at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
+    images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
+  },
+};
 
-    const result = await response.json();
+export default function ContactPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${SITE}/contact#webpage`,
+        url: `${SITE}/contact`,
+        name: 'Contact Saharanpur Charitable Hospital',
+        description:
+          'Contact, address, Google Maps driving directions, and 24/7 appointment booking for Saharanpur Charitable Hospital and Research Institute.',
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE}/#website`,
+          name: HOSPITAL_NAME,
+          url: SITE,
+        },
+      },
+      {
+        '@type': ['Hospital', 'EmergencyService'],
+        '@id': `${SITE}/#hospital`,
+        name: HOSPITAL_NAME,
+        alternateName: ['SCHARI', 'Saharanpur Charitable Hospital'],
+        url: SITE,
+        logo: `${SITE}/saharanpur_charitable_logo.jpg`,
+        image: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+        telephone: '+918928872030',
+        email: EMAIL,
+        priceRange: '₹100',
+        hasMap: GOOGLE_MAPS_LINK,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 29.9651914,
+          longitude: 77.5644512,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh',
+          addressLocality: 'Saharanpur',
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '247001',
+          addressCountry: 'IN',
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '00:00',
+            closes: '23:59',
+          },
+        ],
+        areaServed: [
+          'Saharanpur',
+          'Deoband',
+          'Nakur',
+          'Gangoh',
+          'Behat',
+          'Rampur Maniharan',
+          'Roorkee',
+          'Chhutmalpur',
+        ],
+        department: [
+          {
+            '@type': 'MedicalSpecialty',
+            name: 'Orthopedics & Joint Replacement',
+            url: `${SITE}/services/orthopedics`,
+          },
+          {
+            '@type': 'MedicalSpecialty',
+            name: 'Gynecology & Obstetrics',
+            url: `${SITE}/services/gynecology`,
+          },
+          {
+            '@type': 'MedicalSpecialty',
+            name: 'Pediatrics & Child Care',
+            url: `${SITE}/services/pediatrics`,
+          },
+          {
+            '@type': 'MedicalSpecialty',
+            name: 'General Medicine',
+            url: `${SITE}/services/general-physician`,
+          },
+          {
+            '@type': 'MedicalSpecialty',
+            name: 'General & Laparoscopic Surgery',
+            url: `${SITE}/services/general-surgery`,
+          },
+        ],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact Us',
+            item: `${SITE}/contact`,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Where is Saharanpur Charitable Hospital located and what is the nearest landmark?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Saharanpur Charitable Hospital and Research Institute is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). The hospital is directly opposite the District Jail boundary and just off the Jail Chungi roundabout.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is the hospital open 24 hours for emergency admissions and OPD consultations?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Saharanpur Charitable Hospital operates 24/7 across all 365 days for round-the-clock emergency admissions, casualty triage, ICU support, and OPD consultations.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How can I book an appointment with a specialist doctor at Saharanpur Charitable Hospital?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can request an appointment online via our website contact form, consult directly via WhatsApp at +91 89288 72030, or call our 24/7 hospital helpline at +91 89288 72030.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I reach Saharanpur Charitable Hospital from Saharanpur Railway Station or Bus Stand?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'From Saharanpur Railway Junction (approx. 3.5 km) or the Main Bus Stand (approx. 3 km), you can take an auto-rickshaw or taxi heading towards Jail Chungi on Dehradun Road. The travel time is approximately 10 to 15 minutes.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the OPD consultation fee at Saharanpur Charitable Hospital?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'As a charitable healthcare institution, Saharanpur Charitable Hospital maintains an affordable, subsidized OPD consultation fee of just ₹100 for all doctor consultations.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Which surrounding areas and tehsils does Saharanpur Charitable Hospital serve?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Our hospital regularly serves patients from throughout Saharanpur city as well as neighboring towns and tehsils, including Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, and Roorkee.',
+            },
+          },
+        ],
+      },
+    ],
+  };
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || 'Failed to send message.');
-    }
-
-    setSent({
-      name: data.name.split(' ')[0],
-      email: data.email,
-    });
-
-    form.reset();
-    setStatus('idle');
-
-  } catch (error) {
-    console.error('Contact form error:', error);
-    setStatus('error');
-  }
-}
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      {/* Hero */}
-      <section className="relative h-[50vh] min-h-[260px] w-full">
-        <Image
-          src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=70&w=1400&auto=format&fit=crop"
-          alt="Hospital contact banner"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-primary-dark/70" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pb-12 text-center text-text-light">
-          <h1 className="text-4xl md:text-5xl">Contact Us</h1>
-          <p className="mt-3 max-w-xl text-slate-300">
-            Reach our team for appointments, consultations and personal help.
-          </p>
-        </div>
-      </section>
-
-      {/* Form */}
-      <section className="relative z-10 mx-auto -mt-8 max-w-3xl px-4">
-        <div className="rounded-2xl border border-slate-100 bg-surface p-6 shadow-xl sm:p-8">
-          {sent ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="py-8 text-center"
-              role="status"
-            >
-              <CheckCircle2 className="mx-auto h-16 w-16 text-green-600" />
-              <h2 className="mt-4 text-2xl">Thank you, {sent.name}!</h2>
-              <p className="mx-auto mt-2 max-w-sm text-text-muted">
-                We got your message and will reply to <b className="break-all">{sent.email}</b> within one working day.
-              </p>
-              <button
-                onClick={() => setSent(null)}
-                className="mt-6 h-11 rounded-lg border border-slate-200 px-5 text-sm font-medium hover:border-accent-red hover:text-accent-red"
-              >
-                Send another message
-              </button>
-            </motion.div>
-          ) : (
-            <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="name" className="label">Full Name</label>
-                <input id="name" name="name" required minLength={2} autoComplete="name" placeholder="Jane Smith" className="field" />
-              </div>
-              <div>
-                <label htmlFor="email" className="label">Email</label>
-                <input id="email" name="email" type="email" required autoComplete="email" placeholder="jane@example.com" className="field" />
-              </div>
-              <div>
-                <label htmlFor="phone" className="label">Phone Number</label>
-                <input id="phone" name="phone" type="tel" required pattern="[0-9+\s()\-]{7,18}" autoComplete="tel" placeholder="+91 98765 43210" className="field" />
-              </div>
-              <div>
-                <label htmlFor="department" className="label">Department</label>
-                <select id="department" name="department" required defaultValue="" className="field">
-                  <option value="" disabled>Select a department</option>
-                  {departments.map((d) => <option key={d}>{d}</option>)}
-                </select>
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="message" className="label">Message</label>
-                <textarea id="message" name="message" required minLength={10} rows={5} placeholder="How can we help you?" className="field h-auto resize-none py-3" />
-              </div>
-
-              {status === 'error' && (
-                <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-accent-red sm:col-span-2">
-                  Could not send your message. Please try again.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary-dark font-medium text-text-light transition hover:bg-accent-red disabled:opacity-70 sm:col-span-2"
-              >
-                {status === 'sending' ? (
-                  <><Loader2 className="h-5 w-5 animate-spin" /> Sending…</>
-                ) : (
-                  <><Send className="h-4 w-4" /> Send Message</>
-                )}
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
-
-      {/* Info */}
-      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-14 md:grid-cols-3">
-        {info.map(({ icon: Icon, title, text, sub, href, red }) => (
-          <div key={title} className="flex flex-col items-center rounded-2xl border border-slate-100 bg-surface p-7 text-center shadow-sm">
-            <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full ${red ? 'bg-red-50 text-accent-red' : 'bg-slate-100 text-primary-dark'}`}>
-              <Icon className="h-6 w-6" />
-            </div>
-            <h3 className="text-lg">{title}</h3>
-            {href ? (
-              <a href={href} className={`mt-2 break-all font-medium hover:underline ${red ? 'text-accent-red' : 'text-text-dark'}`}>{text}</a>
-            ) : (
-              <p className="mt-2 text-text-muted">{text}</p>
-            )}
-            {sub && <p className="mt-1 text-sm font-medium">{sub}</p>}
-          </div>
-        ))}
-      </section>
-
-      {/* Map */}
-      <section className="px-4 pb-16">
-       <iframe
-  title="Saharanpur Charitable Hospital Location Map"
-  src="https://www.google.com/maps?q=Saharanpur+Charitable+Hospital,+Jail+Chungi,+Dehradun+Road,+Saharanpur,+Uttar+Pradesh+247001&output=embed"
-  loading="lazy"
-  referrerPolicy="no-referrer-when-downgrade"
-  className="mx-auto h-[320px] w-full max-w-6xl rounded-2xl border border-slate-200 md:h-[420px]"
-/>
-      </section>
-    </main>
-  )
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <HospitalContact />
+    </>
+  );
 }
