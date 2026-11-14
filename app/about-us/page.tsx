@@ -1,285 +1,249 @@
-// app/about/page.jsx (Next.js App Router + Tailwind CSS)
+import type { Metadata } from 'next';
+import AboutHospital from '@/components/(about)/AboutHospital';
 
-const CONFIG = {
-  name: "Saharanpur Charitable Hospital and Research Institute",
-  tagline: "Affordable healthcare and exceptional multi-speciality care, close to home.",
-  phone: "+91 8928872030",
-  emergencyPhone: "+91 8928872030",
-  founded: "2024",
-  stats: [
-    { value: "24/7", label: "Emergency & ICU" },
-    { value: "5+", label: "Expert Specialists" },
-    { value: "95%", label: "Joint Replacement Success" },
-    { value: "100%", label: "Compassionate Care" },
-  ],
-  locations: [
-    {
-      name: "Saharanpur Charitable Hospital And Research Institute",
-      address: "Jail chungi , Dehradun Road,  Saharanpur, Uttar Pradesh",
-      timing: "OPD: 24/7 · Emergency: 24 hours",
-      phone: "+91 8928872030",
-      image: "/hospital_assets/nicu_room_saharanpur_charitable_hospital.jpg",
-    },
-  ],
-  departments: [
-    ["Emergency & Critical Care", "Round-the-clock emergency team, ICU, trauma surgeries, and intensive care."],
-    ["Orthopaedics & Joint Replacement", "Affordable joint replacement center with high success rate, sports injuries, and fractures."],
-    ["General Medicine", "Everyday illness, fever, diabetes, blood pressure and long-term medical conditions."],
-    ["General Surgery", "General and laparoscopic surgery with a modern operation theatre."],
-    ["Gynaecology & Obstetrics", "Pregnancy care, safe delivery and women's health."],
-    ["Paediatrics", "Newborn and child care, vaccination and growth checks."],
-    ["Diagnostics & Pathology", "In-house lab, X-ray, ultrasound and quick reports."],
-  ],
-  values: [
-    ["Affordable & Transparent", "High-quality healthcare with fixed, transparent pricing and no compromise on patient care."],
-    ["Ethical & Compassionate", "We offer personal, compassionate care ensuring no patient is ever wronged."],
-    ["Always Reachable", "Doctors and staff available day and night."],
-  ],
-  team: [
-    { name: "Dr. Saamarth Gupta", role: "Owner & Lead Orthopaedic Surgeon (MBBS, MS, FIJR, Gold Medallist)", image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg" },
-    { name: "Mrs. Nupur Gupta", role: "Chief Executive Officer (COO)", image: "/hospital_assets/nupur_mam.png" },
-  ],
-};
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 
-export const metadata = {
-  title: `About Us | ${CONFIG.name}`,
-  description: `${CONFIG.name} is a multi-speciality hospital located at Jail Chungi Dehradun Road ,  Saharanpur.`,
+export const metadata: Metadata = {
+  title: 'About Saharanpur Charitable Hospital | Multi-Specialty Hospital in Saharanpur',
+  description:
+    'Learn about Saharanpur Charitable Hospital & Research Institute (SCHARI) at Jail Chungi, Dehradun Road, Saharanpur. Trusted 24/7 multi-specialty hospital with ICU, NICU, 95% joint replacement success, and ₹100 OPD.',
+  keywords: [
+    'Saharanpur Charitable Hospital',
+    'Saharanpur Charitable Hospital & Research Institute',
+    'About Saharanpur Charitable Hospital',
+    'Multi-specialty hospital in Saharanpur',
+    'Healthcare services in Saharanpur',
+    'Trusted hospital in Saharanpur',
+    'Hospital in Jail Chungi Saharanpur',
+    'Best orthopedic and joint replacement hospital Saharanpur',
+    '24/7 ICU and emergency hospital Saharanpur',
+  ],
+  alternates: {
+    canonical: `${SITE}/about-us`,
+  },
+  openGraph: {
+    title: 'About Saharanpur Charitable Hospital & Research Institute | SCHARI',
+    description:
+      'Discover why families across Saharanpur trust SCHARI at Jail Chungi, Dehradun Road for 24/7 emergency & ICU care, joint replacement, maternity, pediatrics, and honest fixed pricing.',
+    url: `${SITE}/about-us`,
+    type: 'website',
+    siteName: HOSPITAL_NAME,
+    locale: 'en_IN',
+    images: [
+      {
+        url: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+        width: 1200,
+        height: 630,
+        alt: 'Saharanpur Charitable Hospital and Research Institute Building at Jail Chungi Saharanpur',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About Saharanpur Charitable Hospital | Multi-Specialty Hospital in Saharanpur',
+    description:
+      'Trusted 24/7 multi-specialty hospital at Jail Chungi, Dehradun Road, Saharanpur. Senior specialists, 24/7 ICU & NICU, and fixed ₹100 OPD fee.',
+    images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
+  },
 };
 
 export default function AboutPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${SITE}/about-us#webpage`,
+        url: `${SITE}/about-us`,
+        name: 'About Saharanpur Charitable Hospital & Research Institute',
+        description:
+          'Institutional story, mission, leadership, specialist doctors, and multi-specialty healthcare services of Saharanpur Charitable Hospital and Research Institute.',
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE}/#website`,
+          name: HOSPITAL_NAME,
+          url: SITE,
+        },
+        mainEntity: {
+          '@id': `${SITE}/#hospital`,
+        },
+      },
+      {
+        '@type': ['Hospital', 'MedicalOrganization', 'EmergencyService'],
+        '@id': `${SITE}/#hospital`,
+        name: HOSPITAL_NAME,
+        alternateName: ['SCHARI', 'Saharanpur Charitable Hospital'],
+        foundingDate: '2024',
+        slogan: 'Care that treats you like family — where no patient is ever wronged.',
+        url: SITE,
+        logo: `${SITE}/saharanpur_charitable_logo.jpg`,
+        image: [
+          `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+          `${SITE}/hospital_assets/ahranpur_chraitable_hospital_ICU.webp`,
+          `${SITE}/hospital_assets/nicu_room_saharanpur_charitable_hospital.jpg`,
+        ],
+        telephone: '+918928872030',
+        email: 'saharanpurcharitablehospital@gmail.com',
+        priceRange: '₹100',
+        paymentAccepted: ['Cash', 'Cashless Health Insurance', 'Ayushman Bharat PM-JAY'],
+        hasMap: GOOGLE_MAPS_LINK,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 29.9651914,
+          longitude: 77.5644512,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh',
+          addressLocality: 'Saharanpur',
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '247001',
+          addressCountry: 'IN',
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '00:00',
+            closes: '23:59',
+          },
+        ],
+        founder: [
+          {
+            '@type': 'Person',
+            name: 'Dr. Saamarthya Gupta',
+            jobTitle: 'Founder & Chief Orthopedic Surgeon',
+            url: `${SITE}/doctor/dr-saamarthya-gupta`,
+          },
+          {
+            '@type': 'Person',
+            name: 'Mrs. Nupur Gupta',
+            jobTitle: 'Chief Operating Officer (COO)',
+          },
+        ],
+        employee: [
+          {
+            '@type': 'Physician',
+            name: 'Dr. Saamarthya Gupta',
+            medicalSpecialty: 'https://schema.org/Orthopedic',
+            url: `${SITE}/doctor/dr-saamarthya-gupta`,
+          },
+          {
+            '@type': 'Physician',
+            name: 'Dr. Rajendran Pillai',
+            medicalSpecialty: 'https://schema.org/GeneralPractice',
+            url: `${SITE}/doctor/dr-rajendran-pillai`,
+          },
+          {
+            '@type': 'Physician',
+            name: 'Dr. Ratnakar',
+            medicalSpecialty: 'https://schema.org/Surgical',
+            url: `${SITE}/doctor/dr-ratnakar`,
+          },
+          {
+            '@type': 'Physician',
+            name: 'Dr. Javeria Fatimah',
+            medicalSpecialty: 'https://schema.org/Gynecologic',
+            url: `${SITE}/doctor/dr-jaaveria-fatimah`,
+          },
+          {
+            '@type': 'Physician',
+            name: 'Dr. Surekha Meena',
+            medicalSpecialty: 'https://schema.org/Pediatric',
+            url: `${SITE}/doctor/dr-surekha-meena`,
+          },
+        ],
+        areaServed: [
+          'Saharanpur',
+          'Beri Bagh',
+          'Jail Chungi',
+          'Numaish Camp',
+          'Behat',
+          'Chhutmalpur',
+          'Gagalheri',
+          'Deoband',
+          'Nakur',
+          'Gangoh',
+          'Roorkee',
+          'Haridwar',
+          'Rishikesh',
+          'Shamli',
+        ],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'About Us',
+            item: `${SITE}/about-us`,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Why should families in Saharanpur choose Saharanpur Charitable Hospital instead of traveling to Dehradun or AIIMS?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Saharanpur Charitable Hospital & Research Institute provides tertiary-level multi-specialty services right at Jail Chungi, Dehradun Road—led by a Gold Medallist orthopedic surgeon, a physician with 40+ years of experience, and 24/7 ICU/NICU support—saving families travel stress, critical emergency time, and heavy out-of-town expenses.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What are the OPD consultation fees at Saharanpur Charitable Hospital?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a repeat follow-up OPD consultation is ₹50.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does the hospital provide 24/7 emergency, ICU, and ambulance services?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Our emergency casualty unit, Intensive Care Unit (ICU), Neonatal ICU (NICU), trauma operation theater, in-house diagnostic lab, pharmacy, and ambulance services operate 24 hours a day, 7 days a week.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Which payment modes and health insurance options are accepted?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We maintain fixed, transparent pricing and cater to cash patients, private cashless mediclaim insurance holders, and Ayushman Bharat (PM-JAY) beneficiaries.',
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <main className="bg-white text-[#0F2A2E]">
-      {/* HERO */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-8 md:grid-cols-2 md:py-12 lg:px-8">
-        <div>
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Care that treats you like family, backed by every speciality under one roof.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#35545A]">
-            {CONFIG.name} is a multi-speciality hospital serving the city from
-            Jail Chungi Dehradun Road, Saharanpur. Experienced doctors, modern equipment, and an
-            emergency team that is always on call.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="/#Book_appointment"
-              className="rounded-full bg-[#0E6B6B] px-6 py-3 font-medium text-white transition hover:bg-[#0B5555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6B6B]"
-            >
-              Book an appointment
-            </a>
-            <a
-              href={`tel:${CONFIG.emergencyPhone.replace(/\s/g, "")}`}
-              className="rounded-full border border-[#0E6B6B] px-6 py-3 font-medium text-[#0E6B6B] transition hover:bg-[#E3F2EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E6B6B]"
-            >
-              Emergency: {CONFIG.emergencyPhone}
-            </a>
-          </div>
-        </div>
-
-        <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hospital_assets/charitable_hospital_saharanpur.avif"
-            alt="Hospital building and entrance"
-            className="aspect-[4/5] w-full rounded-[2rem] object-cover sm:aspect-[5/5]"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
-            alt="Doctor with stethoscope"
-            className="absolute -bottom-6 -left-4 hidden aspect-square w-40 rounded-2xl border-4 border-white object-cover shadow-lg sm:block lg:-left-8 lg:w-48 object-top"
-          />
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="bg-[#0E6B6B] text-white">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 py-12 text-center md:grid-cols-4 lg:px-8">
-          {CONFIG.stats.map((s) => (
-            <div key={s.label}>
-              <dd className="text-4xl font-semibold">{s.value}</dd>
-              <dt className="mt-1 text-sm text-white/80">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* STORY */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 lg:px-8">
-        <div className="grid grid-cols-2 gap-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hospital_assets/nicu_room_saharanpur_charitable_hospital.jpg"
-            alt="Doctors discussing a patient's treatment"
-            className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80"
-            alt="Modern medical equipment"
-            className="aspect-[3/4] w-full rounded-2xl object-cover"
-          />
-        </div>
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Our story
-          </h2>
-          <div className="mt-5 max-w-xl space-y-4 leading-relaxed text-[#35545A]">
-            <p>
-              {CONFIG.name} started in {CONFIG.founded} with a simple goal: people should not
-              have to travel to a big city for good treatment. Today we offer more than
-              a dozen specialities, a 24-hour emergency unit, ICU, and an in-house
-              lab.
-            </p>
-            <p>
-              Led by Dr. Saamarth Gupta and COO Nupur Gupta, our mission is to give every patient accurate diagnosis, honest advice, and
-              respectful care at a cost that families can manage.
-            </p>
-            <p>
-              Conveniently located at Jail Chungi , Dehradun Road Saharanpur, we provide uncompromising standards of care and modern medical facilities.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* TEAM SECTION */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Leadership & Medical Team
-          </h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {CONFIG.team.map((member) => (
-              <div key={member.name} className="overflow-hidden rounded-2xl border border-[#D5E5E3] bg-white">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="aspect-square w-full object-cover"
-                />
-                <div className="p-5">
-                  <h3 className="text-xl font-semibold">{member.name}</h3>
-                  <p className="mt-1 text-sm text-[#35545A]">{member.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LOCATIONS */}
-      <section className="bg-[#EEF6F5] py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Our Location
-          </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-1">
-            {CONFIG.locations.map((l) => (
-              <article key={l.name} className="overflow-hidden rounded-3xl bg-white max-w-2xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={l.image}
-                  alt={`${l.name} branch`}
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-2xl font-semibold">{l.name}</h3>
-                  <p className="mt-2 text-[#35545A]">{l.address}</p>
-                  <p className="mt-1 text-sm text-[#35545A]">{l.timing}</p>
-                  <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium">
-                    <a
-                      href={`tel:${l.phone.replace(/\s/g, "")}`}
-                      className="rounded-full bg-[#0E6B6B] px-4 py-2 text-white hover:bg-[#0B5555]"
-                    >
-                      Call {l.phone}
-                    </a>
-                    <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${CONFIG.name} ${l.address}`
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full border border-[#0E6B6B] px-4 py-2 text-[#0E6B6B] hover:bg-[#E3F2EF]"
-                    >
-                      Get directions
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* DEPARTMENTS */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1fr_2fr] lg:px-8">
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Specialities we offer
-          </h2>
-          <p className="mt-4 max-w-sm leading-relaxed text-[#35545A]">
-            Call us if you are unsure which doctor to see for your health concerns.
-          </p>
-        </div>
-        <ul className="divide-y divide-[#D5E5E3] border-y border-[#D5E5E3]">
-          {CONFIG.departments.map(([title, text]) => (
-            <li key={title} className="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
-              <h3 className="font-semibold">{title}</h3>
-              <p className="text-[#35545A]">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* VALUES */}
-      <section className="bg-[#0F2A2E] py-20 text-white">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            How we work
-          </h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
-            {CONFIG.values.map(([title, text]) => (
-              <div key={title} className="border-l-2 border-[#5FC4B8] pl-5">
-                <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-2 leading-relaxed text-white/75">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hospital_assets/charitable_hospital_saharanpur.avif"
-          alt=""
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-[#0F2A2E]/80" />
-        <div className="mx-auto max-w-3xl px-5 py-20 text-center text-white">
-          <h2 className="text-3xl font-semibold sm:text-4xl">
-            Need to see a doctor?
-          </h2>
-          <p className="mt-4 text-white/80">
-            Book online or call us directly. Emergency care is open 24 hours.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href="/#Book_appointment"
-              className="rounded-full bg-white px-6 py-3 font-medium text-[#0F2A2E] hover:bg-[#E3F2EF]"
-            >
-              Book an appointment
-            </a>
-            <a
-              href={`tel:${CONFIG.phone.replace(/\s/g, "")}`}
-              className="rounded-full border border-white px-6 py-3 font-medium hover:bg-white/10"
-            >
-              Call {CONFIG.phone}
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <AboutHospital />
+    </>
   );
 }
