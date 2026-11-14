@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   description:
     "Saharanpur Charitable Hospital (SCHARI) is a 24/7 multi-specialty hospital in Saharanpur providing expert care in Orthopedics, Gynecology, Pediatrics, General Medicine & Surgery.",
 
-keywords: [
-  "Hospital near me",
+  keywords: [
+    "Hospital near me",
     "Saharanpur Charitable Hospital",
     "SCHARI Saharanpur",
     "best hospital in Saharanpur",
@@ -39,8 +39,6 @@ keywords: [
     "24/7 emergency hospital Saharanpur",
     "charitable hospital Saharanpur",
     "icu hospital in Saharanpur",
-
-    
     "best orthopedic hospital in Saharanpur",
     "orthopedic surgeon in Saharanpur",
     "bone and joint specialist Saharanpur",
@@ -49,8 +47,6 @@ keywords: [
     "hip replacement surgeon Saharanpur",
     "trauma and accident care Saharanpur",
     "spine specialist Saharanpur",
-
-    
     "general physician in Saharanpur",
     "best doctor in Saharanpur for fever",
     "internal medicine specialist Saharanpur",
@@ -58,22 +54,16 @@ keywords: [
     "hypertension doctor Saharanpur",
     "viral fever treatment Saharanpur",
     "full body health checkup Saharanpur",
-
-  
     "best pediatrician in Saharanpur",
     "child specialist doctor in Saharanpur",
     "pediatric hospital Saharanpur",
     "newborn care specialist Saharanpur",
     "child vaccination center Saharanpur",
     "pediatric emergency Saharanpur",
-
-    
     "best gynecologist in Saharanpur",
     "maternity hospital in Saharanpur",
     "normal delivery doctor Saharanpur",
     "pregnancy care hospital Saharanpur",
-// https://surfer.ai/blog/how-to-rank-in-chatgpt/
-    
     "urologist in Saharanpur",
     "kidney stone treatment Saharanpur",
     "laparoscopic surgeon Saharanpur",
@@ -97,7 +87,7 @@ keywords: [
       "Looking for quality healthcare in Saharanpur? Explore Orthopedics, Gynecology,  Pediatrics and emergency care at Saharanpur Charitable Hospital. Open 24/7.",
     images: [
       {
-        url: "/og-image.jpg", // Make sure to place a 1200x630px image in your public folder
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Saharanpur Charitable Hospital Building and Care",
@@ -141,7 +131,21 @@ export default function RootLayout({
       className={`${inter.variable} ${montserrat.variable} h-full antialiased`}
     >
       <head>
-        {/* Optional: Add LocalBusiness Schema JSON-LD here for high-impact local SEO */}
+        {/* Google Tag Manager - Head Script */}
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-P4TBDJ97');
+            `,
+          }}
+        />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -152,7 +156,7 @@ export default function RootLayout({
               "url": "https://www.schari.in",
               "logo": "https://www.schari.in/logo.png",
               "image": "https://www.schari.in/og-image.jpg",
-              "telephone": "+91-XXXXXXXXXX", // Add hospital contact number
+              "telephone": "+91-7618550475",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Saharanpur",
@@ -172,12 +176,17 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans text-text-dark bg-bg-light">
+        {/* Google Tag Manager (noscript) - Body Fallback */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P4TBDJ97"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
 
-
-
-
-
-          <Script id="google-translate-init" strategy="afterInteractive">
+        <Script id="google-translate-init" strategy="afterInteractive">
           {`
             function googleTranslateElementInit() {
               new google.translate.TranslateElement({
@@ -193,16 +202,6 @@ export default function RootLayout({
           src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
           strategy="afterInteractive"
         />
-
-
-
-
-
-
-
-
-
-
 
         <Navbar />
         <WhatsAppButton />
