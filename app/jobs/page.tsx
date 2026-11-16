@@ -78,7 +78,7 @@ export default function JobsPage() {
               Not seeing the right role?
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-slate-600">
-              Send your details and resume anytime. We are always happy to review applications for future
+              Send your details anytime. We are always happy to review applications for future
               opportunities and suitable vacancies that may open up at Saharanpur Charitable Hospital.
             </p>
           </div>

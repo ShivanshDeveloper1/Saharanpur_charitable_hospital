@@ -10,11 +10,8 @@ const initialForm = {
   coverNote: '',
 }
 
-const MAX_RESUME_SIZE = 5 * 1024 * 1024
-
 export function JobApplicationForm() {
   const [formData, setFormData] = useState(initialForm)
-  const [resume, setResume] = useState<File | null>(null)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -33,30 +30,43 @@ export function JobApplicationForm() {
     setError('')
     setSuccess('')
 
-    if (!resume) {
-      setError('Please upload your resume before submitting.')
+    const cleanFullName = formData.fullName.trim()
+    const cleanPhone = formData.phone.trim()
+    const cleanEmail = formData.email.trim()
+    const cleanJobTitle = formData.jobTitle.trim()
+    const cleanCoverNote = formData.coverNote.trim()
+
+    if (!cleanFullName || !cleanPhone || !cleanEmail || !cleanJobTitle) {
+      setError('Please fill in all required fields.')
       return
     }
 
-    if (resume.size > MAX_RESUME_SIZE) {
-      setError('Please upload a resume smaller than 5 MB.')
+    const digitsOnlyPhone = cleanPhone.replace(/\D/g, '')
+    if (digitsOnlyPhone.length < 10 || digitsOnlyPhone.length > 15) {
+      setError('Please enter a valid 10-digit mobile number.')
       return
     }
 
-    const payload = new FormData()
-    payload.append('fullName', formData.fullName)
-    payload.append('phone', formData.phone)
-    payload.append('email', formData.email)
-    payload.append('jobTitle', formData.jobTitle)
-    payload.append('coverNote', formData.coverNote)
-    payload.append('resume', resume)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.')
+      return
+    }
 
     setIsSubmitting(true)
 
     try {
       const response = await fetch('/api/job-posting', {
         method: 'POST',
-        body: payload,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: cleanFullName,
+          phone: cleanPhone,
+          email: cleanEmail,
+          jobTitle: cleanJobTitle,
+          coverNote: cleanCoverNote,
+        }),
       })
 
       const result = await response.json()
@@ -66,8 +76,7 @@ export function JobApplicationForm() {
       }
 
       setFormData(initialForm)
-      setResume(null)
-      setSuccess('Your details have been submitted successfully.')
+      setSuccess('Your details have been submitted successfully. Our team will contact you soon.')
     } catch (submitError) {
       setError(
         submitError instanceof Error
@@ -150,7 +159,7 @@ export function JobApplicationForm() {
 
         <div>
           <label className="label" htmlFor="coverNote">
-            Cover note
+            Message / Note
           </label>
           <textarea
             id="coverNote"
@@ -158,30 +167,8 @@ export function JobApplicationForm() {
             className="field min-h-[110px] resize-none px-4 py-3"
             value={formData.coverNote}
             onChange={handleChange}
-            placeholder="A short note about your experience and availability (optional)"
+            placeholder="Tell us about your experience, qualifications, or availability"
           />
-        </div>
-
-        <div>
-          <label className="label" htmlFor="resume">
-            Resume <span className="text-red-500">*</span>
-          </label>
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-center">
-            <input
-              id="resume"
-              type="file"
-              accept=".pdf,.doc,.docx"
-              className="hidden"
-              onChange={(event) => setResume(event.target.files?.[0] ?? null)}
-            />
-            <label
-              htmlFor="resume"
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-100"
-            >
-              {resume ? resume.name : 'Upload PDF or Word'}
-            </label>
-            <p className="mt-2 text-xs text-slate-500">PDF, DOC, or DOCX under 5 MB</p>
-          </div>
         </div>
 
         {error ? (
