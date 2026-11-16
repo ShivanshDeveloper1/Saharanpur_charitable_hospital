@@ -134,7 +134,7 @@ export default async function ServicePage({
             </p>
 
             <div className="mt-8 sm:mt-12 flex flex-wrap items-center gap-4 sm:gap-0">
-              <Link href={'/#Book_appointment'} className="bg-accent-red px-4 py-4 sm:py-5 text-sm sm:text-base font-semibold text-text-light transition hover:bg-accent-red/90 w-full sm:w-auto text-center">
+              <Link href={'/book-appointment'} className="bg-accent-red px-4 py-4 sm:py-5 text-sm sm:text-base font-semibold text-text-light transition hover:bg-accent-red/90 w-full sm:w-auto text-center">
                 Book appointment
               </Link>
 
