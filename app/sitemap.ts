@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/blog",
     "/jobs",
+    "/book-appointment"
   ];
 
   const jobUrls = jobOpenings.map(job => `/jobs/${job.slug}`);

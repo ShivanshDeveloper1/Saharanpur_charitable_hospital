@@ -172,12 +172,12 @@ const Navbar = () => {
 
             <div id="google_translate_element"></div>
 
-            <button
-              onClick={() => router.push("/book-appointment")}
+            <Link
+              href="/book-appointment"
               className="rounded-2xl bg-accent-red cursor-pointer px-6 py-3 font-bold text-text-light shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-red/50 active:scale-95"
             >
               Book Appointment
-            </button>
+            </Link>
           </div>
 
           {/* Mobile / Tablet Menu (below lg) */}
