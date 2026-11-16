@@ -45,7 +45,7 @@ export const doctorsData: Doctor[] = [
     Experience: "10 years +",
     Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
     consultationFee: "₹100",
-    opdTimings: { morning: "11:00 AM - 02:00 PM" , evening:"6:00 AM - 9:00 PM" },
+    opdTimings: { morning: "11:00 AM - 02:00 PM" , evening:"6:00 PM - 9:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Gold Medallist in Orthopedics with over 10 years of experience and a Fellowship in Joint Replacement. Specializing in advanced joint surgeries, trauma care, and rehabilitation.",

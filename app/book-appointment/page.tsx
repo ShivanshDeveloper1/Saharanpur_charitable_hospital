@@ -1,0 +1,201 @@
+import type { Metadata } from 'next';
+import AppointmentBookingClient from '@/components/(booking)/AppointmentBookingClient';
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
+const PHONE = '+91 89288 72030';
+const EMAIL = 'saharanpurcharitablehospital@gmail.com';
+
+export const metadata: Metadata = {
+  title: 'Book Doctor Appointment Online in Saharanpur | Saharanpur Charitable Hospital',
+  description:
+    'Book an OPD doctor appointment online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. Instant 15-minute slots with Orthopedic, Gynae, Pediatric & Surgical specialists. ₹100 first visit, ₹50 follow-up.',
+  keywords: [
+    'Book appointment at hospital in Saharanpur',
+    'Online doctor appointment Saharanpur',
+    'Doctor OPD booking Saharanpur',
+    'Saharanpur Charitable Hospital appointment',
+    'Dr Saamarthya Gupta appointment Saharanpur',
+    'Hospital near me appointment Saharanpur',
+    'Best hospital in Saharanpur doctor appointment',
+    'OPD doctor consultation Saharanpur',
+    'Orthopedic doctor appointment Saharanpur',
+    'Gynecologist appointment Saharanpur',
+    'Pediatrician appointment Saharanpur',
+  ],
+  alternates: {
+    canonical: `${SITE}/book-appointment`,
+  },
+  openGraph: {
+    title: 'Book Doctor Appointment Online in Saharanpur | Saharanpur Charitable Hospital',
+    description:
+      'Instant real-time 15-minute OPD doctor slot booking at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. ₹100 New OPD, ₹50 Follow-Up.',
+    url: `${SITE}/book-appointment`,
+    type: 'website',
+    siteName: HOSPITAL_NAME,
+    locale: 'en_IN',
+    images: [
+      {
+        url: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+        width: 1200,
+        height: 630,
+        alt: 'Book Doctor Appointment Online at Saharanpur Charitable Hospital',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Book Doctor Appointment Online in Saharanpur | Saharanpur Charitable Hospital',
+    description:
+      'Pick a 15-minute OPD slot with our specialists in Saharanpur. ₹100 First Visit, ₹50 Repeat OPD. Pay at hospital counter.',
+    images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
+  },
+};
+
+export default function BookAppointmentPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'MedicalWebPage',
+        '@id': `${SITE}/book-appointment#webpage`,
+        url: `${SITE}/book-appointment`,
+        name: 'Book Doctor Appointment Online in Saharanpur – Saharanpur Charitable Hospital',
+        description:
+          'Official online OPD appointment booking portal for Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Saharanpur.',
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE}/#website`,
+          name: HOSPITAL_NAME,
+          url: SITE,
+        },
+        about: {
+          '@id': `${SITE}/#hospital`,
+        },
+      },
+      {
+        '@type': ['Hospital', 'EmergencyService'],
+        '@id': `${SITE}/#hospital`,
+        name: HOSPITAL_NAME,
+        alternateName: ['SCHARI', 'Saharanpur Charitable Hospital'],
+        url: SITE,
+        logo: `${SITE}/saharanpur_charitable_logo.jpg`,
+        image: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
+        telephone: '+918928872030',
+        email: EMAIL,
+        priceRange: '₹50 - ₹100',
+        hasMap: GOOGLE_MAPS_LINK,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 29.9651914,
+          longitude: 77.5644512,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh',
+          addressLocality: 'Saharanpur',
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '247001',
+          addressCountry: 'IN',
+        },
+        potentialAction: {
+          '@type': 'ReserveAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${SITE}/book-appointment`,
+            actionPlatform: [
+              'http://schema.org/DesktopWebPlatform',
+              'http://schema.org/MobileWebPlatform',
+            ],
+          },
+          result: {
+            '@type': 'Reservation',
+            name: 'Doctor OPD Appointment',
+          },
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '09:00',
+            closes: '21:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Sunday'],
+            opens: '00:00',
+            closes: '23:59',
+            description: 'Emergency Services 24/7',
+          },
+        ],
+        areaServed: [
+          'Saharanpur',
+          'Deoband',
+          'Nakur',
+          'Gangoh',
+          'Behat',
+          'Rampur Maniharan',
+          'Roorkee',
+          'Chhutmalpur',
+        ],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Book Appointment',
+            item: `${SITE}/book-appointment`,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Can I book an OPD doctor appointment online at Saharanpur Charitable Hospital?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Saharanpur Charitable Hospital provides a direct real-time online OPD appointment portal. Patients can choose their specialist doctor, select a 15-minute consultation slot, and receive an instant digital slip with a token number without requiring an email address or advance online payment.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What are the doctor consultation fees at Saharanpur Charitable Hospital?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'The OPD consultation fee is ₹100 for a new consultation and ₹50 for a repeat follow-up visit within 7 days. Fees are payable directly at the hospital reception upon arrival. Cash, UPI, cashless insurance, and Ayushman Bharat PM-JAY are accepted.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Where is Saharanpur Charitable Hospital located and what are the OPD timings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Saharanpur Charitable Hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). Routine OPD consultations operate Monday through Saturday during morning and evening shifts. Emergency services and trauma care are open 24/7 every day.',
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <AppointmentBookingClient />
+    </>
+  );
+}

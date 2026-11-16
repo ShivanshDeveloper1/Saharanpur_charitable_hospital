@@ -1,0 +1,277 @@
+================================================================================
+SAHARANPUR CHARITABLE HOSPITAL AND RESEARCH INSTITUTE (SCHARI)
+DOCTOR APPOINTMENT BOOKING SYSTEM — MASTER IMPLEMENTATION PLAN
+File: plan.txt
+Target URL: /book-appointment
+================================================================================
+
+PROJECT GOAL & CORE PHILOSOPHY
+--------------------------------------------------------------------------------
+Build a mobile-first, ultra-simple, high-trust interactive Doctor Appointment
+Booking System at `/book-appointment` for Saharanpur Charitable Hospital.
+
+The interface is designed so that even a first-time smartphone user or elderly
+patient in Saharanpur can book an appointment in under 30 seconds without
+confusion, typing complex forms, or needing an email address.
+
+STRICT SCOPE & ARCHITECTURE RULES
+--------------------------------------------------------------------------------
+1. Single Source of Truth:
+   - Doctor profiles, photos, specialties, and OPD timings come strictly from
+     `data/doctors.ts`.
+   - Symptom/problem tags come from `data/servicesData.ts` to help patients who
+     do not know medical terms find the right specialist.
+2. Strict Isolation:
+   - Only create `/book-appointment` (`app/book-appointment/page.tsx`) and its
+     dedicated booking component/API.
+   - Do NOT modify `app/globals.css`, `Navbar`, Doctor pages, Services pages,
+     or the existing homepage booking section.
+3. Confirmed Hospital Scheduling Rules:
+   - Operating Days: Monday to Saturday (Regular OPD).
+   - Sunday Rule: Regular OPD is closed on Sundays. Selecting Sunday displays a
+     clear "Sunday OPD Closed — 24/7 Emergency & Trauma Open (+91 89288 72030)"
+     notice.
+   - Confirmed Doctor Timings (from `data/doctors.ts`):
+     * Dr. Saamarthya Gupta (Orthopedics / Joint Replacement):
+       Morning: 11:00 AM - 02:00 PM | Evening: 06:00 PM - 09:00 PM
+       (Note: "6:00 AM - 9:00 PM" in data is normalized to 06:00 PM - 09:00 PM)
+     * Dr. Rajendran Pillai (General Physician):
+       Morning: 11:00 AM - 02:00 PM
+     * Dr. Ratnakar (General Surgery):
+       Evening: 04:00 PM - 05:00 PM
+     * Dr. Javeria Fatimah (Gynaecology & Obstetrics):
+       Daytime Shift: 11:00 AM - 06:00 PM
+     * Dr. Surekha Meena (Paediatrics):
+       Morning: 10:00 AM - 01:00 PM | Evening: 06:00 PM - 07:00 PM
+   - Consultation Fee Options:
+     * New Consultation (First Visit): ₹100
+     * Follow-Up / Repeat OPD (Within 7 Days): ₹50
+
+
+================================================================================
+PHASE 1 — COMPLETE FRONTEND UI (UI-FIRST IMPLEMENTATION)
+================================================================================
+
+Step 1.1: Data Normalization & Slot Generator Helper
+--------------------------------------------------------------------------------
+- Create a clean utility inside the booking module that reads `doctorsData` from
+  `data/doctors.ts` and `servicesData` from `data/servicesData.ts`.
+- Automatically parse each doctor's `opdTimings.morning` and `opdTimings.evening`
+  strings into 15-minute individual slots (Option A):
+  * Example (11:00 AM - 02:00 PM) ->
+    `11:00 AM`, `11:15 AM`, `11:30 AM`, `11:45 AM`, `12:00 PM` ... `01:45 PM`.
+  * Normalize Dr. Saamarthya Gupta's evening string (`"6:00 AM - 9:00 PM"`) safely
+    to `06:00 PM - 09:00 PM`.
+- Generate a 7-day rolling date strip starting from Today (showing Day Name,
+  Date, and Month, e.g., "Today, 16 Nov", "Tue, 17 Nov"), visually marking
+  Sundays as "Emergency Only".
+
+Step 1.2: Dual Filter Bar (Specialty + Common Symptoms)
+--------------------------------------------------------------------------------
+- Provide two intuitive ways for patients to filter doctors:
+  1. Specialty Pills:
+     - `All Doctors (5)`
+     - `Orthopedics (Bone & Joint)`
+     - `General Medicine (Fever / BP / Sugar)`
+     - `General Surgery (Hernia / Stone / Piles)`
+     - `Gynaecology (Pregnancy & Women Care)`
+     - `Paediatrics (Child & Newborn Specialist)`
+  2. Quick Symptom Chips (from `data/servicesData.ts`):
+     - Tapping a symptom like "Knee Pain & Arthritis", "Diabetes & BP",
+       "Pregnancy Care", "Child Vaccination", or "Gallstones & Hernia"
+       automatically highlights the matching doctor.
+
+Step 1.3: StageShow-Inspired Bento Doctor Grid
+--------------------------------------------------------------------------------
+- Apply the installed `stageshow` Bento design principles:
+  * Visual Hierarchy & Contrast:
+    - Lead/Selected Doctor Card spans a wider focal tile (`lg:col-span-7` or
+      featured hero card) while supporting doctor cards sit cleanly alongside
+      with clear visual weight, generous breathing room, and zero clutter.
+  * Each Doctor Bento Tile displays:
+    - Authentic doctor photograph from `data/doctors.ts`.
+    - Doctor Name, Qualification badge, and Experience pill (`10+ Yrs`, `40+ Yrs`).
+    - Specialty & plain-language conditions treated (top 3 pills).
+    - Live OPD Shift badges (Morning & Evening hours) and `₹100 OPD` tag.
+    - Single prominent action button: "Select Doctor & Choose Time".
+
+Step 1.4: Interactive Date, Consultation Type & Time Slot Picker
+--------------------------------------------------------------------------------
+- Once a doctor is selected, smoothly reveal/scroll to the Interactive Slot
+  Booking Panel (using `framer-motion` layout transitions):
+  1. Consultation Type Toggle:
+     - Card A: `New Consultation — ₹100` (First-time visit)
+     - Card B: `Repeat Follow-Up — ₹50` (Within 7 days of previous visit)
+  2. 7-Day Horizontal Date Selector:
+     - Easy tap targets for mobile thumbs.
+     - If Sunday is selected, display a clear emergency card with a direct
+       click-to-call button (`+91 89288 72030`) instead of regular OPD slots.
+  3. Morning & Evening 15-Minute Time Slot Grid:
+     - Grouped clearly into "Morning OPD Slots" and "Evening OPD Slots" with
+       sun/moon icons.
+     - Slot States:
+       * Available: Crisp white button with dark text & hover border.
+       * Selected: Highlighted in `bg-accent-red` (`#E11D48`) with white text
+         and checkmark.
+       * Booked / Unavailable: Muted gray with strikethrough and `disabled`
+         attribute so two people cannot select the same slot.
+     - In Phase 1, booked slots are tracked in temporary client state (with a
+       few realistic pre-booked demo slots + newly booked slots locking
+       immediately upon submission).
+
+Step 1.5: Ultra-Simple 3-Field Patient Details Form
+--------------------------------------------------------------------------------
+- Designed for maximum simplicity (no email required):
+  1. Patient Full Name * (Text input, large font)
+  2. 10-Digit Mobile Number * (`type="tel"`, numeric keypad on mobile)
+  3. Patient Age & Brief Problem (Optional — e.g., "Age 52, Knee pain")
+- Live Booking Summary Card showing:
+  * Doctor Photo & Name
+  * Selected Date & Exact 15-Minute Time Slot
+  * Visit Type (`₹100 New` or `₹50 Follow-Up` — Pay at Hospital Counter)
+- Instant Confirmation Ticket View:
+  * Upon booking, animate into a Digital OPD Appointment Slip with a Token ID,
+    Print/Save option, and hospital location reminder (Jail Chungi, Dehradun Rd).
+
+Step 1.6: Server Component SEO Wrapper (`app/book-appointment/page.tsx`)
+--------------------------------------------------------------------------------
+- Keep `app/book-appointment/page.tsx` as a fast Next.js Server Component.
+- Export complete SEO metadata:
+  * Title: `Book Doctor Appointment Online | Saharanpur Charitable Hospital`
+  * Canonical: `https://www.schari.in/book-appointment`
+  * JSON-LD Schema: `MedicalWebPage`, `Hospital`, and `BreadcrumbList`.
+- Render the interactive client component `components/(booking)/AppointmentBookingClient.tsx`.
+
+
+================================================================================
+PHASE 2 — API, MONGODB SLOT LOCKING & GMAIL NOTIFICATION
+================================================================================
+
+Step 2.1: MongoDB Appointment Schema (`models/Appointment.ts`)
+--------------------------------------------------------------------------------
+- Reuse the existing `lib/db.ts` (`connectDB()`) Mongoose connection.
+- Create `models/Appointment.ts` with the following fields:
+  * `tokenNumber`: String (e.g., `SCH-20261116-014`)
+  * `doctorId`: String
+  * `doctorSlug`: String (indexed)
+  * `doctorName`: String
+  * `specialty`: String
+  * `date`: String (`YYYY-MM-DD`, indexed)
+  * `timeSlot`: String (e.g., `"11:15 AM"`)
+  * `consultationType`: `"new"` (`₹100`) | `"followup"` (`₹50`)
+  * `fee`: Number (`100` or `50`)
+  * `patientName`: String
+  * `patientPhone`: String
+  * `patientAge`: String (optional)
+  * `problem`: String (optional)
+  * `status`: `"confirmed"` | `"cancelled"`
+  * `createdAt`: Date
+- CRITICAL CONCURRENCY LOCK:
+  * Add a compound unique index in MongoDB:
+    `AppointmentSchema.index({ doctorSlug: 1, date: 1, timeSlot: 1 }, { unique: true });`
+  * This guarantees at the database level that two visitors can NEVER book the
+    same doctor at the same date and time slot, even if they click Submit at the
+    exact same millisecond.
+
+Step 2.2: Slot Availability GET & Booking POST API (`app/api/appointments/route.ts`)
+--------------------------------------------------------------------------------
+- `GET /api/appointments?doctorSlug=...&date=YYYY-MM-DD`
+  * Queries MongoDB for all confirmed `timeSlot` values for that doctor and date.
+  * Returns `{ bookedSlots: ["11:00 AM", "11:30 AM", ...] }` so the UI marks
+    those slots as unavailable in real time.
+- `POST /api/appointments`
+  * Validates input fields with `zod` (Doctor slug exists in `doctorsData`,
+    valid date, valid Monday-Saturday check, valid 10-digit Indian phone number,
+    valid consultation type).
+  * Attempts to insert the booking into MongoDB.
+  * If MongoDB returns duplicate key error (`code === 11000`), responds with
+    HTTP `409 Conflict`: *"This time slot was just booked by another patient.
+    Please pick the next available time."*
+  * Generates a clean daily token number.
+
+Step 2.3: Gmail Notification via Nodemailer (`adarshrajput9040@gmail.com`)
+--------------------------------------------------------------------------------
+- Uses `process.env.EMAIL_USER` (`adarshrajput9040@gmail.com`) and
+  `process.env.EMAIL_PASS` configured in `.env`.
+- Sends a formatted HTML Appointment Alert Email to `EMAIL_USER` containing:
+  * Subject: `New OPD Booking [Token #SCH-...] - Dr. [Name] - [Date] at [Time]`
+  * Patient Name, Phone Number (with one-tap `tel:` link for reception), and Age
+  * Doctor Name & Department
+  * Appointment Date & Exact 15-Minute Time Slot
+  * Visit Type & Fee (`New Consultation - ₹100` or `Repeat Follow-Up - ₹50`)
+  * Patient's stated symptom/problem
+
+Step 2.4: Frontend-to-API Wiring & Confirmation Slip
+--------------------------------------------------------------------------------
+- Connect `AppointmentBookingClient.tsx` to fetch live booked slots from
+  `GET /api/appointments` whenever a user switches the selected doctor or date.
+- Connect the Submit button to `POST /api/appointments`.
+- Display the confirmed Digital Appointment Slip with:
+  * Token Number, Doctor, Date, Time, and Fee (`₹100` / `₹50`).
+  * "Print / Save Appointment Slip" button.
+  * Optional "Send Slip to Hospital WhatsApp (+91 89288 72030)" button.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================================
+SEPARATE ARCHITECTURAL BLUEPRINT (DO NOT IMPLEMENT NOW)
+PHASE 3 — AI VOICE APPOINTMENT BOOKING ASSISTANT (APPROACH 2)
+================================================================================
+*Note: As instructed, this section is a standalone technical specification for
+future reference only and will NOT be built during Phase 1 or Phase 2.*
+
+Overview of Chosen Architecture (Approach 2)
+--------------------------------------------------------------------------------
+- Technology Stack:
+  1. Speech-to-Text (Input): Browser native `webkitSpeechRecognition` /
+     `SpeechRecognition` configured with bilingual support (`hi-IN` for Hindi /
+     Hinglish and `en-IN` for Indian English).
+  2. Conversational Brain & Tool Use: Google Gemini API (`@google/genai`,
+     model `gemini-2.5-flash`) with Function Calling tools connected directly
+     to `doctorsData` and `/api/appointments`.
+  3. Text-to-Speech (Output): Google TTS (`google-tts-api` or Cloud TTS /
+     Browser `speechSynthesis` fallback with `hi-IN` and `en-IN` natural voices).
+
+How the Voice Conversation Flow Works
+--------------------------------------------------------------------------------
+1. Floating Mic Button ("Bol Kar Appointment Book Karein / Book by Voice"):
+   - Patient taps the microphone icon and speaks naturally in Hindi, Hinglish,
+     or English (e.g., *"Mujhe ghutne mein dard hai, kal subah 11 baje dikhana hai"*
+     or *"I need an orthopedic doctor tomorrow at 11 AM"*).
+2. Gemini Function Calling Tools:
+   - Tool 1: `checkDoctorAvailability(specialtyOrSymptom, date, preferredTime)`
+     * Maps symptoms ("ghutne ka dard" -> Orthopedics -> Dr. Saamarthya Gupta).
+     * Queries MongoDB (`GET /api/appointments`) for that date.
+     * If `11:00 AM` is already booked, finds the nearest open slots (e.g.,
+       `11:15 AM` and `11:30 AM`).
+   - Tool 2: `createVoiceAppointment(doctorSlug, date, timeSlot, patientName, phone, visitType)`
+     * Books the slot in MongoDB and triggers the Nodemailer Gmail notification
+       to `adarshrajput9040@gmail.com`.
+3. Handling Unavailable Slots Gracefully:
+   - If the requested slot is taken, Gemini responds naturally:
+     *"Dr. Saamarthya Gupta ka 11:00 AM slot book ho chuka hai. Kya main aapka
+     appointment 11:15 AM ya 11:30 AM par book kar doon?"*
+4. Google TTS Audio Playback:
+   - The assistant's text reply is converted to clear spoken audio via Google TTS
+     and played back automatically while simultaneously highlighting the selected
+     doctor and slot on the screen.
+
+Expected Costs & Complexity (Phase 3 Reference)
+--------------------------------------------------------------------------------
+- Speech Recognition (Browser Web Speech API): ₹0 (Free, built into Chrome/Android).
+- Gemini 2.5 Flash API (`@google/genai`): Free tier covers up to 1,500 requests/day;
+  paid tier costs < ₹0.05 per conversation.
+- Google TTS: Free via standard TTS endpoint or ~₹300 per 1 million characters
+  on Google Cloud TTS (virtually free for hospital volume).
+================================================================================
