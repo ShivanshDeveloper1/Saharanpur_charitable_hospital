@@ -64,7 +64,7 @@ export default function DoctorProfileClient({
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-[var(--color-medical-blue)] mb-2">
                 <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
-                <span>Specialist Consultant</span>
+              <span>{doctor.doctorType || "Specialist Consultant"}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
                 {doctor.name}

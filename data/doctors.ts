@@ -11,6 +11,7 @@ export interface Doctor {
   Experience?: string;
   Qualification?: string;
   consultationFee?: string;
+  doctorType?: string;
   slug: string;
   opdTimings?: {
     morning?: string;
@@ -345,6 +346,70 @@ export const doctorsData: Doctor[] = [
       },
     ],
   },
+
+{
+  id: "6",
+  name: "Dr. Himanshu Verma",
+  slug: "dr-himanshu-verma",
+  specialty: "Orthopedics / Joint Replacement",
+  image: "/doctors/himanshu_verma__saharanpur_charitable_hospital.png",
+  Experience: "5 years +",
+  Qualification: "MBBS, MS (Orthopaedics)",
+  consultationFee: "₹100",
+  opdTimings: { evening: "05:00 PM - 07:00 PM" },
+  doctorType: "Visiting Consultant",
+  email: "saharanpurcharitablehospital@gmail.com",
+  location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
+  about: "Dr. Himanshu Verma is an MS Orthopaedics specialist with expertise in trauma care, joint replacement, arthroscopy, deformity correction, and pelvic & acetabular surgery. He is committed to evidence-based treatment and patient-centric care to improve mobility and quality of life.",
+  socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
+  registrationNumber: null,
+  departmentSlug: "orthopedics",
+  departmentName: "Orthopedics & Joint Replacement",
+  conditionsTreated: [
+    "Bone Fractures & Complex Trauma",
+    "Knee & Hip Joint Pain",
+    "Joint Stiffness & Mobility Problems",
+    "Shoulder & Wrist Conditions",
+    "Spine-Related Conditions",
+    "Orthopaedic Deformities",
+    "Pelvic & Acetabular Injuries",
+  ],
+  proceduresOffered: [
+    "Total & Partial Knee Replacement",
+    "Hip Replacement Surgery",
+    "Joint Replacement Surgery",
+    "Arthroscopic Joint Surgery",
+    "Hand & Wrist Surgery",
+    "Shoulder Replacement Surgery",
+    "Pelvic & Acetabular Surgery",
+    "Trauma & Fracture Management",
+    "Spine Surgery",
+  ],
+  languagesSpoken: ["Hindi", "English"],
+  faqs: [
+    {
+      question: "Which orthopedic doctor in Saharanpur should I consult for joint pain and fractures?",
+      answer: "Dr. Himanshu Verma (MBBS, MS Orthopaedics) is an orthopedic specialist with expertise in trauma care, joint replacement, arthroscopy, and deformity correction at Saharanpur Charitable Hospital, Dehradun Road, Saharanpur.",
+    },
+    {
+      question: "Does Dr. Himanshu Verma perform knee and hip replacement surgery?",
+      answer: "Dr. Himanshu Verma has expertise in joint replacement procedures, including knee replacement, hip replacement, and shoulder replacement surgery.",
+    },
+    {
+      question: "What are Dr. Himanshu Verma's OPD timings and consultation fees?",
+      answer: "Dr. Himanshu Verma is available for evening OPD consultations from 05:00 PM to 07:00 PM at Saharanpur Charitable Hospital. The consultation fee is ₹100.",
+    },
+    {
+      question: "What orthopedic conditions does Dr. Himanshu Verma treat?",
+      answer: "His areas of expertise include hand and wrist conditions, hip and knee joint problems, shoulder conditions, spine-related problems, orthopaedic trauma, and deformity correction.",
+    },
+    {
+      question: "How can I book an appointment with Dr. Himanshu Verma?",
+      answer: "Patients can request an appointment through the hospital website or visit the registration counter at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur.",
+    },
+  ],
+},
+
 ];
 
 export function getDoctorBySlug(slug?: string): Doctor | undefined {
