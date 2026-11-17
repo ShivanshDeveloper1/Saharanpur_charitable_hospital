@@ -176,14 +176,19 @@ export default function DoctorSpecialist({
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-shrink-0 items-start sm:items-end gap-2">
+                <div className="flex flex-col sm:flex-row sm:flex-shrink-0 items-stretch sm:items-center gap-3 w-full sm:w-auto">
+                  <Link 
+                    href="/book-appointment" 
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-accent-red hover:bg-[#c9183d] text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-accent-red shadow-md group text-center"
+                  >
+                    <span>BOOK ₹100 OPD</span>
+                  </Link>
                   <Link 
                     href={`/doctor/${doc.slug}`} 
-                    className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent-red hover:bg-[#c9183d] text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-accent-red shadow-md group w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-white/30 group text-center"
                   >
                     <span>VIEW PROFILE</span>
                   </Link>
-                  {/* <span className="text-[10px] font-mono text-[#DCEAF2]/60 tracking-wider">NO REFERRAL REQUIRED</span> */}
                 </div>
               </div>
             </div>

@@ -12,17 +12,14 @@ export const metadata: Metadata = {
   description:
     'Book an OPD doctor appointment online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. Instant 15-minute slots with Orthopedic, Gynae, Pediatric & Surgical specialists. ₹100 first visit, ₹50 follow-up.',
   keywords: [
-    'Book appointment at hospital in Saharanpur',
+    'Book doctor appointment online in Saharanpur',
     'Online doctor appointment Saharanpur',
     'Doctor OPD booking Saharanpur',
-    'Saharanpur Charitable Hospital appointment',
+    'Doctor consultation fee 100 rupees Saharanpur',
+    'OPD slot booking Saharanpur Charitable Hospital',
     'Dr Saamarthya Gupta appointment Saharanpur',
-    'Hospital near me appointment Saharanpur',
-    'Best hospital in Saharanpur doctor appointment',
     'OPD doctor consultation Saharanpur',
-    'Orthopedic doctor appointment Saharanpur',
-    'Gynecologist appointment Saharanpur',
-    'Pediatrician appointment Saharanpur',
+    'Book appointment at Saharanpur Charitable Hospital',
   ],
   alternates: {
     canonical: `${SITE}/book-appointment`,

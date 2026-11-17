@@ -4,7 +4,17 @@
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
-const faqs = [
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface FrequesntlyAskedQuestionProps {
+  faqs?: FAQItem[];
+  serviceTitle?: string;
+}
+
+const defaultFaqs: FAQItem[] = [
   {
     question: "What orthopedic problems do you treat?",
     answer:
@@ -27,8 +37,13 @@ const faqs = [
   },
 ];
 
-const FrequesntlyAskedQuestion = () => {
+const FrequesntlyAskedQuestion = ({
+  faqs = defaultFaqs,
+  serviceTitle,
+}: FrequesntlyAskedQuestionProps) => {
   const [openItems, setOpenItems] = useState<number[]>([0]);
+
+  const activeFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
 
   const toggleItem = (index: number) => {
     setOpenItems((current) =>
@@ -54,7 +69,7 @@ const FrequesntlyAskedQuestion = () => {
           </h2>
 
           <p className="mt-5 max-w-md text-base leading-7 text-text-muted">
-            Have questions about your orthopedic care? Find helpful answers
+            Have questions about your {serviceTitle ? `${serviceTitle.toLowerCase()} care in Saharanpur` : "care"}? Find helpful answers
             before planning your visit.
           </p>
 
@@ -63,7 +78,7 @@ const FrequesntlyAskedQuestion = () => {
 
         {/* Right accordion */}
         <div className="divide-y divide-medical-line/15 border-y border-medical-line/20">
-          {faqs.map((faq, index) => {
+          {activeFaqs.map((faq, index) => {
             const isOpen = openItems.includes(index);
 
             return (

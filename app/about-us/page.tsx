@@ -6,19 +6,18 @@ const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 
 export const metadata: Metadata = {
-  title: 'About Saharanpur Charitable Hospital | Multi-Specialty Hospital in Saharanpur',
+  title: 'About Us | Saharanpur Charitable Hospital & Research Institute',
   description:
-    'Learn about Saharanpur Charitable Hospital & Research Institute (SCHARI) at Jail Chungi, Dehradun Road, Saharanpur. Trusted 24/7 multi-specialty hospital with ICU, NICU, 95% joint replacement success, and ₹100 OPD.',
+    'Learn about the institutional mission, medical leadership, and ethical values of Saharanpur Charitable Hospital (SCHARI), Jail Chungi, Saharanpur. Founded by Dr. Saamarthya Gupta and Mrs. Nupur Gupta.',
   keywords: [
-    'Saharanpur Charitable Hospital',
-    'Saharanpur Charitable Hospital & Research Institute',
     'About Saharanpur Charitable Hospital',
-    'Multi-specialty hospital in Saharanpur',
-    'Healthcare services in Saharanpur',
-    'Trusted hospital in Saharanpur',
-    'Hospital in Jail Chungi Saharanpur',
-    'Best orthopedic and joint replacement hospital Saharanpur',
-    '24/7 ICU and emergency hospital Saharanpur',
+    'Saharanpur Charitable Hospital & Research Institute',
+    'Dr Saamarthya Gupta hospital Saharanpur',
+    'Saharanpur Charitable Hospital leadership',
+    'Hospital founders Saharanpur',
+    'Affordable healthcare hospital Saharanpur',
+    'Ayushman Bharat hospital Saharanpur',
+    'Ethical healthcare in Saharanpur',
   ],
   alternates: {
     canonical: `${SITE}/about-us`,
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Saharanpur Charitable Hospital & Research Institute | SCHARI',
     description:
-      'Discover why families across Saharanpur trust SCHARI at Jail Chungi, Dehradun Road for 24/7 emergency & ICU care, joint replacement, maternity, pediatrics, and honest fixed pricing.',
+      'Discover the institutional story, clinical leadership of Dr. Saamarthya Gupta & Mrs. Nupur Gupta, and ethical healthcare mission at Jail Chungi, Dehradun Road, Saharanpur.',
     url: `${SITE}/about-us`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -42,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Saharanpur Charitable Hospital | Multi-Specialty Hospital in Saharanpur',
+    title: 'About Saharanpur Charitable Hospital | Institutional Profile',
     description:
-      'Trusted 24/7 multi-specialty hospital at Jail Chungi, Dehradun Road, Saharanpur. Senior specialists, 24/7 ICU & NICU, and fixed ₹100 OPD fee.',
+      'Ethical multi-specialty care, senior leadership, and charitable healthcare values at Jail Chungi, Dehradun Road, Saharanpur.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };

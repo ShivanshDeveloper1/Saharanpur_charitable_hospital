@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { servicesData } from '@/data/servicesData';
+import { servicesData, getServiceBySlug } from '@/data/servicesData';
+import { getDoctorBySlug } from '@/data/doctors';
 import { notFound } from 'next/navigation';
 import SpecialtyPage from '@/components/(services)/EevrySubService';
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug, category } = await params;
 
-  const service = servicesData.find((s) => s.slug === slug);
+  const service = getServiceBySlug(slug) || servicesData.find((s) => s.slug === slug);
   const problem = service?.problems.find((p) => p.slug === category);
 
   if (!service || !problem) {
@@ -35,13 +36,22 @@ export async function generateMetadata({
 
   const url = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
   const title = `${problem.title} Treatment in Saharanpur | SCHARI Hospital`;
-  const description = problem.description;
-  const image = problem.img || service.images?.[0];
+  const description =
+    problem.description ||
+    `Expert ${problem.title} consultation and treatment at Saharanpur Charitable Hospital. ₹100 OPD, 24/7 emergency & Ayushman Bharat support.`;
+
+  const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
+  const absoluteImage = rawImage.startsWith("http")
+    ? rawImage
+    : `${BASE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
 
   const keywords = Array.from(
     new Set([
       ...(problem.keywords ?? []),
       ...(service.keywords ?? []),
+      `${problem.title.toLowerCase()} saharanpur`,
+      `${problem.title.toLowerCase()} doctor saharanpur`,
+      `${problem.title.toLowerCase()} treatment hospital saharanpur`,
     ])
   );
 
@@ -56,15 +66,22 @@ export async function generateMetadata({
       title,
       description,
       url,
-      siteName: "SCHARI Hospital",
+      siteName: "Saharanpur Charitable Hospital",
       type: "article",
-      ...(image ? { images: [{ url: image, alt: problem.title }] } : {}),
+      images: [
+        {
+          url: absoluteImage,
+          width: 1200,
+          height: 630,
+          alt: `${problem.title} Care at Saharanpur Charitable Hospital`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [absoluteImage],
     },
   };
 }
@@ -73,26 +90,143 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
   const { slug, category } = await params;
 
   // Find the matching service
-  const service = servicesData.find((s) => s.slug === slug);
+  const service = getServiceBySlug(slug) || servicesData.find((s) => s.slug === slug);
   if (!service) {
     notFound();
   }
 
   // Find the matching problem/category
- const problem = service.problems.find(
-  (p) => p.slug === category
-);
+  const problem = service.problems.find(
+    (p) => p.slug === category
+  );
 
   if (!problem) {
     notFound();
   }
 
-const { icon, ...serviceData } = service;
+  const doctor = service.doctorSlug ? getDoctorBySlug(service.doctorSlug) : undefined;
+  const effectiveFaqs = problem.faqs?.length ? problem.faqs : (service.faqs ?? []);
+  const pageUrl = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
+  const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
+  const absoluteImage = rawImage.startsWith("http")
+    ? rawImage
+    : `${BASE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
 
-return (
-  <SpecialtyPage
-    service={serviceData}
-    problem={problem}
-  />
-);
-} 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${problem.title} Treatment in Saharanpur | SCHARI Hospital`,
+        description: problem.description,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${BASE_URL}/#website`,
+          name: "Saharanpur Charitable Hospital and Research Institute",
+          url: BASE_URL,
+        },
+        about: {
+          "@id": `${pageUrl}#condition`,
+        },
+      },
+      {
+        "@type": "MedicalCondition",
+        "@id": `${pageUrl}#condition`,
+        name: problem.title,
+        description: problem.description,
+        possibleTreatment: {
+          "@type": "MedicalTherapy",
+          name: `${problem.title} Clinical Consultation & Care Pathway`,
+          provider: {
+            "@type": ["MedicalClinic", "MedicalBusiness"],
+            "@id": `${BASE_URL}/#hospital`,
+            name: "Saharanpur Charitable Hospital and Research Institute",
+            telephone: "+918928872030",
+            priceRange: "₹50 - ₹100",
+            image: absoluteImage,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",
+              addressLocality: "Saharanpur",
+              addressRegion: "Uttar Pradesh",
+              postalCode: "247001",
+              addressCountry: "IN",
+            },
+          },
+        },
+        ...(doctor
+          ? {
+              physician: {
+                "@type": "Physician",
+                "@id": `${BASE_URL}/doctor/${doctor.slug}#physician`,
+                name: doctor.name,
+                jobTitle: doctor.specialty,
+                url: `${BASE_URL}/doctor/${doctor.slug}`,
+              },
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${BASE_URL}/#services-section`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: `${BASE_URL}/services/${service.slug}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: problem.title,
+            item: pageUrl,
+          },
+        ],
+      },
+      ...(effectiveFaqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: effectiveFaqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  const { icon, ...serviceData } = service;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SpecialtyPage
+        service={serviceData}
+        problem={problem}
+      />
+    </>
+  );
+}

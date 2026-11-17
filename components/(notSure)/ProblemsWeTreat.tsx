@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 
 interface ProblemContent {
@@ -119,15 +120,15 @@ const displayProblems = problems;
                   </div>
 
                   <div className={`pt-6 mt-5 border-t flex items-center justify-between ${isFeatured ? 'border-white/10' : 'border-medical-line/10'}`}>
-                    <a
+                    <Link
                       href={destinationUrl}
                       className={`text-xs font-medium tracking-wide uppercase font-heading transition-colors inline-flex items-center gap-2 ${
                         isFeatured ? 'text-white group-hover:text-accent-red' : 'text-primary-dark group-hover:text-accent-red'
                       }`}
                     >
                       <span>Explore Care Pathway</span>
-                    </a>
-                    <a
+                    </Link>
+                    <Link
                       href={destinationUrl}
                       className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
                         isFeatured 
@@ -149,12 +150,71 @@ const displayProblems = problems;
                           d="M14 5l7 7m0 0l-7 7m7-7H3"
                         />
                       </svg>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        {/* Multidisciplinary Collaboration Note */}
+        <div className="mt-12 p-4 sm:p-5 rounded-lg border border-medical-line/20 bg-medical-blue/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-text-muted">
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-accent-red shrink-0" />
+            <span>
+              {serviceSlug === "orthopedics" && (
+                <>
+                  Pre-surgical diabetic & hypertension clearance is managed in coordination with our{" "}
+                  <Link href="/services/general-physician" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    General Medicine Department
+                  </Link>.
+                </>
+              )}
+              {serviceSlug === "gynecology" && (
+                <>
+                  High-risk deliveries and neonatal care are directly supported by our 24/7 on-site{" "}
+                  <Link href="/services/pediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    Pediatrics & NICU Unit
+                  </Link>.
+                </>
+              )}
+              {serviceSlug === "pediatrics" && (
+                <>
+                  Maternal care, prenatal screening, and pediatric surgery work in close synergy with{" "}
+                  <Link href="/services/gynecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    Gynecology
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/services/general-surgery" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    General Surgery
+                  </Link>.
+                </>
+              )}
+              {serviceSlug === "general-physician" && (
+                <>
+                  Surgical conditions such as gallstones, hernia, or acute appendicitis are referred directly to our{" "}
+                  <Link href="/services/general-surgery" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    Laparoscopic Surgery Unit
+                  </Link>.
+                </>
+              )}
+              {serviceSlug === "general-surgery" && (
+                <>
+                  Emergency trauma stabilization, bone fractures, and joint injuries are managed jointly with our{" "}
+                  <Link href="/services/orthopedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                    Orthopedics Department
+                  </Link>.
+                </>
+              )}
+            </span>
+          </div>
+          <Link
+            href="/book-appointment"
+            className="shrink-0 font-bold uppercase tracking-wider text-xs text-accent-red hover:underline"
+          >
+            Book ₹100 OPD &rarr;
+          </Link>
         </div>
       </div>
     </section>

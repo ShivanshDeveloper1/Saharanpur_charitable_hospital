@@ -8,29 +8,26 @@ const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 
 export const metadata: Metadata = {
-  title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+  title: 'Contact & Directions | Saharanpur Charitable Hospital',
   description:
-    'Contact Saharanpur Charitable Hospital & Research Institute, Jail Chungi, Dehradun Road, Saharanpur. 24/7 Emergency & OPD, appointments, Google Maps directions, and multi-specialty care. Call +91 89288 72030.',
+    'Contact Saharanpur Charitable Hospital & Research Institute at Jail Chungi, Dehradun Road, Opposite District Jail, Saharanpur. 24/7 emergency phone (+91 89288 72030), transit directions, Google Maps, and visiting hours.',
   keywords: [
-    'Saharanpur Charitable Hospital',
-    'Hospital in Saharanpur',
     'Contact Saharanpur Charitable Hospital',
-    'Hospital near me',
-    'Best hospital in Saharanpur',
-    'Hospital address in Saharanpur',
-    'Book appointment at hospital in Saharanpur',
-    '24/7 hospital in Saharanpur',
-    'Emergency hospital near me Saharanpur',
-    'Dehradun Road hospital Saharanpur',
-    'Jail Chungi hospital Saharanpur',
+    'Saharanpur Charitable Hospital address',
+    'Saharanpur Charitable Hospital phone number',
+    'Hospital directions Saharanpur',
+    'Jail Chungi Dehradun Road hospital Saharanpur',
+    'Hospital near Saharanpur railway station',
+    '24/7 emergency hospital phone Saharanpur',
+    'Beribagh hospital Saharanpur',
   ],
   alternates: {
     canonical: `${SITE}/contact`,
   },
   openGraph: {
-    title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+    title: 'Contact & Directions | Saharanpur Charitable Hospital',
     description:
-      'Contact Saharanpur Charitable Hospital & Research Institute for 24/7 emergency care, OPD consultations, and appointments at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
+      'Hospital address, Google Maps driving directions, 24/7 emergency helpline (+91 89288 72030), and transit guidance at Jail Chungi, Dehradun Road, Saharanpur.',
     url: `${SITE}/contact`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -46,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
+    title: 'Contact & Directions | Saharanpur Charitable Hospital',
     description:
-      '24/7 emergency care, OPD doctor consultations, and hospital appointments at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
+      '24/7 emergency care, hospital address, and transit directions at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };

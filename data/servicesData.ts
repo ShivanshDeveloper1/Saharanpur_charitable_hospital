@@ -80,20 +80,23 @@ export const servicesData: ServiceItem[] = [
     slug: "orthopedics",
     title: "Orthopedics",
     subtitle: "Advanced Orthopedic Care",
-    keywords:[
-        "orthopedic hospital in Saharanpur",
-  "best orthopedic doctor in Saharanpur",
-  "joint replacement Saharanpur",
-  "knee replacement surgery Saharanpur",
-  "arthroscopy Saharanpur",
-  "fracture treatment Saharanpur",
-  "Dr. Samarthya Gupta",
-  "SCHARI Hospital",
+    keywords: [
+      "orthopedic hospital in Saharanpur",
+      "best orthopedic doctor in Saharanpur",
+      "joint replacement Saharanpur",
+      "knee replacement surgery Saharanpur",
+      "hip replacement hospital Saharanpur",
+      "arthroscopy Saharanpur",
+      "fracture treatment Saharanpur",
+      "Dr Saamarthya Gupta orthopedic surgeon",
+      "bone and joint specialist Saharanpur",
+      "sports injury doctor Saharanpur",
+      "SCHARI Hospital Saharanpur",
     ],
-      doctorSlug: "dr-saamarthya-gupta", 
+    doctorSlug: "dr-saamarthya-gupta", 
     description:
-      "Looking for orthopedic care in Saharanpur? Explore orthopedic consultation and treatment at Saharanpur Charitable Hospital, with specialist care for bone, joint and spine conditions.",
-    discount: "",
+      "Leading orthopedic and joint replacement hospital in Saharanpur. Expert care by Dr. Saamarthya Gupta (Gold Medallist, FIJR) for knee replacement, hip surgery, fractures, arthroscopy, and spine pain at ₹100 OPD.",
+    discount: "₹100 OPD",
     images: [
       "/services/patient_test.jpg",
       "/testimonials/samarthya_sir_testimonial.jpeg"
@@ -476,24 +479,29 @@ export const servicesData: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: "What orthopedic problems do you treat?",
+        question: "Who is the senior orthopedic surgeon at Saharanpur Charitable Hospital?",
         answer:
-          "We provide care for knee pain, arthritis, fractures, sports injuries, joint problems, and other bone-related conditions.",
+          "Dr. Saamarthya Gupta (MBBS, MS Orthopedics, Gold Medallist, FIJR) is the Director and Chief Joint Replacement Surgeon at SCHARI. With over 10 years of clinical experience, he specializes in total knee replacement, hip replacement, arthroscopic ligament reconstruction, complex trauma, and spinal conditions.",
       },
       {
-        question: "When should I consult an orthopedic doctor?",
+        question: "What is the OPD doctor consultation fee for orthopedics?",
         answer:
-          "You should consider consulting if you have persistent joint pain, swelling, difficulty walking, or restricted movement.",
+          "The OPD consultation fee for an orthopedic specialist is ₹100 for a first visit and ₹50 for a follow-up consultation within 7 days. Digital X-rays, lab diagnostics, and physiotherapy are available in-house at transparent, affordable charitable rates.",
       },
       {
-        question: "When might I need joint replacement surgery?",
+        question: "When should I consider knee replacement surgery in Saharanpur?",
         answer:
-          "Joint replacement may be considered when severe joint damage causes persistent pain and limits daily activities despite appropriate non-surgical treatment.",
+          "Knee replacement surgery is considered for advanced osteoarthritis when severe joint cartilage wear causes severe pain, stiffness, or restricted walking that does not respond to medication or physiotherapy. Dr. Saamarthya Gupta prioritizes conservative, non-surgical management first before recommending surgical options.",
       },
       {
-        question: "How can I get treatment for a sports injury?",
+        question: "Are Ayushman Bharat PM-JAY and cashless health insurance accepted for orthopedic surgeries?",
         answer:
-          "An orthopedic consultation can help assess your injury and determine whether you need rest, rehabilitation, medication, or a surgical procedure.",
+          "Yes. Saharanpur Charitable Hospital accepts Ayushman Bharat PM-JAY, major private cashless health insurances, and transparent fixed-price cash payment packages for joint replacement and fracture surgeries with no hidden charges.",
+      },
+      {
+        question: "Where is the orthopedic department located and what are the OPD timings?",
+        answer:
+          "The hospital is situated at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. Orthopedic OPD consultations run Monday through Saturday during morning (11:00 AM - 02:00 PM) and evening (06:00 PM - 09:00 PM) hours. Emergency trauma and fracture stabilization operate 24/7.",
       },
     ],
   },
@@ -502,10 +510,23 @@ export const servicesData: ServiceItem[] = [
     slug: "gynecology",
     title: "Gynecology",
     subtitle: "Maternity & Women's Wellness",
-      doctorSlug: "dr-jaaveria-fatimah", 
+    keywords: [
+      "best gynecologist in Saharanpur",
+      "maternity hospital in Saharanpur",
+      "lady doctor for pregnancy in Saharanpur",
+      "normal delivery hospital Saharanpur",
+      "high risk pregnancy care Saharanpur",
+      "PCOS PCOD treatment Saharanpur",
+      "uterine fibroids treatment Saharanpur",
+      "Dr Javeria Fatimah gynecologist",
+      "pregnancy hospital Saharanpur",
+      "women hospital in Saharanpur",
+      "SCHARI hospital Saharanpur",
+    ],
+    doctorSlug: "dr-jaaveria-fatimah", 
     description:
-      "Specialized, compassionate care for women's health, wellness, and maternity services across all life stages.",
-    discount: "",
+      "Specialized gynecology, maternity and women's healthcare in Saharanpur. Expert care by Dr. Javeria Fatimah (MBBS, DGO) for normal delivery, high-risk pregnancy, C-section, PCOS/PCOD, fibroids, and ovarian cysts at ₹100 OPD.",
+    discount: "₹100 OPD",
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
@@ -680,7 +701,7 @@ export const servicesData: ServiceItem[] = [
         name: "Priya R.",
         location: "Saharanpur",
         rating: 5,
-        text: "Dr. Ananya explained my PCOS reports in simple language. My cycles became regular within a few months of the plan.",
+        text: "Dr. Javeria Fatimah explained my PCOS reports in simple language. My cycles became regular within a few months of the plan.",
       },
       {
         name: "Neha T.",
@@ -697,29 +718,29 @@ export const servicesData: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: "What conditions does a gynecologist treat?",
+        question: "Who is the senior gynecologist and obstetrician at Saharanpur Charitable Hospital?",
         answer:
-          "A gynecologist provides care for menstrual problems, PCOS, ovarian cysts, fibroids, reproductive health concerns, and pregnancy-related needs.",
+          "Dr. Javeria Fatimah (MBBS, DGO Gynecology) is the Senior Consultant Gynecologist and Obstetrician at SCHARI. With over 8 years of clinical experience, she specializes in normal deliveries, high-risk obstetric monitoring, C-sections, PCOS/PCOD management, and laparoscopic gynecology.",
       },
       {
-        question: "When should I visit a gynecologist?",
+        question: "What is the consultation fee for gynecology OPD at SCHARI?",
         answer:
-          "Consider an appointment for irregular or painful periods, unusual bleeding, pelvic pain, pregnancy planning, or routine reproductive health checkups.",
+          "The OPD doctor consultation fee is ₹100 for a new visit and ₹50 for a repeat consultation within 7 days. Our maternity and ultrasound diagnostics are provided at transparent, subsidized charitable rates.",
       },
       {
-        question: "What is PCOS or PCOD?",
+        question: "Does the hospital have 24/7 labor room and emergency maternity admission?",
         answer:
-          "PCOS is a hormonal condition that may affect menstrual cycles, ovulation, skin, and fertility. A doctor can assess your symptoms and recommend an appropriate management plan.",
+          "Yes. Saharanpur Charitable Hospital provides 24/7 round-the-clock emergency maternity admissions, an equipped labor room, fetal monitoring, and emergency C-section facilities backed by in-house pediatrician and NICU support.",
       },
       {
-        question: "When should I start pregnancy checkups?",
+        question: "Can PCOS and irregular periods be managed without surgery?",
         answer:
-          "Arrange a prenatal appointment as soon as you know you are pregnant. Your doctor will advise you on the appropriate schedule of checkups and tests.",
+          "Yes. Most cases of PCOS/PCOD are managed through personalized medical therapy, hormonal balancing, lifestyle guidance, and regular ultrasound monitoring. Dr. Javeria Fatimah evaluates each patient individually to formulate an effective non-surgical plan.",
       },
       {
-        question: "Can menstrual irregularities be treated?",
+        question: "Are maternity packages covered under Ayushman Bharat PM-JAY and cashless insurance?",
         answer:
-          "Yes. Treatment depends on the underlying cause, which may involve hormonal changes, PCOS, thyroid conditions, or other health factors.",
+          "Yes. We support Ayushman Bharat PM-JAY for eligible maternity and delivery care, alongside major cashless health insurances and fixed, all-inclusive charitable cash packages.",
       },
     ],
   },
@@ -729,9 +750,21 @@ export const servicesData: ServiceItem[] = [
     slug: "pediatrics",
     title: "Pediatrics",
     subtitle: "Child Healthcare & Immunization",
+    keywords: [
+      "best pediatrician in Saharanpur",
+      "child specialist doctor in Saharanpur",
+      "children hospital in Saharanpur",
+      "newborn care hospital Saharanpur",
+      "NICU hospital Saharanpur",
+      "child vaccination center Saharanpur",
+      "Dr Surekha Meena pediatrician",
+      "pediatric hospital Saharanpur",
+      "baby doctor Saharanpur",
+      "SCHARI hospital Saharanpur",
+    ],
     doctorSlug: "dr-surekha-meena", 
-    description: "Expert medical care tailored for infants, children, and adolescents in a kid-friendly, comforting environment.",
-    discount: "",
+    description: "Comprehensive child healthcare, newborn care and vaccination in Saharanpur. Led by Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) with 24/7 NICU, childhood asthma, growth monitoring, and routine immunization at ₹100 OPD.",
+    discount: "₹100 OPD",
     icon: Baby,
     images: [
      '/services/padiatrics_saharanpur_charitable_hospital.webp',
@@ -928,35 +961,47 @@ steps: {
 testimonials: [],
     faqs: [
       {
-        question: "When should I take my child to a pediatrician?",
-        answer: "Schedule regular wellness visits and seek medical advice for persistent fever, feeding difficulties, breathing problems, unusual lethargy, or other concerning symptoms."
+        question: "Who is the lead child specialist and pediatrician at Saharanpur Charitable Hospital?",
+        answer: "Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) is the Chief Consultant Pediatrician at SCHARI. With over 10 years of clinical experience, she specializes in newborn care, Level 2 NICU stabilization, routine childhood immunization, growth tracking, and pediatric asthma management.",
       },
       {
-        question: "Why are childhood vaccinations important?",
-        answer: "Vaccinations help protect children against serious infectious diseases. Follow the immunization schedule recommended by your pediatrician."
+        question: "What is the consultation fee for pediatric OPD?",
+        answer: "The pediatric OPD consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days. Pediatric emergency and neonatal ICU support are active 24 hours a day, 365 days a year.",
       },
       {
-        question: "How often should my child's growth be checked?",
-        answer: "Growth is commonly reviewed during routine pediatric visits. Your doctor can recommend visit intervals based on your child's age and individual needs."
+        question: "Does the hospital have a dedicated NICU for premature or jaundiced babies?",
+        answer: "Yes. Saharanpur Charitable Hospital features an advanced Neonatal Intensive Care Unit (NICU) equipped with warmers, phototherapy units, multipara monitors, and syringe pumps for critical care of premature or low-birth-weight newborns.",
       },
       {
-        question: "When should a newborn have their first checkup?",
-        answer: "Arrange follow-up care according to your maternity team's discharge instructions, typically within the first few days after birth."
+        question: "Are complete IAP and WHO childhood vaccination schedules available?",
+        answer: "Yes. We maintain a full inventory of WHO and Indian Academy of Pediatrics (IAP) approved vaccines with strict cold-chain monitoring for infants, toddlers, and adolescents.",
       },
       {
-        question: "Can children with asthma play and exercise?",
-        answer: "Many children with asthma can participate in normal activities when their condition is appropriately managed. A pediatrician can help develop an individual care plan."
-      }
-    ]
+        question: "When should I bring my child for emergency pediatric care?",
+        answer: "Seek immediate hospital care for breathing difficulty, persistent high fever exceeding 102°F, continuous vomiting or inability to retain fluids, extreme lethargy, bluish lips, or sudden allergic rashes. Our casualty and pediatric teams are available 24/7.",
+      },
+    ],
   },
   {
     id: 4,
     slug: "general-physician",
     title: "General Physician",
     subtitle: "Primary Care & Preventative Health",
-     doctorSlug: "dr-rajendran-pillai",
-    description: "Primary care, comprehensive health screenings, and preventative medicine for chronic and acute illnesses.",
-    discount: "",
+    keywords: [
+      "best general physician in Saharanpur",
+      "MD medicine doctor in Saharanpur",
+      "internal medicine specialist Saharanpur",
+      "diabetes doctor in Saharanpur",
+      "hypertension treatment Saharanpur",
+      "fever treatment hospital Saharanpur",
+      "Dr Rajendran Pillai physician",
+      "routine health checkup Saharanpur",
+      "general medicine hospital Saharanpur",
+      "SCHARI hospital Saharanpur",
+    ],
+    doctorSlug: "dr-rajendran-pillai",
+    description: "Senior internal medicine and primary care in Saharanpur. Consult Dr. Rajendran Pillai (MBBS, MD General Medicine, 40+ years experience) for diabetes, hypertension, dengue/typhoid fever, thyroid, and health checkups at ₹100 OPD.",
+    discount: "₹100 OPD",
     icon: Stethoscope,
     images: [
       'https://plus.unsplash.com/premium_photo-1673953509975-576678fa6710?q=80&w=1170&auto=format&fit=crop',
@@ -1163,35 +1208,47 @@ testimonials: [],
   testimonials: [], // add real patient reviews here
     faqs: [
       {
-        question: "What conditions does a general physician treat?",
-        answer: "A general physician can evaluate common illnesses, fever, infections, diabetes, high blood pressure, and many other routine health concerns."
+        question: "Who is the senior general physician at Saharanpur Charitable Hospital?",
+        answer: "Dr. Rajendran Pillai (MBBS, MD General Medicine) is the Senior Internal Medicine Specialist at SCHARI. With over 40 years of clinical practice, he provides expert diagnostic and therapeutic care for diabetes, hypertension, infectious fevers, cardiovascular risks, and geriatric health.",
       },
       {
-        question: "When should I consult a general physician?",
-        answer: "Consult a physician for persistent symptoms, recurring illnesses, chronic condition management, or preventive health advice."
+        question: "What is the consultation fee for general medicine OPD?",
+        answer: "The general medicine OPD consultation fee is ₹100 for a new patient and ₹50 for a follow-up visit within 7 days. In-house pathology testing and ECG diagnostics are available 24/7.",
       },
       {
-        question: "How often should I get a health checkup?",
-        answer: "The recommended frequency depends on your age, medical history, risk factors, and existing conditions. Your physician can suggest a suitable schedule."
+        question: "Can chronic conditions like Diabetes and High Blood Pressure be managed here?",
+        answer: "Yes. Dr. Pillai specializes in structured chronic disease management, blood sugar stabilization (HbA1c tracking), blood pressure control, and preventing long-term diabetic complications through personalized medical care and lifestyle guidance.",
       },
       {
-        question: "Can a general physician help manage diabetes?",
-        answer: "Yes. A physician can help monitor blood glucose, review medications, recommend lifestyle changes, and arrange additional care when needed."
+        question: "What emergency treatments are available for acute infectious fevers (Dengue, Typhoid, Malaria)?",
+        answer: "SCHARI provides 24/7 emergency casualty admissions, in-house rapid blood testing (CBC, platelet counts, NS1 dengue antigen, typhoid serology), intravenous hydration, and round-the-clock medical supervision.",
       },
       {
-        question: "Should I see a doctor for high blood pressure?",
-        answer: "Yes. Repeatedly elevated readings should be assessed by a healthcare professional to determine whether monitoring, lifestyle changes, or medication is needed."
-      }
-    ]
+        question: "When should I consult an MD physician for fever?",
+        answer: "Consult immediately if fever lasts beyond 48 hours, is accompanied by chills, severe body aches, persistent vomiting, low platelets, or breathing difficulty. Avoid taking over-the-counter painkillers or unprescribed antibiotics without clinical evaluation.",
+      },
+    ],
   },
   {
     id: 5,
     slug: "general-surgery",
     title: "General Surgery",
     subtitle: "Minimally Invasive Procedures",
-     doctorSlug: "dr-ratnakar",
-    description: "Advanced surgical procedures for effective treatment and better patient outcomes.",
-    discount: "",
+    keywords: [
+      "general surgeon in Saharanpur",
+      "laparoscopic surgeon in Saharanpur",
+      "gallbladder stone surgery Saharanpur",
+      "hernia surgery hospital Saharanpur",
+      "piles fissure treatment Saharanpur",
+      "appendicitis surgery Saharanpur",
+      "Dr Ratnakar surgeon Saharanpur",
+      "best hospital for surgery in Saharanpur",
+      "minimally invasive surgery Saharanpur",
+      "SCHARI hospital Saharanpur",
+    ],
+    doctorSlug: "dr-ratnakar",
+    description: "Advanced laparoscopic and general surgery hospital in Saharanpur. Led by Dr. Ratnakar (MBBS, MS General Surgery) for gallbladder stones, hernia repair, piles, fissure, fistula, and emergency appendicitis at ₹100 OPD.",
+    discount: "₹100 OPD",
     icon: Activity,
     images: [
       // 'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
@@ -1380,7 +1437,7 @@ testimonials: [],
     title: "Why Choose Our Surgical Unit",
     subtitle: "Safe, modern surgery with a focus on faster recovery",
     points: [
-      "Senior surgeon with over 10+ years of surgical experience and FRCS qualification",
+      "Senior surgeon with over 10+ years of surgical experience (MBBS, MS General Surgery)",
       "Minimally invasive laparoscopic options where appropriate",
       "Clear advice on whether you need surgery or can be treated without it",
       "Complete care from diagnosis and surgery to follow-up",
@@ -1409,25 +1466,25 @@ testimonials: [],
   testimonials: [], // add real patient reviews here
     faqs: [
       {
-        question: "What conditions can a general surgeon treat?",
-        answer: "General surgeons assess and treat conditions such as hernias, gallstones, appendicitis, selected skin lumps, and certain anorectal conditions."
+        question: "Who is the lead laparoscopic and general surgeon at Saharanpur Charitable Hospital?",
+        answer: "Dr. Ratnakar (MBBS, MS General Surgery) is the Chief Laparoscopic & General Surgeon at SCHARI. With over 10 years of surgical experience, he specializes in laparoscopic cholecystectomy (gallbladder stones), hernia repairs, appendicitis, and proctology treatments (piles, fissures, and fistula).",
       },
       {
-        question: "What is laparoscopic surgery?",
-        answer: "Laparoscopic surgery uses small incisions and a camera to perform certain operations. Suitability depends on the condition and the patient's health."
+        question: "What is the consultation fee for the surgery OPD?",
+        answer: "The surgical consultation fee is ₹100 for a new visit and ₹50 for a repeat consultation within 7 days. Pre-surgical ultrasound and laboratory diagnostics are provided in-house at subsidized rates.",
       },
       {
-        question: "How long does recovery from surgery take?",
-        answer: "Recovery depends on the procedure, your overall health, and whether complications occur. Your surgeon will provide procedure-specific recovery instructions."
+        question: "What are the benefits of laparoscopic (keyhole) surgery over open surgery?",
+        answer: "Laparoscopic surgery involves small incisions, minimal blood loss, significantly reduced post-operative pain, lower risk of wound infection, and faster return to normal daily activities. Most patients are discharged within 24 to 48 hours.",
       },
       {
-        question: "When should a hernia be checked by a surgeon?",
-        answer: "A new or enlarging lump, discomfort, or pain near the abdomen or groin should be evaluated. Sudden severe pain, vomiting, or a firm, tender hernia requires emergency assessment."
+        question: "Are surgeries covered under Ayushman Bharat PM-JAY and cashless health insurance?",
+        answer: "Yes. Saharanpur Charitable Hospital is impaneled for Ayushman Bharat PM-JAY and major private cashless health insurances. We also offer fixed, affordable cash packages with zero hidden fees.",
       },
       {
-        question: "Do all gallstones require surgery?",
-        answer: "Not all gallstones need surgery. Treatment depends on symptoms, complications, and clinical findings, which your surgeon can assess."
-      }
+        question: "How is emergency appendicitis or acute surgical pain handled?",
+        answer: "SCHARI operates 24/7 round-the-clock emergency casualty and surgical triage. Emergency appendectomy, trauma stabilization, and acute abdominal pain management are available at all times.",
+      },
     ]
   },
   // {

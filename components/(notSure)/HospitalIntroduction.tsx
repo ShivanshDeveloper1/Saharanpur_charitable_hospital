@@ -1,12 +1,45 @@
 "use client";
 import React from 'react';
 
-interface HospitalIntroductionProps {
-  serviceTitle?: string;
-  subtitle?: string;
+interface FeatureHighlight {
+  unit: string;
+  title: string;
 }
 
-export default function HospitalIntroduction({ serviceTitle = "Orthopedics", subtitle = "Excellence in Care" }: HospitalIntroductionProps) {
+interface HospitalIntroductionProps {
+  serviceTitle?: string;
+  serviceSlug?: string;
+  subtitle?: string;
+  description?: string;
+  highlights?: FeatureHighlight[];
+}
+
+export default function HospitalIntroduction({
+  serviceTitle = "Orthopedics",
+  serviceSlug = "orthopedics",
+  subtitle = "Excellence in Care",
+  description,
+  highlights,
+}: HospitalIntroductionProps) {
+  // Department-specific highlight mapping with verified hospital capabilities
+  const defaultHighlights: FeatureHighlight[] = highlights || [
+    { unit: "UNIT 01", title: "₹100 OPD Fee" },
+    { unit: "UNIT 02", title: "24/7 ICU & Emergency" },
+    { unit: "UNIT 03", title: "Ayushman & Cashless" },
+    {
+      unit: "UNIT 04",
+      title:
+        serviceSlug === "pediatrics"
+          ? "24/7 NICU & Newborn Care"
+          : serviceSlug === "gynecology"
+          ? "Maternity & Labor Wing"
+          : serviceSlug === "general-physician"
+          ? "In-House Lab & Diagnostics"
+          : serviceSlug === "general-surgery"
+          ? "Laparoscopic Modular OT"
+          : "Modular OT & Digital X-Ray",
+    },
+  ];
   return (
     <section className="relative bg-[#0B0F17] text-white border-t border-b border-slate-800/80 overflow-hidden">
       {/* Background Subtle Grid Pattern */}
@@ -81,35 +114,33 @@ export default function HospitalIntroduction({ serviceTitle = "Orthopedics", sub
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
               <div>
                 <p>
-                  A trusted healthcare institution providing advanced medical care, trauma stabilization, and modern surgical facilities tailored to our community.
+                  {description ||
+                    `A trusted charitable healthcare institution in Saharanpur providing advanced medical care, 24/7 emergency response, and modern clinical facilities tailored to our community.`}
                 </p>
               </div>
               <div>
                 <p>
-                  Specialized in comprehensive {serviceTitle.toLowerCase()} care, delivering expert diagnostics, advanced treatments, and dedicated rehabilitation support.
+                  Specialized in comprehensive {serviceTitle.toLowerCase()} care, delivering expert diagnostics, transparent ₹100 OPD consultations, and patient-first clinical recovery across Saharanpur and nearby regions.
                 </p>
               </div>
             </div>
 
             {/* Quick Feature Highlights */}
-            {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
-                <span className="text-[10px] font-mono text-slate-400 block">UNIT 01</span>
-                <p className="text-xs font-bold text-white mt-1">Modular OT</p>
-              </div>
-              <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
-                <span className="text-[10px] font-mono text-slate-400 block">UNIT 02</span>
-                <p className="text-xs font-bold text-white mt-1">3.0T MRI</p>
-              </div>
-              <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
-                <span className="text-[10px] font-mono text-slate-400 block">UNIT 03</span>
-                <p className="text-xs font-bold text-white mt-1">Trauma Bay</p>
-              </div>
-              <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
-                <span className="text-[10px] font-mono text-slate-400 block">UNIT 04</span>
-                <p className="text-xs font-bold text-white mt-1">Rehab Wing</p>
-              </div>
-            </div> */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              {defaultHighlights.map((feat) => (
+                <div
+                  key={feat.unit}
+                  className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-slate-700 transition-colors"
+                >
+                  <span className="text-[10px] font-mono text-cyan-400 block font-semibold">
+                    {feat.unit}
+                  </span>
+                  <p className="text-xs font-bold text-white mt-1 leading-snug">
+                    {feat.title}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
