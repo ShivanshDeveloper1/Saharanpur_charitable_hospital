@@ -23,7 +23,7 @@ const MobileMenu = ({ items }: MobileMenuProps) => {
 
   const bookAppointment = () => {
     close();
-    router.push("/#Book_appointment");
+    router.push("/book-appointment");
   };
 
   return (
