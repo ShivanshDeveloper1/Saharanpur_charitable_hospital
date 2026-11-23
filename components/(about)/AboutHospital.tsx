@@ -44,8 +44,8 @@ const STATS = [
   },
   {
     value: '40+ Yrs',
-    label: 'Senior Clinical Experience',
-    detail: 'Gold Medallist surgeons & veteran physicians',
+    label: 'Of Medical Experience',
+    detail: 'Experienced Physicians & Senior Medical Specialists',
   },
 ];
 

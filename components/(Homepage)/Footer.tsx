@@ -180,7 +180,7 @@ export default function Footer() {
 
             <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:gap-5">
               <Link
-                href="/contact"
+                href="/book-appointment"
                 className="group inline-flex items-center gap-3 rounded-full bg-surface py-1.5 pl-5 pr-1.5 text-sm font-medium text-text-dark shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-medical-blue"
               >
                 <span>Book an appointment</span>
