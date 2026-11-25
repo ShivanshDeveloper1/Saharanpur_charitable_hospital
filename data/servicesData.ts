@@ -199,6 +199,7 @@ export const servicesData: ServiceItem[] = [
     ],
   },
 
+
   {
     id: "02",
     slug: "ligament-tears",
@@ -276,7 +277,108 @@ export const servicesData: ServiceItem[] = [
   },
 
   {
-    id: "03",
+  id: "03",
+  slug: "sports-injury-arthritis-saharanpur",
+  track: "Sports Medicine & Joint Care",
+  keywords: [
+    "sports injury doctor Saharanpur",
+    "sports injury centre Saharanpur",
+    "sports injury and arthritis centre Saharanpur",
+    "khel ki chot ka doctor Saharanpur",
+    "ligament injury treatment Saharanpur",
+    "ACL tear treatment Saharanpur",
+    "arthroscopy surgery Saharanpur",
+    "orthopedic doctor for sports injury Saharanpur",
+    "joint pain doctor Saharanpur",
+    "shoulder pain doctor Saharanpur",
+    "ghutne ka dard ka doctor Saharanpur",
+  ],
+  title: "Sports Injury & Arthritis Centre ",
+  description:
+    "Khel ki chot, ligament ya ghutne ke dard se pareshan hain? Saharanpur mein SCHARI ke orthopedic team se jaanch karwayein. Pehle non-surgical treatment aur physiotherapy, zarurat ho to arthroscopy ya joint surgery ki salah.",
+  img: "/services/dr-saamarthya-gupta-best-orthopedic-doctor-sports-injury-specialist-saharanpur.jpg",
+  symptoms: [
+    "Pain or swelling after a sports, gym, or running injury",
+    "Knee giving way, locking, or feeling unstable",
+    "Shoulder pain while lifting or throwing",
+    "Ankle that keeps rolling or stays weak after a sprain",
+    "Joint stiffness that gets worse in the morning or after activity",
+    "Difficulty returning to your sport or daily routine",
+  ],
+  content: [
+    {
+      heading: "Sports Injury and Arthritis Care in Saharanpur",
+      body: "Sports injuries and joint arthritis can affect anyone, from school and college players to regular gym-goers, runners, cricketers, and people who work physically. A sprain, ligament tear, or meniscus injury that is not treated properly can lead to long-term pain and early arthritis. At SCHARI in Saharanpur, our orthopedic team assesses both the injury and the joint condition, so the treatment is designed for your activity level and your goals.",
+    },
+    {
+      heading: "Common Sports Injuries We Evaluate",
+      body: "Frequent problems include ACL and meniscus tears in the knee, ankle ligament sprains, rotator cuff and shoulder injuries, hamstring strains, tennis and golfer's elbow, and stress injuries from repeated activity. Some injuries heal well with rest and physiotherapy, while others need a structured plan or a minimally invasive procedure. An accurate diagnosis is the first step toward a safe return to sport.",
+    },
+    {
+      heading: "What to Do in the First Few Days",
+      body: "For a fresh injury, rest the joint, apply ice in short sessions, use gentle compression, and keep the limb raised when possible. Avoid forcing movement through sharp pain, and do not take painkillers without medical advice. If you cannot bear weight, the joint looks deformed, it is very swollen, or you feel a pop with instant instability, get it checked the same day.",
+    },
+    {
+      heading: "How Sports Injuries Are Diagnosed",
+      body: "The orthopedic doctor will review how the injury happened, your symptoms, your daily and sporting activity, and perform a physical examination of the joint. X-rays help check bones and arthritis, while MRI may be advised for ligament, cartilage, or tendon problems. Please bring any previous scans, prescriptions, and medical reports so the doctor can compare them with your current condition.",
+    },
+    {
+      heading: "Treatment Options at SCHARI",
+      body: "Treatment is planned individually and usually starts with the least invasive option that is likely to work. This may include activity modification, prescribed medicines, physiotherapy, a structured strengthening program, and selected injections when clinically suitable. When a ligament or cartilage injury does not respond to non-surgical care, or when a joint has significant damage, arthroscopy or other surgical options may be discussed. Surgery is not needed for every patient, and your decision should follow a proper evaluation.",
+    },
+    {
+      heading: "Recovery and Returning to Sport",
+      body: "Recovery depends on the injury, your age, your fitness level, and how well you follow the rehabilitation plan. Physiotherapy focuses on restoring range of motion, strength, balance, and confidence in the joint. Returning to sport too early is one of the most common causes of re-injury, so your doctor will guide you on when it is safe to resume training, step by step.",
+    },
+    {
+      heading: "When Should You See a Sports Injury Doctor?",
+      body: "Consider a consultation if pain lasts more than a few days, swelling keeps coming back, the joint feels unstable, or your performance drops. Get urgent care for severe pain, numbness, fever with a hot swollen joint, or inability to walk. If you are searching for a sports injury doctor or arthritis treatment in Saharanpur, book a consultation at SCHARI to understand the cause of your problem and the safest path back to your routine.",
+    },
+    {
+      heading: "How to Choose a Sports Injury Centre in Saharanpur",
+      body: "Look for a doctor who examines the joint carefully, explains the diagnosis in simple language, reviews your old reports, and discusses options before recommending surgery. Dr. Saamarthya Gupta at SCHARI follows this approach for joint and sports-related problems. Physiotherapy support and follow-up care are also important for a good result, so ask how rehabilitation is planned.",
+    },
+  ],
+  faqs: [
+    {
+      question: "Which doctor should I see for a sports injury in Saharanpur?",
+      answer:
+        "An orthopedic specialist is the right doctor to assess sports injuries such as ligament tears, meniscus injuries, and shoulder problems. You can book a consultation at SCHARI in Saharanpur for a full evaluation.",
+    },
+    {
+      question: "Can a sports injury be treated without surgery?",
+      answer:
+        "Many sports injuries improve with rest, physiotherapy, strengthening exercises, and medication prescribed by a doctor. Surgery is considered only when non-surgical treatment does not give adequate function or stability.",
+    },
+    {
+      question: "What is arthroscopy and is it safe?",
+      answer:
+        "Arthroscopy is a keyhole procedure where a small camera and instruments are used to examine and treat a joint through tiny incisions. Whether it is suitable for you depends on your diagnosis, and your orthopedic doctor will explain the risks and benefits before any decision.",
+    },
+    {
+      question: "How long does it take to return to sports after an injury?",
+      answer:
+        "Recovery time varies with the type of injury, the treatment chosen, and how consistently you follow rehabilitation. Your doctor will give you a step-by-step plan rather than a fixed date.",
+    },
+    {
+      question: "Can arthritis develop after a sports injury?",
+      answer:
+        "Yes. Some injuries to cartilage or ligaments can increase the risk of arthritis over time. Early evaluation and proper rehabilitation can help reduce this risk and protect the joint.",
+    },
+    {
+      question: "What should I bring to my first consultation?",
+      answer:
+        "Bring any X-rays, MRI scans, previous prescriptions, and medical reports, along with a short note about when the injury happened and what activity caused it.",
+    },
+  ],
+},
+
+
+
+
+
+  {
+    id: "04",
     slug: "chronic-back-pain",
     track: "Spine Health",
     title: "Chronic Back Pain",
@@ -352,7 +454,7 @@ export const servicesData: ServiceItem[] = [
   },
 
   {
-    id: "04",
+    id: "05",
     slug: "hip-shoulder-pain",
     track: "Joint Care",
     title: "Hip & Shoulder Joint Pain",

@@ -46,7 +46,11 @@ export async function uploadToCloudinary(
       height: result.height,
     }
   } catch (error: any) {
-    console.error('[Cloudinary] Upload failed:', error?.message || error)
+ console.error('[Cloudinary Ping] Failed:', {
+      message: error?.message,
+      http_code: error?.http_code,
+      name: error?.name,
+    })
     throw error
   }
 }
