@@ -28,7 +28,7 @@ export const footerData = {
     { name: "About Us", href: "/about-us" },
     { name: "Contact Us", href: "/contact" },
     { name: "Doctors", href: "/#doctors-section" },
-     { name: "Book Appointment", href: "/#Book_appointment" }, // NEW
+     { name: "Book Appointment", href: "/book-appointment" }, // NEW
    
     { name: "Jobs", href: "/jobs" }, // NEW
   ],
