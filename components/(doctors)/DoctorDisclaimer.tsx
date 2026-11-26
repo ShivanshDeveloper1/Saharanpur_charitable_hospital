@@ -358,7 +358,7 @@ export default function DoctorProfileClient({
               <div className="space-y-2.5">
                 <button
                   type="button"
-                  onClick={() => router.push("/#Book_appointment")}
+                  onClick={() => router.push("/book-appointment")}
                   className="w-full bg-[var(--color-accent-red)] hover:bg-rose-700 text-white font-semibold py-3 px-4 rounded-xl shadow transition duration-200 text-center block cursor-pointer text-sm"
                 >
                   Book OPD Appointment

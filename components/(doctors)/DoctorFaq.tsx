@@ -154,7 +154,7 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
               <strong className="text-[var(--color-text-dark)] font-semibold">+91 98370 45239</strong>.
             </div>
             <Link
-              href="/#Book_appointment"
+              href="/book-appointment"
               className="inline-flex items-center justify-center gap-2 shrink-0 bg-[var(--color-accent-red)] hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition duration-200 text-center"
             >
               <Calendar className="w-4 h-4" />
