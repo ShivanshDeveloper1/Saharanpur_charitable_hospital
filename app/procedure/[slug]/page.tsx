@@ -1,0 +1,280 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Phone } from "lucide-react";
+import { getDoctorBySlug } from "@/data/doctors";
+import { getProcedureBySlug, proceduresData } from "@/data/procedure";
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
+const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return proceduresData.map((procedure) => ({ slug: procedure.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const procedure = getProcedureBySlug(slug);
+
+  if (!procedure) {
+    return {
+      title: "Procedure Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const url = `${SITE}/procedure/${procedure.slug}`;
+
+  return {
+    title: procedure.title,
+    description: procedure.metaDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      title: procedure.title,
+      description: procedure.metaDescription,
+      url,
+      type: "article",
+      siteName: HOSPITAL,
+      locale: "en_IN",
+    },
+    twitter: {
+      card: "summary",
+      title: procedure.title,
+      description: procedure.metaDescription,
+    },
+  };
+}
+
+export default async function ProcedurePage({ params }: Props) {
+  const { slug } = await params;
+  const procedure = getProcedureBySlug(slug);
+  if (!procedure) notFound();
+
+  const doctor = getDoctorBySlug("dr-saamarthya-gupta");
+  const pageUrl = `${SITE}/procedure/${procedure.slug}`;
+  const index = proceduresData.findIndex((item) => item.slug === procedure.slug);
+  const previousProcedure = proceduresData[(index - 1 + proceduresData.length) % proceduresData.length];
+  const nextProcedure = proceduresData[(index + 1) % proceduresData.length];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: procedure.heading,
+        description: procedure.shortDescription,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE}/#website`,
+          name: HOSPITAL,
+          url: SITE,
+        },
+        about: {
+          "@type": "MedicalProcedure",
+          name: procedure.originalName,
+        },
+        specialty: "Orthopedic",
+        medicalAudience: {
+          "@type": "Patient",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Dr. Saamarthya Gupta",
+            item: `${SITE}/doctor/dr-saamarthya-gupta`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: procedure.heading,
+            item: pageUrl,
+          },
+        ],
+      },
+      ...(procedure.faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: procedure.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+
+      <article className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+        <header className="border-b border-slate-200 bg-[var(--color-primary-dark)] text-white">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+            <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <Link href="/" className="text-slate-300 hover:text-white">Home</Link>
+              <span aria-hidden="true" className="text-slate-500">/</span>
+              <Link href="/doctor/dr-saamarthya-gupta" className="text-slate-300 hover:text-white">
+                Dr. Saamarthya Gupta
+              </Link>
+            </nav>
+
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-medical-blue)]">
+              Orthopedic procedure
+            </p>
+            <h1 className="max-w-4xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              {procedure.heading}
+            </h1>
+            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 sm:text-lg">
+              {procedure.shortDescription}
+            </p>
+          </div>
+        </header>
+
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8 lg:py-14">
+          <div className="min-w-0">
+            <div className="space-y-9">
+              {procedure.sections.map((section) => (
+                <section key={section.title} aria-labelledby={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}>
+                  <h2
+                    id={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}
+                    className="mb-3 text-xl font-bold text-[var(--color-text-dark)] sm:text-2xl"
+                  >
+                    {section.title}
+                  </h2>
+                  <div className="space-y-4">
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph} className="text-[15px] leading-7 text-[var(--color-text-muted)] sm:text-base">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+
+            {procedure.faqs.length > 0 && (
+              <section aria-labelledby="procedure-faq-heading" className="mt-10">
+                <h2 id="procedure-faq-heading" className="mb-4 text-2xl font-bold text-[var(--color-text-dark)]">
+                  Frequently asked questions
+                </h2>
+                <div className="space-y-3">
+                  {procedure.faqs.map((faq) => (
+                    <details key={faq.question} className="group rounded-xl border border-slate-200 bg-white p-5">
+                      <summary className="cursor-pointer list-none pr-8 text-sm font-bold text-[var(--color-text-dark)] sm:text-base">
+                        {faq.question}
+                      </summary>
+                      <p className="mt-3 text-sm leading-7 text-[var(--color-text-muted)] sm:text-base">
+                        {faq.answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <nav aria-label="Related procedures" className="mt-10 grid gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2">
+              <Link
+                href={`/procedure/${previousProcedure.slug}`}
+                className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)]"
+              >
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                  <ArrowLeft className="h-4 w-4" />
+                  Previous procedure
+                </span>
+                <span className="mt-2 block text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                  {previousProcedure.heading}
+                </span>
+              </Link>
+              <Link
+                href={`/procedure/${nextProcedure.slug}`}
+                className="group rounded-xl border border-slate-200 bg-white p-4 text-right transition hover:border-[var(--color-medical-line)]"
+              >
+                <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                  Next procedure
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+                <span className="mt-2 block text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                  {nextProcedure.heading}
+                </span>
+              </Link>
+            </nav>
+          </div>
+
+          <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+            {doctor && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-accent-red)]">
+                  Orthopedic consultation
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-[var(--color-text-dark)]">
+                  {doctor.name}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-[var(--color-text-muted)]">
+                  {doctor.specialty}
+                </p>
+                <p className="mt-3 text-sm font-semibold text-[var(--color-text-dark)]">
+                  {doctor.Qualification}
+                </p>
+                <Link
+                  href={`/doctor/${doctor.slug}`}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-accent-red)] px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700"
+                >
+                  <CalendarDays className="h-4 w-4" />
+                  View Doctor Profile
+                </Link>
+              </section>
+            )}
+
+            <section className="rounded-2xl border border-slate-200 bg-[var(--color-medical-blue)]/25 p-5">
+              <h2 className="text-lg font-bold text-[var(--color-text-dark)]">
+                Hospital location
+              </h2>
+              <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-[var(--color-text-muted)]">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-red)]" />
+                Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh 247001
+              </p>
+              <Link
+                href="/book-appointment"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--color-medical-line)] hover:underline"
+              >
+                <Phone className="h-4 w-4" />
+                Request an appointment
+              </Link>
+              <Link
+                href="/services/orthopedics"
+                className="mt-3 block text-sm font-bold text-[var(--color-medical-line)] hover:underline"
+              >
+                Explore Orthopedics Department
+              </Link>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </>
+  );
+}

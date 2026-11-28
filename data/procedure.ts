@@ -1,0 +1,1043 @@
+export interface ProcedureSection {
+  title: string;
+  paragraphs: string[];
+}
+
+export interface ProcedureFaq {
+  question: string;
+  answer: string;
+}
+
+export interface Procedure {
+  slug: string;
+  heading: string;
+  shortDescription: string;
+  originalName: string;
+  title: string;
+  metaDescription: string;
+  sections: ProcedureSection[];
+  faqs: ProcedureFaq[];
+}
+
+export const proceduresData: Procedure[] = 
+[
+  {
+    "slug": "above-elbow-full-plaster",
+    "heading": "Above-elbow Full Plaster for Arm Fractures in Saharanpur",
+    "shortDescription": "An above-elbow plaster cast stabilizes the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement at the elbow, it helps keep the bone or injured tissues in a healing position.",
+    "originalName": "Above-elbow full plaster",
+    "title": "Above-elbow Full Plaster for Arm Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "An above-elbow plaster cast stabilizes the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement...",
+    "sections": [
+      {
+        "title": "When it may be needed",
+        "paragraphs": [
+          "An orthopedic specialist may recommend this cast after a fracture has been aligned or when immobilization is necessary for the injury to heal. It is not suitable merely because of pain; the need is based on examination, X-rays, the injury pattern, and the stability of the fracture."
+        ]
+      },
+      {
+        "title": "How the cast is applied",
+        "paragraphs": [
+          "The skin and limb are checked before padding and plaster are shaped around the upper arm and hand. The cast is molded carefully, not pulled tightly, so blood flow and sensation remain normal. If swelling may increase, the treating team may monitor the limb or use a split-cast approach."
+        ]
+      },
+      {
+        "title": "Aftercare and warning signs",
+        "paragraphs": [
+          "The fingers should remain mobile unless otherwise instructed, and the cast should be kept dry and undamaged. Swelling, increasing pain, numbness, tingling, blue or pale fingers, reduced finger movement, fever, bad odor, or a cast that becomes loose or too tight require prompt reassessment.",
+          "Dr. Saamarthya Gupta, Orthopedic Specialist, and the orthopedic team at Saharanpur Charitable Hospital and Research Institute assess arm injuries and provide follow-up care in Saharanpur. Casting alone does not confirm that the fracture is healed; repeat examination and imaging are needed before the cast is removed."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can an above-elbow cast be removed at home?",
+        "answer": "No. Cutting or modifying the cast without clinical supervision can change alignment or expose the skin and should be avoided."
+      },
+      {
+        "question": "Why does the elbow need to be held still?",
+        "answer": "Movement of the elbow can disturb a fracture or allow the forearm to rotate. The cast prevents that movement so healing can proceed in the intended position."
+      }
+    ]
+  },
+  {
+    "slug": "above-knee-full-plaster",
+    "heading": "Above-knee Plaster Cast for Leg and Knee Injuries",
+    "shortDescription": "An above-knee full plaster cast keeps the knee, lower leg, and ankle from moving. It is used when a fracture or severe injury needs control of the leg above and below the affected area.",
+    "originalName": "Above-knee full plaster",
+    "title": "Above-knee Plaster Cast for Leg and Knee Injuries in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "An above-knee full plaster cast keeps the knee, lower leg, and ankle from moving. It is used when a fracture or severe injury needs control of the leg...",
+    "sections": [
+      {
+        "title": "When it may be used",
+        "paragraphs": [
+          "The cast may be considered for selected fractures or injuries of the knee or upper/lower leg. It may also be used after closed reduction to maintain alignment. The decision depends on X-ray findings and the stability of the limb."
+        ]
+      },
+      {
+        "title": "How it works",
+        "paragraphs": [
+          "Padding and plaster extend from the upper thigh to the foot. The cast prevents the knee, ankle, and part of the foot from moving. It may be necessary to limit weight-bearing until the orthopedic team determines that it is safe."
+        ]
+      },
+      {
+        "title": "What patients should monitor",
+        "paragraphs": [
+          "Keep the cast dry and support the limb to reduce swelling. Return for urgent review if there is severe or worsening pain, marked swelling, color changes, numbness, warmth, fever, drainage, a foul odor, or pressure over a bony area. Skin irritation around the edges should not be ignored.",
+          "Saharanpur Charitable Hospital and Research Institute provides orthopedic assessment and follow-up in Saharanpur. A planned appointment helps confirm that the fracture remains aligned and that the cast still fits safely."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I walk while wearing an above-knee cast?",
+        "answer": "Only if the treating team confirms that weight-bearing is safe and provides instructions or a walking aid."
+      },
+      {
+        "question": "How long must the cast remain?",
+        "answer": "The duration varies with age, bone, fracture stability, and healing progress. It is removed only after clinical and imaging review."
+      }
+    ]
+  },
+  {
+    "slug": "diagnostic-arthroscopy",
+    "heading": "Diagnostic Arthroscopy for Unexplained Joint Problems",
+    "shortDescription": "Diagnostic arthroscopy uses a small camera inserted through tiny incisions to examine the inside of a joint. It allows the orthopedic surgeon to assess cartilage, ligaments, joint lining, and loose tissue when symptoms do not match the findings of examination or imaging.",
+    "originalName": "Arthroscopy, diagnostic",
+    "title": "Diagnostic Arthroscopy for Unexplained Joint Problems in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Diagnostic arthroscopy uses a small camera inserted through tiny incisions to examine the inside of a joint. It allows the orthopedic surgeon to assess...",
+    "sections": [
+      {
+        "title": "When it may be considered",
+        "paragraphs": [
+          "The procedure may be discussed for persistent joint pain, swelling, locking, catching, or instability after non-invasive evaluation. It is generally not the first step and is used when the diagnosis remains uncertain or the likely findings could change treatment."
+        ]
+      },
+      {
+        "title": "What happens during the procedure",
+        "paragraphs": [
+          "The joint is examined with a small arthroscope, while the surrounding structures are assessed from the camera image. Small surgical instruments may be used through separate openings if a therapeutic step is planned or if a tissue sample or loose fragment is found. The exact plan should be confirmed before the procedure."
+        ]
+      },
+      {
+        "title": "Aftercare",
+        "paragraphs": [
+          "The small wounds are covered with dressings. Temporary swelling or soreness can occur; activity restrictions depend on the joint and findings. The care team may advise rest, elevation, medication, physiotherapy, or further treatment based on what is seen.",
+          "Dr. Saamarthya Gupta's orthopedic practice includes arthroscopic joint surgery. At Saharanpur Charitable Hospital and Research Institute, diagnostic arthroscopy can be discussed as part of a complete assessment rather than as a routine test for every joint pain."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does diagnostic arthroscopy treat the problem?",
+        "answer": "It can confirm a diagnosis and may reveal findings that require operative arthroscopy. A therapeutic repair is performed only when it is appropriate and included in the surgical plan."
+      },
+      {
+        "question": "What are the common concerns?",
+        "answer": "Bleeding, infection, stiffness, wound problems, nerve or blood-vessel injury, blood clots, or incomplete relief are uncommon risks that should be discussed for the specific joint."
+      }
+    ]
+  },
+  {
+    "slug": "operative-arthroscopy",
+    "heading": "Keyhole Arthroscopy for Joint Treatment",
+    "shortDescription": "Operative arthroscopy is a minimally invasive joint procedure that uses a camera and specialized instruments through small openings. It is used to treat selected cartilage, ligament, meniscal, bony, or joint-lining problems identified during diagnosis.",
+    "originalName": "Arthroscopy, operative",
+    "title": "Keyhole Arthroscopy for Joint Treatment in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Operative arthroscopy is a minimally invasive joint procedure that uses a camera and specialized instruments through small openings. It is used to...",
+    "sections": [
+      {
+        "title": "What can be treated",
+        "paragraphs": [
+          "The surgical plan is determined by the joint and the findings. It may include removing or smoothing damaged tissue, repairing a structure, removing a loose fragment, or addressing a specific source of mechanical symptoms. The procedure is not interchangeable with open surgery, and not every joint problem can be treated arthroscopically."
+        ]
+      },
+      {
+        "title": "Procedure and recovery",
+        "paragraphs": [
+          "The surgeon makes small incisions and fills or irrigates the joint to improve visibility. After the planned repair or trimming, the instruments are removed and the wounds are closed. Recovery varies with the procedure performed, with physiotherapy often used to restore movement and strength."
+        ]
+      },
+      {
+        "title": "Risks and considerations",
+        "paragraphs": [
+          "As with surgery, risks can include infection, bleeding, stiffness, nerve irritation, blood clots, instrument complications, and recurrence or incomplete improvement. The orthopedic team should explain the benefits and alternatives for the individual diagnosis.",
+          "At Saharanpur Charitable Hospital and Research Institute, patients can consult Dr. Saamarthya Gupta, an orthopedic and joint replacement specialist, for evaluation of joint problems that may benefit from arthroscopic assessment or treatment."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When might physiotherapy be needed?",
+        "answer": "It is commonly recommended after operative arthroscopy to protect healing tissues and rebuild range of motion, strength, and balance."
+      },
+      {
+        "question": "Can the surgeon decide on additional treatment during the procedure?",
+        "answer": "Only if a preapproved plan allows it or if unexpected findings require a clinical decision. The patient should understand the possible steps beforehand when these options are foreseeable."
+      }
+    ]
+  },
+  {
+    "slug": "joint-aspiration-injection",
+    "heading": "Joint Aspiration and Intra-articular Injection in Saharanpur",
+    "shortDescription": "Joint aspiration removes fluid from a swollen joint with a needle, while an intra-articular injection places selected medicine inside the joint. The two procedures may be performed separately or together after the cause of the swelling or pain has been assessed.",
+    "originalName": "Aspiration or intra-articular injection",
+    "title": "Joint Aspiration and Intra-articular Injection in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Joint aspiration removes fluid from a swollen joint with a needle, while an intra-articular injection places selected medicine inside the joint. The...",
+    "sections": [
+      {
+        "title": "Why they may be advised",
+        "paragraphs": [
+          "Aspiration can relieve pressure and allows fluid to be examined for infection, crystals, blood, or other abnormal causes. An injection may be used for suitable inflammatory or degenerative joint conditions, but the medicine, dose, and expected benefit must be decided by the treating orthopedic or medical specialist."
+        ]
+      },
+      {
+        "title": "How the procedure is performed",
+        "paragraphs": [
+          "The skin is cleaned and, if needed, local anesthetic is used. A needle is placed into the joint under standard sterile technique. Ultrasound or landmark guidance may be used depending on the joint. The area is observed for a short period afterward."
+        ]
+      },
+      {
+        "title": "Important considerations",
+        "paragraphs": [
+          "Joint injection is not appropriate in every condition. Infection around or inside the joint, allergies, bleeding disorders, certain medicines, and repeated steroid injections require specific review. Temporary soreness or swelling can occur. Increasing pain, redness, fever, or drainage after the procedure needs prompt medical attention.",
+          "Dr. Saamarthya Gupta offers orthopedic evaluation and joint care at Saharanpur Charitable Hospital and Research Institute. The decision to aspirate or inject is based on the diagnosis and clinical condition, not on pain alone."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will one injection cure arthritis?",
+        "answer": "No. An injection may reduce symptoms for a period, but it does not reverse all joint damage or replace broader treatment such as activity modification and physiotherapy."
+      },
+      {
+        "question": "Why may fluid be sent for testing?",
+        "answer": "Testing may identify infection or crystals and help guide the next step. It is particularly important when a swollen joint may be infected or the diagnosis is uncertain."
+      }
+    ]
+  },
+  {
+    "slug": "colles-wrist-fracture-cast",
+    "heading": "Colles Wrist Fracture Cast and Forearm Immobilization",
+    "shortDescription": "A below-elbow plaster, often used after a Colles fracture, stabilizes the wrist and forearm while leaving the elbow free. It is applied after the broken wrist is checked and aligned.",
+    "originalName": "Below-elbow plaster (Colles fracture)",
+    "title": "Colles Wrist Fracture Cast and Forearm Immobilization in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "A below-elbow plaster, often used after a Colles fracture, stabilizes the wrist and forearm while leaving the elbow free. It is applied after the...",
+    "sections": [
+      {
+        "title": "What to expect",
+        "paragraphs": [
+          "The cast supports the wrist and forearm and helps maintain the corrected position. It is adjusted to the swelling, wrist angle, and fracture pattern. X-rays are used to confirm alignment; a cast is not a substitute for an accurate reduction and follow-up."
+        ]
+      },
+      {
+        "title": "Care during healing",
+        "paragraphs": [
+          "Keep the cast dry and avoid placing weight or objects inside it. Gentle elbow and shoulder movement may help prevent stiffness, if the orthopedic team approves. Finger movement and hand elevation can reduce swelling."
+        ]
+      },
+      {
+        "title": "Warning signs",
+        "paragraphs": [
+          "Seek prompt care for severe or worsening pain, numbness, tingling, cold or discolored fingers, a tight cast, increasing swelling, fever, drainage, or pressure sores. The cast may need to be split, replaced, or adjusted.",
+          "Patients with wrist fractures in Saharanpur can be assessed by Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. Follow-up X-rays and clinical checks are essential because fracture alignment and cast fit can change during healing."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is my wrist held in a bent position?",
+        "answer": "The angle and position are chosen to maintain alignment for the specific fracture. It should not be changed by the patient."
+      },
+      {
+        "question": "Is hand movement safe?",
+        "answer": "Finger movement is usually encouraged, but activity beyond the instructions may disturb the fracture. Follow the written activity plan."
+      }
+    ]
+  },
+  {
+    "slug": "below-knee-full-plaster",
+    "heading": "Below-knee Plaster Cast for Ankle and Foot Injuries",
+    "shortDescription": "A below-knee cast holds the ankle and foot steady while leaving the knee free. It is used for selected fractures and ligament injuries that require immobilization.",
+    "originalName": "Below-knee full plaster",
+    "title": "Below-knee Plaster Cast for Ankle and Foot Injuries in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "A below-knee cast holds the ankle and foot steady while leaving the knee free. It is used for selected fractures and ligament injuries that require...",
+    "sections": [
+      {
+        "title": "When it is appropriate",
+        "paragraphs": [
+          "The orthopedic team considers the injury location, stability, and whether the bone or ligament can heal with external support. A cast may follow closed reduction, but a fracture is not excluded by the ability to walk or by mild pain."
+        ]
+      },
+      {
+        "title": "Fit and daily care",
+        "paragraphs": [
+          "The cast should sit firmly but not press on nerves or bony areas. Keep it dry, avoid inserting objects beneath it, and use the recommended walking and elevation guidance. Swelling can make a cast feel tight, especially during the first few days."
+        ]
+      },
+      {
+        "title": "When to seek help",
+        "paragraphs": [
+          "New or worsening pain, numbness, pale or blue toes, excessive swelling, skin irritation, fever, odor, drainage, or a wet or cracked cast needs immediate attention. Repeat examinations and imaging confirm whether healing and alignment are progressing.",
+          "Dr. Saamarthya Gupta provides orthopedic assessment and trauma care at Saharanpur Charitable Hospital and Research Institute. The hospital location is Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I put weight on the injured foot?",
+        "answer": "That depends on the diagnosis and the surgeon's instructions. The answer may be strict no weight-bearing or partial weight-bearing with a device."
+      },
+      {
+        "question": "Should a below-knee cast include the toes?",
+        "answer": "The exact shape depends on the fracture and the amount of stability required. A cast is changed or adjusted if circulation or skin care becomes unsafe."
+      }
+    ]
+  },
+  {
+    "slug": "bone-grafting",
+    "heading": "Bone Grafting for Fracture Healing and Bone Defects",
+    "shortDescription": "Bone grafting places bone or a suitable graft material into a defect or around a bone that is not healing. The graft provides a structural scaffold and may encourage new bone formation.",
+    "originalName": "Bone grafting",
+    "title": "Bone Grafting for Fracture Healing and Bone Defects in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Bone grafting places bone or a suitable graft material into a defect or around a bone that is not healing. The graft provides a structural scaffold and...",
+    "sections": [
+      {
+        "title": "When it may be considered",
+        "paragraphs": [
+          "A graft may be discussed for a fracture that has not united, a significant bone defect, failed healing, or selected reconstructive procedures. Imaging and blood or metabolic assessment may be needed before surgery because bone healing can be affected by infection, smoking, nutrition, and medical conditions."
+        ]
+      },
+      {
+        "title": "Types and technique",
+        "paragraphs": [
+          "The graft may come from the patient's own bone or from processed bone material, depending on the defect and surgical plan. The surgeon prepares the bone bed, places the graft or substitute, and may add plates, screws, or nails to stabilize the area."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "The limb may need protection from load and movement for a period. Graft healing, fracture union, and the need for follow-up are checked with clinical examination and imaging. Risks include infection, graft failure, pain at a graft-donor site, bleeding, nerve injury, and continued nonunion.",
+          "Patients in Saharanpur can discuss fracture or bone-healing problems with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. The option of grafting depends on the individual bone injury and not every unhealed fracture needs this procedure."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does bone grafting guarantee healing?",
+        "answer": "No. It improves the conditions for healing but cannot guarantee union. A stable fixation, good blood supply, and medical care remain important."
+      },
+      {
+        "question": "Is the graft always taken from the patient?",
+        "answer": "No. Autograft, donor-derived bone, or substitutes may be considered according to the defect and surgeon's judgment."
+      }
+    ]
+  },
+  {
+    "slug": "closed-reduction-dislocation",
+    "heading": "Closed Reduction for a Dislocated Joint",
+    "shortDescription": "Closed reduction moves a dislocated joint back into place without an open surgical incision. It is a time-sensitive orthopedic procedure and is usually followed by immobilization and X-ray confirmation.",
+    "originalName": "Closed reduction of dislocation",
+    "title": "Closed Reduction for a Dislocated Joint in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Closed reduction moves a dislocated joint back into place without an open surgical incision. It is a time-sensitive orthopedic procedure and is usually...",
+    "sections": [
+      {
+        "title": "How it is done safely",
+        "paragraphs": [
+          "The clinician performs the maneuver with adequate pain control, sedation, or anesthesia when needed. Traction and controlled movements are used according to the joint and the direction of dislocation. X-rays or other imaging confirm the joint is centered and assess associated fractures."
+        ]
+      },
+      {
+        "title": "After the reduction",
+        "paragraphs": [
+          "A splint or plaster may protect the joint while tissues settle. The affected limb is supported and monitored for circulation, sensation, and movement. Physiotherapy may be needed after the immobilization period."
+        ]
+      },
+      {
+        "title": "Risks and limitations",
+        "paragraphs": [
+          "Attempting to reduce a joint outside a controlled setting can worsen fractures or damage nerves and blood vessels. Risks of the procedure include recurrent dislocation, stiffness, nerve injury, and damage within the joint. Emergency care is needed if circulation or sensation is affected.",
+          "At Saharanpur Charitable Hospital and Research Institute, dislocations require prompt orthopedic evaluation. Dr. Saamarthya Gupta, a specialist in orthopedics and joint replacement, may assess the injury and determine whether closed reduction or further treatment is needed."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is a single X-ray always sufficient?",
+        "answer": "An initial X-ray can show alignment, but additional views or post-reduction imaging may be needed to exclude fractures or confirm the joint is seated."
+      },
+      {
+        "question": "What happens if the joint keeps dislocating?",
+        "answer": "Further imaging and surgical discussion may be needed to address unstable ligaments or associated injuries."
+      }
+    ]
+  },
+  {
+    "slug": "closed-fracture-reduction-pop",
+    "heading": "Closed Fracture Reduction with Plaster of Paris",
+    "shortDescription": "Closed reduction aligns a broken bone without opening the skin. A plaster of Paris cast is then applied to hold the corrected position while the fracture heals.",
+    "originalName": "Closed reduction of fracture with POP",
+    "title": "Closed Fracture Reduction with Plaster of Paris in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Closed reduction aligns a broken bone without opening the skin. A plaster of Paris cast is then applied to hold the corrected position while the...",
+    "sections": [
+      {
+        "title": "How candidates are selected",
+        "paragraphs": [
+          "This method may suit fractures that can be aligned through external manipulation and remain stable in a cast. The decision depends on X-rays, age, fracture location, displacement, swelling, and skin condition."
+        ]
+      },
+      {
+        "title": "What the procedure involves",
+        "paragraphs": [
+          "Pain control or anesthesia may be used while traction or manual pressure guides the bone segments into position. A cast is molded around the limb, and a follow-up X-ray confirms alignment. The cast and limb must be checked regularly because swelling or healing can change the fit."
+        ]
+      },
+      {
+        "title": "Follow-up and risks",
+        "paragraphs": [
+          "The fracture may shift, fail to heal, heal in a poor position, or develop stiffness and swelling. Cast complications include pressure sores, skin irritation, tightness, or circulation problems. Repeat visits allow the team to detect these issues early.",
+          "Patients seeking fracture care in Saharanpur can consult Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. Open surgery may be considered if closed reduction is not possible or the fracture is unstable."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does closed mean non-surgical?",
+        "answer": "Yes, the skin is not opened for the reduction. It may still require anesthesia and a hospital procedure."
+      },
+      {
+        "question": "Can the cast be removed when pain stops?",
+        "answer": "No. The fracture may remain weak even after symptoms improve. Removal should follow orthopedic assessment and imaging."
+      }
+    ]
+  },
+  {
+    "slug": "laminectomy-disc-excision",
+    "heading": "Laminectomy and Disc Excision for Nerve Compression",
+    "shortDescription": "Laminectomy removes a small portion of vertebral bone to create more space around the spinal cord or nerve roots. Disc excision removes the part of a damaged disc that is pressing on a nerve.",
+    "originalName": "Laminectomy or disc excision",
+    "title": "Laminectomy and Disc Excision for Nerve Compression in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Laminectomy removes a small portion of vertebral bone to create more space around the spinal cord or nerve roots. Disc excision removes the part of a...",
+    "sections": [
+      {
+        "title": "When surgery may be considered",
+        "paragraphs": [
+          "The procedures may be discussed for persistent nerve pain, weakness, or spinal compression that has not improved with appropriate conservative treatment. The choice depends on the scan findings, the level and side of compression, neurological examination, and the patient's symptoms."
+        ]
+      },
+      {
+        "title": "What happens in surgery",
+        "paragraphs": [
+          "The surgeon reaches the spine through an incision, removes the bone or disc tissue creating pressure, and preserves as much normal anatomy as possible. Depending on the condition, decompression may be combined with other spinal procedures."
+        ]
+      },
+      {
+        "title": "Recovery and complications",
+        "paragraphs": [
+          "Recovery depends on the patient's condition and the extent of surgery. Temporary wound pain and restricted activity are possible. Physiotherapy and activity guidance may help. Risks include bleeding, infection, nerve injury, dural leak, recurrence, persistent symptoms, and spinal instability.",
+          "At Saharanpur Charitable Hospital and Research Institute, spine symptoms should be evaluated by the appropriate orthopedic or neurosurgical service. Dr. Saamarthya Gupta is an orthopedic specialist, and referral or a specialist-led plan may be required for the exact procedure."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does surgery remove the whole disc?",
+        "answer": "Usually no. Disc excision removes the part pressing on the nerve while preserving the unaffected disc."
+      },
+      {
+        "question": "Can leg weakness or numbness improve?",
+        "answer": "Improvement depends on nerve damage, pressure duration, and surgical findings. New or severe weakness is a reason for urgent assessment."
+      }
+    ]
+  },
+  {
+    "slug": "femoral-neck-multiple-pinning",
+    "heading": "Multiple Screw or Pin Fixation for Femoral Neck Fractures",
+    "shortDescription": "Multiple pinning uses several pins or screws to stabilize a fracture in the neck of the femur. The implants keep the separated portions of the hip bone aligned so the fracture can heal.",
+    "originalName": "Multiple pinning, neck of femur",
+    "title": "Multiple Screw or Pin Fixation for Femoral Neck Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Multiple pinning uses several pins or screws to stabilize a fracture in the neck of the femur. The implants keep the separated portions of the hip bone...",
+    "sections": [
+      {
+        "title": "When this option is considered",
+        "paragraphs": [
+          "It may suit selected femoral neck fractures in which the bone fragments can be reduced and the blood supply is expected to support healing. The fracture pattern, patient age, displacement, and bone quality affect the choice between fixation and replacement."
+        ]
+      },
+      {
+        "title": "How it is performed",
+        "paragraphs": [
+          "After closed or open reduction, the surgeon places guidewires and then pins or screws across the fracture. Position is checked with X-ray or imaging. The implants hold the alignment but do not make the bone heal immediately."
+        ]
+      },
+      {
+        "title": "Recovery and follow-up",
+        "paragraphs": [
+          "Weight-bearing and rehabilitation are prescribed according to stability and surgical findings. Risks include implant failure, loss of alignment, nonunion, infection, or avascular necrosis of the femoral head. Hip replacement may be needed if fixation fails or the blood supply is compromised.",
+          "Patients with hip fractures in Saharanpur can receive orthopedic assessment and trauma care at Saharanpur Charitable Hospital and Research Institute. Dr. Saamarthya Gupta specializes in orthopedics and joint replacement and evaluates the most appropriate fixation or replacement option."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Are the screws removed later?",
+        "answer": "Only some patients need implant removal. It depends on symptoms, position, fracture union, and the treating team's assessment."
+      },
+      {
+        "question": "How soon can walking resume?",
+        "answer": "Walking is planned from imaging and fixation stability. It may require crutches and protected weight-bearing."
+      }
+    ]
+  },
+  {
+    "slug": "femoral-neck-nail-plate-fixation",
+    "heading": "Nail and Plate Fixation for Femoral Neck Fractures",
+    "shortDescription": "Nail-plate fixation stabilizes a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant maintains alignment while the bone heals.",
+    "originalName": "Nail plate fixation, neck of femur",
+    "title": "Nail and Plate Fixation for Femoral Neck Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Nail-plate fixation stabilizes a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant...",
+    "sections": [
+      {
+        "title": "How the method is selected",
+        "paragraphs": [
+          "The surgeon evaluates displacement, fracture shape, bone quality, age, and walking ability. The nail and plate are designed to control the fracture in one plane and may differ from the implant selected for other hip-fracture patterns."
+        ]
+      },
+      {
+        "title": "Procedure and aftercare",
+        "paragraphs": [
+          "The fracture is reduced and the implant is positioned under imaging guidance. Wounds are closed and rehabilitation begins according to stability. Weight-bearing, exercises, and follow-up X-rays are planned for the individual fracture."
+        ]
+      },
+      {
+        "title": "Risks and outcomes",
+        "paragraphs": [
+          "Possible complications include bleeding, infection, implant cut-out or loosening, loss of reduction, nonunion, metal irritation, and avascular necrosis. Persistent pain or a change in walking should be reviewed rather than managed with rest alone.",
+          "Saharanpur Charitable Hospital and Research Institute provides orthopedic fracture evaluation and follow-up in Saharanpur. Dr. Saamarthya Gupta can assess whether fixation or hip replacement is more appropriate for the patient's specific fracture."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does the implant remain permanently?",
+        "answer": "It may remain if it is stable and symptom-free. Removal is considered only for a clear indication."
+      },
+      {
+        "question": "Will the hardware interfere with future treatment?",
+        "answer": "The implant choice is recorded and should be available for future orthopedic review."
+      }
+    ]
+  },
+  {
+    "slug": "finger-toe-fracture-fixation",
+    "heading": "Open Surgery and Fixation for Finger or Toe Fractures",
+    "shortDescription": "Open reduction and fixation places a broken finger or toe bone back in position through a surgical incision and holds it with a wire, screw, or small plate. It is considered when splinting alone cannot maintain alignment.",
+    "originalName": "Open reduction and fixation, fingers or toes",
+    "title": "Open Surgery and Fixation for Finger or Toe Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Open reduction and fixation places a broken finger or toe bone back in position through a surgical incision and holds it with a wire, screw, or small...",
+    "sections": [
+      {
+        "title": "When it may be needed",
+        "paragraphs": [
+          "Indications include displaced or unstable fractures, joint involvement, open fractures, or breaks that have lost position. X-rays determine whether the bone and joint surfaces are aligned."
+        ]
+      },
+      {
+        "title": "What the operation involves",
+        "paragraphs": [
+          "The surgeon exposes the fracture, cleans and aligns the bone, and uses the smallest suitable implant or wire. Wounds are closed and a splint or cast protects the repair. Closure of a finger or toe is not always the same as permanent hardware removal; this is decided by healing and symptoms."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Swelling and stiffness are common. Movement of adjacent joints may be guided by the treating team. Risks include infection, nerve injury, stiffness, loss of alignment, implant prominence, and incomplete union.",
+          "Dr. Saamarthya Gupta may assess traumatic hand or foot injuries at Saharanpur Charitable Hospital and Research Institute. Procedure planning is based on the fracture and joint involvement rather than the simple presence of a small fracture."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a displaced finger fracture heal without surgery?",
+        "answer": "Some can heal with splinting. Surgery is considered when closed treatment cannot maintain alignment or when joint surfaces are involved."
+      },
+      {
+        "question": "Will movement return fully?",
+        "answer": "The result depends on injury severity, joint involvement, stiffness, and rehabilitation. Early guidance helps preserve function."
+      }
+    ]
+  },
+  {
+    "slug": "long-bone-orif",
+    "heading": "Open Reduction and Internal Fixation for Long Bone Fractures",
+    "shortDescription": "Open reduction and internal fixation (ORIF) aligns a long-bone fracture and holds it with a plate, intramedullary nail, screws, or another suitable implant. It is used when closed reduction or a cast cannot maintain the required alignment.",
+    "originalName": "Open reduction and fixation, long bones",
+    "title": "Open Reduction and Internal Fixation for Long Bone Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Open reduction and internal fixation (ORIF) aligns a long-bone fracture and holds it with a plate, intramedullary nail, screws, or another suitable...",
+    "sections": [
+      {
+        "title": "Which fractures may need ORIF",
+        "paragraphs": [
+          "The femur, tibia, humerus, and other long bones may be affected by trauma or high-impact injury. The orthopedic team evaluates displacement, fracture type, open wounds, blood supply, and associated injuries before choosing fixation."
+        ]
+      },
+      {
+        "title": "How it works",
+        "paragraphs": [
+          "The surgeon restores bone alignment and provides internal stability so the fracture can heal. A plate or nail may span the break, and screws or locking screws secure it. X-rays confirm the final position."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Weight-bearing, wound care, pain control, and physiotherapy are individualized. Healing can take time and may be slower with infection, diabetes, smoking, poor nutrition, or severe injury. Risks include infection, bleeding, nerve or blood-vessel injury, implant failure, stiffness, nonunion, and compartment syndrome.",
+          "Saharanpur Charitable Hospital and Research Institute provides orthopedic evaluation for complex trauma. Dr. Saamarthya Gupta specializes in orthopedics and fracture care, while the exact implant and operation depend on the fracture pattern and overall patient condition."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why not use a cast?",
+        "answer": "A cast may not control a displaced or unstable long-bone fracture. Internal fixation can maintain alignment and allow earlier controlled movement."
+      },
+      {
+        "question": "Is metal always removed?",
+        "answer": "No. Hardware remains unless it causes symptoms or there is a specific clinical reason for removal."
+      }
+    ]
+  },
+  {
+    "slug": "partial-hip-replacement",
+    "heading": "Partial Hip Replacement for Femoral Neck Fracture",
+    "shortDescription": "A partial hip replacement replaces the femoral head, or ball, while leaving the patient's natural hip socket in place. It is used most often for selected fractures of the femoral neck, especially when the socket cartilage is healthy.",
+    "originalName": "Partial hip replacement",
+    "title": "Partial Hip Replacement for Femoral Neck Fracture in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "A partial hip replacement replaces the femoral head, or ball, while leaving the patient's natural hip socket in place. It is used most often for...",
+    "sections": [
+      {
+        "title": "Why partial replacement may be chosen",
+        "paragraphs": [
+          "The decision depends on fracture type, age, mobility, bone quality, health, and the likelihood that fixation will heal. Partial replacement may avoid keeping a severely damaged femoral head if fixation or repair is unlikely to succeed."
+        ]
+      },
+      {
+        "title": "The operation",
+        "paragraphs": [
+          "The damaged femoral head is removed and replaced with an artificial prosthesis. The natural socket and surrounding muscles are preserved. Intraoperative X-ray or other checks confirm limb position and implant alignment."
+        ]
+      },
+      {
+        "title": "Recovery and possible complications",
+        "paragraphs": [
+          "Recovery includes pain control, wound care, physiotherapy, and protected weight-bearing as advised. Risks include infection, dislocation, implant loosening, leg-length difference, bleeding, blood clots, and persistent pain.",
+          "Dr. Saamarthya Gupta offers orthopedic and joint replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital, in Beribagh on Dehradun Road, provides access to orthopedic evaluation for patients across Saharanpur and nearby areas."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is partial replacement different from total hip replacement?",
+        "answer": "Partial replacement replaces only the ball side. Total replacement also resurfaces or replaces the socket."
+      },
+      {
+        "question": "When is it preferable to fixation?",
+        "answer": "The choice depends on fracture displacement, patient factors, bone quality, and the surgeon's judgment. Imaging and clinical assessment guide the decision."
+      }
+    ]
+  },
+  {
+    "slug": "removal-nails-wires-screws",
+    "heading": "Removal of Orthopedic Nails, Wires, and Screws",
+    "shortDescription": "Removal of nails, wires, or screws takes out metal implants that were used to stabilize a healed fracture. The procedure is not automatic; it is considered only when the benefit outweighs the risk.",
+    "originalName": "Removal of nails, wires and screws",
+    "title": "Removal of Orthopedic Nails, Wires, and Screws in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Removal of nails, wires, or screws takes out metal implants that were used to stabilize a healed fracture. The procedure is not automatic; it is...",
+    "sections": [
+      {
+        "title": "Why removal may be recommended",
+        "paragraphs": [
+          "Reasons include healed union with a painful or prominent implant, infection, loosening, irritation, or a condition that requires the implant to be changed. Some implants are removed when the bone is strong and removing them will not weaken the repair."
+        ]
+      },
+      {
+        "title": "How it is planned",
+        "paragraphs": [
+          "The surgeon reviews X-rays and the previous operation plan. The original incision may be reopened, or a small separate approach may be used. The limb is protected after removal until the wound and bone tolerate normal activity."
+        ]
+      },
+      {
+        "title": "Risks and aftercare",
+        "paragraphs": [
+          "All surgical removal carries infection, bleeding, nerve or blood-vessel injury, refracture, and wound-healing risks. A healed fracture can still require protection during recovery. The metal may remain in the body without symptoms and is not always removed.",
+          "Patients can discuss implant removal with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. The decision should follow imaging and a review of the original fracture treatment."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can metal cause a problem years later?",
+        "answer": "An implant may remain quiet for years or become painful or infected. New symptoms should be evaluated rather than assumed to be harmless."
+      },
+      {
+        "question": "Is removal a short procedure?",
+        "answer": "Some removals are straightforward, while buried or difficult implants may require a longer operation. The original implant and bone healing determine the approach."
+      }
+    ]
+  },
+  {
+    "slug": "removal-orthopedic-plates",
+    "heading": "Plate Removal After Fracture Healing",
+    "shortDescription": "Plate removal takes out a metal plate and its screws after a bone fracture has healed or when the hardware is causing a problem. The operation is selective rather than routine.",
+    "originalName": "Removal of plates",
+    "title": "Plate Removal After Fracture Healing in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Plate removal takes out a metal plate and its screws after a bone fracture has healed or when the hardware is causing a problem. The operation is...",
+    "sections": [
+      {
+        "title": "When removal is considered",
+        "paragraphs": [
+          "Possible reasons include plate pain, prominence beneath the skin, wound or implant infection, loosening, or a specialist's need to revise the hardware. If the plate causes no symptoms and removal carries no clear benefit, it may be left in place."
+        ]
+      },
+      {
+        "title": "Procedure and recovery",
+        "paragraphs": [
+          "The surgeon uses the prior surgical site when practical, removes each screw, and takes out the plate. X-rays confirm that the bone is healed sufficiently. Stitches and dressings protect the wound, and the limb may require temporary activity restrictions."
+        ]
+      },
+      {
+        "title": "Potential complications",
+        "paragraphs": [
+          "The operation can cause infection, bleeding, nerve injury, refracture, hardware breakage, residual pain, or recurrence of symptoms. It should be undertaken with informed consent and a clear purpose.",
+          "Orthopedic consultation is available at Saharanpur Charitable Hospital and Research Institute, led by specialists including Dr. Saamarthya Gupta. The decision to remove a plate depends on the bone, the implant, symptoms, and imaging."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does every healed fracture need plate removal?",
+        "answer": "No. Hardware removal is only recommended when medically necessary or when a clear personal benefit is expected."
+      },
+      {
+        "question": "Can the bone break after plate removal?",
+        "answer": "Yes, especially before it fully adapts. Activity restrictions and follow-up reduce this risk."
+      }
+    ]
+  },
+  {
+    "slug": "skeletal-traction",
+    "heading": "Skeletal Traction for Fracture Alignment",
+    "shortDescription": "Skeletal traction applies a steady pulling force through a pin placed in the bone. It maintains alignment in selected fractures and may prepare a patient for surgery or serve as treatment for a limited period.",
+    "originalName": "Skeletal traction",
+    "title": "Skeletal Traction for Fracture Alignment in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Skeletal traction applies a steady pulling force through a pin placed in the bone. It maintains alignment in selected fractures and may prepare a...",
+    "sections": [
+      {
+        "title": "How it is applied",
+        "paragraphs": [
+          "A sterile pin is inserted into a suitable bone, and weights or a traction frame apply measured force. The pin position, skin, neurovascular status, limb alignment, and pain are checked frequently."
+        ]
+      },
+      {
+        "title": "Why it may be used",
+        "paragraphs": [
+          "It can reduce deformity or muscle spasm and hold fragments while definitive surgery or medical stability is planned. It is not appropriate for every fracture and is used only under a monitored orthopedic plan."
+        ]
+      },
+      {
+        "title": "Risks and monitoring",
+        "paragraphs": [
+          "The pin site can become infected or sore. Traction can affect skin, nerves, joints, circulation, or the position of the fracture. Regular nursing checks and X-rays help keep the treatment safe.",
+          "Saharanpur Charitable Hospital and Research Institute has trauma care and orthopedic services for patients who need fracture stabilization. The decision to use skeletal traction is made after assessment and is reviewed if the injury changes or surgery becomes possible."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is skeletal traction painful?",
+        "answer": "Pressure and pin-site discomfort can occur. Pain control and frequent monitoring are part of treatment."
+      },
+      {
+        "question": "Can the weights be removed?",
+        "answer": "No, not without the treating team. Changes can lose alignment and must be supervised."
+      }
+    ]
+  },
+  {
+    "slug": "skin-traction",
+    "heading": "Skin Traction for Temporary Limb Alignment",
+    "shortDescription": "Skin traction uses adhesive strapping or a bandage on the skin to pull gently on a limb. It does not involve a pin through the bone and is used for temporary comfort or alignment in selected injuries.",
+    "originalName": "Skin traction",
+    "title": "Skin Traction for Temporary Limb Alignment in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Skin traction uses adhesive strapping or a bandage on the skin to pull gently on a limb. It does not involve a pin through the bone and is used for...",
+    "sections": [
+      {
+        "title": "Where it may help",
+        "paragraphs": [
+          "It may be used around the hip or femur when a short period of external pull is appropriate. It is generally limited by skin condition, circulation, expected force, and the fracture pattern."
+        ]
+      },
+      {
+        "title": "Application and monitoring",
+        "paragraphs": [
+          "The skin is prepared and padding is applied before bandages or adhesive traction is attached. The weight and limb position are set by the orthopedic team. Skin color, warmth, sensation, pressure areas, and circulation require routine checks."
+        ]
+      },
+      {
+        "title": "Limitations",
+        "paragraphs": [
+          "Skin traction cannot provide the same force as skeletal traction and may be unsuitable for fragile skin or certain fractures. It may cause blisters or pressure injury. It is a temporary measure unless otherwise confirmed by the surgeon.",
+          "At Saharanpur Charitable Hospital and Research Institute, patients with hip or femur injuries receive orthopedic assessment before a traction method is chosen."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is it the same as pulling the leg with a bandage at home?",
+        "answer": "No. Clinical skin traction uses a prescribed weight and alignment plan. Homemade traction can worsen an injury."
+      },
+      {
+        "question": "How long is it used?",
+        "answer": "The duration depends on the injury and the timing of definitive treatment. It should be used only under review."
+      }
+    ]
+  },
+  {
+    "slug": "knee-ankle-strapping",
+    "heading": "Knee and Ankle Strapping for Ligament Sprains",
+    "shortDescription": "Strapping supports a strained or sprained knee or ankle using tape or a firm bandage. It limits painful movement while pain, swelling, and ligament healing settle.",
+    "originalName": "Strapping of knee or ankle",
+    "title": "Knee and Ankle Strapping for Ligament Sprains in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Strapping supports a strained or sprained knee or ankle using tape or a firm bandage. It limits painful movement while pain, swelling, and ligament...",
+    "sections": [
+      {
+        "title": "When strapping helps",
+        "paragraphs": [
+          "It may be appropriate for selected ligament sprains and temporary support during activity. The injured limb should first be assessed for a fracture, tendon injury, dislocation, or unstable joint because strapping does not treat those conditions."
+        ]
+      },
+      {
+        "title": "How it is applied",
+        "paragraphs": [
+          "The skin is protected and the joint is placed in a functional position. Tape or bandage is layered to control the direction of movement that causes pain. It should feel supportive, not painfully tight."
+        ]
+      },
+      {
+        "title": "Aftercare",
+        "paragraphs": [
+          "The skin should be checked for itching, blistering, or pressure marks. Ice, elevation, activity modification, and rehabilitation may be included in the plan, but they do not replace examination when severe swelling or inability to bear weight is present.",
+          "Dr. Saamarthya Gupta and the orthopedic team at Saharanpur Charitable Hospital and Research Institute can evaluate knee or ankle injuries in Saharanpur and distinguish a simple sprain from a fracture or more significant ligament injury."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can strapping return a joint to normal immediately?",
+        "answer": "No. It provides external support while the tissue heals and the patient restores motion and strength."
+      },
+      {
+        "question": "When should it be removed?",
+        "answer": "Follow the clinician's instructions. Increasing pain, swelling, numbness, or skin changes mean it should be reviewed promptly."
+      }
+    ]
+  },
+  {
+    "slug": "tendon-repair-lengthening",
+    "heading": "Tendon Repair or Lengthening for Injury and Tightness",
+    "shortDescription": "Tendon lengthening or suturing treats a tendon that is cut or too tight to allow normal movement. A damaged tendon is repaired, while a tight tendon may be released or lengthened to improve position and function.",
+    "originalName": "Tendon lengthening or suture",
+    "title": "Tendon Repair or Lengthening for Injury and Tightness in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Tendon lengthening or suturing treats a tendon that is cut or too tight to allow normal movement. A damaged tendon is repaired, while a tight tendon...",
+    "sections": [
+      {
+        "title": "What may indicate surgery",
+        "paragraphs": [
+          "Loss of active movement after a cut tendon, a tendon injury with weakness, or a fixed joint position caused by significant tendon tightness may need specialist evaluation. Imaging and clinical tests help determine the tendon involved and the extent of injury."
+        ]
+      },
+      {
+        "title": "How surgery is performed",
+        "paragraphs": [
+          "A cut tendon is exposed and stitched in a position that protects the repair. A tight tendon may be partially divided or lengthened, or another surgical technique may be selected according to the condition. The wound is closed and protected."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "A splint or cast is commonly used to keep the tendon safe during healing. Physiotherapy may guide motion once protection is no longer needed. Risks include wound infection, tendon re-rupture, stiffness, loss of motion or strength, scar pain, and nerve injury.",
+          "Orthopedic assessment for tendon injury is available at Saharanpur Charitable Hospital and Research Institute. Dr. Saamarthya Gupta evaluates musculoskeletal problems and refers or coordinates care according to the tendon and extent of injury."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a tendon heal without surgery?",
+        "answer": "Some partial or non-surgical cases may heal with splinting and rehabilitation, but a complete tendon injury may require surgery. The decision depends on the tendon, strength, and delay in treatment."
+      },
+      {
+        "question": "What helps prevent stiffness?",
+        "answer": "Controlled motion and rehabilitation under the surgeon's plan are important. Moving too early or too late can both affect function."
+      }
+    ]
+  },
+  {
+    "slug": "tension-band-wiring",
+    "heading": "Tension Band Wiring for Patella and Olecranon Fractures",
+    "shortDescription": "Tension band wiring stabilizes fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert the pull into compression across the fracture.",
+    "originalName": "Tension band wiring",
+    "title": "Tension Band Wiring for Patella and Olecranon Fractures in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Tension band wiring stabilizes fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert...",
+    "sections": [
+      {
+        "title": "How it works",
+        "paragraphs": [
+          "The displaced fragments are realigned and positioned with wires and a tensioned band. X-rays confirm the reduction and implant placement. The procedure aims to hold the fracture while the joint continues to move as healing progresses."
+        ]
+      },
+      {
+        "title": "When it may be used",
+        "paragraphs": [
+          "It is considered when the fracture is displaced and can be fixed while the tendon or ligament pull is strong enough to keep the fragments apart. Not every patella or olecranon fracture is suitable for this technique."
+        ]
+      },
+      {
+        "title": "Aftercare and risks",
+        "paragraphs": [
+          "Protected movement or a splint may be prescribed. Wire prominence, skin irritation, infection, nerve injury, loss of fixation, stiffness, and implant migration are possible complications. Repeated or sharp pain may indicate hardware problems and should be reviewed.",
+          "Dr. Saamarthya Gupta provides orthopedic trauma assessment at Saharanpur Charitable Hospital and Research Institute. The final treatment depends on fracture displacement and the ability to straighten the joint."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I bend the knee or elbow after surgery?",
+        "answer": "Movement is allowed only within the prescribed range. The plan protects healing while preventing stiffness."
+      },
+      {
+        "question": "Are the wires always removed?",
+        "answer": "No. Removal is considered if symptoms persist or the hardware causes irritation after healing."
+      }
+    ]
+  },
+  {
+    "slug": "total-hip-replacement",
+    "heading": "Total Hip Replacement in Saharanpur",
+    "shortDescription": "Total hip replacement resurfaces or replaces the femoral head and the acetabular socket with artificial parts. It is considered for advanced arthritis or selected fractures when pain and stiffness limit walking despite appropriate conservative or fracture treatment.",
+    "originalName": "Total hip replacement",
+    "title": "Total Hip Replacement in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Total hip replacement resurfaces or replaces the femoral head and the acetabular socket with artificial parts. It is considered for advanced arthritis...",
+    "sections": [
+      {
+        "title": "Who may benefit",
+        "paragraphs": [
+          "Candidates usually have significant hip damage, limited motion, and symptoms affecting daily life. The orthopedic team considers age, bone quality, hip anatomy, medical fitness, and previous treatments before recommending surgery."
+        ]
+      },
+      {
+        "title": "How the procedure is performed",
+        "paragraphs": [
+          "The damaged cartilage and bone are prepared. An acetabular cup and femoral stem or head are placed to restore joint movement. The hospital and surgeon plan the implant, anesthesia, wound care, and rehabilitation for the individual patient."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Walking and physiotherapy are started according to the surgical plan. Possible complications include infection, blood clots, dislocation, leg-length difference, bleeding, implant loosening, nerve injury, or persistent pain. Preparation and follow-up help reduce, but cannot remove, these risks.",
+          "Dr. Saamarthya Gupta, with an MS in Orthopedics and Fellowship in Joint Replacement, offers orthopedic and hip replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital is at Jail Chungi, Dehradun Road, opposite the District Jail in Saharanpur."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does hip replacement remove all pain?",
+        "answer": "It aims to reduce pain and improve function, but outcomes vary. Hip stiffness or pain from another source may remain."
+      },
+      {
+        "question": "How long is recovery?",
+        "answer": "Walking support and return to routine activities progress at different rates. The surgical team provides an individualized timeline rather than a fixed promise."
+      }
+    ]
+  },
+  {
+    "slug": "total-knee-replacement",
+    "heading": "Total Knee Replacement for Advanced Knee Arthritis",
+    "shortDescription": "A total knee replacement resurfaces the worn ends of the thigh bone and shin bone and is completed with a metal-and-polyethylene joint surface. It is considered when knee arthritis causes significant pain or disability after conservative care has not provided enough relief.",
+    "originalName": "Total knee replacement",
+    "title": "Total Knee Replacement for Advanced Knee Arthritis in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "A total knee replacement resurfaces the worn ends of the thigh bone and shin bone and is completed with a metal-and-polyethylene joint surface. It is...",
+    "sections": [
+      {
+        "title": "When surgery may be discussed",
+        "paragraphs": [
+          "Persistent walking pain, night pain, stiffness, deformity, and inability to perform routine activities may prompt evaluation. X-rays and examination confirm the degree of cartilage loss and whether the joint is suitable for replacement."
+        ]
+      },
+      {
+        "title": "The surgical plan",
+        "paragraphs": [
+          "The damaged joint surfaces are removed and measured implants are placed. Ligament balance and alignment are checked. The procedure is tailored to anatomy and bone condition; it is not one identical operation for every patient."
+        ]
+      },
+      {
+        "title": "Rehabilitation and risks",
+        "paragraphs": [
+          "Pain control, mobilization, physiotherapy, and wound monitoring begin after surgery. Risks include infection, blood clots, stiffness, bleeding, implant loosening or wear, nerve injury, and continued pain. Improvement depends on overall health and adherence to rehabilitation.",
+          "Dr. Saamarthya Gupta has a Fellowship in Joint Replacement and specializes in knee and hip surgery. Patients can consult him at Saharanpur Charitable Hospital and Research Institute for an orthopedic assessment of knee arthritis and treatment options in Saharanpur."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can physiotherapy replace knee replacement?",
+        "answer": "Exercise and medicines can improve function and symptoms in many people. They cannot restore severely destroyed joint surfaces, and replacement is considered only when the clinical picture supports it."
+      },
+      {
+        "question": "Is a new knee expected to feel completely normal?",
+        "answer": "The goal is pain relief and better movement, not perfection. The treated knee may feel different from the natural joint."
+      }
+    ]
+  },
+  {
+    "slug": "total-shoulder-replacement",
+    "heading": "Shoulder Replacement for Severe Shoulder Arthritis",
+    "shortDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder arthritis or selected severe joint conditions when pain and movement remain limited despite nonsurgical care.",
+    "originalName": "Total shoulder replacement",
+    "title": "Shoulder Replacement for Severe Shoulder Arthritis in Saharanpur | Dr. Saamarthya Gupta",
+    "metaDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder...",
+    "sections": [
+      {
+        "title": "How suitability is assessed",
+        "paragraphs": [
+          "The orthopedic team reviews pain, range of motion, X-rays or CT scans, rotator cuff function, bone quality, and prior treatment. The exact implant depends on joint anatomy and the ability of surrounding tendons to support the shoulder."
+        ]
+      },
+      {
+        "title": "What replacement involves",
+        "paragraphs": [
+          "The damaged humeral head and glenoid socket are prepared and fitted with prosthetic components. In some cases an anatomic or reverse design is chosen according to the rotator cuff and diagnosis."
+        ]
+      },
+      {
+        "title": "After surgery",
+        "paragraphs": [
+          "Slings protect the shoulder while the wound heals and while tissues recover. Physiotherapy must progress gradually to restore movement and strength. Risks include infection, stiffness, dislocation or instability, nerve or blood-vessel injury, implant loosening, and incomplete pain relief.",
+          "Saharanpur Charitable Hospital and Research Institute offers orthopedic evaluation in Saharanpur. Dr. Saamarthya Gupta is an orthopedic and joint replacement specialist; the need for shoulder replacement and the implant type should be confirmed by clinical and imaging assessment."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does shoulder replacement restore full range of motion?",
+        "answer": "Many patients gain useful comfort and movement, but stiffness or tendon damage can limit the final result."
+      },
+      {
+        "question": "Can physiotherapy alone treat advanced arthritis?",
+        "answer": "Physiotherapy may help symptoms and movement, but it cannot replace lost joint surfaces. Surgery is considered only after the expected benefit is discussed."
+      }
+    ]
+  }
+]
+;
+
+export function getProcedureBySlug(slug: string): Procedure | undefined {
+  return proceduresData.find((procedure) => procedure.slug === slug);
+}

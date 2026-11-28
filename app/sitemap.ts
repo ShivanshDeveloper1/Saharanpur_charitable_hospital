@@ -2,6 +2,7 @@
 import { navData } from "@/data/NavbarData";
 import { jobOpenings } from "../data/JobData";
 import type { MetadataRoute } from "next";
+import { proceduresData } from "@/data/procedure";
 
 const base = "https://www.schari.in";
 
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const jobUrls = jobOpenings.map(job => `/jobs/${job.slug}`);
+  const procedureUrls = proceduresData.map(procedure => `/procedure/${procedure.slug}`);
 
   // 4. Combine all URLs and remove duplicates
   const allUrls = [
@@ -40,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceUrls,
     ...doctorUrls,
     ...jobUrls,
+    ...procedureUrls,
   ];
 
   const uniqueUrls = [...new Set(allUrls)];

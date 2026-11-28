@@ -17,6 +17,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import type { Doctor } from "@/data/doctors";
+import { proceduresData } from "@/data/procedure";
 
 interface DoctorProfileClientProps {
   doctor: Doctor;
@@ -198,7 +199,44 @@ export default function DoctorProfileClient({
             )}
 
             {/* Procedures & Treatments Offered */}
-            {doctor.proceduresOffered && doctor.proceduresOffered.length > 0 && (
+            {doctor.slug === "dr-saamarthya-gupta" ? (
+              <section aria-labelledby="doctor-procedures-heading">
+                <h2
+                  id="doctor-procedures-heading"
+                  className="text-xl sm:text-2xl font-bold text-[var(--color-text-dark)] mb-3"
+                >
+                  Procedures & Clinical Services
+                </h2>
+                <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
+                  <p className="text-xs text-[var(--color-text-muted)] mb-3">
+                    Orthopedic procedures and treatments available for assessment at Saharanpur Charitable Hospital and Research Institute:
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {proceduresData.map((procedure) => (
+                      <Link
+                        key={procedure.slug}
+                        href={`/procedure/${procedure.slug}`}
+                        className="group rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
+                      >
+                        <span className="flex items-start gap-2">
+                          <Stethoscope className="w-4 h-4 mt-0.5 text-[var(--color-accent-red)] shrink-0" />
+                          <span className="text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                            {procedure.heading}
+                          </span>
+                        </span>
+                        {/* <span className="mt-2 block pl-6 text-xs leading-5 text-[var(--color-text-muted)]">
+                          {procedure.shortDescription}
+                        </span> */}
+                        <span className="mt-3 inline-flex items-center gap-1 pl-6 text-xs font-bold text-[var(--color-medical-line)]">
+                          View procedure
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : doctor.proceduresOffered && doctor.proceduresOffered.length > 0 ? (
               <section aria-labelledby="doctor-procedures-heading">
                 <h2
                   id="doctor-procedures-heading"
@@ -223,7 +261,7 @@ export default function DoctorProfileClient({
                   </div>
                 </div>
               </section>
-            )}
+            ) : null}
 
             {/* Department Internal Link Banner */}
             {doctor.departmentSlug && doctor.departmentName && (
