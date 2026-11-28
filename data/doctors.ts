@@ -416,5 +416,5 @@ export const doctorsData: Doctor[] = [
 
 export function getDoctorBySlug(slug?: string): Doctor | undefined {
   if (!slug) return undefined;
-  return doctorsData.find((d) => d.slug === slug);
+  return doctorsData.find((d) => d.slug === slug)   ;
 }
