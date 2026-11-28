@@ -23,12 +23,6 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
     );
   };
 
-  const timingText = doctor.opdTimings?.morning
-    ? `Morning: ${doctor.opdTimings.morning}`
-    : doctor.opdTimings?.evening
-    ? `Evening: ${doctor.opdTimings.evening}`
-    : "Hospital OPD Schedule";
-
   return (
     <section
       aria-labelledby="doctor-faq-heading"
@@ -69,7 +63,7 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
                   <Clock className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />
-                  <span>{timingText}</span>
+                  <span>OPD timings are shown in the profile above</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />

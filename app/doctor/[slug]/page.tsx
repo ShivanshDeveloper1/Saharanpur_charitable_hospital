@@ -3,9 +3,27 @@ import { notFound } from "next/navigation";
 import { doctorsData } from "@/data/doctors";
 import DoctorProfileClient from "@/components/(doctors)/DoctorDisclaimer";
 import DoctorFaq from "@/components/(doctors)/DoctorFaq";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
 const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
+
+const DOCTOR_ROLES: Record<string, string> = {
+  "dr-saamarthya-gupta": "Orthopedist",
+  "dr-rajendran-pillai": "Physician",
+  "dr-ratnakar": "Surgeon",
+  "dr-jaaveria-fatimah": "Gynecologist",
+  "dr-surekha-meena": "Pediatrician",
+  "dr-himanshu-verma": "Orthopedist",
+};
+
+const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
+  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic joint replacement specialist in Saharanpur. Explore qualifications, experience, OPD schedule, and appointment options.",
+  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai, senior general physician in Saharanpur. View his medicine expertise, qualifications, OPD availability, and appointment options.",
+  "dr-ratnakar": "Consult Dr. Ratnakar, general and laparoscopic surgeon in Saharanpur. Review his expertise, qualifications, OPD availability, and hospital appointment options.",
+  "dr-jaaveria-fatimah": "Consult Dr. Javeria Fatimah, gynecology and obstetrics specialist in Saharanpur. View qualifications, care expertise, OPD availability, and appointment options.",
+  "dr-surekha-meena": "Consult Dr. Surekha Meena, a pediatric specialist in Saharanpur. Review her newborn, vaccination, and child health expertise plus OPD appointment details.",
+  "dr-himanshu-verma": "Consult Dr. Himanshu Verma, orthopedic joint replacement specialist in Saharanpur. View qualifications, trauma expertise, OPD schedule, and appointment options.",
+};
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,15 +44,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
-  const title = `Dr. ${cleanName} – ${doctor.specialty} in Saharanpur | SCHARI`;
-  const description = `Book consultation with Dr. ${cleanName}, ${doctor.specialty} at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. OPD fee ₹100. Call +91 98370 45239.`;
-  const url = `${SITE}/doctor/${doctor.slug}`;
+  const title = `Dr. ${cleanName} | ${DOCTOR_ROLES[doctor.slug] || doctor.specialty} in Saharanpur | SCHARI`;
+  const description =
+    DOCTOR_META_DESCRIPTIONS[doctor.slug] ||
+    `Consult ${doctor.name}, ${doctor.specialty} specialist in Saharanpur. View qualifications, clinical expertise, OPD availability, and appointment options.`;
+  const url = `${SITE_URL}/doctor/${doctor.slug}`;
   const ogImage = doctor.image.startsWith("http")
     ? doctor.image
-    : `${SITE}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
+    : `${SITE_URL}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -79,6 +99,7 @@ const SPECIALTY_SCHEMA_MAP: Record<string, string> = {
   "dr-ratnakar": "https://schema.org/Surgical",
   "dr-jaaveria-fatimah": "https://schema.org/Gynecologic",
   "dr-surekha-meena": "https://schema.org/Pediatric",
+  "dr-himanshu-verma": "https://schema.org/Orthopedic",
 };
 
 export default async function DoctorProfilePage({ params }: Props) {
@@ -86,10 +107,10 @@ export default async function DoctorProfilePage({ params }: Props) {
   const doctor = doctorsData.find((d) => d.slug === slug);
   if (!doctor) notFound();
 
-  const canonicalUrl = `${SITE}/doctor/${doctor.slug}`;
+  const canonicalUrl = `${SITE_URL}/doctor/${doctor.slug}`;
   const ogImage = doctor.image.startsWith("http")
     ? doctor.image
-    : `${SITE}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
+    : `${SITE_URL}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
   const openingHours = [];
   if (doctor.opdTimings?.morning) {
@@ -152,9 +173,9 @@ export default async function DoctorProfilePage({ params }: Props) {
         },
         worksFor: {
           "@type": "Hospital",
-          "@id": `${SITE}/#hospital`,
+          "@id": `${SITE_URL}/#hospital`,
           name: HOSPITAL,
-          url: SITE,
+          url: SITE_URL,
           telephone: "+919837045239",
           address: {
             "@type": "PostalAddress",
@@ -181,7 +202,7 @@ export default async function DoctorProfilePage({ params }: Props) {
         availableService: {
           "@type": "MedicalBusiness",
           name: doctor.departmentName,
-          url: `${SITE}/services/${doctor.departmentSlug}`,
+          url: `${SITE_URL}/services/${doctor.departmentSlug}`,
         },
       },
       {
@@ -191,13 +212,13 @@ export default async function DoctorProfilePage({ params }: Props) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: SITE,
+            item: SITE_URL,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Doctors",
-            item: `${SITE}/#doctors-section`,
+            item: `${SITE_URL}/#doctors-section`,
           },
           {
             "@type": "ListItem",

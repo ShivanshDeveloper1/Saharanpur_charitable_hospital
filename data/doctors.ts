@@ -173,7 +173,7 @@ export const doctorsData: Doctor[] = [
     Experience: "10 years +",
     Qualification: "MBBS, MS (General Surgery)",
     consultationFee: "₹100",
-    opdTimings: { evening: "04:00 PM - 05:00 PM" },
+    opdTimings: { evening: "04:00 PM - 06:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Expert general surgeon specializing in laparoscopic procedures, emergency trauma management, and soft-tissue surgeries with a patient-first focus.",

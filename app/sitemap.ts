@@ -3,8 +3,8 @@ import { navData } from "@/data/NavbarData";
 import { jobOpenings } from "../data/JobData";
 import type { MetadataRoute } from "next";
 import { proceduresData } from "@/data/procedure";
-
-const base = "https://www.schari.in";
+import { doctorsData } from "@/data/doctors";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -15,12 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ?.map(item => item.href)
     .filter((href): href is string => Boolean(href)) ?? [];
 
-  // 2. Get all doctor URLs
-  const doctorUrls = navData
-    .find(item => item.label === "Doctors")
-    ?.children
-    ?.filter(item => item.href?.startsWith("/doctor/"))
-    .map(item => item.href!) ?? [];
+  // 2. Get all canonical doctor URLs
+  const doctorUrls = doctorsData.map(doctor => `/doctor/${doctor.slug}`);
 
   // 3. Main website pages
   const staticUrls = [
@@ -49,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 5. Generate sitemap
   return uniqueUrls.map(path => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
+    url: `${SITE_URL}${path}`,
   }));
 }

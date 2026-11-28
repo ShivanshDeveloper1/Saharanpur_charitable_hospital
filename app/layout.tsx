@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/(Homepage)/WhatsappButton";
 import MobileBottomBar from "@/components/(Homepage)/MobileBottomBar";
 import Footer from "@/components/(Homepage)/Footer";
 import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,7 +19,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.schari.in"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default:
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.schari.in",
+    url: SITE_URL,
     siteName: "Saharanpur Charitable Hospital",
     title:
       "Saharanpur Charitable Hospital | 24/7 Multi-Specialty Healthcare",
@@ -123,9 +124,9 @@ export default function RootLayout({
               "@type": "MedicalOrganization",
               "name": "Saharanpur Charitable Hospital and Research Institute",
               "alternateName": ["Saharanpur Charitable Hospital", "SCHARI"],
-              "url": "https://www.schari.in",
-              "logo": "https://www.schari.in/saharanpur_charitable_logo.jpg",
-              "image": "https://www.schari.in/hospital_assets/charitable_hospital_saharanpur.avif",
+              "url": SITE_URL,
+              "logo": `${SITE_URL}/saharanpur_charitable_logo.jpg`,
+              "image": `${SITE_URL}/hospital_assets/charitable_hospital_saharanpur.avif`,
               "telephone": "+918928872030",
               "address": {
                 "@type": "PostalAddress",

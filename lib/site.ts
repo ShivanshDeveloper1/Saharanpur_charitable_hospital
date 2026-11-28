@@ -1,5 +1,7 @@
 // lib/site.ts  – ONE place for your business details.
 
+export const SITE_URL = "https://www.schari.in";
+
 export const SITE = {
   name: "Saharanpur Charitable Hospital",
   url: "https://www.yourdomain.com",
