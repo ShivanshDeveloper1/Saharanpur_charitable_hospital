@@ -440,7 +440,25 @@ export default function DoctorProfileClient({
                   &larr; View All Doctors & Specialists
                 </Link>
               </div>
+
+
+
             </div>
+
+              {doctor.videoUrl && (
+              <section aria-label={`Video of ${doctor.name}`}>
+                <div className="mx-auto w-full max-w-[320px] sm:max-w-[360px] rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-black">
+                  <video
+                    src={doctor.videoUrl}
+                    poster={doctor.videoPoster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full aspect-[9/16] object-cover"
+                  />
+                </div>
+              </section>
+            )}
           </div>
         </div>
 

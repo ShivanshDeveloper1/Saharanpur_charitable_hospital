@@ -12,6 +12,7 @@ export interface Doctor {
   Qualification?: string;
   consultationFee?: string;
   doctorType?: string;
+  videoUrl?: string;
   slug: string;
   opdTimings?: {
     morning?: string;
@@ -302,6 +303,7 @@ export const doctorsData: Doctor[] = [
     registrationNumber: null,
     departmentSlug: "pediatrics",
     departmentName: "Pediatrics & Child Care",
+    videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1795853340/real_introducation_surekha_meena_paedratics_sahran_zrmuki.mp4",
     conditionsTreated: [
       "Childhood Viral Fevers & Infections",
       "Pediatric Asthma & Allergic Cough",
