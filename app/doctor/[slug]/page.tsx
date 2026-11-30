@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
-  "dr-saamarthya-gupta": "Orthopedist",
+  "dr-saamarthya-gupta": "Orthopedic Surgeon",
   "dr-rajendran-pillai": "Physician",
   "dr-ratnakar": "Surgeon",
   "dr-jaaveria-fatimah": "Gynecologist",
@@ -17,7 +17,7 @@ const DOCTOR_ROLES: Record<string, string> = {
 };
 
 const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
-  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic joint replacement specialist in Saharanpur. Explore qualifications, experience, OPD schedule, and appointment options.",
+  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic surgeon in Saharanpur. MBBS, MS, FIJR, Gold Medallist; 10+ years of surgical experience. View OPD hours.",
   "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai, senior general physician in Saharanpur. View his medicine expertise, qualifications, OPD availability, and appointment options.",
   "dr-ratnakar": "Consult Dr. Ratnakar, general and laparoscopic surgeon in Saharanpur. Review his expertise, qualifications, OPD availability, and hospital appointment options.",
   "dr-jaaveria-fatimah": "Consult Dr. Javeria Fatimah, gynecology and obstetrics specialist in Saharanpur. View qualifications, care expertise, OPD availability, and appointment options.",
@@ -112,41 +112,47 @@ export default async function DoctorProfilePage({ params }: Props) {
     ? doctor.image
     : `${SITE_URL}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
-  const openingHours = [];
+  const openingHours: Record<string, string | string[]>[] = [];
   if (doctor.opdTimings?.morning) {
     const parts = doctor.opdTimings.morning.split("-");
     if (parts.length === 2) {
-      openingHours.push({
+      const hours: Record<string, string | string[]> = {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
+        opens: parseTimeTo24Hour(parts[0]),
+        closes: parseTimeTo24Hour(parts[1]),
+      };
+      if (doctor.slug !== "dr-saamarthya-gupta") {
+        hours.dayOfWeek = [
           "Monday",
           "Tuesday",
           "Wednesday",
           "Thursday",
           "Friday",
           "Saturday",
-        ],
-        opens: parseTimeTo24Hour(parts[0]),
-        closes: parseTimeTo24Hour(parts[1]),
-      });
+        ];
+      }
+      openingHours.push(hours);
     }
   }
   if (doctor.opdTimings?.evening) {
     const parts = doctor.opdTimings.evening.split("-");
     if (parts.length === 2) {
-      openingHours.push({
+      const hours: Record<string, string | string[]> = {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
+        opens: parseTimeTo24Hour(parts[0]),
+        closes: parseTimeTo24Hour(parts[1]),
+      };
+      if (doctor.slug !== "dr-saamarthya-gupta") {
+        hours.dayOfWeek = [
           "Monday",
           "Tuesday",
           "Wednesday",
           "Thursday",
           "Friday",
           "Saturday",
-        ],
-        opens: parseTimeTo24Hour(parts[0]),
-        closes: parseTimeTo24Hour(parts[1]),
-      });
+        ];
+      }
+      openingHours.push(hours);
     }
   }
 
@@ -162,7 +168,10 @@ export default async function DoctorProfilePage({ params }: Props) {
         medicalSpecialty: SPECIALTY_SCHEMA_MAP[doctor.slug] || doctor.specialty,
         description: doctor.about,
         telephone: "+919837045239",
-        priceRange: doctor.consultationFee || "₹100",
+        priceRange:
+          doctor.slug === "dr-saamarthya-gupta"
+            ? "₹50–₹100"
+            : doctor.consultationFee || "₹100",
         address: {
           "@type": "PostalAddress",
           streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",

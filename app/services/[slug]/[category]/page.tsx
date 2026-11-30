@@ -13,6 +13,22 @@ interface PageProps {
   params: Promise<{ slug: string; category: string }>;
 }
 
+const ORTHOPEDIC_CONDITION_TITLES: Record<string, string> = {
+  "knee-pain-arthritis": "Knee Pain Treatment in Saharanpur | SCHARI",
+  "ligament-tears": "ACL & PCL Tear Treatment in Saharanpur | SCHARI",
+  "sports-injury-arthritis-saharanpur": "Sports Injury Treatment in Saharanpur | SCHARI",
+  "chronic-back-pain": "Back Pain Treatment in Saharanpur | SCHARI",
+  "hip-shoulder-pain": "Hip & Shoulder Pain Treatment in Saharanpur | SCHARI",
+};
+
+function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
+  if (serviceSlug === "orthopedics") {
+    return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
+      `${problemTitle} Treatment in Saharanpur | SCHARI`;
+  }
+  return `${problemTitle} Treatment in Saharanpur | SCHARI Hospital`;
+}
+
 export async function generateStaticParams() {
   return servicesData.flatMap((service) =>
     service.problems.map((problem) => ({
@@ -35,10 +51,12 @@ export async function generateMetadata({
   }
 
   const url = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
-  const title = `${problem.title} Treatment in Saharanpur | SCHARI Hospital`;
+  const title = getConditionTitle(service.slug, problem.slug, problem.title);
   const description =
     problem.description ||
-    `Expert ${problem.title} consultation and treatment at Saharanpur Charitable Hospital. ₹100 OPD, 24/7 emergency & Ayushman Bharat support.`;
+    (service.slug === "orthopedics"
+      ? `Information about ${problem.title.toLowerCase()} and orthopedic assessment at Saharanpur Charitable Hospital.`
+      : `Expert ${problem.title} consultation and treatment at Saharanpur Charitable Hospital. ₹100 OPD, 24/7 emergency & Ayushman Bharat support.`);
 
   const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
   const absoluteImage = rawImage.startsWith("http")
@@ -48,10 +66,14 @@ export async function generateMetadata({
   const keywords = Array.from(
     new Set([
       ...(problem.keywords ?? []),
-      ...(service.keywords ?? []),
-      `${problem.title.toLowerCase()} saharanpur`,
-      `${problem.title.toLowerCase()} doctor saharanpur`,
-      `${problem.title.toLowerCase()} treatment hospital saharanpur`,
+      ...(service.slug === "orthopedics" ? [] : service.keywords ?? []),
+      ...(service.slug === "orthopedics"
+        ? []
+        : [
+            `${problem.title.toLowerCase()} saharanpur`,
+            `${problem.title.toLowerCase()} doctor saharanpur`,
+            `${problem.title.toLowerCase()} treatment hospital saharanpur`,
+          ]),
     ])
   );
 
@@ -119,7 +141,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
         "@type": "MedicalWebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: `${problem.title} Treatment in Saharanpur | SCHARI Hospital`,
+        name: getConditionTitle(service.slug, problem.slug, problem.title),
         description: problem.description,
         isPartOf: {
           "@type": "WebSite",

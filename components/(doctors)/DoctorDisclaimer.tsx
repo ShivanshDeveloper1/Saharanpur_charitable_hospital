@@ -46,6 +46,7 @@ export default function DoctorProfileClient({
   }
 
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
+  const isSaamarthyaGupta = doctor.slug === "dr-saamarthya-gupta";
   const whatsappMessage = encodeURIComponent(
     `Hello, I would like to consult Dr. ${cleanName} (${doctor.specialty}) at Saharanpur Charitable Hospital.`
   );
@@ -65,7 +66,12 @@ export default function DoctorProfileClient({
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-[var(--color-medical-blue)] mb-2">
                 <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
-              <span>{doctor.doctorType || "Specialist Consultant"}</span>
+              <span>
+                {doctor.doctorType ||
+                  (isSaamarthyaGupta
+                    ? "Senior Consultant Surgeon & Chief Surgeon"
+                    : "Specialist Consultant")}
+              </span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
                 {doctor.name}
@@ -78,7 +84,11 @@ export default function DoctorProfileClient({
               <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                 <span className="inline-flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
                   <Clock className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />
-                  <span>{doctor.Experience || "10+ years"} Experience</span>
+                  <span>
+                    {isSaamarthyaGupta
+                      ? doctor.Experience
+                      : `${doctor.Experience || "10+ years"} Experience`}
+                  </span>
                 </span>
 
                 {doctor.languagesSpoken && doctor.languagesSpoken.length > 0 && (
@@ -139,10 +149,12 @@ export default function DoctorProfileClient({
                 <hr className="border-slate-200" />
                 <div>
                   <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                    Clinical Practice Experience
+                    {isSaamarthyaGupta ? "Surgical Experience" : "Clinical Practice Experience"}
                   </h3>
                   <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
-                    {doctor.Experience || "Over a decade"} of dedicated medical practice
+                    {isSaamarthyaGupta
+                      ? doctor.Experience
+                      : `${doctor.Experience || "Over a decade"} of dedicated medical practice`}
                   </p>
                 </div>
                 <hr className="border-slate-200" />
@@ -334,7 +346,7 @@ export default function DoctorProfileClient({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                      OPD & Emergency Helpline
+                      {isSaamarthyaGupta ? "Hospital Contact" : "OPD & Emergency Helpline"}
                     </h3>
                     <a
                       href="tel:+919837045239"
@@ -359,7 +371,9 @@ export default function DoctorProfileClient({
                   {doctor.consultationFee || "₹100"}
                 </div>
                 <p className="text-xs text-[var(--color-text-muted)] mt-1">
-                  Subsidized charitable hospital fee
+                  {isSaamarthyaGupta
+                    ? "First visit ₹100; follow-up within one year ₹50."
+                    : "Subsidized charitable hospital fee"}
                 </p>
               </div>
 

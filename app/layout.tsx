@@ -6,6 +6,7 @@ import { WhatsAppButton } from "@/components/(Homepage)/WhatsappButton";
 import MobileBottomBar from "@/components/(Homepage)/MobileBottomBar";
 import Footer from "@/components/(Homepage)/Footer";
 import Script from "next/script";
+import AdSenseScript from "@/components/AdSenseScript";
 import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
@@ -148,14 +149,6 @@ export default function RootLayout({
           }}
         />
 
-         <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5062053966154652"
-    crossOrigin="anonymous"
-  ></script>
-
-
-
       </head>
       <body className="min-h-full flex flex-col font-sans text-text-dark bg-bg-light">
         {/* Google Tag Manager (noscript) - Body Fallback */}
@@ -190,6 +183,7 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <MobileBottomBar />
         <Footer />
+        <AdSenseScript />
       </body>
     </html>
   );

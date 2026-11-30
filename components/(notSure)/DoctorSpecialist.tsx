@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { doctorsData, type Doctor } from '@/data/doctors'; // Your global doctor data source
+import type { Doctor } from '@/data/doctors';
 
 interface DoctorSpecialistProps {
   doctor?: Doctor;
@@ -15,19 +15,21 @@ export default function DoctorSpecialist({
 }: DoctorSpecialistProps) {
 
     if (!doctor) return null;   // doctor nahi mila to section hi hide
-  
-  // Find matching doctor from your new doctorsData based on serviceSlug or fallback to the first one
-  // const matchedDoctor = doctorsData.find(d => d.slug.includes(serviceSlug)) || doctorsData[0];
 
-  // Map your new doctor data structure to the UI variables
+  const isOrthopedicSurgeon = doctor.slug === "dr-saamarthya-gupta";
+
  const doc = {
     name: doctor.name,
-    title: `${doctor.specialty} Specialist`,
-    qualification: doctor.Qualification ?? "Advanced Board Certified Specialist",
-    experience: doctor.Experience ?? "10 years +",
+    title: isOrthopedicSurgeon ? "Orthopedic Surgeon" : `${doctor.specialty} Specialist`,
+    qualification:
+      doctor.Qualification ??
+      (isOrthopedicSurgeon ? "Qualifications not listed" : "Advanced Board Certified Specialist"),
+    experience:
+      doctor.Experience ??
+      (isOrthopedicSurgeon ? "Experience not listed" : "10 years +"),
     philosophy: doctor.about ?? "Dedicated to restoring optimal health through precision treatments and compassionate care.",
     image: doctor.image,
-    badge: "CHIEF CONSULTANT",
+    badge: isOrthopedicSurgeon ? "CHIEF SURGEON" : "CHIEF CONSULTANT",
     slug: doctor.slug,
   };
 
@@ -39,10 +41,16 @@ export default function DoctorSpecialist({
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="w-5 h-[2px] bg-accent-red"></span>
-              <span className="text-xs uppercase font-mono tracking-widest text-accent-red font-bold">EXPERT CLINICAL LEADERSHIP</span>
+              <span className="text-xs uppercase font-mono tracking-widest text-accent-red font-bold">
+                {isOrthopedicSurgeon ? "ORTHOPEDIC CARE IN SAHARANPUR" : "EXPERT CLINICAL LEADERSHIP"}
+              </span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight text-text-dark uppercase">
-              CONSULTING <span className="text-[#355775]">SPECIALIST</span>
+              {isOrthopedicSurgeon ? (
+                <>ORTHOPEDIC <span className="text-[#355775]">SURGEON</span></>
+              ) : (
+                <>CONSULTING <span className="text-[#355775]">SPECIALIST</span></>
+              )}
             </h2>
           </div>
           <div className="text-xs font-mono text-text-muted flex items-center gap-4">
@@ -72,11 +80,13 @@ export default function DoctorSpecialist({
                     {doc.badge}
                   </span>
                 </div>
-                <div className="absolute bottom-4 right-4 bg-primary-dark/85 backdrop-blur-md px-3 py-1.5 border border-[#355775]/30 z-10">
-                  <span className="text-[10px] font-mono tracking-wider text-white uppercase">
-                    ACTIVE IN-CLINIC TODAY
-                  </span>
-                </div>
+                {!isOrthopedicSurgeon && (
+                  <div className="absolute bottom-4 right-4 bg-primary-dark/85 backdrop-blur-md px-3 py-1.5 border border-[#355775]/30 z-10">
+                    <span className="text-[10px] font-mono tracking-wider text-white uppercase">
+                      ACTIVE IN-CLINIC TODAY
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="mt-3 px-2 py-2 flex items-center justify-between text-[11px] font-mono text-[#DCEAF2] border-t border-[#355775]/30">
@@ -85,6 +95,7 @@ export default function DoctorSpecialist({
               </div>
             </div>
 
+            {!isOrthopedicSurgeon && (
             <div className="mt-4 p-4 bg-surface border border-[#355775]/20 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-none bg-[#DCEAF2]/60 border border-[#355775]/30 flex items-center justify-center text-primary-dark">
@@ -99,6 +110,7 @@ export default function DoctorSpecialist({
               </div>
               <span className="text-[10px] font-mono uppercase text-[#355775] font-semibold bg-[#DCEAF2]/40 px-2 py-1 border border-[#355775]/20">CURRENT & ACTIVE</span>
             </div>
+            )}
           </div>
 
           {/* RIGHT COLUMN: DOCTOR INFO */}
@@ -121,9 +133,11 @@ export default function DoctorSpecialist({
               </div>
 
               <div className="mb-8 p-6 bg-surface border-l-4 border-l-accent-red border-y border-r border-[#355775]/20 shadow-sm">
-                <p className="text-xs font-mono uppercase text-text-muted mb-2 tracking-wider">CLINICAL PHILOSOPHY // DOCTOR STATEMENT</p>
+                <p className="text-xs font-mono uppercase text-text-muted mb-2 tracking-wider">
+                  {isOrthopedicSurgeon ? "PROFILE SUMMARY" : "CLINICAL PHILOSOPHY // DOCTOR STATEMENT"}
+                </p>
                 <p className="text-text-dark text-sm sm:text-base leading-relaxed">
-                  “{doc.philosophy}”
+                  {isOrthopedicSurgeon ? doc.philosophy : `“${doc.philosophy}”`}
                 </p>
               </div>
 
@@ -133,7 +147,9 @@ export default function DoctorSpecialist({
                     <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">CREDENTIALS</span>
                     <span className="text-xs font-mono text-[#355775] font-semibold">01</span>
                   </div>
-                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">BOARD CERTIFICATION</h4>
+                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">
+                    {isOrthopedicSurgeon ? "QUALIFICATIONS" : "BOARD CERTIFICATION"}
+                  </h4>
                   <p className="text-xs text-text-muted leading-relaxed">[{doc.qualification}]</p>
                 </div>
 
@@ -142,11 +158,14 @@ export default function DoctorSpecialist({
                     <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">PRACTICE EXPERIENCE</span>
                     <span className="text-xs font-mono text-[#355775] font-semibold">02</span>
                   </div>
-                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">CLINICAL TENURE</h4>
+                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">
+                    {isOrthopedicSurgeon ? "SURGICAL EXPERIENCE" : "CLINICAL TENURE"}
+                  </h4>
                   <p className="text-xs text-text-muted leading-relaxed">[{doc.experience}]</p>
                 </div>
               </div>
 
+              {!isOrthopedicSurgeon && (
               <div className="border-t border-b border-[#355775]/20 py-3 mb-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-text-dark">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-primary-dark"></span>
@@ -159,6 +178,7 @@ export default function DoctorSpecialist({
                   <span className="font-bold">[MAJOR NETWORKS ACCEPTED]</span>
                 </div>
               </div>
+              )}
             </div>
 
             <div className="bg-primary-dark p-6 sm:p-8 border border-[#355775]/30 text-white">
@@ -181,7 +201,7 @@ export default function DoctorSpecialist({
                     href="/book-appointment" 
                     className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-accent-red hover:bg-[#c9183d] text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-accent-red shadow-md group text-center"
                   >
-                    <span>BOOK ₹100 OPD</span>
+                    <span>{isOrthopedicSurgeon ? "REQUEST CONSULTATION" : "BOOK ₹100 OPD"}</span>
                   </Link>
                   <Link 
                     href={`/doctor/${doc.slug}`} 

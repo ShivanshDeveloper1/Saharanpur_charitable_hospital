@@ -58,7 +58,9 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
                     Consultation Fee
                   </span>
                   <span className="text-xl font-bold text-white">
-                    {doctor.consultationFee || "₹100"}
+                    {doctor.slug === "dr-saamarthya-gupta"
+                      ? "₹100 first visit / ₹50 follow-up"
+                      : doctor.consultationFee || "₹100"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">

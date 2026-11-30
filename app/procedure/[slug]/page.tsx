@@ -28,14 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `${SITE}/procedure/${procedure.slug}`;
+  const title = procedure.title.replace(/\s*\|\s*Dr\.\s*Saamarthya Gupta$/, "");
+  const description = procedure.shortDescription;
 
   return {
-    title: procedure.title,
-    description: procedure.metaDescription,
+    title,
+    description,
     alternates: { canonical: url },
     openGraph: {
-      title: procedure.title,
-      description: procedure.metaDescription,
+      title,
+      description,
       url,
       type: "article",
       siteName: HOSPITAL,
@@ -43,8 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary",
-      title: procedure.title,
-      description: procedure.metaDescription,
+      title,
+      description,
     },
   };
 }

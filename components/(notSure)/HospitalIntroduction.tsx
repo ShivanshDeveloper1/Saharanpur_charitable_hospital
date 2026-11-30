@@ -21,25 +21,33 @@ export default function HospitalIntroduction({
   description,
   highlights,
 }: HospitalIntroductionProps) {
-  // Department-specific highlight mapping with verified hospital capabilities
-  const defaultHighlights: FeatureHighlight[] = highlights || [
-    { unit: "UNIT 01", title: "₹100 OPD Fee" },
-    { unit: "UNIT 02", title: "24/7 ICU & Emergency" },
-    { unit: "UNIT 03", title: "Ayushman & Cashless" },
-    {
-      unit: "UNIT 04",
-      title:
-        serviceSlug === "pediatrics"
-          ? "24/7 NICU & Newborn Care"
-          : serviceSlug === "gynecology"
-          ? "Maternity & Labor Wing"
-          : serviceSlug === "general-physician"
-          ? "In-House Lab & Diagnostics"
-          : serviceSlug === "general-surgery"
-          ? "Laparoscopic Modular OT"
-          : "Modular OT & Digital X-Ray",
-    },
-  ];
+  const defaultHighlights: FeatureHighlight[] = highlights || (
+    serviceSlug === "orthopedics"
+      ? [
+          { unit: "UNIT 01", title: "₹100 First Visit" },
+          { unit: "UNIT 02", title: "₹50 Follow-up within 1 Year" },
+          { unit: "UNIT 03", title: "OPD: 11 AM–2 PM" },
+          { unit: "UNIT 04", title: "OPD: 6 PM–9 PM" },
+        ]
+      : [
+          { unit: "UNIT 01", title: "₹100 OPD Fee" },
+          { unit: "UNIT 02", title: "24/7 ICU & Emergency" },
+          { unit: "UNIT 03", title: "Ayushman & Cashless" },
+          {
+            unit: "UNIT 04",
+            title:
+              serviceSlug === "pediatrics"
+                ? "24/7 NICU & Newborn Care"
+                : serviceSlug === "gynecology"
+                ? "Maternity & Labor Wing"
+                : serviceSlug === "general-physician"
+                ? "In-House Lab & Diagnostics"
+                : serviceSlug === "general-surgery"
+                ? "Laparoscopic Modular OT"
+                : "Modular OT & Digital X-Ray",
+          },
+        ]
+  );
   return (
     <section className="relative bg-[#0B0F17] text-white border-t border-b border-slate-800/80 overflow-hidden">
       {/* Background Subtle Grid Pattern */}
@@ -75,10 +83,14 @@ export default function HospitalIntroduction({
               {/* Card Footer Badge */}
               <div className="p-4 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
                 <span className="text-cyan-400 font-medium">SAHARANPUR CAMPUS</span>
-                <span className="flex items-center gap-1.5 text-slate-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  OPEN 24/7
-                </span>
+                {serviceSlug === "orthopedics" ? (
+                  <span className="text-slate-400">ORTHOPEDICS</span>
+                ) : (
+                  <span className="flex items-center gap-1.5 text-slate-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    OPEN 24/7
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -104,10 +116,16 @@ export default function HospitalIntroduction({
 
             {/* Main Heading */}
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white uppercase leading-snug">
-              Dedicated Care & Advanced <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-cyan-200">
-                {serviceTitle} Precision.
-              </span>
+              {serviceSlug === "orthopedics" ? (
+                "Orthopedic Department at SCHARI"
+              ) : (
+                <>
+                  Dedicated Care & Advanced <br className="hidden sm:inline" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-cyan-200">
+                    {serviceTitle} Precision.
+                  </span>
+                </>
+              )}
             </h2>
 
             {/* Description Paragraphs */}
@@ -115,12 +133,16 @@ export default function HospitalIntroduction({
               <div>
                 <p>
                   {description ||
-                    `A trusted charitable healthcare institution in Saharanpur providing advanced medical care, 24/7 emergency response, and modern clinical facilities tailored to our community.`}
+                    (serviceSlug === "orthopedics"
+                      ? "Orthopedic consultations are available at Saharanpur Charitable Hospital, Jail Chungi, Saharanpur."
+                      : `A trusted charitable healthcare institution in Saharanpur providing advanced medical care, 24/7 emergency response, and modern clinical facilities tailored to our community.`)}
                 </p>
               </div>
               <div>
                 <p>
-                  Specialized in comprehensive {serviceTitle.toLowerCase()} care, delivering expert diagnostics, transparent ₹100 OPD consultations, and patient-first clinical recovery across Saharanpur and nearby regions.
+                  {serviceSlug === "orthopedics"
+                    ? "Dr. Saamarthya Gupta is the orthopedic surgeon associated with this department. View his profile for qualifications and appointment details."
+                    : `Specialized in comprehensive ${serviceTitle.toLowerCase()} care, delivering expert diagnostics, transparent ₹100 OPD consultations, and patient-first clinical recovery across Saharanpur and nearby regions.`}
                 </p>
               </div>
             </div>

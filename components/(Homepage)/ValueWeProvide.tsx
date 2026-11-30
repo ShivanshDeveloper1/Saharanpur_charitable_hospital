@@ -150,9 +150,9 @@ const ValueWeProvide = () => {
           <div className="relative w-full h-[480px] lg:h-full min-h-[380px]  rounded-2xl overflow-hidden shadow-sm">
             <Image
               src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
-              
               alt="Medical facility and equipment"
               fill
+              sizes="(max-width: 1023px) calc(100vw - 5rem), (max-width: 1312px) calc(33.333vw - 59px), 379px"
               className="object-cover hover:scale-105 transition-transform duration-500"
               priority
             />

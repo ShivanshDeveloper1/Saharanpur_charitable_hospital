@@ -33,8 +33,7 @@ const BASE_URL = (
 ).replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
-  orthopedics:
-    "Orthopedic Hospital in Saharanpur | Joint Replacement & Bone Care – Dr. Saamarthya Gupta",
+  orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
   gynecology:
     "Best Gynecologist & Maternity Hospital in Saharanpur | Dr. Javeria Fatimah",
   pediatrics:
@@ -269,13 +268,26 @@ export default async function ServicePage({
               </p>
 
               <h1 className="mt-4 sm:mt-6 text-4xl sm:text-6xl font-extrabold uppercase leading-[1.05] sm:leading-[0.95] text-primary-dark lg:text-7xl">
-                ADVANCED
-                <span
-                  className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
-                >
-                  {service.title}
-                </span>
-                CARE
+                {service.slug === "orthopedics" ? (
+                  <>
+                    Orthopedic Hospital
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      in Saharanpur
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    ADVANCED
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      {service.title}
+                    </span>
+                    CARE
+                  </>
+                )}
               </h1>
 
               <p className="mt-6 sm:mt-10 max-w-md text-sm sm:text-base leading-6 sm:leading-7 text-text-muted">
@@ -390,7 +402,9 @@ export default async function ServicePage({
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md">
-                  All departments feature ₹100 OPD consultations, 24/7 emergency admission, and Ayushman Bharat PM-JAY / cashless insurance support in Saharanpur.
+                  {service.slug === "orthopedics"
+                    ? "Explore the hospital's other departments and contact each team to confirm its services and appointment details."
+                    : "All departments feature ₹100 OPD consultations, 24/7 emergency admission, and Ayushman Bharat PM-JAY / cashless insurance support in Saharanpur."}
                 </p>
               </div>
 

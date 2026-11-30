@@ -82,21 +82,21 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Advanced Orthopedic Care",
     keywords: [
       "orthopedic hospital in Saharanpur",
-      "best orthopedic doctor in Saharanpur",
-      "joint replacement Saharanpur",
-      "knee replacement surgery Saharanpur",
-      "hip replacement hospital Saharanpur",
-      "arthroscopy Saharanpur",
-      "fracture treatment Saharanpur",
-      "Dr Saamarthya Gupta orthopedic surgeon",
-      "bone and joint specialist Saharanpur",
-      "sports injury doctor Saharanpur",
-      "SCHARI Hospital Saharanpur",
+      "orthopedic hospital in Saharanpur Uttar Pradesh",
+      "orthopedic hospital in Saharanpur 247001",
+      "orthopedic hospital near me",
+      "best orthopedic hospital in Saharanpur",
+      "orthopedic department in Saharanpur",
+      "bone and joint hospital Saharanpur",
+      "orthopedic care in Saharanpur",
+      "orthopedic treatment near me Saharanpur",
+      "SCHARI orthopedic department",
+      "Saharanpur Charitable Hospital orthopedics",
     ],
     doctorSlug: "dr-saamarthya-gupta", 
     description:
-      "Leading orthopedic and joint replacement hospital in Saharanpur. Expert care by Dr. Saamarthya Gupta (Gold Medallist, FIJR) for knee replacement, hip surgery, fractures, arthroscopy, and spine pain at ₹100 OPD.",
-    discount: "₹100 OPD",
+      "Looking for an orthopedic hospital in Saharanpur? Explore joint, sports injury, fracture and back care at Saharanpur Charitable Hospital.",
+    discount: "₹100 First Visit",
     images: [
       "/services/patient_test.jpg",
       "/testimonials/samarthya_sir_testimonial.jpeg"
@@ -104,12 +104,12 @@ export const servicesData: ServiceItem[] = [
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],
     doctor: {
-      name: "Dr. Saamarthya Gupta, MD",
-      title: "Senior Consultant Surgeon & Director of Saharanpur Charitable Hospital and Research Institute",
+      name: "Dr. Saamarthya Gupta",
+      title: "Senior Consultant Surgeon & Chief Surgeon at Saharanpur Charitable Hospital and Research Institute",
       qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
-      experience: "10 years + of clinical practice",
+      experience: "10+ years of surgical experience",
       philosophy:
-        "Dedicated to restoring natural biomechanics and pain-free mobility through precision-guided surgical techniques.",
+        "Orthopedic assessment and treatment options depend on the diagnosis, examination, and individual needs.",
       image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
       badge: "CHIEF SURGEON",
       url: "/doctor/dr-saamarthya-gupta", 
@@ -120,17 +120,17 @@ export const servicesData: ServiceItem[] = [
     slug: "knee-pain-arthritis",
     track: "Reconstructive",
     keywords: [
-  "osteoarthritis knee treatment",
-  "knee pain doctor in Saharanpur",
+  "knee pain treatment in Saharanpur",
   "knee arthritis treatment Saharanpur",
-  "ghutne ke dard ka doctor Saharanpur",
-  "knee replacement Saharanpur",
-  "orthopedic doctor Saharanpur",
+  "knee pain doctor Saharanpur",
+  "ghutne ka dard treatment Saharanpur",
+  "knee pain while walking in Saharanpur",
+  "knee pain treatment near me Saharanpur",
   
 ],
     title: "Knee Pain & Arthritis",
     description:
-      "Ghutne mein dard, sujan ya stairs chadhne mein takleef? Saharanpur mein orthopedic specialist se jaanch karwayein. Pehle non-surgical options, phir zarurat ho to surgery ki baat .",
+      "Ghutne mein dard, soojan, ya seedhiyan chadhne mein dikkat? Saharanpur mein knee pain ke liye assessment book karein. Treatment ka faisla jaanch aur dard ke kaaran par depend karta hai.",
     img: "/services/kneePain_saharanpur_charitable_hospital.png",
     symptoms: [
       "Pain while walking or climbing stairs",
@@ -162,12 +162,12 @@ export const servicesData: ServiceItem[] = [
       },
       {
         heading: "When Should You Consult a Knee Pain Specialist?",
-        body: "Consider consulting an orthopedic specialist if knee pain keeps returning, walking becomes difficult, swelling persists, or medication and home care are not providing adequate relief. If you are searching for a knee pain doctor or knee arthritis treatment in Saharanpur, SCHARI offers an opportunity to have your symptoms assessed and discuss suitable treatment options with its orthopedic team. Book a consultation to understand the cause of your pain and your next steps.",
+        body: "Consider consulting an orthopedic specialist if knee pain keeps returning, walking becomes difficult, swelling persists, or medication and home care are not providing adequate relief. Dr. Saamarthya Gupta can assess knee pain and arthritis concerns at SCHARI in Saharanpur and discuss suitable next steps.",
       },
   
 {
   heading: "How to Choose a Knee Specialist in Saharanpur",
-  body: "A doctor's qualifications, experience, and willingness to review and explain your complete medical reports are all important factors. At SCHARI, Dr. Saamarthya Gupta carefully evaluates knee and joint problems and explains the available treatment options before proceeding. Book an appointment for a consultation and remember to bring your previous X-rays or MRI reports."
+  body: "Ask the doctor to explain the likely cause of your knee pain, any test results, and the available treatment options. Bring previous X-rays or MRI reports so they can be reviewed during your appointment."
 }
     ],
     faqs: [
@@ -207,12 +207,12 @@ export const servicesData: ServiceItem[] = [
     title: "Ligament Tears (ACL/PCL)",
     keywords: [
   "ACL tear treatment Saharanpur",
-  "ACL reconstruction surgery Saharanpur",
-  "PCL injury doctor",
-  "sports injury doctor Saharanpur",
+  "PCL tear treatment Saharanpur",
+  "ACL and PCL ligament injury assessment Saharanpur",
+  "ACL reconstruction consultation Saharanpur",
 ],
     description:
-      "Evaluation and treatment options for ACL and PCL injuries, knee instability, and sports-related ligament damage.",
+      "Learn about ACL and PCL injury assessment and treatment options in Saharanpur. The right plan depends on the injury, examination findings, and activity needs.",
     img: "https://images.unsplash.com/photo-1597764690523-15bea4c581c9?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "A popping sound at the time of injury",
@@ -244,7 +244,7 @@ export const servicesData: ServiceItem[] = [
       },
       {
         heading: "When Should You Consult an ACL or PCL Specialist?",
-        body: "Seek an orthopedic assessment if your knee gives way, remains swollen after an injury, feels unstable, or prevents you from returning to normal activities. If you are searching for an ACL tear doctor or ligament reconstruction consultation in Saharanpur, SCHARI's orthopedic team can evaluate your injury and discuss appropriate options. Early assessment is especially important when you cannot bear weight or suspect a significant injury.",
+        body: "Seek an orthopedic assessment if your knee gives way, remains swollen after an injury, feels unstable, or prevents you from returning to normal activities. Dr. Saamarthya Gupta can assess a suspected ACL or PCL injury at SCHARI in Saharanpur and discuss appropriate options.",
       },
     ],
     faqs: [
@@ -281,21 +281,21 @@ export const servicesData: ServiceItem[] = [
   slug: "sports-injury-arthritis-saharanpur",
   track: "Sports Medicine & Joint Care",
   keywords: [
+    "sports injury treatment Saharanpur",
+    "sports injury assessment Saharanpur",
+    "sports injury treatment near me Saharanpur",
     "sports injury doctor Saharanpur",
-    "sports injury centre Saharanpur",
-    "sports injury and arthritis centre Saharanpur",
-    "khel ki chot ka doctor Saharanpur",
-    "ligament injury treatment Saharanpur",
-    "ACL tear treatment Saharanpur",
-    "arthroscopy surgery Saharanpur",
-    "orthopedic doctor for sports injury Saharanpur",
-    "joint pain doctor Saharanpur",
-    "shoulder pain doctor Saharanpur",
-    "ghutne ka dard ka doctor Saharanpur",
+    "khel ki chot ka ilaaj Saharanpur",
+    "joint injury after sports or exercise Saharanpur",
+    "knee sports injury assessment Saharanpur",
+    "shoulder sports injury treatment Saharanpur",
+    "ankle sprain treatment Saharanpur",
+    "return to sport after injury Saharanpur",
+    "sports injury care in Saharanpur",
   ],
-  title: "Sports Injury & Arthritis Centre ",
+  title: "Sports Injury",
   description:
-    "Khel ki chot, ligament ya ghutne ke dard se pareshan hain? Saharanpur mein SCHARI ke orthopedic team se jaanch karwayein. Pehle non-surgical treatment aur physiotherapy, zarurat ho to arthroscopy ya joint surgery ki salah.",
+    "Khel ke dauran ya exercise ke baad joint pain, soojan, ya instability ho rahi hai? Dr. Saamarthya Gupta can assess the injury at SCHARI in Saharanpur and discuss suitable next steps.",
   img: "/services/dr-saamarthya-gupta-best-orthopedic-doctor-sports-injury-specialist-saharanpur.jpg",
   symptoms: [
     "Pain or swelling after a sports, gym, or running injury",
@@ -307,12 +307,12 @@ export const servicesData: ServiceItem[] = [
   ],
   content: [
     {
-      heading: "Sports Injury and Arthritis Care in Saharanpur",
-      body: "Sports injuries and joint arthritis can affect anyone, from school and college players to regular gym-goers, runners, cricketers, and people who work physically. A sprain, ligament tear, or meniscus injury that is not treated properly can lead to long-term pain and early arthritis. At SCHARI in Saharanpur, our orthopedic team assesses both the injury and the joint condition, so the treatment is designed for your activity level and your goals.",
+      heading: "Sports Injury Assessment in Saharanpur",
+      body: "Sports injuries and joint arthritis can affect school and college players, gym-goers, runners, cricketers, and people with physically demanding routines. A sprain, ligament tear, or meniscus injury can cause pain and limit activity. Dr. Saamarthya Gupta can assess the injury at SCHARI in Saharanpur and discuss options based on your condition and activity goals.",
     },
     {
-      heading: "Common Sports Injuries We Evaluate",
-      body: "Frequent problems include ACL and meniscus tears in the knee, ankle ligament sprains, rotator cuff and shoulder injuries, hamstring strains, tennis and golfer's elbow, and stress injuries from repeated activity. Some injuries heal well with rest and physiotherapy, while others need a structured plan or a minimally invasive procedure. An accurate diagnosis is the first step toward a safe return to sport.",
+      heading: "Common Sports Injuries",
+      body: "Problems that may need assessment include ACL and meniscus tears, ankle ligament sprains, shoulder injuries, hamstring strains, tennis or golfer's elbow, and stress injuries from repeated activity. Treatment options depend on the diagnosis and may include non-surgical care or a procedure when indicated.",
     },
     {
       heading: "What to Do in the First Few Days",
@@ -320,23 +320,23 @@ export const servicesData: ServiceItem[] = [
     },
     {
       heading: "How Sports Injuries Are Diagnosed",
-      body: "The orthopedic doctor will review how the injury happened, your symptoms, your daily and sporting activity, and perform a physical examination of the joint. X-rays help check bones and arthritis, while MRI may be advised for ligament, cartilage, or tendon problems. Please bring any previous scans, prescriptions, and medical reports so the doctor can compare them with your current condition.",
+      body: "Dr. Saamarthya Gupta may review how the injury happened, your symptoms, and your sporting or daily activity, then examine the affected joint. X-rays or MRI may be considered depending on the suspected injury. Bring previous scans, prescriptions, or medical reports if you have them.",
     },
     {
       heading: "Treatment Options at SCHARI",
-      body: "Treatment is planned individually and usually starts with the least invasive option that is likely to work. This may include activity modification, prescribed medicines, physiotherapy, a structured strengthening program, and selected injections when clinically suitable. When a ligament or cartilage injury does not respond to non-surgical care, or when a joint has significant damage, arthroscopy or other surgical options may be discussed. Surgery is not needed for every patient, and your decision should follow a proper evaluation.",
+      body: "Treatment depends on the injury and examination findings. Options may include activity modification, prescribed medicines, physiotherapy, or a procedure when clinically appropriate. Surgery is not needed for every injury; discuss the potential benefits and risks with the treating surgeon.",
     },
     {
       heading: "Recovery and Returning to Sport",
-      body: "Recovery depends on the injury, your age, your fitness level, and how well you follow the rehabilitation plan. Physiotherapy focuses on restoring range of motion, strength, balance, and confidence in the joint. Returning to sport too early is one of the most common causes of re-injury, so your doctor will guide you on when it is safe to resume training, step by step.",
+      body: "Recovery depends on the injury, your age, fitness level, and rehabilitation plan. Physiotherapy may focus on restoring range of motion, strength, and balance. Ask your treating clinician when to resume training and how to increase activity safely.",
     },
     {
       heading: "When Should You See a Sports Injury Doctor?",
-      body: "Consider a consultation if pain lasts more than a few days, swelling keeps coming back, the joint feels unstable, or your performance drops. Get urgent care for severe pain, numbness, fever with a hot swollen joint, or inability to walk. If you are searching for a sports injury doctor or arthritis treatment in Saharanpur, book a consultation at SCHARI to understand the cause of your problem and the safest path back to your routine.",
+      body: "Consider an assessment if pain persists, swelling returns, the joint feels unstable, or the injury keeps you from your usual activities. Seek prompt medical care for severe pain, numbness, fever with a hot swollen joint, or inability to walk. You can request an appointment with Dr. Saamarthya Gupta at SCHARI in Saharanpur.",
     },
     {
-      heading: "How to Choose a Sports Injury Centre in Saharanpur",
-      body: "Look for a doctor who examines the joint carefully, explains the diagnosis in simple language, reviews your old reports, and discusses options before recommending surgery. Dr. Saamarthya Gupta at SCHARI follows this approach for joint and sports-related problems. Physiotherapy support and follow-up care are also important for a good result, so ask how rehabilitation is planned.",
+      heading: "How to Choose a Sports Injury Doctor in Saharanpur",
+      body: "When choosing a sports injury doctor, ask how the injury will be assessed, what the examination or imaging shows, and which treatment options are appropriate. Bring previous reports and ask about follow-up and rehabilitation before deciding on a treatment plan.",
     },
   ],
   faqs: [
@@ -383,10 +383,11 @@ export const servicesData: ServiceItem[] = [
     track: "Spine Health",
     title: "Chronic Back Pain",
     keywords: [
-  "back pain doctor in Saharanpur",
-  "slip disc treatment Saharanpur",
-  "chronic back pain treatment",
-  "spine specialist Saharanpur",
+  "back pain treatment Saharanpur",
+  "lower back pain doctor Saharanpur",
+  "chronic back pain treatment Saharanpur",
+  "slipped disc assessment Saharanpur",
+  "back pain treatment near me Saharanpur",
 ],
     description:
       "Assessment and personalized treatment options for persistent back pain, disc problems, and spinal conditions.",
@@ -459,10 +460,11 @@ export const servicesData: ServiceItem[] = [
     track: "Joint Care",
     title: "Hip & Shoulder Joint Pain",
     keywords: [
+  "hip pain treatment Saharanpur",
   "hip pain doctor Saharanpur",
   "shoulder pain treatment Saharanpur",
-  "frozen shoulder treatment",
-  "hip replacement Saharanpur",
+  "frozen shoulder assessment Saharanpur",
+  "hip and shoulder pain treatment near me Saharanpur",
 ],
     description:
       "Diagnosis and treatment options for persistent hip pain, shoulder pain, stiffness, and joint movement problems.",
@@ -531,12 +533,12 @@ export const servicesData: ServiceItem[] = [
 ],
     why: {
       title: "Why Choose Our Orthopedic Unit",
-      subtitle: "Expert joint and bone care, planned around your recovery",
+      subtitle: "Orthopedic consultations and appointment details in Saharanpur",
       points: [
-        "Subspecialized surgeons with over 10 years of joint surgery experience",
-        "Minimally invasive techniques for faster recovery and less scarring",
-        "Complete care from diagnosis and imaging to rehabilitation",
-        "Personalized treatment plans, with non-surgical options considered first",
+        "Dr. Saamarthya Gupta is the Senior Consultant Surgeon and Chief Surgeon",
+        "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
+        "OPD hours: 11:00 AM–2:00 PM and 6:00 PM–9:00 PM",
+        "Consultation fee: ₹100 first visit; ₹50 follow-up within one year",
       ],
     },
     steps: {
@@ -550,7 +552,7 @@ export const servicesData: ServiceItem[] = [
         {
           title: "Consult Your Orthopedic Specialist",
           description:
-            "Our specialist reviews your history, examines your joint, and recommends the right tests.",
+            "The specialist reviews your history, examines your joint, and discusses any tests that may be needed.",
         },
         {
           title: "Start Your Personalized Treatment",
@@ -581,29 +583,29 @@ export const servicesData: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: "Who is the senior orthopedic surgeon at Saharanpur Charitable Hospital?",
+        question: "Who is the orthopedic surgeon at Saharanpur Charitable Hospital?",
         answer:
-          "Dr. Saamarthya Gupta (MBBS, MS Orthopedics, Gold Medallist, FIJR) is the Director and Chief Joint Replacement Surgeon at SCHARI. With over 10 years of clinical experience, he specializes in total knee replacement, hip replacement, arthroscopic ligament reconstruction, complex trauma, and spinal conditions.",
+          "Dr. Saamarthya Gupta is the Senior Consultant Surgeon and Chief Surgeon at SCHARI. His qualifications are MBBS, MS, FIJR (Fellowship in Joint Replacement), and Gold Medallist. He has 10+ years of surgical experience.",
       },
       {
         question: "What is the OPD doctor consultation fee for orthopedics?",
         answer:
-          "The OPD consultation fee for an orthopedic specialist is ₹100 for a first visit and ₹50 for a follow-up consultation within 7 days. Digital X-rays, lab diagnostics, and physiotherapy are available in-house at transparent, affordable charitable rates.",
+          "The orthopedic consultation fee is ₹100 for a first visit and ₹50 for a follow-up within one year.",
       },
       {
         question: "When should I consider knee replacement surgery in Saharanpur?",
         answer:
-          "Knee replacement surgery is considered for advanced osteoarthritis when severe joint cartilage wear causes severe pain, stiffness, or restricted walking that does not respond to medication or physiotherapy. Dr. Saamarthya Gupta prioritizes conservative, non-surgical management first before recommending surgical options.",
+          "Knee replacement may be discussed when knee arthritis causes ongoing pain and limits daily activities. Whether surgery is suitable depends on an orthopedic assessment, imaging, and the treatment options already considered.",
       },
       {
         question: "Are Ayushman Bharat PM-JAY and cashless health insurance accepted for orthopedic surgeries?",
         answer:
-          "Yes. Saharanpur Charitable Hospital accepts Ayushman Bharat PM-JAY, major private cashless health insurances, and transparent fixed-price cash payment packages for joint replacement and fracture surgeries with no hidden charges.",
+          "Please contact the hospital to confirm whether PM-JAY or a particular insurance or cashless plan is accepted for your procedure. Eligibility and approval can vary.",
       },
       {
         question: "Where is the orthopedic department located and what are the OPD timings?",
         answer:
-          "The hospital is situated at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. Orthopedic OPD consultations run Monday through Saturday during morning (11:00 AM - 02:00 PM) and evening (06:00 PM - 09:00 PM) hours. Emergency trauma and fracture stabilization operate 24/7.",
+          "The hospital is at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. Orthopedic OPD hours are 11:00 AM–2:00 PM and 6:00 PM–9:00 PM. Please contact the hospital to confirm the schedule for the day you plan to visit.",
       },
     ],
   },
