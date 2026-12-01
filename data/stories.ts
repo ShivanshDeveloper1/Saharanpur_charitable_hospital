@@ -48,6 +48,7 @@ export const STORIES_DATA = {
     title: "Orthopedic Doctor",
       subtitle: "Ghutno ki har pareshani ke ilaaj ke liye Dr. Saamarthya Gupta se milein",
     image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
+     videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4'
   },
 
   // Right Column (Stacked)

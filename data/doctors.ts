@@ -49,6 +49,7 @@ export const doctorsData: Doctor[] = [
     consultationFee: "₹100",
     opdTimings: { morning: "11:00 AM - 02:00 PM" , evening:"6:00 PM - 9:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
+        videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Dr. Saamarthya Gupta is an orthopedic surgeon with MBBS, MS, and FIJR (Fellowship in Joint Replacement). He is a Gold Medallist and has 10+ years of surgical experience.",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
@@ -116,6 +117,8 @@ export const doctorsData: Doctor[] = [
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Experienced General Medicine consultant with over 40 years of expertise in chronic disease management, infectious diseases, and comprehensive diagnostic evaluations.",
+       videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126359/Pillai_nilae_1__use_thise_one_xopqsk.mp4",
+    
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: null,
     departmentSlug: "general-physician",
