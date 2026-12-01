@@ -106,7 +106,7 @@ export const doctorsData: Doctor[] = [
   },
   {
     id: "2",
-    name: "Dr. Rajendran Pillai",
+    name: "Dr. Rajendran Pillai" ,
     slug: "dr-rajendran-pillai",
     specialty: "General Physician",
     image: "/doctors/rajendra_pillai_General Medicine.jpeg",
