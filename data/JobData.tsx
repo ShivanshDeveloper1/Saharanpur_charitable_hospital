@@ -20,6 +20,72 @@ export type JobOpening = {
 
 export const jobOpenings: JobOpening[] = [
 {
+  id: 'marketing-manager',
+  slug: 'marketing-manager',
+  title: 'Marketing Manager',
+  department: 'Marketing & Community Outreach',
+  employmentType: 'Full-time',
+  location: 'Saharanpur, Uttar Pradesh',
+  postedDate: 'Posted 01 Dec 2026',
+
+  summary:
+    'Saharanpur Charitable Hospital & Research Institute is seeking a Marketing Manager in Saharanpur to build awareness of hospital services, develop ethical referral relationships and lead community healthcare outreach.',
+
+  description:
+    'Saharanpur Charitable Hospital & Research Institute is hiring a Marketing Manager in Saharanpur, Uttar Pradesh. This hospital marketing role focuses on patient-focused plans to increase awareness of hospital services, support community outreach, develop professional referral relationships and contribute to the hospital’s growth while upholding its charitable values. The salary is ₹1,00,000–₹1,20,000 per month. Applicants should have 5–10 years of marketing experience; experience in a hospital, healthcare organization, diagnostic centre or related service business is preferred.',
+
+  responsibilities: [
+    'Develop monthly and annual marketing plans.',
+    'Promote OPD, IPD, diagnostic, surgical, specialty and other hospital services as applicable.',
+    'Identify opportunities to reach underserved communities and new patient groups.',
+    'Prepare monthly marketing budgets and performance reports.',
+    'Build professional relationships with local doctors, clinics, nursing homes, diagnostic centres and healthcare professionals.',
+    'Develop ethical referral and professional networking programmes.',
+    'Organize doctor meetings, clinical awareness sessions and continuing education events where appropriate.',
+    'Maintain regular communication with referral partners.',
+    'Organize health camps, screening programmes, awareness drives and community health initiatives.',
+    'Build relationships with NGOs, charitable organizations, schools, colleges, companies, resident associations and community leaders.',
+    'Promote the hospital’s charitable services and eligible patient assistance programmes.',
+    'Measure the number of people reached and patients appropriately referred through outreach activities.'
+  ],
+
+  qualifications: [
+    'Graduate in Marketing, Business Administration, Healthcare Management or a related field.',
+    'MBA/PGDM in Marketing or Healthcare Management preferred.',
+    'Strong communication, negotiation, planning, reporting and team management skills.'
+  ],
+
+  eligibility: [
+    '5–10 years of marketing experience; experience in a hospital, healthcare organization, diagnostic centre or related service business is preferred.',
+    'Experience in local outreach, professional relationship management and digital marketing is desirable.',
+    'Familiarity with Saharanpur and nearby districts would be an advantage.'
+  ],
+
+  experience:
+    '5–10 years of marketing experience. Hospital or healthcare marketing experience is preferred.',
+
+  applicationInstructions:
+    'Interested candidates can apply through the Saharanpur Charitable Hospital careers page or hospital recruitment contact with an updated CV and relevant experience details.',
+
+  seoTitle:
+    'Marketing Manager Jobs in Saharanpur | SCHARI',
+
+  metaDescription:
+    'Explore a Marketing Manager vacancy in Saharanpur at Saharanpur Charitable Hospital. Salary ₹1,00,000–₹1,20,000 per month; 5–10 years’ experience.',
+
+  keywords: [
+    'Marketing Manager Jobs in Saharanpur',
+    'Hospital Marketing Manager Jobs in Saharanpur',
+    'Healthcare Marketing Jobs in Saharanpur',
+    'Marketing Manager Vacancy in Saharanpur',
+    'Hospital Marketing Manager Vacancy',
+    'Marketing Manager Salary in Saharanpur',
+    'Hospital Marketing Jobs in Saharanpur',
+    'Healthcare Jobs in Saharanpur',
+    'Saharanpur Charitable Hospital Recruitment'
+  ]
+},
+{
   id: 'nicu-incharge',
   slug: 'nicu-incharge',
   title: 'NICU In-Charge',
@@ -29,10 +95,10 @@ export const jobOpenings: JobOpening[] = [
   postedDate: 'Posted 09 Nov 2026',
 
   summary:
-    'Saharanpur Charitable Hospital is looking for an experienced and dedicated NICU In-Charge to lead neonatal nursing care, supervise NICU staff and ensure quality care for newborn babies.',
+    'Saharanpur Charitable Hospital is hiring a NICU In-Charge in Saharanpur, Uttar Pradesh, to lead neonatal nursing operations, guide NICU staff and coordinate care for newborns.',
 
   description:
-    'Saharanpur Charitable Hospital is inviting applications for the position of NICU In-Charge in Saharanpur, Uttar Pradesh. The candidate will be responsible for managing daily NICU operations, supervising nursing staff, coordinating with paediatricians and neonatologists, and maintaining high standards of neonatal patient care. This opportunity is ideal for experienced nursing professionals looking for NICU In-Charge jobs and senior nursing positions in Saharanpur.',
+    'Saharanpur Charitable Hospital invites applications for a NICU In-Charge in Saharanpur, Uttar Pradesh. This NICU leadership role oversees daily nursing operations, staff supervision, coordination with paediatricians and neonatologists, patient records, neonatal equipment and infection-control practices. Candidates should have nursing qualifications and relevant NICU experience; supervisory experience is preferred. This is an opportunity for nursing professionals seeking NICU In-Charge jobs in Saharanpur.',
 
   responsibilities: [
     'Oversee daily operations and nursing activities in the Neonatal Intensive Care Unit (NICU).',
@@ -71,19 +137,19 @@ export const jobOpenings: JobOpening[] = [
     'NICU In-Charge Jobs in Saharanpur | NICU Vacancy – SCHARI',
 
   metaDescription:
-    'Apply for NICU In-Charge vacancy in Saharanpur at Saharanpur Charitable Hospital. Explore job responsibilities, nursing qualifications and eligibility. Apply today.',
+    'Explore a NICU In-Charge vacancy in Saharanpur at Saharanpur Charitable Hospital. Review nursing qualifications, NICU leadership duties and experience requirements.',
 
   keywords: [
     'NICU In-Charge Jobs in Saharanpur',
     'NICU In-Charge Vacancy in Saharanpur',
+    'NICU Nursing Jobs in Saharanpur',
     'NICU Nurse Jobs in Saharanpur',
-    'NICU Nursing Jobs',
-    'Neonatal Nurse Vacancy',
+    'Neonatal Nurse Jobs in Saharanpur',
+    'NICU Supervisor Jobs in Saharanpur',
     'Hospital Jobs in Saharanpur',
-    'Nursing Vacancy in Saharanpur',
-    'Staff Nurse Jobs in Saharanpur',
-    'Saharanpur Charitable Hospital Recruitment',
-    'Healthcare Jobs in Saharanpur'
+    'Nursing Jobs in Saharanpur',
+    'Healthcare Jobs in Saharanpur',
+    'Saharanpur Charitable Hospital Recruitment'
   ]
 },
 
