@@ -7,15 +7,16 @@ import ValueWeProvide from '@/components/(Homepage)/ValueWeProvide';
 import TreatmentResults from '@/components/(Homepage)/TreatmentResult';
 import BookingSection from '@/components/(Homepage)/BookAppointment';
 import PatientTestimonials from '@/components/(Homepage)/Reviews';
+import { SITE_URL } from '@/lib/site';
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const SITE = SITE_URL.replace(/\/+$/, '');
 const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 
 export const metadata: Metadata = {
-  title: 'Saharanpur Charitable Hospital | 24/7 Multi-Specialty Hospital in Saharanpur',
+  title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
   description:
-    'Saharanpur Charitable Hospital (SCHARI) is a leading 24/7 multi-specialty hospital at Jail Chungi, Dehradun Road, Saharanpur. Affordable expert care in Orthopedics, Gynecology, Pediatrics, Medicine & Surgery.',
+    '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
   keywords: [
     'Saharanpur Charitable Hospital',
     'Multi-specialty hospital in Saharanpur',
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
     canonical: SITE,
   },
   openGraph: {
-    title: 'Saharanpur Charitable Hospital | 24/7 Multi-Specialty Healthcare',
+    title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
     description:
-      '24/7 Multi-specialty hospital at Jail Chungi, Dehradun Road, Saharanpur. Senior specialists in Orthopedics, Gynecology, Pediatrics, Medicine & Surgery.',
+      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
     url: SITE,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -48,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Saharanpur Charitable Hospital | 24/7 Multi-Specialty Healthcare',
+    title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
     description:
-      '24/7 Multi-specialty hospital at Jail Chungi, Dehradun Road, Saharanpur. ₹100 OPD consultation.',
+      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };

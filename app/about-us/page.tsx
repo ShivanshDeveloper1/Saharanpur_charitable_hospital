@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import AboutHospital from '@/components/(about)/AboutHospital';
+import { SITE_URL } from '@/lib/site';
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const SITE = SITE_URL.replace(/\/+$/, '');
 const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 

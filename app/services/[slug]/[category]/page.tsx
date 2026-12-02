@@ -4,10 +4,9 @@ import { servicesData, getServiceBySlug } from '@/data/servicesData';
 import { getDoctorBySlug } from '@/data/doctors';
 import { notFound } from 'next/navigation';
 import SpecialtyPage from '@/components/(services)/EevrySubService';
+import { SITE_URL } from '@/lib/site';
 
-const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in"
-).replace(/\/+$/, "");
+const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 interface PageProps {
   params: Promise<{ slug: string; category: string }>;

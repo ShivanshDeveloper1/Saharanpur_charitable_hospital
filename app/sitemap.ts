@@ -1,19 +1,17 @@
 
-import { navData } from "@/data/NavbarData";
 import { jobOpenings } from "../data/JobData";
 import type { MetadataRoute } from "next";
 import { proceduresData } from "@/data/procedure";
 import { doctorsData } from "@/data/doctors";
+import { servicesData } from "@/data/servicesData";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-
-  // 1. Get all service URLs
-  const serviceUrls = navData
-    .find(item => item.label === "Services")
-    ?.children
-    ?.map(item => item.href)
-    .filter((href): href is string => Boolean(href)) ?? [];
+  // Include every service page and its related condition pages.
+  const serviceUrls = servicesData.flatMap(service => [
+    `/services/${service.slug}`,
+    ...service.problems.map(problem => `/services/${service.slug}/${problem.slug}`),
+  ]);
 
   // 2. Get all canonical doctor URLs
   const doctorUrls = doctorsData.map(doctor => `/doctor/${doctor.slug}`);
@@ -23,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about-us",
     "/contact",
-    "/services",
     "/blog",
     "/jobs",
     "/book-appointment"

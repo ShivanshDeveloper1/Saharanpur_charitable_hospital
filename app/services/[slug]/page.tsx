@@ -10,6 +10,7 @@ import FrequesntlyAskedQuestion from "@/components/(notSure)/FrequesntlyAskedQue
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDoctorBySlug } from "@/data/doctors";
+import { SITE_URL } from "@/lib/site";
 
 const sans = Poppins({
   subsets: ["latin"],
@@ -28,9 +29,7 @@ const dots = (color: string) => ({
   backgroundSize: "24px 24px",
 });
 
-const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in"
-).replace(/\/+$/, "");
+const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
   orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
