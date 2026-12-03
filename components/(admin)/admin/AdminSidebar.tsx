@@ -28,8 +28,11 @@ const navItems = [
     href: "/admin/blogs/new",
     icon: PenSquare,
   },
-  
- 
+  {
+    label: "Auto Blog",
+    href: "/admin/auto-blog",
+    icon: CalendarDays,
+  },
 
 ];
 

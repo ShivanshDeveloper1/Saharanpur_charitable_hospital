@@ -21,6 +21,8 @@ const geminiResponseSchema = {
     primaryKeyword: { type: Type.STRING },
     secondaryKeywords: { type: Type.ARRAY, items: { type: Type.STRING } },
     heroImageAlt: { type: Type.STRING },
+    imagePrompt: { type: Type.STRING },
+    topicKey: { type: Type.STRING },
     internalLinks: { type: Type.ARRAY, items: { type: Type.STRING } },
     faqs: {
       type: Type.ARRAY,
@@ -45,20 +47,45 @@ const geminiResponseSchema = {
 
 export async function generateAndRefineBlog(
   topic: string,
-  articleType: string
+  articleType: string,
+  options: {
+    model?: string
+    extraInstructions?: string
+    instructions?: string
+    context?: string
+    includeImagePrompt?: boolean
+    includeTopicKey?: boolean
+  } = {}
 ): Promise<GeneratedBlog> {
-  const prompt = `${HOSPITAL_BLOG_SKILL}
+  const instructions = options.instructions || HOSPITAL_BLOG_SKILL
+  const context = options.context
+    ? `\n\nVerified hospital and website context:\n${options.context}`
+    : ''
+  const prompt = `${instructions}${context}
 
 Create a ${articleType} medical/hospital article.
 Topic: ${topic.trim()}
-Location context: Saharanpur, Uttar Pradesh, India.`;
+Location context: Saharanpur, Uttar Pradesh, India.
+${options.extraInstructions || ''}`;
+
+  const required = [
+    ...geminiResponseSchema.required,
+    ...(options.includeImagePrompt ? ["imagePrompt"] : []),
+    ...(options.includeTopicKey ? ["topicKey"] : []),
+  ]
+  const responseSchema = options.includeImagePrompt || options.includeTopicKey
+    ? {
+        ...geminiResponseSchema,
+        required,
+      }
+    : geminiResponseSchema
 
   const result = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
+    model: options.model || process.env.GEMINI_MODEL || "gemini-3.8-flash",
     contents: prompt,
     config: {
       responseMimeType: "application/json",
-      responseSchema: geminiResponseSchema,
+      responseSchema,
       temperature: 0.2, // Low temperature increases generation speed and structural accuracy
     },
   });

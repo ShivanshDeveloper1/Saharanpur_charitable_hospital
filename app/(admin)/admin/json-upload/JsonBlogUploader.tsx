@@ -96,6 +96,7 @@ export default function JsonBlogUploader() {
     slug: string
     title: string
     message: string
+    isPublished: boolean
   } | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -191,6 +192,7 @@ export default function JsonBlogUploader() {
         slug: data.slug,
         title: data.title,
         message: data.message,
+        isPublished: Boolean(data.isPublished),
       })
     } catch (err: any) {
       console.error('[JsonBlogUploader] Error:', err)
@@ -218,12 +220,16 @@ export default function JsonBlogUploader() {
 
               <div className="mt-4 flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  href={`/blog/${successResponse.slug}`}
+                  href={
+                    successResponse.isPublished
+                      ? `/blog/${successResponse.slug}`
+                      : `/admin/blogs/${successResponse.blogId}/preview`
+                  }
                   target="_blank"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-800"
                 >
                   <Eye className="h-4 w-4" />
-                  <span>View Public Article</span>
+                  <span>{successResponse.isPublished ? 'View Public Article' : 'Preview Draft'}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </Link>
 

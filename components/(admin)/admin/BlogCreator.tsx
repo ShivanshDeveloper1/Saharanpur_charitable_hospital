@@ -65,6 +65,8 @@ export default function BlogCreator() {
     type: 'success' | 'error'
     text: string
     slug?: string
+    blogId?: string
+    isPublished?: boolean
   } | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
@@ -179,6 +181,8 @@ export default function BlogCreator() {
           ? 'Blog post successfully published to the public website!'
           : 'Blog draft saved successfully to database.',
         slug: finalSlug,
+        blogId: data.blogId,
+        isPublished,
       })
     } catch (error: any) {
       console.error('[BlogCreator] Save failed:', error)
@@ -275,11 +279,15 @@ export default function BlogCreator() {
                   {statusMessage.slug && (
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <Link
-                        href={`/blog/${statusMessage.slug}`}
+                        href={
+                          statusMessage.isPublished
+                            ? `/blog/${statusMessage.slug}`
+                            : `/admin/blogs/${statusMessage.blogId}/preview`
+                        }
                         target="_blank"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
                       >
-                        <span>View Public Article</span>
+                        <span>{statusMessage.isPublished ? 'View Public Article' : 'Preview Draft'}</span>
                         <ExternalLink className="h-3.5 w-3.5" />
                       </Link>
                       <Link

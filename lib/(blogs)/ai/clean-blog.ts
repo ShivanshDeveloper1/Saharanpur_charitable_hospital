@@ -74,6 +74,8 @@ export function cleanGeneratedBlog(input: unknown): GeneratedBlog {
     primaryKeyword: cleanText(blog.primaryKeyword),
     secondaryKeywords: uniqueStrings(blog.secondaryKeywords),
     heroImageAlt: cleanText(blog.heroImageAlt),
+    imagePrompt: blog.imagePrompt ? cleanText(blog.imagePrompt) : undefined,
+    topicKey: blog.topicKey ? cleanText(blog.topicKey) : undefined,
     internalLinks: uniqueStrings(blog.internalLinks),
     sourceReferences: uniqueStrings(blog.sourceReferences),
     faqs,

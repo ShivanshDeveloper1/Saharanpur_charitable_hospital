@@ -22,11 +22,19 @@ interface PageProps {
   }>
 }
 
+function getPublicTags(tags?: string[]) {
+  return (tags || []).filter((tag) => {
+    const normalizedTag = tag.toLowerCase()
+    return normalizedTag !== 'auto-generated' && !normalizedTag.startsWith('topic:')
+  })
+}
+
 async function getPostBySlug(slug: string) {
   try {
     await connectDB()
     const dbPost = await BlogPost.findOne({ slug }).lean()
     if (dbPost) {
+      if (!dbPost.isPublished) return null
       return {
         ...dbPost,
         image: getSafeImageUrl(dbPost.image),
@@ -123,7 +131,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         : undefined,
       modifiedTime: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
       authors: [post.author || 'Clinical Team'],
-      tags: post.tags || [],
+      tags: getPublicTags(post.tags),
       images: [
         {
           url: imageUrl,
@@ -536,13 +544,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
             )}
 
             {/* Tags footer */}
-            {post.tags && post.tags.length > 0 && (
+            {getPublicTags(post.tags).length > 0 && (
               <div className="mt-10 border-t border-medical-line/15 pt-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-text-muted mr-3">
                   Related Topics:
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
+                  {getPublicTags(post.tags).map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md bg-medical-blue/30 px-2.5 py-1 text-xs font-medium text-foreground"

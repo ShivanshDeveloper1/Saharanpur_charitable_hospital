@@ -462,10 +462,10 @@ export default function AdminPostsPage() {
                         <div className="inline-flex items-center gap-1.5">
                           {/* Live preview */}
                           <Link
-                            href={`/blog/${post.slug}`}
+                            href={post.isPublished ? `/blog/${post.slug}` : `/admin/blogs/${post._id}/preview`}
                             target="_blank"
                             className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                            title="View public page"
+                            title={post.isPublished ? 'View public page' : 'Preview draft'}
                           >
                             <ExternalLink className="h-4 w-4" />
                           </Link>

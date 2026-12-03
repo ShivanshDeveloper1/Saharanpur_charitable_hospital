@@ -17,6 +17,8 @@ export const generatedBlogSchema = z.object({
   primaryKeyword: z.string(),
   secondaryKeywords: z.array(z.string()),
   heroImageAlt: z.string(),
+  imagePrompt: z.string().optional(),
+  topicKey: z.string().optional(),
   internalLinks: z.array(z.string()),
   faqs: z.array(faqSchema),
   sourceReferences: z.array(z.string()),

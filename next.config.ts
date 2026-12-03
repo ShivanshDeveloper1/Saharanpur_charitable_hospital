@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  outputFileTracingIncludes: {
+    '/api/admin/auto-blog': ['.agents/skills/blog-planning/SKILL.md'],
+    '/api/cron/auto-blog': ['.agents/skills/blog-planning/SKILL.md'],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

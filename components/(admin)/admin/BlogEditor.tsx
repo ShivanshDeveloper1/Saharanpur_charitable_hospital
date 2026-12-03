@@ -58,6 +58,7 @@ export default function BlogEditor({ blogId }: BlogEditorProps) {
     type: 'success' | 'error'
     text: string
     slug?: string
+    isPublished?: boolean
   } | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
@@ -212,6 +213,7 @@ export default function BlogEditor({ blogId }: BlogEditorProps) {
           ? 'Article updated and published live!'
           : 'Changes saved successfully (Draft).',
         slug: formData.slug,
+        isPublished: shouldPublish,
       })
     } catch (err: any) {
       console.error('[BlogEditor] Update error:', err)
@@ -270,12 +272,12 @@ export default function BlogEditor({ blogId }: BlogEditorProps) {
         <div className="flex items-center gap-3">
           {formData.slug && (
             <Link
-              href={`/blog/${formData.slug}`}
+              href={formData.isPublished ? `/blog/${formData.slug}` : `/admin/blogs/${blogId}/preview`}
               target="_blank"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <Eye className="h-3.5 w-3.5" />
-              <span>Preview Live</span>
+              <span>{formData.isPublished ? 'View Public Article' : 'Preview Draft'}</span>
             </Link>
           )}
           <Link
@@ -309,11 +311,15 @@ export default function BlogEditor({ blogId }: BlogEditorProps) {
               {statusMessage.slug && (
                 <div className="mt-2">
                   <Link
-                    href={`/blog/${statusMessage.slug}`}
+                    href={
+                      statusMessage.isPublished
+                        ? `/blog/${statusMessage.slug}`
+                        : `/admin/blogs/${blogId}/preview`
+                    }
                     target="_blank"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 underline underline-offset-2 hover:opacity-80"
                   >
-                    <span>View updated article page</span>
+                    <span>{statusMessage.isPublished ? 'View updated article page' : 'Preview saved draft'}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </Link>
                 </div>

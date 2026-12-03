@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     'Best hospital in Saharanpur',
     '24/7 hospital in Saharanpur',
     'Charitable hospital in Saharanpur',
+    'hospital in Saharanpur',
+    'best hospital in saharanpur',
     'SCHARI Saharanpur',
     'Hospital in Jail Chungi Saharanpur',
     'Top hospital in Saharanpur',
