@@ -1,8 +1,10 @@
 {
-  "servers": {
-    "semrush": {
-      "url": "https://mcp.semrush.com/v2/mcp",
-      "type": "http"
-    }
-  }
+	"servers": {
+		"openseo": {
+			"url": "https://app.openseo.so/mcp",
+			"type": "http"
+		},
+
+	},
+	"inputs": []
 }
