@@ -90,7 +90,7 @@ Last Updated: November 2026
    - Specialization: Gynecology & Obstetrics
    - Qualifications: MBBS, DGO (Gynecology)
    - Clinical Experience: 8+ years
-   - Profile URL: /doctor/dr-jaaveria-fatimah
+   - Profile URL: /doctor/dr-javeria-fatimah
    - Department: /services/gynecology
    - Clinical Focus: High-risk pregnancies, normal and cesarean delivery, PCOS/PCOD management, uterine fibroids, adolescent & maternal healthcare.
 

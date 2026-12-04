@@ -154,7 +154,7 @@ export default function AboutPage() {
             '@type': 'Physician',
             name: 'Dr. Javeria Fatimah',
             medicalSpecialty: 'https://schema.org/Gynecologic',
-            url: `${SITE}/doctor/dr-jaaveria-fatimah`,
+            url: `${SITE}/doctor/dr-javeria-fatimah`,
           },
           {
             '@type': 'Physician',

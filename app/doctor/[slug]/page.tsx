@@ -11,7 +11,7 @@ const DOCTOR_ROLES: Record<string, string> = {
   "dr-saamarthya-gupta": "Orthopedic Surgeon",
   "dr-rajendran-pillai": "Physician",
   "dr-ratnakar": "Surgeon",
-  "dr-jaaveria-fatimah": "Gynecologist",
+  "dr-javeria-fatimah": "Gynecologist",
   "dr-surekha-meena": "Pediatrician",
   "dr-himanshu-verma": "Orthopedist",
 };
@@ -20,7 +20,7 @@ const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
   "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic surgeon in Saharanpur. MBBS, MS, FIJR, Gold Medallist; 10+ years of surgical experience. View OPD hours.",
   "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai, senior general physician in Saharanpur. View his medicine expertise, qualifications, OPD availability, and appointment options.",
   "dr-ratnakar": "Consult Dr. Ratnakar, general and laparoscopic surgeon in Saharanpur. Review his expertise, qualifications, OPD availability, and hospital appointment options.",
-  "dr-jaaveria-fatimah": "Consult Dr. Javeria Fatimah, gynecology and obstetrics specialist in Saharanpur. View qualifications, care expertise, OPD availability, and appointment options.",
+  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynecologist and obstetrician in Saharanpur. She has 8+ years of experience. Daily OPD: 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within one year.",
   "dr-surekha-meena": "Consult Dr. Surekha Meena, a pediatric specialist in Saharanpur. Review her newborn, vaccination, and child health expertise plus OPD appointment details.",
   "dr-himanshu-verma": "Consult Dr. Himanshu Verma, orthopedic joint replacement specialist in Saharanpur. View qualifications, trauma expertise, OPD schedule, and appointment options.",
 };
@@ -97,10 +97,12 @@ const SPECIALTY_SCHEMA_MAP: Record<string, string> = {
   "dr-saamarthya-gupta": "https://schema.org/Orthopedic",
   "dr-rajendran-pillai": "https://schema.org/GeneralPractice",
   "dr-ratnakar": "https://schema.org/Surgical",
-  "dr-jaaveria-fatimah": "https://schema.org/Gynecologic",
+  "dr-javeria-fatimah": "https://schema.org/Gynecologic",
   "dr-surekha-meena": "https://schema.org/Pediatric",
   "dr-himanshu-verma": "https://schema.org/Orthopedic",
 };
+
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default async function DoctorProfilePage({ params }: Props) {
   const { slug } = await params;
@@ -112,6 +114,13 @@ export default async function DoctorProfilePage({ params }: Props) {
     ? doctor.image
     : `${SITE_URL}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
+  const opdDays =
+    doctor.slug === "dr-javeria-fatimah"
+      ? [...WEEKDAYS, "Sunday"]
+      : doctor.slug !== "dr-saamarthya-gupta"
+        ? WEEKDAYS
+        : undefined;
+
   const openingHours: Record<string, string | string[]>[] = [];
   if (doctor.opdTimings?.morning) {
     const parts = doctor.opdTimings.morning.split("-");
@@ -121,16 +130,7 @@ export default async function DoctorProfilePage({ params }: Props) {
         opens: parseTimeTo24Hour(parts[0]),
         closes: parseTimeTo24Hour(parts[1]),
       };
-      if (doctor.slug !== "dr-saamarthya-gupta") {
-        hours.dayOfWeek = [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ];
-      }
+      if (opdDays) hours.dayOfWeek = opdDays;
       openingHours.push(hours);
     }
   }
@@ -142,16 +142,7 @@ export default async function DoctorProfilePage({ params }: Props) {
         opens: parseTimeTo24Hour(parts[0]),
         closes: parseTimeTo24Hour(parts[1]),
       };
-      if (doctor.slug !== "dr-saamarthya-gupta") {
-        hours.dayOfWeek = [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ];
-      }
+      if (opdDays) hours.dayOfWeek = opdDays;
       openingHours.push(hours);
     }
   }
@@ -167,10 +158,21 @@ export default async function DoctorProfilePage({ params }: Props) {
         image: ogImage,
         medicalSpecialty: SPECIALTY_SCHEMA_MAP[doctor.slug] || doctor.specialty,
         description: doctor.about,
+        ...(doctor.registrationNumber
+          ? {
+              identifier: {
+                "@type": "PropertyValue",
+                propertyID: "Medical registration number",
+                value: doctor.registrationNumber,
+              },
+            }
+          : {}),
         telephone: "+919837045239",
         priceRange:
           doctor.slug === "dr-saamarthya-gupta"
             ? "₹50–₹100"
+            : doctor.slug === "dr-javeria-fatimah"
+              ? "₹50–₹100"
             : doctor.consultationFee || "₹100",
         address: {
           "@type": "PostalAddress",

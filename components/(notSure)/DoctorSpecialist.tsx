@@ -17,10 +17,15 @@ export default function DoctorSpecialist({
     if (!doctor) return null;   // doctor nahi mila to section hi hide
 
   const isOrthopedicSurgeon = doctor.slug === "dr-saamarthya-gupta";
+  const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
 
  const doc = {
     name: doctor.name,
-    title: isOrthopedicSurgeon ? "Orthopedic Surgeon" : `${doctor.specialty} Specialist`,
+    title: isOrthopedicSurgeon
+      ? "Orthopedic Surgeon"
+      : isJaveriaFatimah
+        ? "Gynecologist & Obstetrician"
+        : `${doctor.specialty} Specialist`,
     qualification:
       doctor.Qualification ??
       (isOrthopedicSurgeon ? "Qualifications not listed" : "Advanced Board Certified Specialist"),
@@ -29,7 +34,11 @@ export default function DoctorSpecialist({
       (isOrthopedicSurgeon ? "Experience not listed" : "10 years +"),
     philosophy: doctor.about ?? "Dedicated to restoring optimal health through precision treatments and compassionate care.",
     image: doctor.image,
-    badge: isOrthopedicSurgeon ? "CHIEF SURGEON" : "CHIEF CONSULTANT",
+    badge: isOrthopedicSurgeon
+      ? "CHIEF SURGEON"
+      : isJaveriaFatimah
+        ? "GYNECOLOGY & OBSTETRICS"
+        : "CHIEF CONSULTANT",
     slug: doctor.slug,
   };
 
@@ -42,12 +51,18 @@ export default function DoctorSpecialist({
             <div className="flex items-center gap-2 mb-3">
               <span className="w-5 h-[2px] bg-accent-red"></span>
               <span className="text-xs uppercase font-mono tracking-widest text-accent-red font-bold">
-                {isOrthopedicSurgeon ? "ORTHOPEDIC CARE IN SAHARANPUR" : "EXPERT CLINICAL LEADERSHIP"}
+                {isOrthopedicSurgeon
+                  ? "ORTHOPEDIC CARE IN SAHARANPUR"
+                  : isJaveriaFatimah
+                    ? "GYNECOLOGY & OBSTETRICS IN SAHARANPUR"
+                    : "EXPERT CLINICAL LEADERSHIP"}
               </span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight text-text-dark uppercase">
               {isOrthopedicSurgeon ? (
                 <>ORTHOPEDIC <span className="text-[#355775]">SURGEON</span></>
+              ) : isJaveriaFatimah ? (
+                <>GYNECOLOGIST & <span className="text-[#355775]">OBSTETRICIAN</span></>
               ) : (
                 <>CONSULTING <span className="text-[#355775]">SPECIALIST</span></>
               )}
@@ -83,7 +98,9 @@ export default function DoctorSpecialist({
                 {!isOrthopedicSurgeon && (
                   <div className="absolute bottom-4 right-4 bg-primary-dark/85 backdrop-blur-md px-3 py-1.5 border border-[#355775]/30 z-10">
                     <span className="text-[10px] font-mono tracking-wider text-white uppercase">
-                      ACTIVE IN-CLINIC TODAY
+                      {isJaveriaFatimah
+                        ? "DAILY OPD: 11 AM–6 PM"
+                        : "ACTIVE IN-CLINIC TODAY"}
                     </span>
                   </div>
                 )}
@@ -95,7 +112,18 @@ export default function DoctorSpecialist({
               </div>
             </div>
 
-            {!isOrthopedicSurgeon && (
+            {isJaveriaFatimah ? (
+              <div className="mt-4 p-4 bg-surface border border-[#355775]/20 flex items-center justify-between">
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
+                    MEDICAL REGISTRATION NUMBER
+                  </p>
+                  <p className="text-sm font-semibold text-text-dark">
+                    {doctor.registrationNumber}
+                  </p>
+                </div>
+              </div>
+            ) : !isOrthopedicSurgeon ? (
             <div className="mt-4 p-4 bg-surface border border-[#355775]/20 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-none bg-[#DCEAF2]/60 border border-[#355775]/30 flex items-center justify-center text-primary-dark">
@@ -110,7 +138,7 @@ export default function DoctorSpecialist({
               </div>
               <span className="text-[10px] font-mono uppercase text-[#355775] font-semibold bg-[#DCEAF2]/40 px-2 py-1 border border-[#355775]/20">CURRENT & ACTIVE</span>
             </div>
-            )}
+            ) : null}
           </div>
 
           {/* RIGHT COLUMN: DOCTOR INFO */}
@@ -134,10 +162,14 @@ export default function DoctorSpecialist({
 
               <div className="mb-8 p-6 bg-surface border-l-4 border-l-accent-red border-y border-r border-[#355775]/20 shadow-sm">
                 <p className="text-xs font-mono uppercase text-text-muted mb-2 tracking-wider">
-                  {isOrthopedicSurgeon ? "PROFILE SUMMARY" : "CLINICAL PHILOSOPHY // DOCTOR STATEMENT"}
+                  {isOrthopedicSurgeon || isJaveriaFatimah
+                    ? "PROFILE SUMMARY"
+                    : "CLINICAL PHILOSOPHY // DOCTOR STATEMENT"}
                 </p>
                 <p className="text-text-dark text-sm sm:text-base leading-relaxed">
-                  {isOrthopedicSurgeon ? doc.philosophy : `“${doc.philosophy}”`}
+                  {isOrthopedicSurgeon || isJaveriaFatimah
+                    ? doc.philosophy
+                    : `“${doc.philosophy}”`}
                 </p>
               </div>
 
@@ -148,7 +180,9 @@ export default function DoctorSpecialist({
                     <span className="text-xs font-mono text-[#355775] font-semibold">01</span>
                   </div>
                   <h4 className="text-sm font-bold text-text-dark uppercase mb-1">
-                    {isOrthopedicSurgeon ? "QUALIFICATIONS" : "BOARD CERTIFICATION"}
+                    {isOrthopedicSurgeon || isJaveriaFatimah
+                      ? "QUALIFICATIONS"
+                      : "BOARD CERTIFICATION"}
                   </h4>
                   <p className="text-xs text-text-muted leading-relaxed">[{doc.qualification}]</p>
                 </div>
@@ -165,7 +199,7 @@ export default function DoctorSpecialist({
                 </div>
               </div>
 
-              {!isOrthopedicSurgeon && (
+              {!isOrthopedicSurgeon && !isJaveriaFatimah && (
               <div className="border-t border-b border-[#355775]/20 py-3 mb-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-text-dark">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-primary-dark"></span>
@@ -192,7 +226,9 @@ export default function DoctorSpecialist({
                     SCHEDULE CONSULTATION WITH {doc.name}
                   </h4>
                   <p className="text-xs text-[#DCEAF2]/80 mt-1">
-                    Direct clinical evaluation, diagnostics review, and individualized treatment pathways.
+                    {isJaveriaFatimah
+                      ? "Discuss your symptoms and questions with Dr. Javeria."
+                      : "Direct clinical evaluation, diagnostics review, and individualized treatment pathways."}
                   </p>
                 </div>
 
@@ -221,7 +257,11 @@ export default function DoctorSpecialist({
             <span>SECTION: CLINICAL_FACULTY </span>
           </div>
           <div className="flex items-center gap-6">
-            <Link href="/#doctors-section" className="hover:text-text-dark cursor-pointer transition-colors">VIEW SURGICAL TEAM DIRECTORY</Link>
+            <Link href="/#doctors-section" className="hover:text-text-dark cursor-pointer transition-colors">
+              {isJaveriaFatimah
+                ? "VIEW DOCTORS DIRECTORY"
+                : "VIEW SURGICAL TEAM DIRECTORY"}
+            </Link>
          
           </div>
         </div>

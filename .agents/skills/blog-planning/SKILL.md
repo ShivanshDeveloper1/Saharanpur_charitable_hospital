@@ -36,6 +36,18 @@ Use project data as the only source of truth. Do not scrape rendered pages.
 Doctors: data/doctors.ts
 Services: data/servicesData.ts
 
+
+IMPORTANT BLOG GENERATION RULES:
+
+1. SEO title must never exceed 60 characters, including spaces.
+2. Always verify the SEO title length before returning the blog.
+3. Use only the verified internal URLs provided in the website context.
+4. Never invent, modify, or generate unverified internal URLs.
+5. If no relevant internal link is available, skip the internal link instead of generating an invalid one.
+6. Before returning the final blog, validate all SEO fields and internal links.
+7. If validation fails, automatically correct the content before submitting the final result.
+8. Return only a blog that passes all validation requirements.
+
 Matching: For each topic, find the main condition and specialty, then match the relevant doctor(s) and service(s) by specialty, conditions, procedures, slugs, and keywords (e.g. knee pain → Orthopedics, child fever → Pediatrics). The user does not need to name a doctor. If nothing genuinely matches, leave the doctor or service out.
 
 Doctor CTA: When a relevant doctor exists, add one natural CTA, ideally right after explaining when professional evaluation is needed. Include only verified details: name, specialty, qualifications, experience, relevant expertise, and a link to the real profile. Never invent or embellish details, attribute unsupported treatments, or promise results.

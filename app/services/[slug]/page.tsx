@@ -33,8 +33,7 @@ const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
   orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
-  gynecology:
-    "Best Gynecologist & Maternity Hospital in Saharanpur | Dr. Javeria Fatimah",
+  gynecology: "Gynecology & Maternity Care in Saharanpur | SCHARI",
   pediatrics:
     "Best Pediatrician & Child Hospital in Saharanpur | NICU & Vaccination – Dr. Surekha Meena",
   "general-physician":
@@ -276,6 +275,15 @@ export default async function ServicePage({
                       in Saharanpur
                     </span>
                   </>
+                ) : service.slug === "gynecology" ? (
+                  <>
+                    Gynecology & Maternity
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      Care in Saharanpur
+                    </span>
+                  </>
                 ) : (
                   <>
                     ADVANCED
@@ -403,6 +411,8 @@ export default async function ServicePage({
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md">
                   {service.slug === "orthopedics"
                     ? "Explore the hospital's other departments and contact each team to confirm its services and appointment details."
+                    : service.slug === "gynecology"
+                      ? "Dr. Javeria Fatimah's gynecology OPD is open daily from 11 AM to 6 PM. Contact the hospital to confirm appointment availability."
                     : "All departments feature ₹100 OPD consultations, 24/7 emergency admission, and Ayushman Bharat PM-JAY / cashless insurance support in Saharanpur."}
                 </p>
               </div>

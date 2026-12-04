@@ -135,7 +135,7 @@ const DEPARTMENT_STORIES = [
       qualification: 'MBBS, DGO (Gynaecology)',
       experience: '8+ Years Experience',
       image: '/doctors/Javeria_Fatimah_ gynecologist.jpeg',
-      profileUrl: '/doctor/dr-jaaveria-fatimah',
+      profileUrl: '/doctor/dr-javeria-fatimah',
     },
   },
   {

@@ -11,6 +11,7 @@ interface DoctorFaqProps {
 
 export default function DoctorFaq({ doctor }: DoctorFaqProps) {
   const faqs = doctor?.faqs ?? [];
+  const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
 
   if (!faqs.length) return null;
@@ -60,12 +61,18 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
                   <span className="text-xl font-bold text-white">
                     {doctor.slug === "dr-saamarthya-gupta"
                       ? "₹100 first visit / ₹50 follow-up"
+                      : isJaveriaFatimah
+                        ? "₹100 first visit / ₹50 follow-up within one year"
                       : doctor.consultationFee || "₹100"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
                   <Clock className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />
-                  <span>OPD timings are shown in the profile above</span>
+                  <span>
+                    {isJaveriaFatimah
+                      ? "Daily OPD: 11:00 AM–6:00 PM"
+                      : "OPD timings are shown in the profile above"}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />

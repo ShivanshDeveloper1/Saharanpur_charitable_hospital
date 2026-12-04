@@ -31,6 +31,10 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
   const faqs = problem.faqs?.length ? problem.faqs : service.faqs ?? [];
   const content = problem.content ?? [];
   const symptoms = problem.symptoms ?? [];
+  const preferredTimes =
+    service.slug === "gynecology"
+      ? ["11:00 AM", "02:00 PM", "05:00 PM"]
+      : ["10:00 AM", "02:00 PM", "05:00 PM"];
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -385,10 +389,17 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
                     >
                       <option value="">Select time</option>
-                      <option value="10:00 AM">10:00 AM</option>
-                      <option value="02:00 PM">02:00 PM</option>
-                      <option value="05:00 PM">05:00 PM</option>
+                      {preferredTimes.map((time) => (
+                        <option key={time} value={time}>
+                          {time}
+                        </option>
+                      ))}
                     </select>
+                    {service.slug === "gynecology" && (
+                      <p className="mt-1 text-xs text-slate-500">
+                        Daily OPD is 11 AM–6 PM. The hospital will confirm the requested time.
+                      </p>
+                    )}
                   </div>
                 </div>
 

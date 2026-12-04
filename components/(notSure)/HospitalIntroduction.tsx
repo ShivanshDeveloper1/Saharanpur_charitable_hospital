@@ -29,6 +29,13 @@ export default function HospitalIntroduction({
           { unit: "UNIT 03", title: "OPD: 11 AM–2 PM" },
           { unit: "UNIT 04", title: "OPD: 6 PM–9 PM" },
         ]
+      : serviceSlug === "gynecology"
+        ? [
+            { unit: "UNIT 01", title: "₹100 First Visit" },
+            { unit: "UNIT 02", title: "₹50 Follow-up within 1 Year" },
+            { unit: "UNIT 03", title: "Daily OPD: 11 AM–6 PM" },
+            { unit: "UNIT 04", title: "MBBS, DGO (Gynaecology)" },
+          ]
       : [
           { unit: "UNIT 01", title: "₹100 OPD Fee" },
           { unit: "UNIT 02", title: "24/7 ICU & Emergency" },
@@ -38,8 +45,6 @@ export default function HospitalIntroduction({
             title:
               serviceSlug === "pediatrics"
                 ? "24/7 NICU & Newborn Care"
-                : serviceSlug === "gynecology"
-                ? "Maternity & Labor Wing"
                 : serviceSlug === "general-physician"
                 ? "In-House Lab & Diagnostics"
                 : serviceSlug === "general-surgery"
@@ -85,6 +90,8 @@ export default function HospitalIntroduction({
                 <span className="text-cyan-400 font-medium">SAHARANPUR CAMPUS</span>
                 {serviceSlug === "orthopedics" ? (
                   <span className="text-slate-400">ORTHOPEDICS</span>
+                ) : serviceSlug === "gynecology" ? (
+                  <span className="text-slate-400">DAILY OPD: 11 AM–6 PM</span>
                 ) : (
                   <span className="flex items-center gap-1.5 text-slate-400">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -118,6 +125,8 @@ export default function HospitalIntroduction({
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white uppercase leading-snug">
               {serviceSlug === "orthopedics" ? (
                 "Orthopedic Department at SCHARI"
+              ) : serviceSlug === "gynecology" ? (
+                "Gynecology and Maternity Care at SCHARI"
               ) : (
                 <>
                   Dedicated Care & Advanced <br className="hidden sm:inline" />
@@ -135,6 +144,8 @@ export default function HospitalIntroduction({
                   {description ||
                     (serviceSlug === "orthopedics"
                       ? "Orthopedic consultations are available at Saharanpur Charitable Hospital, Jail Chungi, Saharanpur."
+                      : serviceSlug === "gynecology"
+                        ? "Gynecology and maternity consultations are available at Saharanpur Charitable Hospital in Saharanpur."
                       : `A trusted charitable healthcare institution in Saharanpur providing advanced medical care, 24/7 emergency response, and modern clinical facilities tailored to our community.`)}
                 </p>
               </div>
@@ -142,6 +153,8 @@ export default function HospitalIntroduction({
                 <p>
                   {serviceSlug === "orthopedics"
                     ? "Dr. Saamarthya Gupta is the orthopedic surgeon associated with this department. View his profile for qualifications and appointment details."
+                    : serviceSlug === "gynecology"
+                      ? "Dr. Javeria Fatimah (MBBS, DGO) consults daily from 11 AM to 6 PM. Her listed clinical focus includes pregnancy care, PCOS/PCOD, menstrual concerns, fibroids, and ovarian cysts."
                     : `Specialized in comprehensive ${serviceTitle.toLowerCase()} care, delivering expert diagnostics, transparent ₹100 OPD consultations, and patient-first clinical recovery across Saharanpur and nearby regions.`}
                 </p>
               </div>

@@ -47,6 +47,7 @@ export default function DoctorProfileClient({
 
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
   const isSaamarthyaGupta = doctor.slug === "dr-saamarthya-gupta";
+  const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
   const whatsappMessage = encodeURIComponent(
     `Hello, I would like to consult Dr. ${cleanName} (${doctor.specialty}) at Saharanpur Charitable Hospital.`
   );
@@ -77,7 +78,9 @@ export default function DoctorProfileClient({
                 {doctor.name}
               </h1>
               <p className="text-blue-200 text-base sm:text-lg mt-1 font-medium">
-                {doctor.specialty}
+                {isJaveriaFatimah
+                  ? "Gynecologist & Obstetrician in Saharanpur"
+                  : doctor.specialty}
               </p>
 
               {/* Badges row */}
@@ -87,7 +90,9 @@ export default function DoctorProfileClient({
                   <span>
                     {isSaamarthyaGupta
                       ? doctor.Experience
-                      : `${doctor.Experience || "10+ years"} Experience`}
+                      : isJaveriaFatimah
+                        ? `${doctor.Experience} of clinical experience`
+                        : `${doctor.Experience || "10+ years"} Experience`}
                   </span>
                 </span>
 
@@ -258,7 +263,9 @@ export default function DoctorProfileClient({
                 </h2>
                 <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
                   <p className="text-xs text-[var(--color-text-muted)] mb-3">
-                    Available procedures and therapies conducted with hospital facilities:
+                    {isJaveriaFatimah
+                      ? "Dr. Javeria's listed gynecology and obstetric services include:"
+                      : "Available procedures and therapies conducted with hospital facilities:"}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     {doctor.proceduresOffered.map((procedure, idx) => (
@@ -291,14 +298,20 @@ export default function DoctorProfileClient({
                       Department of {doctor.departmentName}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Discover complete specialty treatments, diagnostic technologies, and patient recovery facilities available at Saharanpur Charitable Hospital.
+                      {isJaveriaFatimah
+                        ? "View the gynecology department's listed care areas, appointment details, and location."
+                        : "Discover complete specialty treatments, diagnostic technologies, and patient recovery facilities available at Saharanpur Charitable Hospital."}
                     </p>
                   </div>
                   <Link
                     href={`/services/${doctor.departmentSlug}`}
                     className="inline-flex items-center justify-center gap-2 bg-[var(--color-accent-red)] hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition shrink-0"
                   >
-                    <span>Explore Department</span>
+                    <span>
+                      {isJaveriaFatimah
+                        ? "Explore Gynecology Services"
+                        : "Explore Department"}
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -346,7 +359,9 @@ export default function DoctorProfileClient({
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                      {isSaamarthyaGupta ? "Hospital Contact" : "OPD & Emergency Helpline"}
+                      {isSaamarthyaGupta || isJaveriaFatimah
+                        ? "Hospital Contact"
+                        : "OPD & Emergency Helpline"}
                     </h3>
                     <a
                       href="tel:+919837045239"
@@ -373,6 +388,8 @@ export default function DoctorProfileClient({
                 <p className="text-xs text-[var(--color-text-muted)] mt-1">
                   {isSaamarthyaGupta
                     ? "First visit ₹100; follow-up within one year ₹50."
+                    : isJaveriaFatimah
+                      ? "First visit ₹100; follow-up within one year ₹50."
                     : "Subsidized charitable hospital fee"}
                 </p>
               </div>
@@ -386,7 +403,7 @@ export default function DoctorProfileClient({
                 {doctor.opdTimings?.morning && (
                   <div className="text-xs text-[var(--color-text-muted)] mb-1.5">
                     <span className="font-semibold text-[var(--color-text-dark)]">
-                      Morning:
+                      {isJaveriaFatimah ? "Daily OPD:" : "Morning:"}
                     </span>{" "}
                     {doctor.opdTimings.morning}
                   </div>
@@ -482,11 +499,15 @@ export default function DoctorProfileClient({
             Medical information on this page is for patient guidance and general awareness. It does not replace an in-person clinical examination. Medical decisions should be made with a qualified doctor at Saharanpur Charitable Hospital and Research Institute.
           </p>
           <p>
-            For emergency trauma or urgent surgical triage, call{" "}
+            {isJaveriaFatimah
+              ? "For hospital assistance, call "
+              : "For emergency trauma or urgent surgical triage, call "}
             <strong className="text-[var(--color-text-dark)]">
               +91 98370 45239
             </strong>{" "}
-            or visit the hospital emergency unit at Jail Chungi, Dehradun Road, Saharanpur (available 24/7).
+            {isJaveriaFatimah
+              ? "or visit Saharanpur Charitable Hospital at Jail Chungi, Dehradun Road, Saharanpur."
+              : "or visit the hospital emergency unit at Jail Chungi, Dehradun Road, Saharanpur (available 24/7)."}
           </p>
         </div>
       </div>

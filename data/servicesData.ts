@@ -613,40 +613,40 @@ export const servicesData: ServiceItem[] = [
     id: 2,
     slug: "gynecology",
     title: "Gynecology",
-    subtitle: "Maternity & Women's Wellness",
+    subtitle: "Pregnancy, maternity & women's health",
     keywords: [
-      "best gynecologist in Saharanpur",
+      "gynecology services Saharanpur",
+      "gynecology department Saharanpur",
       "maternity hospital in Saharanpur",
-      "lady doctor for pregnancy in Saharanpur",
-      "normal delivery hospital Saharanpur",
-      "high risk pregnancy care Saharanpur",
-      "PCOS PCOD treatment Saharanpur",
-      "uterine fibroids treatment Saharanpur",
-      "Dr Javeria Fatimah gynecologist",
-      "pregnancy hospital Saharanpur",
-      "women hospital in Saharanpur",
-      "SCHARI hospital Saharanpur",
+      "pregnancy care Saharanpur",
+      "antenatal care Saharanpur",
+      "high-risk pregnancy care Saharanpur",
+      "normal delivery and C-section care Saharanpur",
+      "PCOS PCOD care Saharanpur",
+      "menstrual health Saharanpur",
+      "uterine fibroid and ovarian cyst care Saharanpur",
+      "postnatal care Saharanpur",
     ],
-    doctorSlug: "dr-jaaveria-fatimah", 
+    doctorSlug: "dr-javeria-fatimah",
     description:
-      "Specialized gynecology, maternity and women's healthcare in Saharanpur. Expert care by Dr. Javeria Fatimah (MBBS, DGO) for normal delivery, high-risk pregnancy, C-section, PCOS/PCOD, fibroids, and ovarian cysts at ₹100 OPD.",
-    discount: "₹100 OPD",
+      "Gynecology and maternity consultations in Saharanpur with Dr. Javeria Fatimah (MBBS, DGO), who has 8+ years of clinical experience. Listed care areas include antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual concerns, fibroid and ovarian cyst assessment, and postnatal guidance.",
+    discount: "₹100 First Visit",
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
     ],
     tags: ["Maternity", "PCOS Care", "Laparoscopy"],
     doctor: {
-      name: " Dr. Javeria Fatimah, MBBS, DGO",
-      title: "Senior Consultant Obstetrician & Gynecologist",
+      name: "Dr. Javeria Fatimah",
+      title: "Gynecologist & Obstetrician",
       qualification: "MBBS, DGO (Gynaecology)",
-      experience: "8+ Years Experience",
+      experience: "8+ years of clinical experience",
       philosophy:
-        "Empowering women's health with safe, evidence-based maternity and minimally invasive gynecological treatments.",
+        "Clinical focus includes pregnancy and antenatal care, high-risk pregnancy, PCOS/PCOD, menstrual concerns, and postnatal care.",
       image:
         "/doctors/Javeria_Fatimah_ gynecologist.jpeg",
-      badge: "SENIOR CONSULTANT",
-      url:"/doctor/dr-jaaveria-fatimah"
+      badge: "GYNECOLOGY & OBSTETRICS",
+      url: "/doctor/dr-javeria-fatimah"
     },
     problems: [
       {
@@ -655,7 +655,7 @@ export const servicesData: ServiceItem[] = [
         track: "Maternity",
         title: "High-Risk Pregnancy",
         description:
-          "Continuous fetal monitoring and specialized maternal care support.",
+          "Assessment and follow-up for pregnancies that may need closer clinical attention.",
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         symptoms: [
           "Blood pressure that rises during pregnancy",
@@ -666,16 +666,16 @@ export const servicesData: ServiceItem[] = [
         ],
         content: [
           {
-            heading: "Managing High-Risk Pregnancies",
-            body: "High-risk pregnancies require intensive clinical monitoring due to maternal health conditions, gestational diabetes, hypertension, or multiple gestations.",
+            heading: "Understanding High-Risk Pregnancy",
+            body: "A pregnancy may need closer clinical review because of a patient's health, pregnancy history, or a concern that develops during pregnancy. A clinician assesses each situation individually.",
           },
           {
-            heading: "Comprehensive Antenatal Support",
-            body: "Our unit provides state-of-the-art ultrasound diagnostics, continuous fetal surveillance, and expert obstetric intervention to ensure safe deliveries.",
+            heading: "Antenatal Care and Monitoring",
+            body: "Dr. Javeria's listed services include antenatal care and fetal monitoring. The doctor can discuss which follow-up and monitoring are appropriate for each pregnancy.",
           },
           {
-            heading: "Planning Your Delivery",
-            body: "Every high-risk case gets an individual delivery plan, including the safest place and timing for birth and a team ready for any complication.",
+            heading: "Discussing Next Steps",
+            body: "Bring relevant medical and pregnancy history to the consultation. Dr. Javeria can review the information and discuss appropriate next steps.",
           },
         ],
       },
@@ -685,7 +685,7 @@ export const servicesData: ServiceItem[] = [
         track: "Endocrinology",
         title: "PCOS / PCOD Management",
         description:
-          "Holistic hormonal balance and lifestyle correction protocols.",
+          "Evaluation and ongoing management for PCOS/PCOD based on symptoms and clinical assessment.",
         img: "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
         symptoms: [
           "Irregular or missed periods",
@@ -696,16 +696,16 @@ export const servicesData: ServiceItem[] = [
         ],
         content: [
           {
-            heading: "Understanding PCOS Symptoms",
-            body: "Polycystic Ovary Syndrome creates hormonal imbalances that disrupt menstrual regularity, metabolic health, and fertility.",
+            heading: "Common PCOS / PCOD Concerns",
+            body: "PCOS/PCOD may be associated with irregular or missed periods, acne, excess facial or body hair, weight changes, or difficulty conceiving. Symptoms vary from person to person.",
           },
           {
-            heading: "Targeted Wellness Protocols",
-            body: "We combine medical management, insulin-sensitizing therapies, and personalized nutritional guidance to restore metabolic harmony.",
+            heading: "Assessment and Management",
+            body: "A consultation may include a review of symptoms, menstrual history, and available reports. Medical treatment or lifestyle guidance may be discussed when appropriate.",
           },
           {
-            heading: "Long-Term Health Matters",
-            body: "PCOS is linked with diabetes and heart risk factors over time. Regular screening and lifestyle support help protect your health beyond your cycle.",
+            heading: "Follow-Up Care",
+            body: "Follow-up recommendations depend on each patient's symptoms, health history, and treatment plan. Bring previous reports and a list of current medicines to the consultation.",
           },
         ],
       },
@@ -727,15 +727,15 @@ export const servicesData: ServiceItem[] = [
         content: [
           {
             heading: "Pelvic Growths & Discomfort",
-            body: "Uterine fibroids and benign ovarian masses can cause pelvic pressure, heavy menstrual bleeding, and lower back aches.",
+            body: "Uterine fibroids and ovarian cysts may be associated with heavy or prolonged bleeding, pelvic pressure, frequent urination, or lower back discomfort.",
           },
           {
-            heading: "Advanced Uterine Preservation",
-            body: "We utilize medical therapies and minimally invasive laparoscopic myomectomies or cystectomies to preserve fertility and eliminate pain.",
+            heading: "Assessment and Care Options",
+            body: "Assessment and treatment depend on symptoms and clinical findings. The listed gynecological services include laparoscopic procedures; the doctor can discuss whether any procedure is appropriate for an individual case.",
           },
           {
             heading: "Monitoring Over Time",
-            body: "Many small fibroids and cysts never need surgery. Ultrasound follow-ups help us decide when action is needed.",
+            body: "The doctor can explain whether follow-up or treatment is appropriate after reviewing each patient's symptoms and clinical findings.",
           },
         ],
       },
@@ -757,94 +757,74 @@ export const servicesData: ServiceItem[] = [
         content: [
           {
             heading: "Complete Antenatal Journey",
-            body: "Regular clinical evaluations during pregnancy track fetal growth, screen for gestational complications, and prepare mothers for childbirth.",
+            body: "Antenatal consultations provide an opportunity to discuss pregnancy progress, health concerns, and the next steps in care.",
           },
           {
-            heading: "Holistic Delivery Preparation",
-            body: "From nutritional counseling to birth plan creation, we support expectant mothers through every single trimester.",
+            heading: "Discussing Delivery Care",
+            body: "Dr. Javeria's listed services include care related to normal delivery and cesarean section. Patients can discuss their questions and care options during a consultation.",
           },
           {
             heading: "Postnatal Care",
-            body: "Checkups after delivery look at your recovery, feeding support, and emotional well-being, so you are never left alone with new questions.",
+            body: "Listed postnatal services include recovery and lactation guidance after delivery.",
           },
         ],
       },
     ],
     why: {
-      title: "Why Choose Our Women's Health Unit",
-      subtitle: "Compassionate, evidence-based care at every life stage",
+      title: "Gynecology Care at SCHARI",
+      subtitle: "Meet the specialist and review the department's listed care areas",
       points: [
-        "Experienced specialist with over 8+ years of clinical practice",
-        "Good ultrasound and continuous fetal monitoring",
-        "Minimally invasive laparoscopic options for gynecological conditions",
-        "Private, respectful consultations that respect your choices",
+        "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience.",
+        "Her listed clinical focus includes pregnancy care, high-risk pregnancy, PCOS/PCOD, menstrual concerns, fibroids, and ovarian cysts.",
+        "Listed services include antenatal care, fetal monitoring, gynecological laparoscopic procedures, and postnatal guidance.",
+        "Consultations are available in Hindi, English, and Urdu.",
       ],
     },
     steps: {
       title: "3 Easy Steps",
       items: [
         {
-          title: "Fix Your Appointment Online",
+          title: "Book a Consultation",
           description:
-            "Pick a date and time that suits you using the booking form.",
+            "Use the hospital's appointment page or call to confirm availability.",
         },
         {
           title: "Consult With Your Specialist",
           description:
-            "Discuss your symptoms, history, and goals in a comfortable setting.",
+            "Discuss your symptoms, medical history, and questions with Dr. Javeria.",
         },
         {
-          title: "Get a Personalized Care Plan",
+          title: "Discuss Next Steps",
           description:
-            "Receive treatment, tests, or antenatal schedules tailored to you.",
+            "The doctor can explain the assessment and care options relevant to your situation.",
         },
       ],
     },
-    testimonials: [
-      {
-        name: "Priya R.",
-        location: "Saharanpur",
-        rating: 5,
-        text: "Dr. Javeria Fatimah explained my PCOS reports in simple language. My cycles became regular within a few months of the plan.",
-      },
-      {
-        name: "Neha T.",
-        location: "Muzaffarnagar",
-        rating: 5,
-        text: "My pregnancy was high-risk, but the monitoring was thorough and I felt safe throughout. Thank you to the whole team.",
-      },
-      {
-        name: "Kavita S.",
-        location: "Saharanpur",
-        rating: 5,
-        text: "The laparoscopic treatment for my fibroids was quick and I recovered faster than I expected. Very professional staff.",
-      },
-    ],
     faqs: [
       {
-        question: "Who is the senior gynecologist and obstetrician at Saharanpur Charitable Hospital?",
+        question: "Who provides gynecology and obstetric consultations at SCHARI?",
         answer:
-          "Dr. Javeria Fatimah (MBBS, DGO Gynecology) is the Senior Consultant Gynecologist and Obstetrician at SCHARI. With over 8 years of clinical experience, she specializes in normal deliveries, high-risk obstetric monitoring, C-sections, PCOS/PCOD management, and laparoscopic gynecology.",
+          "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience. She consults at Saharanpur Charitable Hospital and Research Institute in Saharanpur.",
       },
       {
-        question: "What is the consultation fee for gynecology OPD at SCHARI?",
+        question: "What are the gynecology OPD hours and consultation fees?",
         answer:
-          "The OPD doctor consultation fee is ₹100 for a new visit and ₹50 for a repeat consultation within 7 days. Our maternity and ultrasound diagnostics are provided at transparent, subsidized charitable rates.",
+          "Dr. Javeria's OPD is open every day from 11:00 AM to 6:00 PM. The first consultation is ₹100. A follow-up visit within one year is ₹50.",
       },
       {
-        question: "Does the hospital have 24/7 labor room and emergency maternity admission?",
+        question: "What gynecology and maternity services are listed?",
         answer:
-          "Yes. Saharanpur Charitable Hospital provides 24/7 round-the-clock emergency maternity admissions, an equipped labor room, fetal monitoring, and emergency C-section facilities backed by in-house pediatrician and NICU support.",
+          "Listed services include antenatal care and fetal monitoring, care related to normal delivery and cesarean section, PCOS/PCOD management, menstrual health, assessment of fibroids and ovarian cysts, gynecological laparoscopic procedures, and postnatal and lactation guidance.",
       },
       {
-        question: "Can PCOS and irregular periods be managed without surgery?",
+        question: "What concerns can I discuss with the gynecology specialist?",
         answer:
-          "Yes. Most cases of PCOS/PCOD are managed through personalized medical therapy, hormonal balancing, lifestyle guidance, and regular ultrasound monitoring. Dr. Javeria Fatimah evaluates each patient individually to formulate an effective non-surgical plan.",
+          "Patients can discuss pregnancy care, PCOS/PCOD, irregular or heavy periods, pelvic pain, fibroids, ovarian cysts, reproductive infections, and adolescent health with Dr. Javeria.",
       },
       {
-        question: "Are maternity packages covered under Ayushman Bharat PM-JAY and cashless insurance?",
+        question: "Which languages does Dr. Javeria speak?",
         answer:
-          "Yes. We support Ayushman Bharat PM-JAY for eligible maternity and delivery care, alongside major cashless health insurances and fixed, all-inclusive charitable cash packages.",
+          "Dr. Javeria speaks Hindi, English, and Urdu.",
       },
     ],
   },
