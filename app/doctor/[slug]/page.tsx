@@ -9,7 +9,7 @@ const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
   "dr-saamarthya-gupta": "Orthopedic Surgeon",
-  "dr-rajendran-pillai": "Physician",
+  "dr-rajendran-pillai": "Senior General Physician",
   "dr-ratnakar": "Surgeon",
   "dr-javeria-fatimah": "Gynecologist",
   "dr-surekha-meena": "Pediatrician",
@@ -18,11 +18,11 @@ const DOCTOR_ROLES: Record<string, string> = {
 
 const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
   "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic surgeon in Saharanpur. MBBS, MS, FIJR, Gold Medallist; 10+ years of surgical experience. View OPD hours.",
-  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai, senior general physician in Saharanpur. View his medicine expertise, qualifications, OPD availability, and appointment options.",
-  "dr-ratnakar": "Consult Dr. Ratnakar, general and laparoscopic surgeon in Saharanpur. Review his expertise, qualifications, OPD availability, and hospital appointment options.",
+  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD General Medicine), senior general physician in Saharanpur with 40+ years experience. Morning OPD 11 AM–2 PM at SCHARI; ₹100 fee, ₹50 follow-up within 7 days.",
+  "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) in Saharanpur for laparoscopic gallbladder, hernia, appendicitis & piles care. 10+ years experience; ₹100 OPD.",
   "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynecologist and obstetrician in Saharanpur. She has 8+ years of experience. Daily OPD: 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within one year.",
-  "dr-surekha-meena": "Consult Dr. Surekha Meena, a pediatric specialist in Saharanpur. Review her newborn, vaccination, and child health expertise plus OPD appointment details.",
-  "dr-himanshu-verma": "Consult Dr. Himanshu Verma, orthopedic joint replacement specialist in Saharanpur. View qualifications, trauma expertise, OPD schedule, and appointment options.",
+  "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) in Saharanpur with 10+ years experience in newborn care, IAP vaccination & child health. ₹100 OPD.",
+  "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) in Saharanpur for trauma, joint replacement & arthroscopy. Evening OPD 5–7 PM at SCHARI; ₹100 fee.",
 };
 
 interface Props {
@@ -44,7 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
-  const title = `Dr. ${cleanName} | ${DOCTOR_ROLES[doctor.slug] || doctor.specialty} in Saharanpur | SCHARI`;
+  const title =
+    doctor.slug === "dr-rajendran-pillai"
+      ? `Dr. ${cleanName} | Senior General Physician Saharanpur`
+      : doctor.slug === "dr-saamarthya-gupta"
+        ? `Dr. ${cleanName} | Orthopedic Surgeon Saharanpur`
+        : doctor.slug === "dr-ratnakar"
+          ? `Dr. ${cleanName} | General & Laparoscopic Surgeon Saharanpur`
+          : `Dr. ${cleanName} | ${DOCTOR_ROLES[doctor.slug] || doctor.specialty} in Saharanpur | SCHARI`;
   const description =
     DOCTOR_META_DESCRIPTIONS[doctor.slug] ||
     `Consult ${doctor.name}, ${doctor.specialty} specialist in Saharanpur. View qualifications, clinical expertise, OPD availability, and appointment options.`;
@@ -167,12 +174,12 @@ export default async function DoctorProfilePage({ params }: Props) {
               },
             }
           : {}),
-        telephone: "+919837045239",
+        telephone: "+918928872030",
         priceRange:
-          doctor.slug === "dr-saamarthya-gupta"
+          doctor.slug === "dr-saamarthya-gupta" ||
+          doctor.slug === "dr-javeria-fatimah" ||
+          doctor.slug === "dr-rajendran-pillai"
             ? "₹50–₹100"
-            : doctor.slug === "dr-javeria-fatimah"
-              ? "₹50–₹100"
             : doctor.consultationFee || "₹100",
         address: {
           "@type": "PostalAddress",
@@ -182,12 +189,12 @@ export default async function DoctorProfilePage({ params }: Props) {
           postalCode: "247001",
           addressCountry: "IN",
         },
-        worksFor: {
+          worksFor: {
           "@type": "Hospital",
           "@id": `${SITE_URL}/#hospital`,
           name: HOSPITAL,
           url: SITE_URL,
-          telephone: "+919837045239",
+          telephone: "+918928872030",
           address: {
             "@type": "PostalAddress",
             streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",

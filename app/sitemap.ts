@@ -11,6 +11,8 @@ import BlogPost from "@/models/Blog";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = SITE_URL.replace(/\/+$/, "");
+
   // Include every service page and its related condition pages.
   const serviceUrls = servicesData.flatMap(service => [
     `/services/${service.slug}`,
@@ -27,15 +29,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/blog",
     "/jobs",
-    "/book-appointment"
+    "/book-appointment",
   ];
 
   const jobUrls = jobOpenings.map(job => `/jobs/${job.slug}`);
   const procedureUrls = proceduresData.map(procedure => `/procedure/${procedure.slug}`);
-  await connectDB();
-  const publishedBlogs = await BlogPost.find({ isPublished: true })
-    .select("slug updatedAt publishedAt")
-    .lean();
+
+  let publishedBlogs: Array<{ slug: string; updatedAt?: Date; publishedAt?: Date }> = [];
+  try {
+    await connectDB();
+    publishedBlogs = await BlogPost.find({ isPublished: true })
+      .select("slug updatedAt publishedAt")
+      .lean();
+  } catch {
+    publishedBlogs = [];
+  }
 
   // 4. Combine all URLs and remove duplicates
   const allUrls = [
@@ -57,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 5. Generate sitemap
   return Array.from(uniqueUrls, ([path, lastModified]) => ({
-    url: `${SITE_URL}${path}`,
+    url: `${baseUrl}${path}`,
     ...(lastModified ? { lastModified } : {}),
   }));
 }

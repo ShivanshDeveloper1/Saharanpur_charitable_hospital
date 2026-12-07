@@ -21,6 +21,7 @@ export interface Doctor {
   email?: string;
   location?: string;
   about?: string;
+  aboutHindi?: string;
   socials: {
     twitter?: string;
     facebook?: string;
@@ -52,6 +53,7 @@ export const doctorsData: Doctor[] = [
         videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Dr. Saamarthya Gupta is an orthopedic surgeon with MBBS, MS, and FIJR (Fellowship in Joint Replacement). He is a Gold Medallist and has 10+ years of surgical experience.",
+    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS, FIJR – जॉइंट रिप्लेसमेंट फेलोशिप, गोल्ड मेडलिस्ट) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं और उन्हें 10+ वर्षों का सर्जिकल अनुभव है। OPD समय: सुबह 11:00 से 2:00 और शाम 6:00 से 9:00 बजे तक। पहली विजिट फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: null,
     departmentSlug: "orthopedics",
@@ -110,13 +112,15 @@ export const doctorsData: Doctor[] = [
     slug: "dr-rajendran-pillai",
     specialty: "General Physician",
     image: "/doctors/rajendra_pillai_General Medicine.jpeg",
-    Experience: "40 years +",
+    Experience: "40+ years",
     Qualification: "MBBS, MD (General Medicine)",
-    consultationFee: "₹100",
+    consultationFee: "₹100 (₹50 follow-up within 7 days)",
+    doctorType: "Senior General Physician (MD Medicine)",
     opdTimings: { morning: "11:00 AM - 02:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Experienced General Medicine consultant with over 40 years of expertise in chronic disease management, infectious diseases, and comprehensive diagnostic evaluations.",
+    about: "Dr. Rajendran Pillai (MBBS, MD – General Medicine) is a Senior General Physician in Saharanpur with over 40 years of clinical experience in internal medicine and primary adult healthcare. At Saharanpur Charitable Hospital (Jail Chungi, Dehradun Road), he provides thorough clinical evaluations and structured follow-up care for Type 2 diabetes, hypertension, thyroid and cholesterol disorders, respiratory infections, and acute fevers such as dengue, typhoid, and malaria. He conducts morning OPD consultations from 11:00 AM to 2:00 PM at a charitable consultation fee of ₹100 (₹50 follow-up within 7 days).",
+    aboutHindi: "डॉ. राजेंद्रन पिल्लई (MBBS, MD – जनरल मेडिसिन) सहारनपुर के एक वरिष्ठ जनरल फिजिशियन हैं, जिन्हें आंतरिक चिकित्सा में 40 से अधिक वर्षों का अनुभव है। वे सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) में प्रतिदिन सुबह 11:00 बजे से दोपहर 2:00 बजे तक OPD में परामर्श देते हैं। उनकी परामर्श फीस ₹100 (7 दिनों के भीतर फॉलो-अप ₹50) है।",
        videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126359/Pillai_nilae_1__use_thise_one_xopqsk.mp4",
     
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
@@ -142,28 +146,24 @@ export const doctorsData: Doctor[] = [
     languagesSpoken: ["Hindi", "English"],
     faqs: [
       {
-        question: "Which general physician in Saharanpur should I consult for long-term diabetes and blood pressure control?",
-        answer: "Dr. Rajendran Pillai is a senior General Medicine specialist (MBBS, MD) with over 40 years of clinical experience. He provides personalized, evidence-based management for type 2 diabetes, high blood pressure (hypertension), cholesterol disorders, and metabolic health at Saharanpur Charitable Hospital.",
+        question: "What are Dr. Rajendran Pillai's qualifications and experience?",
+        answer: "Dr. Rajendran Pillai holds MBBS and MD (General Medicine) qualifications and brings over 40 years of clinical practice in diagnosing and managing adult medical conditions.",
       },
       {
-        question: "What medical conditions does Dr. Rajendran Pillai treat at Saharanpur Charitable Hospital?",
-        answer: "Dr. Pillai manages a wide range of adult illnesses, including persistent fevers (dengue, malaria, typhoid), seasonal viral infections, chest and respiratory infections, gastrointestinal upset, unexplained fatigue, thyroid disorders, and age-related chronic health conditions.",
+        question: "What are Dr. Rajendran Pillai's OPD timings and consultation fee in Saharanpur?",
+        answer: "Dr. Rajendran Pillai conducts morning OPD consultations from 11:00 AM to 2:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100 for a new visit and ₹50 for a follow-up visit within 7 days.",
       },
       {
-        question: "What are Dr. Rajendran Pillai's OPD hours and consultation fee in Saharanpur?",
-        answer: "Dr. Rajendran Pillai conducts morning OPD consultations from 11:00 AM to 02:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100, ensuring high-level medical guidance remains affordable.",
+        question: "Which medical conditions does Dr. Rajendran Pillai treat?",
+        answer: "Dr. Pillai evaluates and manages Type 2 diabetes, high blood pressure (hypertension), persistent fevers (dengue, malaria, typhoid), seasonal viral infections, respiratory and chest infections, thyroid and cholesterol imbalances, and senior citizen health concerns.",
       },
       {
-        question: "When is it necessary to see a physician for high fever or recurring weakness?",
-        answer: "You should see a doctor if a fever exceeds 101°F, lasts longer than 3 days, or is accompanied by chills, vomiting, breathlessness, skin rashes, severe headache, or dizziness. Self-medicating with over-the-counter antibiotics can mask critical symptoms and should be avoided.",
+        question: "Does Dr. Pillai review routine health checkup and lab reports?",
+        answer: "Yes. Dr. Pillai reviews complete blood counts (CBC), HbA1c, lipid profiles, liver and kidney panels, thyroid tests, and ECG reports to guide ongoing care and lifestyle adjustments.",
       },
       {
-        question: "Does Dr. Pillai provide comprehensive preventive health checkups and lab test reviews?",
-        answer: "Yes. Dr. Pillai conducts thorough clinical evaluations for routine and annual health checkups. He interprets complete blood counts, liver and kidney panels, HbA1c, lipid profiles, and ECG reports to guide necessary lifestyle adjustments and safe medication dosing.",
-      },
-      {
-        question: "How can patients from Saharanpur and nearby tehsils schedule a visit with Dr. Pillai?",
-        answer: "Patients from Saharanpur, Deoband, Behat, and nearby villages can book an appointment through the hospital website or walk into the hospital OPD registration desk between 11:00 AM and 02:00 PM at Jail Chungi, Dehradun Road.",
+        question: "How can patients from Saharanpur and nearby tehsils consult Dr. Pillai?",
+        answer: "Patients from Saharanpur, Deoband, Behat, Nakur, and Gangoh can book an appointment online or walk in at the SCHARI OPD registration desk between 11:00 AM and 2:00 PM at Jail Chungi, Dehradun Road.",
       },
     ],
   },
@@ -177,10 +177,13 @@ export const doctorsData: Doctor[] = [
     Qualification: "MBBS, MS (General Surgery)",
     consultationFee: "₹100",
     opdTimings: { evening: "04:00 PM - 06:00 PM" },
+  
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Expert general surgeon specializing in laparoscopic procedures, emergency trauma management, and soft-tissue surgeries with a patient-first focus.",
+    about: "Expert general surgeon specializing in laparoscopic procedures, emergency trauma management, and soft-tissue surgeries with a patient-first focus. Dr. Ratnakar (MBBS, MS General Surgery) has 10+ years of surgical experience and consults at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. His listed areas include laparoscopic gallbladder surgery, hernia repair, appendectomy, and treatment of piles, fissures, and fistula.",
+    aboutHindi: "डॉ. रत्नाकर (MBBS, MS – जनरल सर्जरी) सहारनपुर चैरिटेबल हॉस्पिटल में जनरल एवं लेप्रोस्कोपिक सर्जन हैं और उन्हें 10+ वर्षों का सर्जिकल अनुभव है। वे हर्निया, पित्त की पथरी, अपेंडिक्स, बवासीर (पाइल्स), फिशर और फिस्टुला जैसी समस्याओं में परामर्श देते हैं। OPD परामर्श फीस ₹100 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
+      videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796627065/ratnakar_saharanpur_charitable_hospital_v5icps.mp4",
     registrationNumber: null,
     departmentSlug: "general-surgery",
     departmentName: "General & Laparoscopic Surgery",
@@ -212,7 +215,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Ratnakar's OPD timings and consultation charges?",
-        answer: "Dr. Ratnakar is available for evening consultations from 04:00 PM to 07:00 PM at Saharanpur Charitable Hospital on Dehradun Road. The OPD consultation fee is ₹100. Emergency surgical triage and trauma support are available round-the-clock.",
+        answer: "Dr. Ratnakar is available for evening consultations from 04:00 PM to 06:00 PM at Saharanpur Charitable Hospital on Dehradun Road. The OPD consultation fee is ₹100. Emergency surgical triage and trauma support are available round-the-clock.",
       },
       {
         question: "What symptoms of appendicitis or gallstones mean you should see a surgeon immediately?",
@@ -241,6 +244,7 @@ export const doctorsData: Doctor[] = [
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has more than 8 years of clinical experience. Her listed clinical focus includes antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual irregularities, uterine fibroids, ovarian cysts, adolescent health, and postnatal care. She speaks Hindi, English, and Urdu and consults at Saharanpur Charitable Hospital daily from 11:00 AM to 6:00 PM.",
+    aboutHindi: "डॉ. जवेरिया फ़ातिमा (MBBS, DGO – स्त्री रोग) सहारनपुर चैरिटेबल हॉस्पिटल में स्त्री रोग एवं प्रसूति विशेषज्ञ हैं और उन्हें 8+ वर्षों का क्लिनिकल अनुभव है। वे गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, पीरियड्स की समस्या, फाइब्रॉइड और ओवेरियन सिस्ट में परामर्श देती हैं। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50। वे हिंदी, अंग्रेज़ी और उर्दू बोलती हैं।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "75259",
     departmentSlug: "gynecology",
@@ -298,10 +302,11 @@ export const doctorsData: Doctor[] = [
     Experience: "10 years +",
     Qualification: "MBBS, DCH, DNB (Paediatrics)",
     consultationFee: "₹100",
-    opdTimings: { morning: "10:00 AM - 01:00 PM", evening:"6:00 PM - 7:00 PM " },
+    opdTimings: { morning: "11:00 AM - 01:00 AM", evening:"6:00 PM - 7:00 PM " },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Dedicated Paediatrician with over 10 years of experience in newborn care, childhood growth and development, immunizations, and paediatric emergency management.",
+    about: "Dedicated Paediatrician with over 10 years of experience in newborn care, childhood growth and development, immunizations, and paediatric emergency management. Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) consults at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. Her listed services include childhood vaccination (IAP schedule), newborn screening, growth and milestone tracking, and infant feeding guidance.",
+    aboutHindi: "डॉ. सुरेखा मीणा (MBBS, DCH, DNB – शिशु रोग) सहारनपुर चैरिटेबल हॉस्पिटल में शिशु रोग विशेषज्ञ हैं और उन्हें 10+ वर्षों का अनुभव है। वे नवजात शिशु देखभाल, बच्चों का टीकाकरण, ग्रोथ व विकास की निगरानी, बुखार, अस्थमा, दस्त और पोषण संबंधी समस्याओं में परामर्श देती हैं। OPD परामर्श फीस ₹100 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: null,
     departmentSlug: "pediatrics",
@@ -339,7 +344,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Surekha Meena's OPD timings and consultation fee?",
-        answer: "Dr. Surekha Meena is available for morning pediatric consultations from 10:00 AM to 01:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100, providing accessible healthcare for infants and children.",
+        answer: "Dr. Surekha Meena is available for morning and evening pediatric consultations from 11:00 AM to 01:00 AM and   6:00 PM - 7:00 PM       at  Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100, providing accessible healthcare for infants and children.",
       },
       {
         question: "What danger signs in an infant require urgent pediatric consultation?",
@@ -362,10 +367,12 @@ export const doctorsData: Doctor[] = [
   Qualification: "MBBS, MS (Orthopaedics)",
   consultationFee: "₹100",
   opdTimings: { evening: "05:00 PM - 07:00 PM" },
+  videoUrl:"https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796628070/dr_himanshu_verma_saharanpur_charitable_hospital_khebjf.mp4",
   doctorType: "Visiting Consultant",
   email: "saharanpurcharitablehospital@gmail.com",
   location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
   about: "Dr. Himanshu Verma is an MS Orthopaedics specialist with expertise in trauma care, joint replacement, arthroscopy, deformity correction, and pelvic & acetabular surgery. He is committed to evidence-based treatment and patient-centric care to improve mobility and quality of life.",
+  aboutHindi: "डॉ. हिमांशु वर्मा (MBBS, MS ऑर्थोपेडिक्स) सहारनपुर चैरिटेबल हॉस्पिटल में विजिटिंग कंसल्टेंट हैं, जिन्हें ट्रॉमा केयर, जॉइंट रिप्लेसमेंट, आर्थ्रोस्कोपी और डिफॉर्मिटी करेक्शन में 5+ वर्षों का अनुभव है। शाम की OPD: 5:00 PM से 7:00 PM, परामर्श फीस ₹100।",
   socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
   registrationNumber: null,
   departmentSlug: "orthopedics",

@@ -20,10 +20,54 @@ const ORTHOPEDIC_CONDITION_TITLES: Record<string, string> = {
   "hip-shoulder-pain": "Hip & Shoulder Pain Treatment in Saharanpur | SCHARI",
 };
 
+const GENERAL_PHYSICIAN_CONDITION_TITLES: Record<string, string> = {
+  "diabetes-blood-pressure": "Diabetes & BP Care in Saharanpur | SCHARI",
+  "fever-infections": "Fever & Dengue Care in Saharanpur | SCHARI",
+  "routine-health-checkups": "Routine Health Checkup in Saharanpur | SCHARI",
+  "thyroid-cholesterol": "Thyroid & Cholesterol Care in Saharanpur | SCHARI",
+};
+
+const GYNECOLOGY_CONDITION_TITLES: Record<string, string> = {
+  "high-risk-pregnancy": "High-Risk Pregnancy Care in Saharanpur | SCHARI",
+  "pcos-pcod": "PCOS & PCOD Treatment in Saharanpur | SCHARI",
+  "fibroids-ovarian-cysts": "Fibroids & Ovarian Cysts Care in Saharanpur | SCHARI",
+  "pregnancy-care": "Pregnancy & Antenatal Care in Saharanpur | SCHARI",
+};
+
+const PEDIATRICS_CONDITION_TITLES: Record<string, string> = {
+  "vaccination-schedules": "Child Vaccination in Saharanpur | SCHARI",
+  "asthma-allergies": "Child Asthma & Allergy Care in Saharanpur | SCHARI",
+  "newborn-health": "Newborn Baby Care in Saharanpur | SCHARI",
+  "growth-monitoring": "Child Growth Monitoring in Saharanpur | SCHARI",
+};
+
+const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
+  "hernia-gallstones": "Hernia & Gallstone Surgery in Saharanpur | SCHARI",
+  "piles-fissures": "Piles & Fissure Treatment in Saharanpur | SCHARI",
+  "appendicitis": "Appendicitis Surgery in Saharanpur | SCHARI",
+  "gallbladder-surgery": "Gallbladder Stone Surgery in Saharanpur | SCHARI",
+};
+
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
   if (serviceSlug === "orthopedics") {
     return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Treatment in Saharanpur | SCHARI`;
+  }
+  if (serviceSlug === "general-physician") {
+    return GENERAL_PHYSICIAN_CONDITION_TITLES[problemSlug] ??
+      `${problemTitle} Care in Saharanpur | SCHARI`;
+  }
+  if (serviceSlug === "gynecology") {
+    return GYNECOLOGY_CONDITION_TITLES[problemSlug] ??
+      `${problemTitle} in Saharanpur | SCHARI`;
+  }
+  if (serviceSlug === "pediatrics") {
+    return PEDIATRICS_CONDITION_TITLES[problemSlug] ??
+      `${problemTitle} in Saharanpur | SCHARI`;
+  }
+  if (serviceSlug === "general-surgery") {
+    return GENERAL_SURGERY_CONDITION_TITLES[problemSlug] ??
+      `${problemTitle} in Saharanpur | SCHARI`;
   }
   return `${problemTitle} Treatment in Saharanpur | SCHARI Hospital`;
 }
@@ -52,10 +96,11 @@ export async function generateMetadata({
   const url = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
   const title = getConditionTitle(service.slug, problem.slug, problem.title);
   const description =
+    problem.metaDescription ||
     problem.description ||
     (service.slug === "orthopedics"
       ? `Information about ${problem.title.toLowerCase()} and orthopedic assessment at Saharanpur Charitable Hospital.`
-      : `Expert ${problem.title} consultation and treatment at Saharanpur Charitable Hospital. ₹100 OPD, 24/7 emergency & Ayushman Bharat support.`);
+      : `Consultation and care for ${problem.title} at Saharanpur Charitable Hospital, Saharanpur. ₹100 OPD.`);
 
   const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
   const absoluteImage = rawImage.startsWith("http")
@@ -65,13 +110,12 @@ export async function generateMetadata({
   const keywords = Array.from(
     new Set([
       ...(problem.keywords ?? []),
-      ...(service.slug === "orthopedics" ? [] : service.keywords ?? []),
       ...(service.slug === "orthopedics"
         ? []
         : [
             `${problem.title.toLowerCase()} saharanpur`,
-            `${problem.title.toLowerCase()} doctor saharanpur`,
-            `${problem.title.toLowerCase()} treatment hospital saharanpur`,
+            `${problem.title.toLowerCase()} treatment saharanpur`,
+            `${problem.title.toLowerCase()} hospital saharanpur`,
           ]),
     ])
   );
@@ -141,7 +185,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: getConditionTitle(service.slug, problem.slug, problem.title),
-        description: problem.description,
+        description: problem.metaDescription || problem.description,
         isPartOf: {
           "@type": "WebSite",
           "@id": `${BASE_URL}/#website`,
@@ -161,7 +205,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
           "@type": "MedicalTherapy",
           name: `${problem.title} Clinical Consultation & Care Pathway`,
           provider: {
-            "@type": ["MedicalClinic", "MedicalBusiness"],
+            "@type": ["Hospital", "MedicalClinic"],
             "@id": `${BASE_URL}/#hospital`,
             name: "Saharanpur Charitable Hospital and Research Institute",
             telephone: "+918928872030",

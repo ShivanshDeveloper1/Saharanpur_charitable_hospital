@@ -34,12 +34,10 @@ const BASE_URL = SITE_URL.replace(/\/+$/, "");
 const SERVICE_TITLES: Record<string, string> = {
   orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
   gynecology: "Gynecology & Maternity Care in Saharanpur | SCHARI",
-  pediatrics:
-    "Best Pediatrician & Child Hospital in Saharanpur | NICU & Vaccination – Dr. Surekha Meena",
+  pediatrics: "Pediatrics & Child Care Hospital in Saharanpur | SCHARI",
   "general-physician":
-    "General Physician & MD Medicine Specialist in Saharanpur | Dr. Rajendran Pillai",
-  "general-surgery":
-    "Laparoscopic & General Surgery Hospital in Saharanpur | Dr. Ratnakar",
+    "General Physician Hospital in Saharanpur | SCHARI",
+  "general-surgery": "General & Laparoscopic Surgery in Saharanpur | SCHARI",
 };
 
 export async function generateStaticParams() {
@@ -64,7 +62,7 @@ export async function generateMetadata({
   const title =
     SERVICE_TITLES[service.slug] ||
     `${service.title} Specialist in Saharanpur | SCHARI Hospital`;
-  const description = service.description;
+  const description = service.metaDescription || service.description;
   const rawImage =
     service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
   const absoluteImage = rawImage.startsWith("http")
@@ -136,7 +134,7 @@ export default async function ServicePage({
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: pageTitle,
-        description: service.description,
+        description: service.metaDescription || service.description,
         isPartOf: {
           "@type": "WebSite",
           "@id": `${BASE_URL}/#website`,
@@ -148,7 +146,7 @@ export default async function ServicePage({
         },
       },
       {
-        "@type": ["MedicalClinic", "MedicalBusiness"],
+        "@type": ["Hospital", "MedicalClinic"],
         "@id": `${pageUrl}#department`,
         name: `${service.title} Department – Saharanpur Charitable Hospital`,
         alternateName: [
@@ -184,6 +182,108 @@ export default async function ServicePage({
           "Chhutmalpur",
           "Roorkee",
         ],
+        ...(service.slug === "general-physician"
+          ? {
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                  ],
+                  opens: "11:00",
+                  closes: "14:00",
+                },
+              ],
+            }
+          : service.slug === "orthopedics"
+            ? {
+                openingHoursSpecification: [
+                  {
+                    "@type": "OpeningHoursSpecification",
+                    opens: "11:00",
+                    closes: "14:00",
+                  },
+                  {
+                    "@type": "OpeningHoursSpecification",
+                    opens: "18:00",
+                    closes: "21:00",
+                  },
+                ],
+              }
+            : service.slug === "gynecology"
+              ? {
+                  openingHoursSpecification: [
+                    {
+                      "@type": "OpeningHoursSpecification",
+                      dayOfWeek: [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday",
+                      ],
+                      opens: "11:00",
+                      closes: "18:00",
+                    },
+                  ],
+                }
+              : service.slug === "pediatrics"
+                ? {
+                    openingHoursSpecification: [
+                      {
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday",
+                          "Saturday",
+                        ],
+                        opens: "10:00",
+                        closes: "13:00",
+                      },
+                      {
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: [
+                          "Monday",
+                          "Tuesday",
+                          "Wednesday",
+                          "Thursday",
+                          "Friday",
+                          "Saturday",
+                        ],
+                        opens: "18:00",
+                        closes: "19:00",
+                      },
+                    ],
+                  }
+                : service.slug === "general-surgery"
+                  ? {
+                      openingHoursSpecification: [
+                        {
+                          "@type": "OpeningHoursSpecification",
+                          dayOfWeek: [
+                            "Monday",
+                            "Tuesday",
+                            "Wednesday",
+                            "Thursday",
+                            "Friday",
+                            "Saturday",
+                          ],
+                          opens: "16:00",
+                          closes: "18:00",
+                        },
+                      ],
+                    }
+                  : {}),
         availableService: service.problems.map((p) => ({
           "@type": "MedicalProcedure",
           name: p.title,
@@ -282,6 +382,33 @@ export default async function ServicePage({
                       className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
                     >
                       Care in Saharanpur
+                    </span>
+                  </>
+                ) : service.slug === "general-physician" ? (
+                  <>
+                    General Physician
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      Hospital in Saharanpur
+                    </span>
+                  </>
+                ) : service.slug === "pediatrics" ? (
+                  <>
+                    Pediatrics & Child Care
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      in Saharanpur
+                    </span>
+                  </>
+                ) : service.slug === "general-surgery" ? (
+                  <>
+                    General Surgery
+                    <span
+                      className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
+                    >
+                      in Saharanpur
                     </span>
                   </>
                 ) : (
@@ -384,6 +511,7 @@ export default async function ServicePage({
             serviceSlug={service.slug}
             subtitle={service.subtitle}
             description={service.description}
+            hindiSummary={service.hindiSummary}
           />
           <DoctorSpecialist
             doctor={doctor}

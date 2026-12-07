@@ -17,6 +17,7 @@ export interface ProblemItem {
   track: string;
   title: string;
   description: string;
+  metaDescription?: string;
   img: string;
   keywords?: string[];
   symptoms?: string[];
@@ -35,6 +36,8 @@ export interface ServiceItem {
   images: string[];
   tags: string[];
   keywords?: string[];
+  hindiSummary?: string;
+  metaDescription?: string;
   doctorSlug?: string;
   doctor: {
     name: string;
@@ -96,6 +99,8 @@ export const servicesData: ServiceItem[] = [
     doctorSlug: "dr-saamarthya-gupta", 
     description:
       "Looking for an orthopedic hospital in Saharanpur? Explore joint, sports injury, fracture and back care at Saharanpur Charitable Hospital.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का परामर्श उपलब्ध है। पहली OPD फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है (OPD समय: सुबह 11:00–2:00 और शाम 6:00–9:00)।",
     discount: "₹100 First Visit",
     images: [
       "/services/patient_test.jpg",
@@ -630,6 +635,10 @@ export const servicesData: ServiceItem[] = [
     doctorSlug: "dr-javeria-fatimah",
     description:
       "Gynecology and maternity consultations in Saharanpur with Dr. Javeria Fatimah (MBBS, DGO), who has 8+ years of clinical experience. Listed care areas include antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual concerns, fibroid and ovarian cyst assessment, and postnatal guidance.",
+    metaDescription:
+      "Gynecology & maternity care at SCHARI Saharanpur: pregnancy & high-risk pregnancy care, PCOS/PCOD, fibroids, ovarian cysts. Daily OPD 11 AM–6 PM, ₹100 fee.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक है; पहली फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
@@ -657,6 +666,18 @@ export const servicesData: ServiceItem[] = [
         description:
           "Assessment and follow-up for pregnancies that may need closer clinical attention.",
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
+        metaDescription:
+          "High-risk pregnancy assessment, antenatal care and fetal monitoring at SCHARI, Dehradun Road, Saharanpur. Gynecology OPD daily 11 AM–6 PM; ₹100 first visit.",
+        faqs: [
+          {
+            question: "Which signs during pregnancy need prompt medical attention?",
+            answer: "Bleeding or severe abdominal pain, reduced or unusual baby movements, swelling of the face or hands with headache, blood pressure that rises during pregnancy, or a gestational diabetes diagnosis should be reviewed by a doctor promptly.",
+          },
+          {
+            question: "Where can I get high-risk pregnancy follow-up in Saharanpur?",
+            answer: "The gynecology department at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, lists antenatal care and fetal monitoring. OPD is open daily from 11:00 AM to 6:00 PM; the first consultation is ₹100 and a follow-up within one year is ₹50.",
+          },
+        ],
         symptoms: [
           "Blood pressure that rises during pregnancy",
           "Gestational diabetes diagnosis",
@@ -687,6 +708,18 @@ export const servicesData: ServiceItem[] = [
         description:
           "Evaluation and ongoing management for PCOS/PCOD based on symptoms and clinical assessment.",
         img: "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
+        metaDescription:
+          "PCOS/PCOD evaluation and management in Saharanpur for irregular periods, acne, weight changes and difficulty conceiving. Daily OPD 11 AM–6 PM at SCHARI.",
+        faqs: [
+          {
+            question: "What symptoms may be linked to PCOS/PCOD?",
+            answer: "PCOS/PCOD may be associated with irregular or missed periods, acne, excess facial or body hair, weight changes, or difficulty conceiving. Symptoms vary from person to person.",
+          },
+          {
+            question: "What should I bring to a PCOS/PCOD consultation at SCHARI Saharanpur?",
+            answer: "Bring your menstrual history, previous reports, and a list of current medicines. Gynecology OPD is open daily from 11:00 AM to 6:00 PM, and the first consultation is ₹100.",
+          },
+        ],
         symptoms: [
           "Irregular or missed periods",
           "Excess facial or body hair",
@@ -717,6 +750,18 @@ export const servicesData: ServiceItem[] = [
         description:
           "Assessment and treatment planning for uterine fibroids and ovarian cysts.",
         img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=1000&auto=format&fit=crop",
+        metaDescription:
+          "Assessment and care options for uterine fibroids and ovarian cysts in Saharanpur, including heavy bleeding and pelvic pressure. Gynecology OPD at SCHARI.",
+        faqs: [
+          {
+            question: "What symptoms can fibroids or ovarian cysts cause?",
+            answer: "Uterine fibroids and ovarian cysts may be associated with heavy or prolonged bleeding, pelvic pressure, frequent urination, lower back discomfort, or pain during intercourse.",
+          },
+          {
+            question: "Is a procedure always needed for fibroids or ovarian cysts?",
+            answer: "Not necessarily. Assessment and treatment depend on symptoms and clinical findings. Listed gynecological services include laparoscopic procedures, and the doctor can discuss whether any procedure is appropriate.",
+          },
+        ],
         symptoms: [
           "Heavy or prolonged menstrual bleeding",
           "Pelvic pressure or fullness",
@@ -747,6 +792,18 @@ export const servicesData: ServiceItem[] = [
         description:
           "Antenatal checkups, pregnancy monitoring, and guidance throughout pregnancy.",
         img: "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
+        metaDescription:
+          "Pregnancy and antenatal checkups, delivery care discussion and postnatal guidance at SCHARI, Saharanpur. Daily OPD 11 AM–6 PM; ₹100 first consultation.",
+        faqs: [
+          {
+            question: "Does SCHARI Saharanpur provide delivery and postnatal care?",
+            answer: "Listed services include care related to normal delivery and cesarean section, as well as postnatal recovery and lactation guidance. Patients can discuss care options during a consultation.",
+          },
+          {
+            question: "When should I see a doctor during pregnancy?",
+            answer: "Spotting or bleeding, pain in the lower abdomen, fluid leaking from the vagina, or severe or lasting morning sickness should be reviewed by a doctor.",
+          },
+        ],
         symptoms: [
           "A missed period or positive home test",
           "Morning sickness that is severe or lasting",
@@ -835,19 +892,19 @@ export const servicesData: ServiceItem[] = [
     title: "Pediatrics",
     subtitle: "Child Healthcare & Immunization",
     keywords: [
-      "best pediatrician in Saharanpur",
-      "child specialist doctor in Saharanpur",
       "children hospital in Saharanpur",
+      "pediatric hospital Saharanpur",
+      "child care hospital Saharanpur",
       "newborn care hospital Saharanpur",
       "NICU hospital Saharanpur",
       "child vaccination center Saharanpur",
-      "Dr Surekha Meena pediatrician",
-      "pediatric hospital Saharanpur",
-      "baby doctor Saharanpur",
+      "pediatrics department Saharanpur",
       "SCHARI hospital Saharanpur",
     ],
     doctorSlug: "dr-surekha-meena", 
     description: "Comprehensive child healthcare, newborn care and vaccination in Saharanpur. Led by Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) with 24/7 NICU, childhood asthma, growth monitoring, and routine immunization at ₹100 OPD.",
+    metaDescription: "Pediatrics & child care at SCHARI, Dehradun Road, Saharanpur: newborn care, NICU, child vaccination, asthma & growth monitoring. ₹100 OPD consultation.",
+    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के शिशु रोग विभाग में नवजात शिशु देखभाल, NICU, बच्चों का टीकाकरण, अस्थमा व एलर्जी और ग्रोथ मॉनिटरिंग की सुविधा उपलब्ध है। OPD परामर्श फीस ₹100 है।",
     discount: "₹100 OPD",
     icon: Baby,
     images: [
@@ -855,8 +912,8 @@ export const servicesData: ServiceItem[] = [
     ],
     tags: ["Vaccination", "Newborn Care", "Growth Monitoring"],
     doctor: {
-      name: "Dr. Surekha Meena, MBBS",
-      title: "Chief Consultant Pediatrician ",
+      name: "Dr. Surekha Meena",
+      title: "Chief Consultant Pediatrician",
       qualification: "MBBS, DCH, DNB (Paediatrics)",
       experience: "10 years + of clinical practice",
       philosophy: "Gentle, compassionate healthcare ensuring every child grows up healthy, strong, and resilient.",
@@ -873,6 +930,18 @@ export const servicesData: ServiceItem[] = [
     description:
       "Complete WHO-compliant immunization tracking and administration.",
     img: "/services/vaccination_shedule.webp",
+    metaDescription:
+      "Child vaccination in Saharanpur: immunization schedule review, missed-dose catch-up and vaccination records at SCHARI pediatrics. ₹100 OPD.",
+    faqs: [
+      {
+        question: "What should I do if my child missed a vaccine dose?",
+        answer: "A missed or delayed dose does not always mean starting again. In most cases the pediatrician can arrange a catch-up schedule, so contact the clinic as soon as you notice a missed dose.",
+      },
+      {
+        question: "What reactions are common after a vaccination?",
+        answer: "Mild fever, fussiness, or soreness at the injection site is common for a day or two. Seek medical advice if the fever is high or lasts longer, or if you notice unusual drowsiness, inconsolable crying, breathing difficulty, facial swelling, or a rash.",
+      },
+    ],
     symptoms: [
       "Missed or delayed vaccine doses",
       "Mild fever after a vaccination",
@@ -912,6 +981,18 @@ export const servicesData: ServiceItem[] = [
     title: "Asthma & Allergies",
     description: "Pediatric pulmonary care and allergy management.",
     img: "/services/asthmaandallergies_sahranpur.webp",
+    metaDescription:
+      "Childhood asthma and allergy care in Saharanpur: trigger assessment, inhaler and nebulization guidance at SCHARI pediatrics, Dehradun Road. ₹100 OPD.",
+    faqs: [
+      {
+        question: "What can trigger asthma and allergies in children?",
+        answer: "Dust mites, smoke, air pollution, pollen, pets, cold air, viral infections, and strong smells can trigger symptoms. Identifying your child's triggers is an important step in controlling the condition.",
+      },
+      {
+        question: "When does a child with asthma need urgent care?",
+        answer: "Seek immediate help if your child is struggling to breathe, cannot speak or feed comfortably, has bluish lips, or the rescue inhaler does not give relief. Swelling of the lips or face after eating is also an emergency.",
+      },
+    ],
     symptoms: [
       "Wheezing or a whistling sound while breathing",
       "Cough that is worse at night or after play",
@@ -954,6 +1035,18 @@ export const servicesData: ServiceItem[] = [
     description:
       "Health assessments, feeding guidance, and monitoring during early infancy.",
     img: "/services/newBornBabie_sahranpurCharitableHospital.png",
+    metaDescription:
+      "Newborn baby care in Saharanpur: feeding and weight checks, newborn jaundice assessment and parent guidance at SCHARI pediatrics. ₹100 OPD.",
+    faqs: [
+      {
+        question: "Is newborn jaundice serious?",
+        answer: "Mild yellowing of the skin is common in the first week and is usually harmless. Jaundice that appears early, spreads quickly, or lasts longer needs a doctor's assessment and may need a blood test.",
+      },
+      {
+        question: "What are the danger signs in a newborn baby?",
+        answer: "Take your baby to a doctor immediately for fever, refusal to feed, very sleepy or limp behavior, fast or difficult breathing, vomiting everything, or fewer wet diapers than usual.",
+      },
+    ],
     symptoms: [
       "Yellowish skin or eyes (jaundice)",
       "Poor feeding or difficulty latching",
@@ -992,6 +1085,18 @@ export const servicesData: ServiceItem[] = [
     description:
       "Regular assessment of height, weight, and developmental milestones.",
     img: "/services/growthAndMontitoring.jpg",
+    metaDescription:
+      "Child growth and milestone monitoring in Saharanpur: height, weight and development checks with nutrition guidance at SCHARI pediatrics. ₹100 OPD.",
+    faqs: [
+      {
+        question: "What does growth monitoring include?",
+        answer: "Growth monitoring means regularly measuring your child's height, weight, and head size and plotting them on standard growth charts, along with checking developmental milestones such as sitting, walking, and speaking.",
+      },
+      {
+        question: "When should I consult a pediatrician about my child's growth?",
+        answer: "Consult a doctor if your child has stopped gaining weight, seems to have lost skills they previously had, or is not meeting milestones for their age.",
+      },
+    ],
     symptoms: [
       "Height or weight much lower or higher than other children of the same age",
       "Delayed sitting, walking, or talking",
@@ -1070,21 +1175,21 @@ testimonials: [],
     id: 4,
     slug: "general-physician",
     title: "General Physician",
-    subtitle: "Primary Care & Preventative Health",
+    subtitle: "Internal Medicine & Primary Care",
     keywords: [
-      "best general physician in Saharanpur",
-      "MD medicine doctor in Saharanpur",
-      "internal medicine specialist Saharanpur",
-      "diabetes doctor in Saharanpur",
-      "hypertension treatment Saharanpur",
-      "fever treatment hospital Saharanpur",
-      "Dr Rajendran Pillai physician",
+      "general physician in Saharanpur",
+      "general medicine hospital in Saharanpur",
+      "internal medicine department Saharanpur",
+      "senior general physician Saharanpur",
+      "diabetes and blood pressure hospital Saharanpur",
+      "fever dengue typhoid hospital Saharanpur",
       "routine health checkup Saharanpur",
-      "general medicine hospital Saharanpur",
+      "charitable hospital general medicine Saharanpur",
       "SCHARI hospital Saharanpur",
     ],
     doctorSlug: "dr-rajendran-pillai",
-    description: "Senior internal medicine and primary care in Saharanpur. Consult Dr. Rajendran Pillai (MBBS, MD General Medicine, 40+ years experience) for diabetes, hypertension, dengue/typhoid fever, thyroid, and health checkups at ₹100 OPD.",
+    description: "Experienced General Physician & Internal Medicine department at Saharanpur Charitable Hospital (Dehradun Road). Evaluation and care for fever, dengue, diabetes, BP, and thyroid with 24/7 emergency & lab. ₹100 OPD (₹50 follow-up within 7 days).",
+    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल मेडिसिन विभाग में बुखार, डेंगू, टाइफाइड, डायबिटीज (शुगर), ब्लड प्रेशर और थायरॉयड का परामर्श उपलब्ध है। नई OPD फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है। 24×7 इमरजेंसी और इन-हाउस पैथोलॉजी लैब की सुविधा उपलब्ध है।",
     discount: "₹100 OPD",
     icon: Stethoscope,
     images: [
@@ -1093,11 +1198,11 @@ testimonials: [],
     ],
     tags: ["Diabetes Care", "Hypertension", "Health Screening"],
     doctor: {
-      name: "Dr. Rajendran Pillai , MBBS",
-      title: "General Physician",
+      name: "Dr. Rajendran Pillai",
+      title: "Senior General Physician",
       qualification: "MBBS, MD (General Medicine)",
-      experience: "40 years + of clinical practice",
-      philosophy: "Early diagnosis and comprehensive lifestyle management for long-term chronic wellness.",
+      experience: "40+ years of clinical practice",
+      philosophy: "Thorough clinical evaluation, clear guidance, and structured long-term follow-up for adult and senior health.",
       image: "/doctors/rajendra_pillai_General Medicine.jpeg",
       badge: "INTERNAL MEDICINE",
       url:"/doctor/dr-rajendran-pillai"
@@ -1143,6 +1248,16 @@ testimonials: [],
         body: "See a doctor if you have a family history of diabetes or hypertension, repeatedly high home readings, or symptoms such as excess thirst and tiredness. Regular follow-up is key to long-term control.",
       },
     ],
+    faqs: [
+      {
+        question: "What tests are available for diabetes and blood pressure at SCHARI Saharanpur?",
+        answer: "Our in-house pathology lab provides fasting and post-meal blood sugar, HbA1c, lipid profile, kidney function (KFT), and digital ECG testing alongside ₹100 OPD physician consultations.",
+      },
+      {
+        question: "How much does a diabetes or BP follow-up visit cost at Saharanpur Charitable Hospital?",
+        answer: "A new General Medicine OPD visit is ₹100, and follow-up visits within 7 days are ₹50, making regular chronic care affordable for families in Saharanpur.",
+      },
+    ],
     
   },
   {
@@ -1179,6 +1294,16 @@ testimonials: [],
       {
         heading: "Treatment and Recovery",
         body: "Treatment may include fever medicines, fluids, rest, and targeted therapy such as antibiotics only when needed. Some patients who cannot drink enough may need intravenous fluids.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Are dengue, malaria, and typhoid tests available at SCHARI Saharanpur?",
+        answer: "Yes. Our 24/7 pathology lab conducts CBC with platelet counts, Dengue NS1 antigen, malaria, and typhoid tests, with emergency IV fluid and inpatient support when required.",
+      },
+      {
+        question: "When should I visit the hospital emergency for high fever?",
+        answer: "Visit our 24/7 emergency unit at Jail Chungi, Dehradun Road if fever lasts beyond 3 days, exceeds 102°F, or is accompanied by severe weakness, vomiting, bleeding, or breathing difficulty.",
       },
     ],
   },
@@ -1219,6 +1344,16 @@ testimonials: [],
         body: "Follow any fasting instructions given by the clinic, carry earlier reports and a list of your medicines, and note any symptoms you want to discuss.",
       },
     ],
+    faqs: [
+      {
+        question: "What is included in a routine health checkup at SCHARI Saharanpur?",
+        answer: "Depending on your age and risk factors, your physician may advise CBC, fasting blood sugar, HbA1c, lipid profile, liver and kidney function tests, thyroid (TSH), and ECG.",
+      },
+      {
+        question: "Do I need an appointment for a routine physician checkup?",
+        answer: "General Medicine OPD runs from 11:00 AM to 2:00 PM at ₹100 registration (₹50 follow-up within 7 days). You can book online or register at the OPD desk.",
+      },
+    ],
   },
   {
     id: "04",
@@ -1257,16 +1392,26 @@ testimonials: [],
         body: "Both conditions need follow-up tests to make sure treatment is working. Do not change or stop your medicines without medical advice.",
       },
     ],
+    faqs: [
+      {
+        question: "Are thyroid (TSH) and lipid profile tests done inside the hospital?",
+        answer: "Yes. SCHARI Saharanpur offers in-house thyroid function (TSH, T3, T4) and lipid profile blood tests, with physician review during morning OPD (11:00 AM to 2:00 PM).",
+      },
+      {
+        question: "How often should thyroid and cholesterol levels be rechecked?",
+        answer: "Thyroid levels are typically rechecked every 6–12 weeks after dose adjustments, and lipid profiles every 3–6 months as advised by your general physician.",
+      },
+    ],
   },
     ],
      why: {
-    title: "Why Choose Our Physician Care",
-    subtitle: "Complete primary care, planned around your long-term health",
+    title: "Why Choose Our General Medicine Department",
+    subtitle: "Accessible internal medicine, diagnostics, and 24/7 care in Saharanpur",
     points: [
-      "Senior internal medicine specialist with over 40+ years of clinical experience",
-      "One doctor for acute illnesses and long-term conditions like diabetes and hypertension",
-      "Evidence-based screening tailored to your age and risk factors",
-      "Clear explanations and regular follow-up so you stay in control of your health",
+      "Senior internal medicine consultation with 40+ years of clinical experience",
+      "Charitable OPD fees: ₹100 first visit and ₹50 follow-up within 7 days",
+      "24/7 emergency unit, inpatient wards, and in-house pathology & ECG diagnostics",
+      "Conveniently located at Jail Chungi, Dehradun Road, Saharanpur",
     ],
   },
   steps: {
@@ -1292,24 +1437,24 @@ testimonials: [],
   testimonials: [], // add real patient reviews here
     faqs: [
       {
-        question: "Who is the senior general physician at Saharanpur Charitable Hospital?",
-        answer: "Dr. Rajendran Pillai (MBBS, MD General Medicine) is the Senior Internal Medicine Specialist at SCHARI. With over 40 years of clinical practice, he provides expert diagnostic and therapeutic care for diabetes, hypertension, infectious fevers, cardiovascular risks, and geriatric health.",
+        question: "What facilities are available in the General Medicine department at SCHARI Saharanpur?",
+        answer: "Saharanpur Charitable Hospital provides daily General Medicine OPD (11:00 AM to 2:00 PM), 24/7 emergency and casualty care, in-house pathology testing (CBC, Dengue, Typhoid, HbA1c, Lipid Profile, Thyroid), digital ECG, X-ray, and inpatient ward support.",
       },
       {
-        question: "What is the consultation fee for general medicine OPD?",
-        answer: "The general medicine OPD consultation fee is ₹100 for a new patient and ₹50 for a follow-up visit within 7 days. In-house pathology testing and ECG diagnostics are available 24/7.",
+        question: "What is the consultation fee for General Medicine OPD?",
+        answer: "The General Medicine OPD consultation fee is ₹100 for a new visit and ₹50 for a follow-up visit within 7 days.",
       },
       {
-        question: "Can chronic conditions like Diabetes and High Blood Pressure be managed here?",
-        answer: "Yes. Dr. Pillai specializes in structured chronic disease management, blood sugar stabilization (HbA1c tracking), blood pressure control, and preventing long-term diabetic complications through personalized medical care and lifestyle guidance.",
+        question: "Can chronic conditions like Diabetes and High Blood Pressure be managed at this hospital?",
+        answer: "Yes. Our General Medicine department provides structured evaluation, HbA1c and blood pressure monitoring, and ongoing follow-up care for diabetes, hypertension, thyroid, and cholesterol conditions.",
       },
       {
-        question: "What emergency treatments are available for acute infectious fevers (Dengue, Typhoid, Malaria)?",
-        answer: "SCHARI provides 24/7 emergency casualty admissions, in-house rapid blood testing (CBC, platelet counts, NS1 dengue antigen, typhoid serology), intravenous hydration, and round-the-clock medical supervision.",
+        question: "What emergency care is available for Dengue, Typhoid, and Malaria fevers?",
+        answer: "SCHARI offers 24/7 emergency admission, rapid in-house blood testing (CBC, platelet count, NS1 dengue antigen, typhoid, and malaria panels), intravenous hydration, and continuous medical supervision.",
       },
       {
-        question: "When should I consult an MD physician for fever?",
-        answer: "Consult immediately if fever lasts beyond 48 hours, is accompanied by chills, severe body aches, persistent vomiting, low platelets, or breathing difficulty. Avoid taking over-the-counter painkillers or unprescribed antibiotics without clinical evaluation.",
+        question: "Where is Saharanpur Charitable Hospital located and which areas does it serve?",
+        answer: "The hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur (247001), serving patients from Saharanpur city as well as Deoband, Behat, Nakur, Gangoh, and nearby towns.",
       },
     ],
   },
@@ -1319,19 +1464,19 @@ testimonials: [],
     title: "General Surgery",
     subtitle: "Minimally Invasive Procedures",
     keywords: [
-      "general surgeon in Saharanpur",
-      "laparoscopic surgeon in Saharanpur",
+      "general surgery hospital in Saharanpur",
+      "laparoscopic surgery hospital Saharanpur",
       "gallbladder stone surgery Saharanpur",
       "hernia surgery hospital Saharanpur",
       "piles fissure treatment Saharanpur",
       "appendicitis surgery Saharanpur",
-      "Dr Ratnakar surgeon Saharanpur",
-      "best hospital for surgery in Saharanpur",
-      "minimally invasive surgery Saharanpur",
+      "general surgery department Saharanpur",
       "SCHARI hospital Saharanpur",
     ],
     doctorSlug: "dr-ratnakar",
     description: "Advanced laparoscopic and general surgery hospital in Saharanpur. Led by Dr. Ratnakar (MBBS, MS General Surgery) for gallbladder stones, hernia repair, piles, fissure, fistula, and emergency appendicitis at ₹100 OPD.",
+    metaDescription: "General & laparoscopic surgery at SCHARI, Dehradun Road, Saharanpur: hernia, gallbladder stones, appendicitis, piles & fissures. ₹100 surgical OPD.",
+    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल सर्जरी विभाग में हर्निया, पित्त की पथरी (गॉलब्लैडर स्टोन), अपेंडिक्स, बवासीर (पाइल्स) और फिशर का परामर्श उपलब्ध है। ज़रूरत होने पर दूरबीन (लेप्रोस्कोपिक) या ओपन सर्जरी की जाती है। OPD फीस ₹100 है।",
     discount: "₹100 OPD",
     icon: Activity,
     images: [
@@ -1342,9 +1487,9 @@ testimonials: [],
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
     doctor: {
-      name: "Dr. Ratnakar, MBBS, MS (general Surgery)",
+      name: "Dr. Ratnakar",
       title: "Chief Laparoscopic & General Surgeon",
-      qualification: "MS General Surgery",
+      qualification: "MBBS, MS (General Surgery)",
       experience: "10+ Years Surgical Excellence",
       philosophy: "Precision surgery with minimal scars and rapid patient mobilization.",
       image: "/doctors/dr_ratnakar_general_surgery.jpeg",
@@ -1359,6 +1504,17 @@ testimonials: [],
     title: "Hernia & Gallstones",
     description: "Advanced single-incision laparoscopic corrections.",
     img: "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
+    metaDescription: "Hernia assessment and repair options (open or laparoscopic) in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 surgical OPD.",
+    faqs: [
+      {
+        question: "When is a hernia an emergency?",
+        answer: "A hernia that becomes hard, tender, or cannot be pushed back, especially with vomiting, needs emergency care.",
+      },
+      {
+        question: "How is a hernia treated?",
+        answer: "Hernias are generally treated with surgical repair, which may be done by open or laparoscopic methods, often using a mesh. Suitability depends on your condition and the surgeon's assessment.",
+      },
+    ],
     symptoms: [
       "A bulge or lump in the groin or abdomen",
       "Discomfort that increases when coughing or lifting",
@@ -1402,6 +1558,17 @@ testimonials: [],
     description:
       "Evaluation and surgical treatment of piles, fissures, and related anorectal conditions.",
     img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1000&auto=format&fit=crop",
+    metaDescription: "Piles and anal fissure evaluation and treatment in Saharanpur, from diet and medicines to procedures when needed. SCHARI General Surgery, ₹100 OPD.",
+    faqs: [
+      {
+        question: "Should bleeding while passing stool always be checked?",
+        answer: "Yes. Although piles are a common cause, other conditions need to be ruled out, especially if bleeding persists or you notice a change in bowel habits.",
+      },
+      {
+        question: "Can piles and fissures be treated without surgery?",
+        answer: "Early or mild cases often improve with a high-fiber diet, plenty of water, and prescribed medicines or creams. When symptoms persist or are advanced, procedures such as banding, laser treatment, or surgery may be considered.",
+      },
+    ],
     symptoms: [
       "Bright red blood while passing stool",
       "Pain during or after bowel movements",
@@ -1444,6 +1611,17 @@ testimonials: [],
     description:
       "Evaluation and surgical treatment planning for appendicitis, including laparoscopic approaches when appropriate.",
     img: "https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop",
+    metaDescription: "Appendicitis evaluation and appendix removal (laparoscopic or open) in Saharanpur at SCHARI, Dehradun Road, with 24/7 emergency. ₹100 surgical OPD.",
+    faqs: [
+      {
+        question: "Why is appendicitis treated as an emergency?",
+        answer: "If the appendix bursts, infection can spread inside the abdomen and become life-threatening. Do not wait or self-medicate with painkillers if you suspect appendicitis; go to a hospital promptly.",
+      },
+      {
+        question: "How is appendicitis treated?",
+        answer: "Appendicitis is most often treated by removing the appendix (appendectomy), by laparoscopic (keyhole) or open surgery depending on the case.",
+      },
+    ],
     symptoms: [
       "Pain starting near the navel and moving to the lower right abdomen",
       "Loss of appetite",
@@ -1486,6 +1664,17 @@ testimonials: [],
     description:
       "Assessment and treatment options for symptomatic gallstones and gallbladder conditions.",
     img: "/services/Gallblader.jpeg",
+    metaDescription: "Gallbladder stone (gallstone) assessment and laparoscopic gallbladder removal in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 OPD.",
+    faqs: [
+      {
+        question: "Do all gallstones need surgery?",
+        answer: "No. Surgery is usually considered when gallstones cause repeated pain, inflammation, infection, or complications such as bile duct blockage. Stones without symptoms are often only monitored.",
+      },
+      {
+        question: "What is laparoscopic gallbladder removal?",
+        answer: "Laparoscopic cholecystectomy removes the gallbladder through small incisions with a camera. Compared with open surgery, it generally involves smaller scars and a shorter hospital stay, though suitability depends on the patient.",
+      },
+    ],
     symptoms: [
       "Sudden pain in the upper right or middle abdomen",
       "Pain spreading to the back or right shoulder",

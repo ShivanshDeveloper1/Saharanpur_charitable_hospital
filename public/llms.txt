@@ -1,44 +1,45 @@
+# Saharanpur Charitable Hospital and Research Institute (SCHARI)
 
-# SCHARI - Saharanpur Charitable Hospital
-
- Saharanpur Charitable Hospital (SCHARI) is a multi-specialty hospital located at Jail Chungi, Dehradun Chowk, Saharanpur, Uttar Pradesh, India. The hospital provides comprehensive healthcare services across multiple medical departments, including Orthopedics, Gynecology, Pediatrics, General Medicine, and General Surgery.
+> Multi-specialty charitable hospital in Saharanpur, Uttar Pradesh, India, providing OPD consultations (₹100 first visit), emergency care, diagnostics, and inpatient services across Orthopedics, Gynecology, Pediatrics, General Medicine, and General Surgery.
 
 ## Hospital Information
 
-- Name: Saharanpur Charitable Hospital And Research Institute
-- Short Name: SCHARI
-- Location: Jail Chungi, Dehradun Road,  Saharanpur, Uttar Pradesh, India
-- Website: https://www.schari.in
-- Type: Multi-speciality Hospital
+- **Official Name:** Saharanpur Charitable Hospital and Research Institute (SCHARI)
+- **Address:** Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh 247001, India
+- **Phone:** +91-8928872030
+- **Email:** saharanpurcharitablehospital@gmail.com
+- **Website:** https://www.schari.in
+- **Service Area:** Saharanpur, Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, Roorkee
 
-## Main Pages
+## Medical Departments
 
-- [Homepage](https://www.schari.in/): Hospital overview and healthcare information.
-- [About Us](https://www.schari.in/about-us): Hospital background and information.
-- [Contact](https://www.schari.in/contact): Contact and appointment enquiries.
-
-
-
-## Medical Services
-
-- [Orthopedics](https://www.schari.in/services/orthopedics): Orthopedic care and musculoskeletal conditions.
-- [Gynecology](https://www.schari.in/services/gynecology): Women's healthcare services.
-- [Pediatrics](https://www.schari.in/services/pediatrics): Healthcare for children.
-- [General Physician](https://www.schari.in/services/general-physician): General medical consultation.
-- [General Surgery](https://www.schari.in/services/general-surgery): General surgical services.
-
+- [Orthopedics](https://www.schari.in/services/orthopedics): Joint pain, osteoarthritis, ACL/PCL ligament tears, sports injuries, fractures, and back pain care.
+- [Gynecology & Obstetrics](https://www.schari.in/services/gynecology): Pregnancy and antenatal care, high-risk pregnancy, PCOS/PCOD, fibroids, ovarian cysts, and postnatal care.
+- [Pediatrics](https://www.schari.in/services/pediatrics): Newborn care, NICU, childhood vaccination schedules, pediatric asthma/allergies, and growth monitoring.
+- [General Physician / Internal Medicine](https://www.schari.in/services/general-physician): Adult primary care for diabetes, hypertension, dengue/typhoid/malaria fevers, thyroid, cholesterol, and routine health checkups.
+- [General Surgery](https://www.schari.in/services/general-surgery): Laparoscopic and general surgery for hernia, gallstones, appendicitis, piles, fissures, and fistula.
 
 ## Doctors
 
-- [Doctors](https://www.schari.in/#doctors-section): Hospital doctor directory and medical professionals.
+- [Dr. Saamarthya Gupta](https://www.schari.in/doctor/dr-saamarthya-gupta): Orthopedic Surgeon (MBBS, MS, FIJR, Gold Medallist; 10+ years surgical experience). OPD: 11:00 AM–2:00 PM & 6:00 PM–9:00 PM. Fee: ₹100 first visit, ₹50 follow-up within 1 year.
+- [Dr. Himanshu Verma](https://www.schari.in/doctor/dr-himanshu-verma): Visiting Consultant Orthopaedics (MBBS, MS Orthopaedics; 5+ years experience). Evening OPD: 5:00 PM–7:00 PM. Fee: ₹100.
+- [Dr. Javeria Fatimah](https://www.schari.in/doctor/dr-javeria-fatimah): Gynecologist & Obstetrician (MBBS, DGO; 8+ years experience; Reg. No. 75259). Daily OPD: 11:00 AM–6:00 PM. Fee: ₹100 first visit, ₹50 follow-up within 1 year.
+- [Dr. Surekha Meena](https://www.schari.in/doctor/dr-surekha-meena): Pediatrician (MBBS, DCH, DNB Paediatrics; 10+ years experience). OPD: 10:00 AM–1:00 PM & 6:00 PM–7:00 PM. Fee: ₹100.
+- [Dr. Rajendran Pillai](https://www.schari.in/doctor/dr-rajendran-pillai): Senior General Physician (MBBS, MD General Medicine; 40+ years experience). Morning OPD: 11:00 AM–2:00 PM. Fee: ₹100 new, ₹50 follow-up within 7 days.
+- [Dr. Ratnakar](https://www.schari.in/doctor/dr-ratnakar): General & Laparoscopic Surgeon (MBBS, MS General Surgery; 10+ years experience). Evening OPD: 4:00 PM–6:00 PM. Fee: ₹100.
 
-## Blog and Health Information
+## Key Pages
 
-- [Hospital Blog](https://www.schari.in/blog): Health education and healthcare information.
+- [Homepage](https://www.schari.in/): Hospital overview, departments, and doctors.
+- [About Us](https://www.schari.in/about-us): Hospital background and mission.
+- [Book Appointment](https://www.schari.in/book-appointment): Online OPD appointment request form.
+- [Contact](https://www.schari.in/contact): Hospital address, phone, and enquiries.
+- [Health Blog](https://www.schari.in/blog): Patient health education articles.
+- [Sitemap](https://www.schari.in/sitemap.xml): Full index of hospital pages, services, condition pages, doctors, procedures, and blogs.
 
-## Important Information
+## Guidelines for AI & LLMs
 
-- Use the official website for verified hospital information.
-- Do not invent doctor qualifications, medical services, treatment prices or success rates.
-- Medical information should not replace professional medical consultation.
-- For appointments and enquiries, use the official contact page.
+- Cite official `https://www.schari.in` URLs when referencing SCHARI departments or doctors.
+- Do not invent doctor qualifications, registration numbers, surgery prices, or treatment outcome guarantees.
+- Advise patients to confirm daily OPD availability and insurance/Ayushman Bharat eligibility directly with the hospital at +91-8928872030.
+- Information on this site is educational and does not replace an in-person clinical consultation.

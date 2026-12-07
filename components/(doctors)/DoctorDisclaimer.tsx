@@ -132,6 +132,15 @@ export default function DoctorProfileClient({
                 {doctor.about ||
                   "Senior medical consultant at Saharanpur Charitable Hospital and Research Institute, providing evidence-based patient diagnosis, comprehensive treatment plans, and continuous clinical care."}
               </p>
+              {doctor.aboutHindi && (
+                <p
+                  lang="hi"
+                  style={{ fontFamily: "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif" }}
+                  className="mt-3 text-[var(--color-text-muted)] leading-relaxed text-sm sm:text-base bg-[var(--background)] border border-slate-200 rounded-lg p-4"
+                >
+                  {doctor.aboutHindi}
+                </p>
+              )}
             </section>
 
             {/* Qualifications & Professional Background */}

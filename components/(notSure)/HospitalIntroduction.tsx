@@ -11,6 +11,7 @@ interface HospitalIntroductionProps {
   serviceSlug?: string;
   subtitle?: string;
   description?: string;
+  hindiSummary?: string;
   highlights?: FeatureHighlight[];
 }
 
@@ -19,6 +20,7 @@ export default function HospitalIntroduction({
   serviceSlug = "orthopedics",
   subtitle = "Excellence in Care",
   description,
+  hindiSummary,
   highlights,
 }: HospitalIntroductionProps) {
   const defaultHighlights: FeatureHighlight[] = highlights || (
@@ -159,6 +161,16 @@ export default function HospitalIntroduction({
                 </p>
               </div>
             </div>
+
+            {hindiSummary && (
+              <p
+                lang="hi"
+                style={{ fontFamily: "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif" }}
+                className="text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800/80 rounded-lg p-4"
+              >
+                {hindiSummary}
+              </p>
+            )}
 
             {/* Quick Feature Highlights */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
