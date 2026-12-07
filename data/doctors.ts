@@ -274,7 +274,7 @@ export const doctorsData: Doctor[] = [
       {
         question: "What qualifications and experience does Dr. Javeria Fatimah have?",
         answer: "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has more than 8 years of clinical experience. She speaks Hindi, English, and Urdu.",
-      },
+      } ,
       {
         question: "What women's health concerns can I discuss with Dr. Javeria Fatimah?",
         answer: "Her listed areas of clinical focus include pregnancy care, high-risk pregnancy, PCOS/PCOD and hormonal concerns, menstrual irregularities, uterine fibroids, ovarian cysts, pelvic pain, reproductive infections, and adolescent health.",
