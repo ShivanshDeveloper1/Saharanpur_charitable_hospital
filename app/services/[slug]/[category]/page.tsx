@@ -42,7 +42,7 @@ const PEDIATRICS_CONDITION_TITLES: Record<string, string> = {
 };
 
 const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
-  "hernia-gallstones": "Hernia & Gallstone Surgery in Saharanpur | SCHARI",
+  "hernia-gallstones": "Gallstone Surgery in Saharanpur | SCHARI",
   "piles-fissures": "Piles & Fissure Treatment in Saharanpur | SCHARI",
   "appendicitis": "Appendicitis Surgery in Saharanpur | SCHARI",
   "gallbladder-surgery": "Gallbladder Stone Surgery in Saharanpur | SCHARI",

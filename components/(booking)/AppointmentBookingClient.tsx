@@ -180,7 +180,7 @@ const SPECIALTY_FILTERS = [
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
   { id: 'gynecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynecology' },
   { id: 'pediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'pediatrics' },
-  { id: 'general-surgery', label: 'General Surgery', sub: 'Stone, Hernia & Piles', slug: 'general-surgery' },
+  { id: 'general-surgery', label: 'General Surgery', sub: 'Stone & Piles', slug: 'general-surgery' },
 ];
 
 const BOOKING_FAQS = [

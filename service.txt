@@ -189,7 +189,7 @@ queries without inventing fabricated search volume numbers.
      * Best hospital for surgery in Saharanpur
    - High-Intent Procedure / Condition Keywords:
      * Gallbladder stone (pitt ki pathri) laparoscopic surgery Saharanpur
-     * Hernia repair surgery hospital Saharanpur
+     * 
      * Piles, fissure and fistula treatment in Saharanpur
      * Emergency appendicitis surgery Saharanpur
 

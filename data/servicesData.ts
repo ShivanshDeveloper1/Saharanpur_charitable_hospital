@@ -1485,7 +1485,7 @@ testimonials: [],
       '/services/general_surgery_saharanpurCharitable_hospital.jpg',
       '/services/general-surgery-department-saharanpur-charitable-hospital.jpg'
     ],
-    tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
+    tags: ["Laparoscopy", "Appendectomy"],
     doctor: {
       name: "Dr. Ratnakar",
       title: "Chief Laparoscopic & General Surgeon",
@@ -1501,19 +1501,16 @@ testimonials: [],
     id: "01",
     slug: "hernia-gallstones",
     track: "Abdominal",
-    title: "Hernia & Gallstones",
+    title: " Gallstones",
     description: "Advanced single-incision laparoscopic corrections.",
     img: "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
-    metaDescription: "Hernia assessment and repair options (open or laparoscopic) in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 surgical OPD.",
+    metaDescription: "Gallstone assessment and treatment options (open or laparoscopic) in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 surgical OPD.",
     faqs: [
       {
-        question: "When is a hernia an emergency?",
-        answer: "A hernia that becomes hard, tender, or cannot be pushed back, especially with vomiting, needs emergency care.",
+        question: "When are gallstones an emergency?",
+        answer: "Gallstones that cause severe abdominal pain, fever, or jaundice need emergency care.",
       },
-      {
-        question: "How is a hernia treated?",
-        answer: "Hernias are generally treated with surgical repair, which may be done by open or laparoscopic methods, often using a mesh. Suitability depends on your condition and the surgeon's assessment.",
-      },
+    
     ],
     symptoms: [
       "A bulge or lump in the groin or abdomen",
@@ -1523,10 +1520,10 @@ testimonials: [],
       "Bloating or indigestion",
     ],
     content: [
-      {
-        heading: "What Are a Hernia and Gallstones?",
-        body: "A hernia occurs when an organ or tissue pushes through a weak area of the abdominal wall, forming a bulge. Gallstones are hard deposits that form in the gallbladder and may cause pain or blockage.",
-      },
+   {
+  heading: "What Are Gallstones?",
+  body: "Gallstones are hard deposits that form in the gallbladder and may cause pain or blockage.",
+},
       {
         heading: "Common Causes and Risk Factors",
         body: "Hernias may be linked to heavy lifting, chronic cough, constipation, obesity, or previous surgery. Gallstones are more common with obesity, rapid weight loss, a family history, and in women.",

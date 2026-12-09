@@ -197,7 +197,7 @@ export const doctorsData: Doctor[] = [
     ],
     proceduresOffered: [
       "Laparoscopic Gallbladder Surgery",
-      "Laparoscopic Hernia Repair (Mesh)",
+  
       "Laparoscopic Appendectomy",
       "Anorectal Surgeries (Piles/Fissure)",
       "Minor Surgical Excisions & Biopsies",
