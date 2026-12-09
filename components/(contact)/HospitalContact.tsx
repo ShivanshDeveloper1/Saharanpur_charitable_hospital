@@ -63,7 +63,7 @@ const SPECIALTY_LINKS = [
     badge: 'Gold Medallist Surgeon',
   },
   {
-    title: 'Gynecology & Obstetrics',
+    title: 'Gynecology',
     description: 'Antenatal checkups, safe delivery, PCOS management, and women’s health.',
     href: '/services/gynecology',
     icon: Heart,
@@ -77,19 +77,14 @@ const SPECIALTY_LINKS = [
     badge: 'Child Specialist',
   },
   {
-    title: 'General Medicine',
+    title: 'General Physician',
     description: 'Diabetes, hypertension, chronic lifestyle illnesses, and fever management.',
     href: '/services/general-physician',
     icon: Activity,
     badge: 'Senior Consultant',
   },
-  {
-    title: 'General & Laparoscopic Surgery',
-    description: 'Minimally invasive gallbladder surgery, appendectomy, and piles.',
-    href: '/services/general-surgery',
-    icon: Building2,
-    badge: 'Keyhole Surgery',
-  },
+  
+
 ];
 
 const FAQ_ITEMS = [

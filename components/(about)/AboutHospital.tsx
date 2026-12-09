@@ -104,7 +104,7 @@ const DEPARTMENT_STORIES = [
       'Surgical emergencies and abdominal conditions require both precision and rapid recovery. Our General Surgery wing specializes in minimally invasive laparoscopic ("keyhole") procedures that minimize blood loss, reduce postoperative pain, and help working professionals return home faster. From gallbladder stones and hernia mesh repairs to emergency appendectomies and anorectal care, every procedure follows strict sterilization protocols.',
     highlights: [
       'Laparoscopic Cholecystectomy (Gallstones) & Appendectomy',
-      'Inguinal',
+      'Inguinal & Umbilical Hernia Mesh Repair',
       'Piles, Fissure, Fistula & Emergency Soft-Tissue Surgery',
     ],
     doctor: {
@@ -127,7 +127,7 @@ const DEPARTMENT_STORIES = [
     highlights: [
       'Antenatal Care, Normal Delivery & Cesarean Section',
       'High-Risk Pregnancy & Fetal Monitoring',
-      ' Fibroids & Menstrual Health Management',
+      'PCOS/PCOD, Fibroids & Menstrual Health Management',
     ],
     doctor: {
       name: 'Dr. Javeria Fatimah',
