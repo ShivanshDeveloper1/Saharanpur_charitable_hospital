@@ -42,15 +42,44 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Appointment Request Submitted:", {
-      ...formData,
-      specialty: service.title,
-      condition: problem.title,
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const selectedService =
+    formData.service || problem.title || service.problems?.[0]?.title || "";
+
+  const messageWithTime = formData.time
+    ? `Preferred Time: ${formData.time}\n\n${formData.message}`
+    : formData.message;
+
+  try {
+    const response = await fetch("/api/booking", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fullName: formData.fullName,
+        phone: formData.phone,
+        date: formData.date,
+        service: selectedService,
+        message: messageWithTime,
+      }),
     });
-    alert("Thank you! Your appointment request has been submitted.");
-  };
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      alert(data.message || "Unable to submit your request.");
+      return;
+    }
+
+    alert(data.message || "Appointment request sent successfully!");
+  } catch (error) {
+    console.error("Booking submission error:", error);
+    alert("Something went wrong. Please try again.");
+  }
+};
 
   const heroImage = problem.img || service.images?.[0];
 
