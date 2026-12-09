@@ -103,8 +103,6 @@ const DEPARTMENT_STORIES = [
     story:
       'Surgical emergencies and abdominal conditions require both precision and rapid recovery. Our General Surgery wing specializes in minimally invasive laparoscopic ("keyhole") procedures that minimize blood loss, reduce postoperative pain, and help working professionals return home faster. From gallbladder stones and hernia mesh repairs to emergency appendectomies and anorectal care, every procedure follows strict sterilization protocols.',
     highlights: [
-      'Laparoscopic Cholecystectomy (Gallstones) & Appendectomy',
-      'Inguinal & Umbilical Hernia Mesh Repair',
       'Piles, Fissure, Fistula & Emergency Soft-Tissue Surgery',
     ],
     doctor: {

@@ -46,12 +46,11 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 const DEPARTMENTS = [
   'Orthopedics & Joint Replacement',
-  'Gynecology & Obstetrics',
+  'Gynecology ',
   'Pediatrics & Neonatal Care',
-  'General Medicine / Physician',
-  'General & Laparoscopic Surgery',
+  'General  Physician',
+  'General Surgery',
   'Emergency & Trauma Care',
-  'General Consultation',
 ];
 
 const SPECIALTY_LINKS = [
