@@ -48,10 +48,10 @@ export default function HospitalIntroduction({
               serviceSlug === "pediatrics"
                 ? "24/7 NICU & Newborn Care"
                 : serviceSlug === "general-physician"
-                ? "In-House Lab & Diagnostics"
+                ? "Diagnostics"
                 : serviceSlug === "general-surgery"
-                ? "Laparoscopic Modular OT"
-                : "Modular OT & Digital X-Ray",
+                ? "Laparoscopic  OT"
+                : " OT &  X-Ray",
           },
         ]
   );

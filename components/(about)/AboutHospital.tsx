@@ -127,7 +127,7 @@ const DEPARTMENT_STORIES = [
     highlights: [
       'Antenatal Care, Normal Delivery & Cesarean Section',
       'High-Risk Pregnancy & Fetal Monitoring',
-      'PCOS/PCOD, Fibroids & Menstrual Health Management',
+      ' Fibroids & Menstrual Health Management',
     ],
     doctor: {
       name: 'Dr. Javeria Fatimah',

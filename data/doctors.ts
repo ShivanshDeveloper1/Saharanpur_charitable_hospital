@@ -114,7 +114,7 @@ export const doctorsData: Doctor[] = [
     image: "/doctors/rajendra_pillai_General Medicine.jpeg",
     Experience: "40+ years",
     Qualification: "MBBS, MD (General Medicine)",
-    consultationFee: "₹100 (₹50 follow-up within 7 days)",
+    consultationFee: "₹100",
     doctorType: "Senior General Physician (MD Medicine)",
     opdTimings: { morning: "11:00 AM - 02:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",

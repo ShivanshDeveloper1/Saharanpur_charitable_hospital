@@ -393,10 +393,10 @@ export default function AppointmentBookingClient() {
       return;
     }
 
-    if (digitsOnlyPhone.length < 10) {
-      setFormError('Please enter a valid 10-digit mobile number.');
-      return;
-    }
+   if (!/^[6-9]\d{9}$/.test(digitsOnlyPhone)) {
+  setFormError('Please enter a valid 10-digit Indian mobile number.');
+  return;
+}
 
     setIsSubmitting(true);
 
@@ -1244,21 +1244,34 @@ export default function AppointmentBookingClient() {
                 </div>
 
                 {/* Field 2: 10-Digit Mobile Number */}
-                <div>
-                  <label htmlFor="booking-phone" className="label">
-                    10-Digit Mobile Number *
-                  </label>
-                  <input
-                    id="booking-phone"
-                    type="tel"
-                    inputMode="numeric"
-                    required
-                    value={patientPhone}
-                    onChange={(e) => setPatientPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
-                    className="field"
-                  />
-                </div>
+       <div>
+  <label htmlFor="booking-phone" className="label">
+    10-Digit Mobile Number *
+  </label>
+  <input
+    id="booking-phone"
+    type="tel"
+    inputMode="numeric"
+    autoComplete="tel-national"
+    required
+    maxLength={10}
+    value={patientPhone}
+    onChange={(e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+      setPatientPhone(digits);
+      setFormError(null);
+    }}
+    placeholder="e.g. 9876543210"
+    className="field"
+    aria-invalid={!!formError && patientPhone.length !== 10}
+    aria-describedby="booking-phone-error"
+  />
+  {patientPhone.length > 0 && patientPhone.length !== 10 && (
+    <p id="booking-phone-error" className="text-red-500 text-sm mt-1" role="alert">
+      Please enter exactly 10 digits. {10 - patientPhone.length} digits remaining.
+    </p>
+  )}
+</div>
 
                 {/* Field 3: Optional Age & Health Concern */}
                 <div className="grid grid-cols-3 gap-3">
