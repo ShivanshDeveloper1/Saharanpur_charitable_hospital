@@ -205,10 +205,7 @@ export const doctorsData: Doctor[] = [
     ],
     languagesSpoken: ["Hindi", "English"],
     faqs: [
-      {
-        question: "Which general surgeon in Saharanpur handles laparoscopic hernia and gallbladder surgery?",
-        answer: "Dr. Ratnakar (MBBS, MS in General Surgery) has over 10 years of surgical experience specializing in minimally invasive laparoscopic surgery for gallstones (cholecystectomy), inguinal and umbilical hernias, and appendicitis at Saharanpur Charitable Hospital.",
-      },
+   
       {
         question: "Does Dr. Ratnakar treat piles, fissures, and fistula in Saharanpur?",
         answer: "Yes. Dr. Ratnakar provides specialized assessment and treatment for anorectal conditions including piles (hemorrhoids), anal fissures, perianal abscesses, and fistula. Depending on the stage, he recommends non-surgical management, dietary guidance, or surgical correction.",
