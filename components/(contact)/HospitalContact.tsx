@@ -85,7 +85,7 @@ const SPECIALTY_LINKS = [
   },
   {
     title: 'General & Laparoscopic Surgery',
-    description: 'Minimally invasive gallbladder surgery, hernia repair, appendectomy, and piles.',
+    description: 'Minimally invasive gallbladder surgery, appendectomy, and piles.',
     href: '/services/general-surgery',
     icon: Building2,
     badge: 'Keyhole Surgery',

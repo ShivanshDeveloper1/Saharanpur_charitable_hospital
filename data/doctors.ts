@@ -181,7 +181,7 @@ export const doctorsData: Doctor[] = [
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Expert general surgeon specializing in laparoscopic procedures, emergency trauma management, and soft-tissue surgeries with a patient-first focus. Dr. Ratnakar (MBBS, MS General Surgery) has 10+ years of surgical experience and consults at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. His listed areas include laparoscopic gallbladder surgery, hernia repair, appendectomy, and treatment of piles, fissures, and fistula.",
-    aboutHindi: "डॉ. रत्नाकर (MBBS, MS – जनरल सर्जरी) सहारनपुर चैरिटेबल हॉस्पिटल में जनरल एवं लेप्रोस्कोपिक सर्जन हैं और उन्हें 10+ वर्षों का सर्जिकल अनुभव है। वे हर्निया, पित्त की पथरी, अपेंडिक्स, बवासीर (पाइल्स), फिशर और फिस्टुला जैसी समस्याओं में परामर्श देते हैं। OPD परामर्श फीस ₹100 है।",
+    aboutHindi: "डॉ. रत्नाकर (MBBS, MS – जनरल सर्जरी) सहारनपुर चैरिटेबल हॉस्पिटल में जनरल एवं लेप्रोस्कोपिक सर्जन हैं और उन्हें 10+ वर्षों का सर्जिकल अनुभव है। वे पित्त की पथरी, अपेंडिक्स, बवासीर (पाइल्स), फिशर और फिस्टुला जैसी समस्याओं में परामर्श देते हैं। OPD परामर्श फीस ₹100 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
       videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796627065/ratnakar_saharanpur_charitable_hospital_v5icps.mp4",
     registrationNumber: null,
