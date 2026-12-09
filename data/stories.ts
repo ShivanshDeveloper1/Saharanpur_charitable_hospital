@@ -19,7 +19,7 @@ export const STORIES_DATA = {
       name: "Simran",
       title: "",
       subtitle: "Dehradun se Saharanpur aakar mila behtar ilaaj",
-      image: "https://images.unsplash.com/photo-1660067262025-271603ac1283?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      image: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1796795757/14_ofriul.jpg",
     },
 
   // Left Column (Stacked)
@@ -37,7 +37,7 @@ export const STORIES_DATA = {
     name: "Mohammad Dilshad",
     title: "Mere ghutno ke dard mein kaafi pareshani thi.",
     subtitle: "Treatment ke baad mujhe kaafi rahat mili.",
-    image: "https://images.unsplash.com/photo-1781106784036-8c6a4842a37d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1796795853/18_eft7rh.jpg",
   },
   ],
 
@@ -53,7 +53,15 @@ export const STORIES_DATA = {
 
   // Right Column (Stacked)
 rightColumn: [
-   {
+  {
+    id: "6",
+    name: "Rajeshna Yadav",
+    title: "Saharanpur Mein Ense Behtar Doctor Nahi Mila!",
+    subtitle: "Hospital mein achhi dekhbhal aur treatment mila.",
+    image: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1796795388/saamarthya_gupta_patient_testimonial-Cover_bjbbao.jpg",
+    videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796795172/saamarthya_gupta_patient_testimonial_nxbgql.mp4'
+  },
+  {
       id: "3",
       name: "Urmila",
       title: "Paharpur se aayi hain",
@@ -61,21 +69,15 @@ rightColumn: [
       image: "/testimonials/urmila_saharanpur_charitable_hospital.png",
       videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1793948231/testimoanial_euvz1r.mp4'
     },
-  {
-    id: "6",
-    name: "Suman",
-    title: "Ab chalne-phirne mein pehle se behtar mehsoos hota hai.",
-    subtitle: "Hospital mein achhi dekhbhal aur treatment mila.",
-    image: "https://images.unsplash.com/photo-1618559850638-2aed8a8e8cdc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  },
 ],
+
 
 // Far Right Card
 farRight: {
   id: "7",
-  name: "Veer Singh Yadav",
-  title: "10 saal se ghutno ke dard se pareshan tha.",
+  name: "Sumitra Yadav",
+  title: "Ab chalne-phirne mein pehle se behtar mehsoos hota hai.",
   subtitle: "Treatment ke baad meri daily life mein sudhaar aaya.",
-  image: "https://plus.unsplash.com/premium_photo-1691030254390-aa56b22e6a45?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  image: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1796796195/30_aemo8w.jpg",
 },
 };
