@@ -387,7 +387,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="+91 9876543210"
+                      placeholder="+91 8928872030"
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"

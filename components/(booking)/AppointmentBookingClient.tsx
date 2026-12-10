@@ -1261,7 +1261,7 @@ export default function AppointmentBookingClient() {
       setPatientPhone(digits);
       setFormError(null);
     }}
-    placeholder="e.g. 9876543210"
+    placeholder="e.g. 8928872030"
     className="field"
     aria-invalid={!!formError && patientPhone.length !== 10}
     aria-describedby="booking-phone-error"

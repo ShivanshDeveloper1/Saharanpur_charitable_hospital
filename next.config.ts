@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/doctor/dr-javeria-fatimah",
         permanent: true,
       },
+      {
+        source: "/services/gynecology",
+destination: "/services/gynaecology",
+permanent: true,
+      }
     ];
   },
   images: {

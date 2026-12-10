@@ -3,7 +3,7 @@
 import { MessageCircle } from "lucide-react";
 
 export function WhatsAppButton() {
-const phoneNumber = "919876543210"; // Replace with your WhatsApp number
+const phoneNumber = "918928872030"; // Replace with your WhatsApp number
 const message = "Hi, I would like to know more about your services.";
 
 return (
