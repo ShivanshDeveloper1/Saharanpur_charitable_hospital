@@ -103,8 +103,8 @@ export const servicesData: ServiceItem[] = [
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का परामर्श उपलब्ध है। पहली OPD फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है (OPD समय: सुबह 11:00–2:00 और शाम 6:00–9:00)।",
     discount: "₹100 First Visit",
     images: [
-      "/services/patient_test.jpg",
-      "/testimonials/samarthya_sir_testimonial.jpeg"
+      "/services/saharanpur_charitable_hospital_orthopedic_department.jpg",
+      "/services/orthopedic_service_saharanpur_charitable_hospital.jpg"
       // "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],
