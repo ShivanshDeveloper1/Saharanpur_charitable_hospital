@@ -171,7 +171,7 @@ const displayProblems = problems;
                   </Link>.
                 </>
               )}
-              {serviceSlug === "gynecology" && (
+              {serviceSlug === "gynaecology" && (
                 <>
                   High-risk deliveries and neonatal care are directly supported by our 24/7 on-site{" "}
                   <Link href="/services/pediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
@@ -182,7 +182,7 @@ const displayProblems = problems;
               {serviceSlug === "pediatrics" && (
                 <>
                   Maternal care, prenatal screening, and pediatric surgery work in close synergy with{" "}
-                  <Link href="/services/gynecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  <Link href="/services/gynaecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
                     Gynaecology
                   </Link>{" "}
                   and{" "}

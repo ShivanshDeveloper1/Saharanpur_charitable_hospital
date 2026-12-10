@@ -16,7 +16,7 @@ const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 export const metadata: Metadata = {
   title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
   description:
-    '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
+    '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynaecology, pediatrics, medicine and surgery.',
   keywords: [
     'Saharanpur Charitable Hospital',
     'Multi-specialty hospital in Saharanpur',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
     description:
-      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
+      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynaecology, pediatrics, medicine and surgery.',
     url: SITE,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur',
     description:
-      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynecology, pediatrics, medicine and surgery.',
+      '24/7 emergency care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Explore orthopedics, gynaecology, pediatrics, medicine and surgery.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };
@@ -122,7 +122,7 @@ export default function Home() {
           {
             '@type': 'MedicalSpecialty',
             name: 'Gynaecology & Obstetrics',
-            url: `${SITE}/services/gynecology`,
+            url: `${SITE}/services/gynaecology`,
           },
           {
             '@type': 'MedicalSpecialty',

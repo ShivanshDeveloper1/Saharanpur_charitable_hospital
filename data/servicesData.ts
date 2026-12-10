@@ -616,12 +616,12 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: 2,
-    slug: "gynecology",
+    slug: "gynaecology",
     title: "Gynaecology",
     subtitle: "Pregnancy, maternity & women's health",
     keywords: [
-      "gynecology services Saharanpur",
-      "gynecology department Saharanpur",
+      "gynaecology services Saharanpur",
+      "gynaecology department Saharanpur",
       "maternity hospital in Saharanpur",
       "pregnancy care Saharanpur",
       "antenatal care Saharanpur",
@@ -675,7 +675,7 @@ export const servicesData: ServiceItem[] = [
           },
           {
             question: "Where can I get high-risk pregnancy follow-up in Saharanpur?",
-            answer: "The gynecology department at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, lists antenatal care and fetal monitoring. OPD is open daily from 11:00 AM to 6:00 PM; the first consultation is ₹100 and a follow-up within one year is ₹50.",
+            answer: "The gynaecology department at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, lists antenatal care and fetal monitoring. OPD is open daily from 11:00 AM to 6:00 PM; the first consultation is ₹100 and a follow-up within one year is ₹50.",
           },
         ],
         symptoms: [
@@ -859,22 +859,22 @@ export const servicesData: ServiceItem[] = [
     },
     faqs: [
       {
-        question: "Who provides gynecology and obstetric consultations at SCHARI?",
+        question: "Who provides gynaecology and obstetric consultations at SCHARI?",
         answer:
           "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience. She consults at Saharanpur Charitable Hospital and Research Institute in Saharanpur.",
       },
       {
-        question: "What are the gynecology OPD hours and consultation fees?",
+        question: "What are the gynaecology OPD hours and consultation fees?",
         answer:
           "Dr. Javeria's OPD is open every day from 11:00 AM to 6:00 PM. The first consultation is ₹100. A follow-up visit within one year is ₹50.",
       },
       {
-        question: "What gynecology and maternity services are listed?",
+        question: "What gynaecology and maternity services are listed?",
         answer:
           "Listed services include antenatal care and fetal monitoring, care related to normal delivery and cesarean section, PCOS/PCOD management, menstrual health, assessment of fibroids and ovarian cysts, gynecological laparoscopic procedures, and postnatal and lactation guidance.",
       },
       {
-        question: "What concerns can I discuss with the gynecology specialist?",
+        question: "What concerns can I discuss with the gynaecology specialist?",
         answer:
           "Patients can discuss pregnancy care, PCOS/PCOD, irregular or heavy periods, pelvic pain, fibroids, ovarian cysts, reproductive infections, and adolescent health with Dr. Javeria.",
       },

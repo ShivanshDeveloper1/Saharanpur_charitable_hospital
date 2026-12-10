@@ -33,7 +33,7 @@ const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
   orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
-  gynecology: "Gynaecology & Maternity Care in Saharanpur | SCHARI",
+  gynaecology: "Gynaecology & Maternity Care in Saharanpur | SCHARI",
   pediatrics: "Pediatrics & Child Care Hospital in Saharanpur | SCHARI",
   "general-physician":
     "General Physician Hospital in Saharanpur | SCHARI",
@@ -215,7 +215,7 @@ export default async function ServicePage({
                   },
                 ],
               }
-            : service.slug === "gynecology"
+            : service.slug === "gynaecology"
               ? {
                   openingHoursSpecification: [
                     {
@@ -375,7 +375,7 @@ export default async function ServicePage({
                       in Saharanpur
                     </span>
                   </>
-                ) : service.slug === "gynecology" ? (
+                ) : service.slug === "gynaecology" ? (
                   <>
                     Gynaecology & Maternity
                     <span
@@ -539,8 +539,8 @@ export default async function ServicePage({
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md">
                   {service.slug === "orthopedics"
                     ? "Explore the hospital's other departments and contact each team to confirm its services and appointment details."
-                    : service.slug === "gynecology"
-                      ? "Dr. Javeria Fatimah's gynecology OPD is open daily from 11 AM to 6 PM. Contact the hospital to confirm appointment availability."
+                    : service.slug === "gynaecology"
+                      ? "Dr. Javeria Fatimah's gynaecology OPD is open daily from 11 AM to 6 PM. Contact the hospital to confirm appointment availability."
                     : "All departments feature ₹100 OPD consultations, 24/7 emergency admission, and Ayushman Bharat PM-JAY / cashless insurance support in Saharanpur."}
                 </p>
               </div>

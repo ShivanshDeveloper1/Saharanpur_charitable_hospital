@@ -57,7 +57,7 @@ function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitl
     return GENERAL_PHYSICIAN_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Care in Saharanpur | SCHARI`;
   }
-  if (serviceSlug === "gynecology") {
+  if (serviceSlug === "gynaecology") {
     return GYNECOLOGY_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} in Saharanpur | SCHARI`;
   }

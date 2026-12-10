@@ -128,7 +128,7 @@ export default function ContactPage() {
           {
             '@type': 'MedicalSpecialty',
             name: 'Gynaecology & Obstetrics',
-            url: `${SITE}/services/gynecology`,
+            url: `${SITE}/services/gynaecology`,
           },
           {
             '@type': 'MedicalSpecialty',

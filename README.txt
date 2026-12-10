@@ -91,7 +91,7 @@ Last Updated: November 2026
    - Qualifications: MBBS, DGO (Gynaecology)
    - Clinical Experience: 8+ years
    - Profile URL: /doctor/dr-javeria-fatimah
-   - Department: /services/gynecology
+   - Department: /services/gynaecology
    - Clinical Focus: High-risk pregnancies, normal and cesarean delivery, PCOS/PCOD management, uterine fibroids, adolescent & maternal healthcare.
 
 5. Dr. Surekha Meena

@@ -5,7 +5,7 @@ File: service.txt
 Prepared Using: amazing-seo-skill + Verified Hospital Knowledge Base (README.txt)
 Target URLs:
   1. /services/orthopedics
-  2. /services/gynecology
+  2. /services/gynaecology
   3. /services/pediatrics
   4. /services/general-physician
   5. /services/general-surgery
@@ -142,7 +142,7 @@ queries without inventing fabricated search volume numbers.
      * Hadiyon ka doctor Saharanpur (हड्डियों का डॉक्टर सहारनपुर)
      * Ghutne बदलने (knee replacement) ka hospital Saharanpur
 
-2. GYNECOLOGY & OBSTETRICS (`/services/gynecology`)
+2. GYNECOLOGY & OBSTETRICS (`/services/gynaecology`)
    - Lead Specialist: Dr. Javeria Fatimah (MBBS, DGO, 8+ Yrs)
    - Primary Keywords:
      * Best gynecologist in Saharanpur
@@ -235,7 +235,7 @@ PART 5: INTERNAL LINKING ARCHITECTURE (HUB-AND-SPOKE + CROSS-SERVICE SILOS)
      with diabetes/hypertension cross-linked to `/services/general-physician`
      for pre-surgical medical optimization and metabolic sugar control.
    - Gynaecology <-> Pediatrics: High-Risk Pregnancy & Delivery care in
-     `/services/gynecology` contextually linked to `/services/pediatrics` for
+     `/services/gynaecology` contextually linked to `/services/pediatrics` for
      immediate Newborn Care, NICU support, and vaccination schedules.
    - Gynaecology <-> General Medicine: PCOS/PCOD and Gestational Thyroid/Sugar
      linked to `/services/general-physician` (`thyroid-cholesterol` &

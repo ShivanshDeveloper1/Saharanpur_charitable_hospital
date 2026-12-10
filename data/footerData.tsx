@@ -34,7 +34,7 @@ export const footerData = {
   ],
   ourServices: [
     { name: "Orthopedics", href: "/services/orthopedics" },
-    { name: "Gynaecology", href: "/services/gynecology" },
+    { name: "Gynaecology", href: "/services/gynaecology" },
     { name: "Pediatrics", href: "/services/pediatrics" },
     { name: "General Physician", href: "/services/general-physician" },
     { name: "General Surgery", href: "/services/general-surgery" },

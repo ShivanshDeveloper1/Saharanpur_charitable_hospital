@@ -273,7 +273,7 @@ export default function DoctorProfileClient({
                 <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
                   <p className="text-xs text-[var(--color-text-muted)] mb-3">
                     {isJaveriaFatimah
-                      ? "Dr. Javeria's listed gynecology and obstetric services include:"
+                      ? "Dr. Javeria's listed gynaecology and obstetric services include:"
                       : "Available procedures and therapies conducted with hospital facilities:"}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
@@ -308,7 +308,7 @@ export default function DoctorProfileClient({
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                       {isJaveriaFatimah
-                        ? "View the gynecology department's listed care areas, appointment details, and location."
+                        ? "View the gynaecology department's listed care areas, appointment details, and location."
                         : "Discover complete specialty treatments, diagnostic technologies, and patient recovery facilities available at Saharanpur Charitable Hospital."}
                     </p>
                   </div>

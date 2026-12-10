@@ -115,9 +115,9 @@ const DEPARTMENT_STORIES = [
     },
   },
   {
-    id: 'gynecology',
+    id: 'gynaecology',
     departmentName: 'Gynaecology, Maternity & Women’s Healthcare',
-    departmentSlug: '/services/gynecology',
+    departmentSlug: '/services/gynaecology',
     badge: 'Safe Motherhood & Maternity',
     icon: Heart,
     story:

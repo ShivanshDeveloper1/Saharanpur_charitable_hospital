@@ -64,7 +64,7 @@ const SPECIALTY_LINKS = [
   {
     title: 'Gynaecology',
     description: 'Antenatal checkups, safe delivery, PCOS management, and women’s health.',
-    href: '/services/gynecology',
+    href: '/services/gynaecology',
     icon: Heart,
     badge: 'Maternity Care',
   },

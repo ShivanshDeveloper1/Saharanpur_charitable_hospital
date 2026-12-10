@@ -244,7 +244,7 @@ export const doctorsData: Doctor[] = [
     aboutHindi: "डॉ. जवेरिया फ़ातिमा (MBBS, DGO – स्त्री रोग) सहारनपुर चैरिटेबल हॉस्पिटल में स्त्री रोग एवं प्रसूति विशेषज्ञ हैं और उन्हें 8+ वर्षों का क्लिनिकल अनुभव है। वे गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, पीरियड्स की समस्या, फाइब्रॉइड और ओवेरियन सिस्ट में परामर्श देती हैं। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50। वे हिंदी, अंग्रेज़ी और उर्दू बोलती हैं।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "75259",
-    departmentSlug: "gynecology",
+    departmentSlug: "gynaecology",
     departmentName: "Gynaecology & Obstetrics",
     conditionsTreated: [
       "High-Risk Pregnancy",

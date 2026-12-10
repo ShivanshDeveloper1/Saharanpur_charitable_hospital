@@ -178,7 +178,7 @@ const SPECIALTY_FILTERS = [
   { id: 'all', label: 'All Specialists', sub: '5 Doctors', slug: 'all' },
   { id: 'orthopedics', label: 'Orthopedics', sub: 'Bone & Joint', slug: 'orthopedics' },
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
-  { id: 'gynecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynecology' },
+  { id: 'gynaecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynaecology' },
   { id: 'pediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'pediatrics' },
   { id: 'general-surgery', label: 'General Surgery', sub: 'Stone & Piles', slug: 'general-surgery' },
 ];

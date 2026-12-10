@@ -32,7 +32,7 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
   const content = problem.content ?? [];
   const symptoms = problem.symptoms ?? [];
   const preferredTimes =
-    service.slug === "gynecology"
+    service.slug === "gynaecology"
       ? ["11:00 AM", "02:00 PM", "05:00 PM"]
       : ["10:00 AM", "02:00 PM", "05:00 PM"];
 
@@ -424,7 +424,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                         </option>
                       ))}
                     </select>
-                    {service.slug === "gynecology" && (
+                    {service.slug === "gynaecology" && (
                       <p className="mt-1 text-xs text-slate-500">
                         Daily OPD is 11 AM–6 PM. The hospital will confirm the requested time.
                       </p>

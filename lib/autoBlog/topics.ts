@@ -8,7 +8,7 @@ if (configuredLanguage !== 'english' && configuredLanguage !== 'hinglish') {
 
 export const AUTO_BLOG_TOPICS = [
   { key: 'knee-pain', label: 'Knee pain and joint replacement' },
-  { key: 'pregnancy-gynecology', label: 'Pregnancy care and gynecology' },
+  { key: 'pregnancy-gynaecology', label: 'Pregnancy care and gynaecology' },
   { key: 'child-health', label: 'Child health and vaccination' },
   { key: 'fracture-bone-health', label: 'Fracture and bone health' },
   { key: 'womens-health-pcos', label: "Women's health and PCOS" },
