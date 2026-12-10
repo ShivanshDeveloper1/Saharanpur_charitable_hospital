@@ -46,7 +46,7 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 const DEPARTMENTS = [
   'Orthopedics & Joint Replacement',
-  'Gynecology ',
+  'Gynaecology ',
   'Pediatrics & Neonatal Care',
   'General  Physician',
   'General Surgery',
@@ -62,7 +62,7 @@ const SPECIALTY_LINKS = [
     badge: 'Gold Medallist Surgeon',
   },
   {
-    title: 'Gynecology',
+    title: 'Gynaecology',
     description: 'Antenatal checkups, safe delivery, PCOS management, and women’s health.',
     href: '/services/gynecology',
     icon: Heart,

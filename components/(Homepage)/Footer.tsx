@@ -13,7 +13,7 @@ const localBusinessSchema={
   "@type": ["MedicalOrganization", "Hospital", "LocalBusiness"],
   "name": "Saharanpur Charitable Hospital and Research Institute",
   "alternateName": "SCHARI",
-  "description": "Multispeciality hospital in Saharanpur offering Orthopedics, Gynecology, Pediatrics, General Physician, and more. Best hospital in Saharanpur for comprehensive healthcare.",
+  "description": "Multispeciality hospital in Saharanpur offering Orthopedics, Gynaecology, Pediatrics, General Physician, and more. Best hospital in Saharanpur for comprehensive healthcare.",
   "url": "https://www.schari.in", // Your actual domain
   "telephone": "+91-8928872030",
   "email": "saharanpurcharitablehospital@gmail.com",
@@ -46,7 +46,7 @@ const localBusinessSchema={
   ],
   "medicalSpecialty": [
     "Orthopedics",
-    "Gynecology", 
+    "Gynaecology", 
     "Pediatrics",
     "General Medicine",
     "Emergency Medicine"  // Add your 5th service

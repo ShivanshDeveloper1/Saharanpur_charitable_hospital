@@ -128,7 +128,7 @@ export default function HospitalIntroduction({
               {serviceSlug === "orthopedics" ? (
                 "Orthopedic Department at SCHARI"
               ) : serviceSlug === "gynecology" ? (
-                "Gynecology and Maternity Care at SCHARI"
+                "Gynaecology and Maternity Care at SCHARI"
               ) : (
                 <>
                   Dedicated Care & Advanced <br className="hidden sm:inline" />
@@ -147,7 +147,7 @@ export default function HospitalIntroduction({
                     (serviceSlug === "orthopedics"
                       ? "Orthopedic consultations are available at Saharanpur Charitable Hospital, Jail Chungi, Saharanpur."
                       : serviceSlug === "gynecology"
-                        ? "Gynecology and maternity consultations are available at Saharanpur Charitable Hospital in Saharanpur."
+                        ? "Gynaecology and maternity consultations are available at Saharanpur Charitable Hospital in Saharanpur."
                       : `A trusted charitable healthcare institution in Saharanpur providing advanced medical care, 24/7 emergency response, and modern clinical facilities tailored to our community.`)}
                 </p>
               </div>

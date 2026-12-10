@@ -318,7 +318,7 @@ export default function DoctorProfileClient({
                   >
                     <span>
                       {isJaveriaFatimah
-                        ? "Explore Gynecology Services"
+                        ? "Explore Gynaecology Services"
                         : "Explore Department"}
                     </span>
                     <ArrowRight className="w-4 h-4" />

@@ -116,12 +116,12 @@ const DEPARTMENT_STORIES = [
   },
   {
     id: 'gynecology',
-    departmentName: 'Gynecology, Maternity & Women’s Healthcare',
+    departmentName: 'Gynaecology, Maternity & Women’s Healthcare',
     departmentSlug: '/services/gynecology',
     badge: 'Safe Motherhood & Maternity',
     icon: Heart,
     story:
-      'Women deserve a safe, private, and compassionate environment for every stage of life. Our Obstetrics and Gynecology department supports expectant mothers from their first antenatal ultrasound through safe normal deliveries and cesarean sections (C-sections). We also provide dedicated treatment for high-risk pregnancies, PCOS/PCOD, menstrual irregularities, uterine fibroids, and adolescent reproductive wellness.',
+      'Women deserve a safe, private, and compassionate environment for every stage of life. Our Obstetrics and Gynaecology department supports expectant mothers from their first antenatal ultrasound through safe normal deliveries and cesarean sections (C-sections). We also provide dedicated treatment for high-risk pregnancies, PCOS/PCOD, menstrual irregularities, uterine fibroids, and adolescent reproductive wellness.',
     highlights: [
       'Antenatal Care, Normal Delivery & Cesarean Section',
       'High-Risk Pregnancy & Fetal Monitoring',

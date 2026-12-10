@@ -1372,7 +1372,7 @@ export default function AppointmentBookingClient() {
                 <h3 className="text-sm font-bold text-text-dark">Senior Specialists in Saharanpur</h3>
               </div>
               <p className="text-xs text-text-muted leading-relaxed">
-                Direct OPD consultations with experienced specialists across Joint Replacement, Gynecology, Pediatrics, General Medicine, and Surgery.
+                Direct OPD consultations with experienced specialists across Joint Replacement, Gynaecology, Pediatrics, General Medicine, and Surgery.
               </p>
             </div>
 

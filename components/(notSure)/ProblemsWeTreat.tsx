@@ -183,7 +183,7 @@ const displayProblems = problems;
                 <>
                   Maternal care, prenatal screening, and pediatric surgery work in close synergy with{" "}
                   <Link href="/services/gynecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
-                    Gynecology
+                    Gynaecology
                   </Link>{" "}
                   and{" "}
                   <Link href="/services/general-surgery" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">

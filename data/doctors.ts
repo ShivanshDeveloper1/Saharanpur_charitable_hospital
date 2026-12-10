@@ -245,7 +245,7 @@ export const doctorsData: Doctor[] = [
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "75259",
     departmentSlug: "gynecology",
-    departmentName: "Gynecology & Obstetrics",
+    departmentName: "Gynaecology & Obstetrics",
     conditionsTreated: [
       "High-Risk Pregnancy",
       "PCOS / PCOD & Hormonal Disorders",

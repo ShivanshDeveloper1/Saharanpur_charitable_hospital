@@ -33,7 +33,7 @@ const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
   orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
-  gynecology: "Gynecology & Maternity Care in Saharanpur | SCHARI",
+  gynecology: "Gynaecology & Maternity Care in Saharanpur | SCHARI",
   pediatrics: "Pediatrics & Child Care Hospital in Saharanpur | SCHARI",
   "general-physician":
     "General Physician Hospital in Saharanpur | SCHARI",
@@ -377,7 +377,7 @@ export default async function ServicePage({
                   </>
                 ) : service.slug === "gynecology" ? (
                   <>
-                    Gynecology & Maternity
+                    Gynaecology & Maternity
                     <span
                       className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
                     >

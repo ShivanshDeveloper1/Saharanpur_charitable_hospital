@@ -1,6 +1,6 @@
 # Saharanpur Charitable Hospital and Research Institute (SCHARI)
 
-> Multi-specialty charitable hospital in Saharanpur, Uttar Pradesh, India, providing OPD consultations (₹100 first visit), emergency care, diagnostics, and inpatient services across Orthopedics, Gynecology, Pediatrics, General Medicine, and General Surgery.
+> Multi-specialty charitable hospital in Saharanpur, Uttar Pradesh, India, providing OPD consultations (₹100 first visit), emergency care, diagnostics, and inpatient services across Orthopedics, Gynaecology, Pediatrics, General Medicine, and General Surgery.
 
 ## Hospital Information
 
@@ -14,7 +14,7 @@
 ## Medical Departments
 
 - [Orthopedics](https://www.schari.in/services/orthopedics): Joint pain, osteoarthritis, ACL/PCL ligament tears, sports injuries, fractures, and back pain care.
-- [Gynecology & Obstetrics](https://www.schari.in/services/gynecology): Pregnancy and antenatal care, high-risk pregnancy, PCOS/PCOD, fibroids, ovarian cysts, and postnatal care.
+- [Gynaecology & Obstetrics](https://www.schari.in/services/gynecology): Pregnancy and antenatal care, high-risk pregnancy, PCOS/PCOD, fibroids, ovarian cysts, and postnatal care.
 - [Pediatrics](https://www.schari.in/services/pediatrics): Newborn care, NICU, childhood vaccination schedules, pediatric asthma/allergies, and growth monitoring.
 - [General Physician / Internal Medicine](https://www.schari.in/services/general-physician): Adult primary care for diabetes, hypertension, dengue/typhoid/malaria fevers, thyroid, cholesterol, and routine health checkups.
 - [General Surgery](https://www.schari.in/services/general-surgery): Laparoscopic and general surgery for hernia, gallstones, appendicitis, piles, fissures, and fistula.

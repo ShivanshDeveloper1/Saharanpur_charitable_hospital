@@ -121,7 +121,7 @@ export default function Home() {
           },
           {
             '@type': 'MedicalSpecialty',
-            name: 'Gynecology & Obstetrics',
+            name: 'Gynaecology & Obstetrics',
             url: `${SITE}/services/gynecology`,
           },
           {

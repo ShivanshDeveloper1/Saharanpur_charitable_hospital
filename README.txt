@@ -87,8 +87,8 @@ Last Updated: November 2026
    - Clinical Focus: Minimally invasive laparoscopic surgery (gallbladder, hernia, appendix), anorectal conditions (piles, fissures, fistula), trauma surgery.
 
 4. Dr. Javeria Fatimah
-   - Specialization: Gynecology & Obstetrics
-   - Qualifications: MBBS, DGO (Gynecology)
+   - Specialization: Gynaecology & Obstetrics
+   - Qualifications: MBBS, DGO (Gynaecology)
    - Clinical Experience: 8+ years
    - Profile URL: /doctor/dr-javeria-fatimah
    - Department: /services/gynecology
@@ -108,7 +108,7 @@ Last Updated: November 2026
 - Orthopedics & Joint Replacement (Regional center of excellence for knee/hip replacement)
 - General Medicine & Lifestyle Disease Management
 - General & Laparoscopic Surgery (Modular operation theater, keyhole surgery)
-- Gynecology & Obstetrics (Labor room, fetal monitoring, prenatal & postnatal wards)
+- Gynaecology & Obstetrics (Labor room, fetal monitoring, prenatal & postnatal wards)
 - Pediatrics & Neonatal Intensive Care (NICU with phototherapy and incubators)
 - Diagnostics & Pathology (In-house lab, digital X-ray, ultrasound, quick reporting)
 

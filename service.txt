@@ -29,7 +29,7 @@ high-impact SEO roadblocks currently holding back rankings:
      hardcoded inside the component and says "Have questions about your
      orthopedic care?".
    - Because `app/services/[slug]/page.tsx` renders `<FrequesntlyAskedQuestion />`
-     without passing `service.faqs` or `service.title`, the Gynecology,
+     without passing `service.faqs` or `service.title`, the Gynaecology,
      Pediatrics, General Physician, and General Surgery pages ALL display
      Orthopedic FAQs at the bottom!
    - Meanwhile, the unique `service.faqs` already written inside
@@ -44,7 +44,7 @@ high-impact SEO roadblocks currently holding back rankings:
 4. MISSING `keywords` ARRAY & NON-LOCALIZED META DESCRIPTIONS ON 4 OF 5 SERVICES:
    - In `data/servicesData.ts`, only Orthopedics has a `keywords` array and a
      Saharanpur-focused `description`.
-   - Gynecology, Pediatrics, General Physician, and General Surgery have NO
+   - Gynaecology, Pediatrics, General Physician, and General Surgery have NO
      `keywords` array at all, and their `description` fields (used as the meta
      description and hero lead paragraph) are generic 1-line sentences that
      never mention "Saharanpur", "Saharanpur Charitable Hospital", the doctor's
@@ -56,7 +56,7 @@ high-impact SEO roadblocks currently holding back rankings:
    - For "General Physician", this produces:
      "General Physician in Saharanpur | Best General Physician Hospital Near me"
      (awkward phrasing and wastes valuable title tag character space instead of
-     targeting high-intent terms like "MD Physician", "Maternity & Gynecology",
+     targeting high-intent terms like "MD Physician", "Maternity & Gynaecology",
      "Child Specialist & NICU", or "Laparoscopic Surgery").
 
 6. BOILERPLATE DUPLICATE COPY IN `HospitalIntroduction.tsx`:
@@ -64,7 +64,7 @@ high-impact SEO roadblocks currently holding back rankings:
      generic paragraphs on all 5 service pages, only swapping `{serviceTitle}`.
    - It fails to mention departamento-specific infrastructure (e.g., Modular OT
      for Orthopedics/Surgery, 24/7 NICU for Pediatrics, Labor Room & Fetal
-     Monitoring for Gynecology, In-House Diagnostics/ECG for General Medicine)
+     Monitoring for Gynaecology, In-House Diagnostics/ECG for General Medicine)
      or the verified location (Jail Chungi, Dehradun Road, Opposite District Jail).
 
 7. UNUSED HIGH-VALUE DATA IN `data/servicesData.ts` (`why` & `steps` + Factual Cleanup):
@@ -72,7 +72,7 @@ high-impact SEO roadblocks currently holding back rankings:
      ("Why Choose Our Unit") and `steps` ("3 Easy Steps"), but `page.tsx` never
      renders them on the page.
    - Factual inaccuracies inside `data/servicesData.ts` also need cleanup:
-     * Line 683 (Gynecology testimonial) mentions "Dr. Ananya" instead of
+     * Line 683 (Gynaecology testimonial) mentions "Dr. Ananya" instead of
        Dr. Javeria Fatimah.
      * Line 1383 (General Surgery `why`) mentions "FRCS qualification", whereas
        Dr. Ratnakar's verified qualification in `README.txt` is `MBBS, MS (General Surgery)`.
@@ -234,10 +234,10 @@ PART 5: INTERNAL LINKING ARCHITECTURE (HUB-AND-SPOKE + CROSS-SERVICE SILOS)
    - Orthopedics <-> General Medicine: Joint replacement & arthritis patients
      with diabetes/hypertension cross-linked to `/services/general-physician`
      for pre-surgical medical optimization and metabolic sugar control.
-   - Gynecology <-> Pediatrics: High-Risk Pregnancy & Delivery care in
+   - Gynaecology <-> Pediatrics: High-Risk Pregnancy & Delivery care in
      `/services/gynecology` contextually linked to `/services/pediatrics` for
      immediate Newborn Care, NICU support, and vaccination schedules.
-   - Gynecology <-> General Medicine: PCOS/PCOD and Gestational Thyroid/Sugar
+   - Gynaecology <-> General Medicine: PCOS/PCOD and Gestational Thyroid/Sugar
      linked to `/services/general-physician` (`thyroid-cholesterol` &
      `diabetes-blood-pressure`).
    - General Medicine <-> General Surgery: Acute abdominal pain, gallstones, or
@@ -255,13 +255,13 @@ PART 6: SEQUENTIAL IMPLEMENTATION ROADMAP (STEP-BY-STEP)
 
 STEP 1: DATA LAYER & CONTENT ENRICHMENT IN `data/servicesData.ts`
 - What needs to be done:
-  1. Add researched `keywords` arrays to Gynecology, Pediatrics, General
+  1. Add researched `keywords` arrays to Gynaecology, Pediatrics, General
      Physician, and General Surgery (and enrich Orthopedics).
-  2. Rewrite the 1-line generic `description` on Gynecology, Pediatrics, General
+  2. Rewrite the 1-line generic `description` on Gynaecology, Pediatrics, General
      Physician, and General Surgery so each is a compelling, Saharanpur-localized
      summary mentioning the specialist doctor, core procedures, and ₹100 OPD.
   3. Fix factual errors in `data/servicesData.ts`:
-     * Replace "Dr. Ananya" with "Dr. Javeria Fatimah" in Gynecology testimonials.
+     * Replace "Dr. Ananya" with "Dr. Javeria Fatimah" in Gynaecology testimonials.
      * Replace "FRCS qualification" with "MBBS, MS (General Surgery)" in General
        Surgery `why.points`.
   4. Set `discount` (or badge label) to `"₹100 OPD"` (or your preferred text) so
@@ -284,7 +284,7 @@ STEP 2: TECHNICAL SEO, METADATA & SCHEMA.ORG GRAPH IN `app/services/[slug]/page.
   3. Craft natural, high-converting SEO titles for each of the 5 services
      (instead of the awkward `${service.title} Hospital Near me` template):
      * Orthopedics: `Orthopedic Hospital in Saharanpur | Joint Replacement & Bone Care – Dr. Saamarthya Gupta`
-     * Gynecology: `Best Gynecologist & Maternity Hospital in Saharanpur | Dr. Javeria Fatimah`
+     * Gynaecology: `Best Gynecologist & Maternity Hospital in Saharanpur | Dr. Javeria Fatimah`
      * Pediatrics: `Best Pediatrician & Child Hospital in Saharanpur | NICU & Vaccination – Dr. Surekha Meena`
      * General Physician: `General Physician & MD Medicine Specialist in Saharanpur | Dr. Rajendran Pillai`
      * General Surgery: `Laparoscopic & General Surgery Hospital in Saharanpur | Dr. Ratnakar`
@@ -313,7 +313,7 @@ STEP 3: FIX DUPLICATE ORTHOPEDIC FAQs IN `FrequesntlyAskedQuestion.tsx`
      no prop is passed).
   2. Replace the hardcoded "Have questions about your orthopedic care?" text
      with dynamic `Have questions about your ${serviceTitle.toLowerCase()} care in Saharanpur?`.
-- Why it is important: Right now, 80% of your service pages (Gynecology,
+- Why it is important: Right now, 80% of your service pages (Gynaecology,
   Pediatrics, General Medicine, Surgery) display Orthopedic FAQs at the bottom.
 - Expected SEO Benefit: Immediately eliminates cross-page duplicate content and
   semantic confusion across the 5 service pages.
@@ -327,7 +327,7 @@ STEP 4: DEPARTMENT-SPECIFIC LOCALIZATION IN `HospitalIntroduction.tsx`
      context) to `HospitalIntroduction.tsx`.
   2. Replace the generic 2-sentence boilerplate with department-specific clinical
      strengths (e.g., Modular OT & Joint Replacement for Orthopedics; Labor Room,
-     NICU backup & Maternity care for Gynecology; 24/7 NICU & IAP Vaccination for
+     NICU backup & Maternity care for Gynaecology; 24/7 NICU & IAP Vaccination for
      Pediatrics; 40+ yrs MD Internal Medicine & In-house Diagnostics for General
      Physician; Keyhole Laparoscopic Surgery for General Surgery).
   3. Include verified location context: Jail Chungi, Dehradun Road, Opposite
@@ -392,7 +392,7 @@ PART 7: QUESTIONS FOR USER REVIEW & APPROVAL BEFORE IMPLEMENTATION
 
 3. Factual Corrections in `data/servicesData.ts`:
    May we fix the two template leftovers in `data/servicesData.ts` ("Dr. Ananya"
-   -> "Dr. Javeria Fatimah" in Gynecology, and removing "FRCS" from Dr. Ratnakar's
+   -> "Dr. Javeria Fatimah" in Gynaecology, and removing "FRCS" from Dr. Ratnakar's
    General Surgery points so it matches `MBBS, MS (General Surgery)` in `README.txt`)?
 
 4. Step-by-Step Execution:

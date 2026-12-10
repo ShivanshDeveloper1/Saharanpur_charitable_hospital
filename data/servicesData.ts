@@ -617,7 +617,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: 2,
     slug: "gynecology",
-    title: "Gynecology",
+    title: "Gynaecology",
     subtitle: "Pregnancy, maternity & women's health",
     keywords: [
       "gynecology services Saharanpur",
@@ -634,9 +634,9 @@ export const servicesData: ServiceItem[] = [
     ],
     doctorSlug: "dr-javeria-fatimah",
     description:
-      "Gynecology and maternity consultations in Saharanpur with Dr. Javeria Fatimah (MBBS, DGO), who has 8+ years of clinical experience. Listed care areas include antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual concerns, fibroid and ovarian cyst assessment, and postnatal guidance.",
+      "Gynaecology and maternity consultations in Saharanpur with Dr. Javeria Fatimah (MBBS, DGO), who has 8+ years of clinical experience. Listed care areas include antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual concerns, fibroid and ovarian cyst assessment, and postnatal guidance.",
     metaDescription:
-      "Gynecology & maternity care at SCHARI Saharanpur: pregnancy & high-risk pregnancy care, PCOS/PCOD, fibroids, ovarian cysts. Daily OPD 11 AM–6 PM, ₹100 fee.",
+      "Gynaecology & maternity care at SCHARI Saharanpur: pregnancy & high-risk pregnancy care, PCOS/PCOD, fibroids, ovarian cysts. Daily OPD 11 AM–6 PM, ₹100 fee.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक है; पहली फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
@@ -667,7 +667,7 @@ export const servicesData: ServiceItem[] = [
           "Assessment and follow-up for pregnancies that may need closer clinical attention.",
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         metaDescription:
-          "High-risk pregnancy assessment, antenatal care and fetal monitoring at SCHARI, Dehradun Road, Saharanpur. Gynecology OPD daily 11 AM–6 PM; ₹100 first visit.",
+          "High-risk pregnancy assessment, antenatal care and fetal monitoring at SCHARI, Dehradun Road, Saharanpur. Gynaecology OPD daily 11 AM–6 PM; ₹100 first visit.",
         faqs: [
           {
             question: "Which signs during pregnancy need prompt medical attention?",
@@ -717,7 +717,7 @@ export const servicesData: ServiceItem[] = [
           },
           {
             question: "What should I bring to a PCOS/PCOD consultation at SCHARI Saharanpur?",
-            answer: "Bring your menstrual history, previous reports, and a list of current medicines. Gynecology OPD is open daily from 11:00 AM to 6:00 PM, and the first consultation is ₹100.",
+            answer: "Bring your menstrual history, previous reports, and a list of current medicines. Gynaecology OPD is open daily from 11:00 AM to 6:00 PM, and the first consultation is ₹100.",
           },
         ],
         symptoms: [
@@ -751,7 +751,7 @@ export const servicesData: ServiceItem[] = [
           "Assessment and treatment planning for uterine fibroids and ovarian cysts.",
         img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=1000&auto=format&fit=crop",
         metaDescription:
-          "Assessment and care options for uterine fibroids and ovarian cysts in Saharanpur, including heavy bleeding and pelvic pressure. Gynecology OPD at SCHARI.",
+          "Assessment and care options for uterine fibroids and ovarian cysts in Saharanpur, including heavy bleeding and pelvic pressure. Gynaecology OPD at SCHARI.",
         faqs: [
           {
             question: "What symptoms can fibroids or ovarian cysts cause?",
@@ -828,7 +828,7 @@ export const servicesData: ServiceItem[] = [
       },
     ],
     why: {
-      title: "Gynecology Care at SCHARI",
+      title: "Gynaecology Care at SCHARI",
       subtitle: "Meet the specialist and review the department's listed care areas",
       points: [
         "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience.",
