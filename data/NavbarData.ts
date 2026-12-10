@@ -5,12 +5,9 @@ export interface NavItem {
 }
 
 export const navData: NavItem[] = [
-  {
-    label: 'About Us',
-    href: '/about-us',
-  },
+ 
  {
-  label: "Services",
+  label: "Specialties",
   children: [
     {
       label: "Orthopedics",
@@ -60,5 +57,9 @@ export const navData: NavItem[] = [
      {
     label: 'Blog',
     href: '/blog',
+  },
+   {
+    label: 'About Us',
+    href: '/about-us',
   },
 ];
