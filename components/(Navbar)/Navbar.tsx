@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { navData, NavItem } from "@/data/NavbarData";
 import { doctorsData } from "@/data/doctors";
 import MobileMenu from "./MobileMenu";
+import { Phone } from "lucide-react";
 
 const Navbar = () => {
   const router = useRouter();
@@ -12,43 +13,34 @@ const Navbar = () => {
   return (
     <header className="w-full shadow-md">
       {/* Top Banner / Announcement Bar */}
-      <div className="w-full border-b border-slate-200 bg-bg-light text-text-dark">
-        <div className="mx-auto flex min-h-12 max-w-7xl items-center justify-center gap-2 px-3 py-2 sm:gap-5 sm:px-4">
-          <span className="text-center text-[11px] font-bold sm:text-base">
-            Saharanpur Charitable Hospital & Research Institute
-          </span>
+<div className="w-full border-b border-slate-200 bg-bg-light text-text-dark">
+  <div className="mx-auto flex min-h-10 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
 
-          <div className="hidden w-16 shrink-0 animate-pulse sm:block">
-            <svg
-              viewBox="0 0 70 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full text-accent-red"
-            >
-              <path
-                d="M2 8 C20 8, 35 8, 45 20 C50 26, 56 28, 64 27"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M56 20 L65 27 L56 34"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+    {/* Left: Location and emergency message */}
+    <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+      <span className="text-xs font-bold text-text-dark sm:text-sm">
+        Saharanpur, Uttar Pradesh
+      </span>
 
-          <a
-            href="tel:+918928872030"
-            className="shrink-0 rounded-full bg-accent-red px-3 py-1.5 text-[11px] font-bold text-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-md active:scale-95 sm:px-6 sm:py-2 sm:text-base"
-          >
-            Call Now
-          </a>
-        </div>
-      </div>
+      <span className="hidden text-slate-300 sm:block">|</span>
+
+      <span className="text-[10px] font-medium text-text-muted sm:text-xs">
+        24x7 Emergency Care Available
+      </span>
+    </div>
+
+    {/* Right: Emergency contact */}
+    <a
+      href="tel:+918928872030"
+      aria-label="Call emergency care at 8928872030"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-red px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 active:scale-95 sm:gap-2 sm:px-4"
+    >
+      <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+      <span>8928872030</span>
+    </a>
+
+  </div>
+</div>
 
       {/* Main Navigation Bar */}
       <nav className="relative bg-primary-dark">
