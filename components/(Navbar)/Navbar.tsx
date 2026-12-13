@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { navData, NavItem } from "@/data/NavbarData";
 import { doctorsData } from "@/data/doctors";
-import MobileMenu from "./MobileMenu";
-import { Phone } from "lucide-react";
+import MobileMenu from "./MobileMenu"  ;
+import { Phone } from "lucide-react"  ;
 
-const Navbar = () => {
+const Navbar = (  ) => {
   const router = useRouter();
 
   return (
@@ -17,7 +17,7 @@ const Navbar = () => {
   <div className="mx-auto flex min-h-10 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
 
     {/* Left: Location and emergency message */}
-    <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+    <div className="flex  min-w-0   flex-col    gap-0.5  sm:flex-row   sm:items-center   sm:gap-3">
       <span className="text-xs font-bold text-text-dark sm:text-sm">
         Saharanpur, Uttar Pradesh
       </span>
