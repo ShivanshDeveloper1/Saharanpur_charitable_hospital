@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site"
 // so Google always sees ONE clear main heading.
 const slides = [
   {
-    src: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=75&w=1600&auto=format&fit=crop",
+    src: "/hospital_assets/Saharanpur_charitable_hospital.png",
        alt: "Healthcare professionals in a clinical setting",
     message:
       "Ayushman Bharat beneficiaries can access eligible treatments at our hospital, subject to scheme rules.",

@@ -51,7 +51,7 @@ const Navbar = (  ) => {
             className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface p-2 shadow-sm transition-transform hover:scale-105 sm:h-20 sm:w-20"
           >
             <Image
-              src="/schrai_remove.png"
+              src="/schri.png"
               fill
               sizes="(max-width: 640px) 48px, 80px"
               alt="SCHARI logo"

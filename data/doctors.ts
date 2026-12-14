@@ -233,7 +233,7 @@ export const doctorsData: Doctor[] = [
     name: "Dr. Javeria Fatimah",
     slug: "dr-javeria-fatimah",
     specialty: "Gynaecology & Obstetrics",
-    image: "/doctors/Javeria_Fatimah_ gynecologist.png",
+    image: "/doctors/Javeria_Fatima_Gynaecologis.png",
     Experience: "8+ years",
     Qualification: "MBBS, DGO (Gynaecology)",
     consultationFee: "₹100",
