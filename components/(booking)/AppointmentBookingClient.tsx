@@ -593,7 +593,7 @@ export default function AppointmentBookingClient() {
           </div>
 
           {/* Quick Symptom Picker (from servicesData.ts) */}
-          <div className="border-t border-slate-100 pt-4">
+          {/* <div className="border-t border-slate-100 pt-4">
             <span className="text-xs font-semibold text-text-muted flex items-center gap-1.5 mb-2.5">
               <Search className="h-3.5 w-3.5 text-accent-red" />
               <span>Not sure which department? Tap your health concern:</span>
@@ -617,7 +617,7 @@ export default function AppointmentBookingClient() {
                 );
               })}
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* 3. BENTO DOCTOR GRID */}
@@ -718,7 +718,7 @@ export default function AppointmentBookingClient() {
                     </div>
 
                     {/* Conditions Pills */}
-                    {doc.conditionsTreated && doc.conditionsTreated.length > 0 && (
+                    {/* {doc.conditionsTreated && doc.conditionsTreated.length > 0 && (
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {doc.conditionsTreated.slice(0, 3).map((cond) => (
                           <span
@@ -729,7 +729,7 @@ export default function AppointmentBookingClient() {
                           </span>
                         ))}
                       </div>
-                    )}
+                    )} */}
 
                     {/* OPD Schedule Box */}
                     <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs">
