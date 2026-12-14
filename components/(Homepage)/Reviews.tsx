@@ -151,7 +151,7 @@ export default function PatientTestimonials() {
   return (
     <section
       aria-labelledby="patient-testimonials-heading"
-      className="bg-bg-light py-16 sm:py-20 lg:py-28"
+      className="bg-bg-light py-6 sm:py-4 lg:py-4"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left: heading + CTAs */}

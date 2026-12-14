@@ -88,7 +88,7 @@ const TreatmentResults = () => {
   }, [])
 
   return (
-    <main className="min-h-screen bg-[var(--color-bg-light)] py-16 px-4 flex flex-col items-center justify-center">
+    <main className="min-h-screen bg-[var(--color-bg-light)] py-8 px-4 flex flex-col items-center justify-center">
       
       {/* Section Header */}
       <div className="text-center max-w-xl mb-12 space-y-2">
@@ -109,7 +109,7 @@ const TreatmentResults = () => {
         />
         <BeforeAfterSlider 
           beforeImage="/services/patient_test.jpg" 
-          afterImage="/testimonials/samarthya_sir_testimonial.jpeg" 
+          afterImage="/testimonials/Rajendran_Pillai_patient_testimonial.JPG" 
         />
       </div>
 
