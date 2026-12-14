@@ -14,7 +14,7 @@ and credential items require your inputs to maximize E-E-A-T and local trust:
     - Medical Council: UP Medical Council / NMC
     - Registration Number: ________________________
 
-[ ] Dr. Rajendran Pillai (General Physician / Internal Medicine)
+[ ] Dr. Rajendran Pillai (General Medicine / Internal Medicine)
     - Medical Council: UP Medical Council / State Council
     - Registration Number: ________________________
 

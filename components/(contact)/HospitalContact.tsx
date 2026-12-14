@@ -48,7 +48,7 @@ const DEPARTMENTS = [
   'Orthopedics & Joint Replacement',
   'Gynaecology ',
   'Pediatrics & Neonatal Care',
-  'General  Physician',
+  'General Medicine',
   'General Surgery',
   'Emergency & Trauma Care',
 ];
@@ -76,7 +76,7 @@ const SPECIALTY_LINKS = [
     badge: 'Child Specialist',
   },
   {
-    title: 'General Physician',
+    title: 'General Medicine',
     description: 'Diabetes, hypertension, chronic lifestyle illnesses, and fever management.',
     href: '/services/general-physician',
     icon: Activity,

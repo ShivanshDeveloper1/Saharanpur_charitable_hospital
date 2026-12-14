@@ -62,7 +62,7 @@ export default function DoctorProfileClient({
             <img
               src={doctor.image}
               alt={doctor.name}
-              className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-white/20 shadow-lg shrink-0"
+              className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover object-top border-4 border-white/20 shadow-lg shrink-0"
             />
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-[var(--color-medical-blue)] mb-2">

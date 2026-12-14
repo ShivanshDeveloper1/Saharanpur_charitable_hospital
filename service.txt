@@ -30,7 +30,7 @@ high-impact SEO roadblocks currently holding back rankings:
      orthopedic care?".
    - Because `app/services/[slug]/page.tsx` renders `<FrequesntlyAskedQuestion />`
      without passing `service.faqs` or `service.title`, the Gynaecology,
-     Pediatrics, General Physician, and General Surgery pages ALL display
+     Pediatrics, General Medicine, and General Surgery pages ALL display
      Orthopedic FAQs at the bottom!
    - Meanwhile, the unique `service.faqs` already written inside
      `data/servicesData.ts` for each of the 5 departments are completely ignored.
@@ -44,7 +44,7 @@ high-impact SEO roadblocks currently holding back rankings:
 4. MISSING `keywords` ARRAY & NON-LOCALIZED META DESCRIPTIONS ON 4 OF 5 SERVICES:
    - In `data/servicesData.ts`, only Orthopedics has a `keywords` array and a
      Saharanpur-focused `description`.
-   - Gynaecology, Pediatrics, General Physician, and General Surgery have NO
+   - Gynaecology, Pediatrics, General Medicine, and General Surgery have NO
      `keywords` array at all, and their `description` fields (used as the meta
      description and hero lead paragraph) are generic 1-line sentences that
      never mention "Saharanpur", "Saharanpur Charitable Hospital", the doctor's
@@ -53,8 +53,8 @@ high-impact SEO roadblocks currently holding back rankings:
 5. GENERIC "NEAR ME" TITLE TAG TEMPLATE:
    - Line 55 of `app/services/[slug]/page.tsx` sets:
      `title = "${service.title} in Saharanpur | Best ${service.title} Hospital Near me"`
-   - For "General Physician", this produces:
-     "General Physician in Saharanpur | Best General Physician Hospital Near me"
+   - For "General Medicine", this produces:
+     "General Medicine in Saharanpur | Best General Medicine Hospital Near me"
      (awkward phrasing and wastes valuable title tag character space instead of
      targeting high-intent terms like "MD Physician", "Maternity & Gynaecology",
      "Child Specialist & NICU", or "Laparoscopic Surgery").
@@ -286,7 +286,7 @@ STEP 2: TECHNICAL SEO, METADATA & SCHEMA.ORG GRAPH IN `app/services/[slug]/page.
      * Orthopedics: `Orthopedic Hospital in Saharanpur | Joint Replacement & Bone Care – Dr. Saamarthya Gupta`
      * Gynaecology: `Best Gynecologist & Maternity Hospital in Saharanpur | Dr. Javeria Fatimah`
      * Pediatrics: `Best Pediatrician & Child Hospital in Saharanpur | NICU & Vaccination – Dr. Surekha Meena`
-     * General Physician: `General Physician & MD Medicine Specialist in Saharanpur | Dr. Rajendran Pillai`
+     * General Medicine: `General Medicine & MD Medicine Specialist in Saharanpur | Dr. Rajendran Pillai`
      * General Surgery: `Laparoscopic & General Surgery Hospital in Saharanpur | Dr. Ratnakar`
   4. Inject comprehensive Server-Rendered JSON-LD (`@graph`) on every service page:
      * `MedicalWebPage` (with `about` -> `MedicalSpecialty` and `isPartOf` -> `#hospital`)

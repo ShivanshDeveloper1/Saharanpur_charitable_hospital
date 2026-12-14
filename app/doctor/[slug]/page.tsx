@@ -9,7 +9,7 @@ const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
   "dr-saamarthya-gupta": "Orthopedic Surgeon",
-  "dr-rajendran-pillai": "Senior General Physician",
+  "dr-rajendran-pillai": "Senior General Medicine",
   "dr-ratnakar": "Surgeon",
   "dr-javeria-fatimah": "Gynecologist",
   "dr-surekha-meena": "Pediatrician",
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
   const title =
     doctor.slug === "dr-rajendran-pillai"
-      ? `Dr. ${cleanName} | Senior General Physician Saharanpur`
+      ? `Dr. ${cleanName} | Senior General Medicine Saharanpur`
       : doctor.slug === "dr-saamarthya-gupta"
         ? `Dr. ${cleanName} | Orthopedic Surgeon Saharanpur`
         : doctor.slug === "dr-ratnakar"

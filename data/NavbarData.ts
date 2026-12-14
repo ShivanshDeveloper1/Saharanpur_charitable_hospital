@@ -22,7 +22,7 @@ export const navData: NavItem[] = [
       href: "/services/pediatrics",
     },
     {
-      label: "General Physician",
+      label: "General Medicine",
       href: "/services/general-physician",
     },
     {

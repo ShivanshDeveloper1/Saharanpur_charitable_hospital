@@ -23,7 +23,7 @@ const TESTIMONIALS = [
   },
 {
   name: "Amit Kumar",
-  care: "General Physician",
+  care: "General Medicine",
   quote:
     "I visited the hospital for a general health check-up. The doctor listened carefully to my concerns, explained everything in simple language, and guided me with the right treatment. Overall, it was a good experience.",
 },

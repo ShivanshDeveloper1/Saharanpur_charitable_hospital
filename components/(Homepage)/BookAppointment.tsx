@@ -203,7 +203,7 @@ const handleSubmit = async (e) => {
                     >
                     <option value="" disabled>Select one...</option>
 <option value="Orthopedic">Orthopedic</option>
-<option value="General Physician">General Physician</option>
+<option value="General Medicine">General Medicine</option>
 <option value="General Surgery">General Surgery</option>
 <option value="Gynaecology & Obstetrics">Gynaecology & Obstetrics</option>
 <option value="Paediatrics">Paediatrics</option>

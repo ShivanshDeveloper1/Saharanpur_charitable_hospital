@@ -36,7 +36,7 @@ const SERVICE_TITLES: Record<string, string> = {
   gynaecology: "Gynaecology & Maternity Care in Saharanpur | SCHARI",
   pediatrics: "Pediatrics & Child Care Hospital in Saharanpur | SCHARI",
   "general-physician":
-    "General Physician Hospital in Saharanpur | SCHARI",
+    "General Medicine Hospital in Saharanpur | SCHARI",
   "general-surgery": "General & Laparoscopic Surgery in Saharanpur | SCHARI",
 };
 
@@ -386,7 +386,7 @@ export default async function ServicePage({
                   </>
                 ) : service.slug === "general-physician" ? (
                   <>
-                    General Physician
+                    General Medicine
                     <span
                       className={`${serif.className} block text-5xl sm:text-7xl font-semibold normal-case lg:text-8xl`}
                     >
