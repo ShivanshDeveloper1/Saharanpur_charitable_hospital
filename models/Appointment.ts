@@ -6,7 +6,7 @@ export interface IAppointment {
   doctorName: string;
   specialty: string;
   date: string; // YYYY-MM-DD
-  timeSlot: string; // e.g. "11:15 AM"
+  timeSlot: string; // e.g. "11:00 AM – 01:00 PM"
   visitType: 'new' | 'followup';
   fee: number;
   patientName: string;
@@ -37,8 +37,8 @@ const AppointmentSchema = new Schema<IAppointment>(
   { timestamps: true }
 );
 
-// Compound unique index to prevent duplicate booking of the same slot
-AppointmentSchema.index({ doctorSlug: 1, date: 1, timeSlot: 1 }, { unique: true });
+// Non-unique compound index for fast lookup by doctor, date, and slot (unlimited bookings per slot)
+AppointmentSchema.index({ doctorSlug: 1, date: 1, timeSlot: 1 });
 
 const Appointment = models.Appointment || model<IAppointment>('Appointment', AppointmentSchema);
 

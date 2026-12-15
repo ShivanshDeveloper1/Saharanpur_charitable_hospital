@@ -17,6 +17,33 @@ function escapeHtml(value: string) {
   });
 }
 
+let legacyUniqueIndexChecked = false;
+
+async function dropLegacyUniqueSlotIndex() {
+  if (legacyUniqueIndexChecked) return;
+  try {
+    const indexes = await Appointment.collection.indexes();
+    const legacyUnique = indexes.find(
+      (idx) =>
+        idx.unique &&
+        idx.key &&
+        idx.key.doctorSlug === 1 &&
+        idx.key.date === 1 &&
+        idx.key.timeSlot === 1
+    );
+    if (legacyUnique?.name) {
+      await Appointment.collection.dropIndex(legacyUnique.name);
+    }
+  } catch (idxErr: any) {
+    // Ignore "IndexNotFound" or "NamespaceNotFound" (fresh collection)
+    if (idxErr?.code !== 26 && idxErr?.code !== 27) {
+      console.warn('Could not inspect/drop legacy unique slot index:', idxErr);
+    }
+  } finally {
+    legacyUniqueIndexChecked = true;
+  }
+}
+
 // GET: Retrieve booked slots for a specific doctor on a specific date
 export async function GET(request: Request) {
   try {
@@ -133,44 +160,29 @@ export async function POST(request: Request) {
     const fee = cleanVisitType === 'new' ? 100 : 50;
 
     await connectDB();
+    await dropLegacyUniqueSlotIndex();
 
     // 5. Generate daily token number (e.g. SCH-1116-001)
     const countToday = await Appointment.countDocuments({ date });
     const dateCode = date.replace(/-/g, '').slice(4); // "1116"
     const tokenNumber = `SCH-${dateCode}-${String(countToday + 1).padStart(3, '0')}`;
 
-    // 6. Attempt atomic insert into MongoDB
-    let newAppointment;
-    try {
-      newAppointment = await Appointment.create({
-        tokenNumber,
-        doctorSlug,
-        doctorName: doctor.name,
-        specialty: doctor.specialty,
-        date,
-        timeSlot: String(timeSlot).trim(),
-        visitType: cleanVisitType,
-        fee,
-        patientName: cleanName,
-        patientPhone: cleanPhone,
-        patientAge: String(patientAge).trim(),
-        problem: String(problem).trim(),
-        status: 'confirmed',
-      });
-    } catch (dbError: any) {
-      // MongoDB duplicate key error code 11000 on compound index { doctorSlug, date, timeSlot }
-      if (dbError.code === 11000) {
-        return NextResponse.json(
-          {
-            success: false,
-            message:
-              'This time slot has just been reserved by another patient. Please choose another available time.',
-          },
-          { status: 409 }
-        );
-      }
-      throw dbError;
-    }
+    // 6. Save appointment in MongoDB (multiple bookings allowed per 2-hour slot)
+    const newAppointment = await Appointment.create({
+      tokenNumber,
+      doctorSlug,
+      doctorName: doctor.name,
+      specialty: doctor.specialty,
+      date,
+      timeSlot: String(timeSlot).trim(),
+      visitType: cleanVisitType,
+      fee,
+      patientName: cleanName,
+      patientPhone: cleanPhone,
+      patientAge: String(patientAge).trim(),
+      problem: String(problem).trim(),
+      status: 'confirmed',
+    });
 
     // 7. Dispatch Gmail alert to hospital administration via Nodemailer
     const emailUser = process.env.EMAIL_USER;
@@ -237,7 +249,7 @@ export async function POST(request: Request) {
                     <td style="padding: 8px 0; font-weight: bold;">${safeDate}</td>
                   </tr>
                   <tr>
-                    <td style="padding: 8px 0; color: #64748b;">15-Min Time Slot:</td>
+                    <td style="padding: 8px 0; color: #64748b;">OPD Time Slot:</td>
                     <td style="padding: 8px 0; font-weight: bold; color: #047857;">${safeSlot}</td>
                   </tr>
                   <tr style="border-top: 1px solid #f1f5f9;">

@@ -300,7 +300,7 @@ export const doctorsData: Doctor[] = [
     Experience: "10 years +",
     Qualification: "MBBS, DCH, DNB (Paediatrics)",
     consultationFee: "₹100",
-    opdTimings: { morning: "11:00 AM - 01:00 AM", evening:"6:00 PM - 7:00 PM " },
+    opdTimings: { morning: "11:00 AM - 01:00 PM", evening:"6:00 PM - 7:00 PM " },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
     about: "Dedicated Paediatrician with over 10 years of experience in newborn care, childhood growth and development, immunizations, and paediatric emergency management. Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) consults at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. Her listed services include childhood vaccination (IAP schedule), newborn screening, growth and milestone tracking, and infant feeding guidance.",
@@ -342,7 +342,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Surekha Meena's OPD timings and consultation fee?",
-        answer: "Dr. Surekha Meena is available for morning and evening pediatric consultations from 11:00 AM to 01:00 AM and   6:00 PM - 7:00 PM       at  Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100, providing accessible healthcare for infants and children.",
+        answer: "Dr. Surekha Meena is available for morning and evening pediatric consultations from 11:00 AM to 01:00 PM and 6:00 PM - 7:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100, providing accessible healthcare for infants and children.",
       },
       {
         question: "What danger signs in an infant require urgent pediatric consultation?",

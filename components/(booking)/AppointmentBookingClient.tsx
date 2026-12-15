@@ -57,7 +57,6 @@ interface ConfirmedBooking {
   patientName: string;
   patientPhone: string;
   patientAge: string;
-  problem: string;
   bookedAt: string;
 }
 
@@ -91,10 +90,10 @@ function formatMinutesTo12Hour(totalMinutes: number): string {
   return `${hours12.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')} ${period}`;
 }
 
-// Generate 15-minute slots from doctor's opdTimings in data/doctors.ts
+// Generate 2-hour interval range slots covering the entire doctor OPD schedule
 function generateDoctorSlots(doctor: Doctor): TimeSlot[] {
   const slots: TimeSlot[] = [];
-  const step = 15; // 15-minute fixed slots (Option A)
+  const step = 120; // 2-hour intervals; final slot caps at shift end so no OPD time is dropped
 
   if (doctor.opdTimings?.morning) {
     const parts = doctor.opdTimings.morning.split('-');
@@ -103,8 +102,9 @@ function generateDoctorSlots(doctor: Doctor): TimeSlot[] {
       const end = parseTimePartToMinutes(parts[1], false);
       if (start !== null && end !== null && end > start) {
         for (let m = start; m < end; m += step) {
+          const slotEnd = Math.min(m + step, end);
           slots.push({
-            time: formatMinutesTo12Hour(m),
+            time: `${formatMinutesTo12Hour(m)} – ${formatMinutesTo12Hour(slotEnd)}`,
             period: m < 14 * 60 ? 'morning' : 'evening',
             minutesFromMidnight: m,
           });
@@ -120,8 +120,9 @@ function generateDoctorSlots(doctor: Doctor): TimeSlot[] {
       const end = parseTimePartToMinutes(parts[1], true);
       if (start !== null && end !== null && end > start) {
         for (let m = start; m < end; m += step) {
+          const slotEnd = Math.min(m + step, end);
           slots.push({
-            time: formatMinutesTo12Hour(m),
+            time: `${formatMinutesTo12Hour(m)} – ${formatMinutesTo12Hour(slotEnd)}`,
             period: 'evening',
             minutesFromMidnight: m,
           });
@@ -175,7 +176,7 @@ function generateUpcomingDates(daysCount = 7): DateOption[] {
 }
 
 const SPECIALTY_FILTERS = [
-  { id: 'all', label: 'All Specialists', sub: '5 Doctors', slug: 'all' },
+  { id: 'all', label: 'All Specialists', sub: `${doctorsData.length} Doctors`, slug: 'all' },
   { id: 'orthopedics', label: 'Orthopedics', sub: 'Bone & Joint', slug: 'orthopedics' },
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
   { id: 'gynaecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynaecology' },
@@ -187,7 +188,12 @@ const BOOKING_FAQS = [
   {
     question: 'Can I book an OPD doctor appointment online at Saharanpur Charitable Hospital?',
     answer:
-      'Yes. Saharanpur Charitable Hospital provides a direct real-time online OPD appointment portal. Patients can choose their specialist doctor, select a 15-minute consultation slot, and receive an instant digital slip with a token number without requiring an email address or advance online payment.',
+      'Yes. Saharanpur Charitable Hospital provides a direct online OPD appointment booking portal in Saharanpur. Patients can choose their department and specialist doctor, select a convenient 2-hour OPD time slot, and receive an instant digital appointment slip with a token number without requiring an email address or advance online payment.',
+  },
+  {
+    question: 'Which hospital departments can I book an online OPD appointment for in Saharanpur?',
+    answer:
+      'You can book online OPD appointments at Saharanpur Charitable Hospital across five departments: Orthopedics & Joint Replacement, General Medicine, Gynaecology & Obstetrics, Paediatrics, and General & Laparoscopic Surgery.',
   },
   {
     question: 'What are the doctor consultation fees at Saharanpur Charitable Hospital?',
@@ -221,13 +227,9 @@ export default function AppointmentBookingClient() {
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [patientAge, setPatientAge] = useState('');
-  const [problem, setProblem] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isLoadingSlots, setIsLoadingSlots] = useState(false);
 
-  // Live booked slots map from DB: key = `${doctorSlug}__${dateStr}` -> Array of time strings
-  const [bookedSlotsMap, setBookedSlotsMap] = useState<Record<string, string[]>>({});
   const [confirmedBooking, setConfirmedBooking] = useState<ConfirmedBooking | null>(null);
 
   const bookingPanelRef = useRef<HTMLDivElement>(null);
@@ -255,43 +257,6 @@ export default function AppointmentBookingClient() {
     return chips;
   }, []);
 
-  // Live fetch booked slots from MongoDB API whenever selectedDoctor or selectedDate changes
-  useEffect(() => {
-    if (selectedDate.isSunday) return;
-    let isCancelled = false;
-
-    async function fetchLiveBookedSlots() {
-      setIsLoadingSlots(true);
-      try {
-        const res = await fetch(
-          `/api/appointments?doctorSlug=${encodeURIComponent(selectedDoctor.slug)}&date=${encodeURIComponent(selectedDate.dateStr)}`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          if (!isCancelled && Array.isArray(data.bookedSlots)) {
-            const key = `${selectedDoctor.slug}__${selectedDate.dateStr}`;
-            setBookedSlotsMap((prev) => ({
-              ...prev,
-              [key]: data.bookedSlots,
-            }));
-          }
-        }
-      } catch (err) {
-        console.error('Error fetching live booked slots:', err);
-      } finally {
-        if (!isCancelled) {
-          setIsLoadingSlots(false);
-        }
-      }
-    }
-
-    fetchLiveBookedSlots();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [selectedDoctor.slug, selectedDate.dateStr, selectedDate.isSunday]);
-
   // Filtered doctors based on selected specialty
   const filteredDoctors = useMemo(() => {
     if (selectedDepartment === 'all') return doctorsData;
@@ -313,16 +278,8 @@ export default function AppointmentBookingClient() {
     [currentDoctorSlots]
   );
 
-  const currentBookedSlots = useMemo(() => {
-    const key = `${selectedDoctor.slug}__${selectedDate.dateStr}`;
-    return bookedSlotsMap[key] || [];
-  }, [bookedSlotsMap, selectedDoctor.slug, selectedDate.dateStr]);
-
-  // Check if a slot is disabled (already booked OR already past on Today)
-  function checkSlotStatus(slot: TimeSlot): { isUnavailable: boolean; reason: 'booked' | 'past' | null } {
-    if (currentBookedSlots.includes(slot.time)) {
-      return { isUnavailable: true, reason: 'booked' };
-    }
+  // Check if a slot is disabled (starting time has passed on Today; unlimited bookings allowed per slot)
+  function checkSlotStatus(slot: TimeSlot): { isUnavailable: boolean; reason: 'past' | null } {
     if (selectedDate.isToday && slot.minutesFromMidnight <= currentMinutesFromMidnight) {
       return { isUnavailable: true, reason: 'past' };
     }
@@ -347,9 +304,6 @@ export default function AppointmentBookingClient() {
     if (matchedDoc) {
       setSelectedDoctor(matchedDoc);
       setSelectedSlot(null);
-      if (!problem) {
-        setProblem(chip.title);
-      }
       setTimeout(() => {
         bookingPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
@@ -371,17 +325,13 @@ export default function AppointmentBookingClient() {
       return;
     }
 
-    const { isUnavailable, reason } = (() => {
-      const slotObj = currentDoctorSlots.find((s) => s.time === selectedSlot);
-      return slotObj ? checkSlotStatus(slotObj) : { isUnavailable: false, reason: null };
-    })();
+    const slotObj = currentDoctorSlots.find((s) => s.time === selectedSlot);
+    const { isUnavailable } = slotObj
+      ? checkSlotStatus(slotObj)
+      : { isUnavailable: false };
 
     if (isUnavailable) {
-      if (reason === 'past') {
-        setFormError('This time slot has already passed for today. Please pick an upcoming slot.');
-      } else {
-        setFormError('This time slot was just booked by another patient. Please pick another available time.');
-      }
+      setFormError('This time slot has already passed for today. Please pick an upcoming slot.');
       return;
     }
 
@@ -414,32 +364,14 @@ export default function AppointmentBookingClient() {
           patientName: trimmedName,
           patientPhone: digitsOnlyPhone,
           patientAge: patientAge.trim(),
-          problem: problem.trim() || selectedSymptom || 'General Consultation',
         }),
       });
 
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        // Handle 409 Conflict (slot double booking prevention)
-        if (response.status === 409) {
-          // Immediately mark slot booked locally
-          const mapKey = `${selectedDoctor.slug}__${selectedDate.dateStr}`;
-          setBookedSlotsMap((prev) => ({
-            ...prev,
-            [mapKey]: [...(prev[mapKey] || []), selectedSlot],
-          }));
-          setSelectedSlot(null);
-        }
         throw new Error(result.message || 'Unable to complete appointment booking.');
       }
-
-      // Lock the slot in state
-      const mapKey = `${selectedDoctor.slug}__${selectedDate.dateStr}`;
-      setBookedSlotsMap((prev) => ({
-        ...prev,
-        [mapKey]: [...(prev[mapKey] || []), selectedSlot],
-      }));
 
       const serverAppt = result.appointment;
 
@@ -453,7 +385,6 @@ export default function AppointmentBookingClient() {
         patientName: trimmedName,
         patientPhone: digitsOnlyPhone,
         patientAge: patientAge.trim(),
-        problem: problem.trim() || selectedSymptom || 'OPD Consultation',
         bookedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
 
@@ -475,7 +406,6 @@ export default function AppointmentBookingClient() {
     setPatientName('');
     setPatientPhone('');
     setPatientAge('');
-    setProblem('');
     setSelectedSlot(null);
     setFormError(null);
   }
@@ -495,7 +425,7 @@ export default function AppointmentBookingClient() {
                 Book Doctor Appointment Online in Saharanpur
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Instant real-time OPD slot booking with senior specialists at Saharanpur Charitable Hospital. Select your doctor, choose a convenient 15-minute slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
+                Online OPD appointment booking with senior specialists at Saharanpur Charitable Hospital across Orthopedics, General Medicine, Gynaecology, Paediatrics, and General Surgery. Select your doctor, choose a convenient 2-hour OPD slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
               </p>
             </div>
 
@@ -550,7 +480,7 @@ export default function AppointmentBookingClient() {
                   }}
                   className="text-xs font-semibold text-accent-red hover:underline cursor-pointer"
                 >
-                  Show All 5 Doctors
+                  Show All {doctorsData.length} Doctors
                 </button>
               )}
             </div>
@@ -631,7 +561,7 @@ export default function AppointmentBookingClient() {
                 Choose Your Specialist Doctor
               </h2>
               <p className="text-xs sm:text-sm text-text-muted">
-                Tap any doctor card below to view their live 15-minute OPD slots (Monday – Saturday).
+                Tap any doctor card below to view their 2-hour OPD time slots (Monday – Saturday).
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
@@ -710,9 +640,9 @@ export default function AppointmentBookingClient() {
                           <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-text-dark">
                             {doc.Experience} Exp.
                           </span>
-                          <span className="inline-block rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold">
+                          {/* <span className="inline-block rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold">
                             {totalSlotsCount} Daily Slots
-                          </span>
+                          </span> */}
                         </div>
                       </div>
                     </div>
@@ -732,7 +662,7 @@ export default function AppointmentBookingClient() {
                     )} */}
 
                     {/* OPD Schedule Box */}
-                    <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs">
+                    {/* <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs">
                       <div className="font-bold text-text-dark flex items-center gap-1.5">
                         <Clock className="h-3.5 w-3.5 text-accent-red" />
                         <span>Available OPD Timings (Mon – Sat):</span>
@@ -749,7 +679,7 @@ export default function AppointmentBookingClient() {
                           <span className="font-bold text-text-dark">{eveningNormalized}</span>
                         </div>
                       )}
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Select Action Button */}
@@ -801,7 +731,7 @@ export default function AppointmentBookingClient() {
                     </div>
                     <div>
                       <span className="inline-block rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800">
-                        Appointment Confirmed &amp; Slot Locked
+                        Appointment Confirmed
                       </span>
                       <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-text-dark">
                         OPD Booking Confirmed!
@@ -830,9 +760,6 @@ export default function AppointmentBookingClient() {
                       Phone: +91 {confirmedBooking.patientPhone}
                       {confirmedBooking.patientAge ? ` • Age: ${confirmedBooking.patientAge} Yrs` : ''}
                     </p>
-                    <p className="mt-1 text-xs text-text-muted">
-                      Concern: {confirmedBooking.problem}
-                    </p>
                   </div>
 
                   <div>
@@ -851,7 +778,7 @@ export default function AppointmentBookingClient() {
                       {confirmedBooking.dateOption.fullLabel}
                     </p>
                     <p className="text-sm font-bold text-emerald-700">
-                      Time: {confirmedBooking.timeSlot} (15-Min Slot)
+                      Time Slot: {confirmedBooking.timeSlot}
                     </p>
                   </div>
 
@@ -972,9 +899,9 @@ export default function AppointmentBookingClient() {
             <div className="lg:col-span-7 p-6 sm:p-8 space-y-8">
               {/* A. 7-Day Date Strip */}
               <div>
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-3 p-1">
                   <h3 className="text-sm sm:text-base font-extrabold text-text-dark flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-accent-red" />
+                    <Calendar className="h-4 w-4  text-accent-red" />
                     <span>1. Choose Appointment Date</span>
                   </h3>
                   <span className="text-xs text-text-muted font-medium">
@@ -1034,32 +961,23 @@ export default function AppointmentBookingClient() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h3 className="text-sm sm:text-base font-extrabold text-text-dark flex items-center gap-2">
                     <Clock className="h-4 w-4 text-accent-red" />
-                    <span>2. Select 15-Minute Time Slot ({selectedDate.fullLabel})</span>
+                    <span>2. Select 2-Hour OPD Time Slot ({selectedDate.fullLabel})</span>
                   </h3>
 
-                  {/* Legend & Refresh Indicator */}
+                  {/* Legend */}
                   <div className="flex items-center gap-3 text-[11px] font-semibold">
-                    {isLoadingSlots ? (
-                      <span className="flex items-center gap-1 text-slate-400">
-                        <RefreshCw className="h-3 w-3 animate-spin text-accent-red" />
-                        Checking live slots...
-                      </span>
-                    ) : (
-                      <>
-                        <span className="flex items-center gap-1 text-text-dark">
-                          <span className="h-2.5 w-2.5 rounded-xs border border-slate-300 bg-white inline-block" />
-                          Available
-                        </span>
-                        <span className="flex items-center gap-1 text-accent-red">
-                          <span className="h-2.5 w-2.5 rounded-xs bg-accent-red inline-block" />
-                          Selected
-                        </span>
-                        <span className="flex items-center gap-1 text-slate-400">
-                          <span className="h-2.5 w-2.5 rounded-xs bg-slate-200 inline-block" />
-                          Booked / Past
-                        </span>
-                      </>
-                    )}
+                    <span className="flex items-center gap-1 text-text-dark">
+                      <span className="h-2.5 w-2.5 rounded-xs border border-slate-300 bg-white inline-block" />
+                      Available
+                    </span>
+                    <span className="flex items-center gap-1 text-accent-red">
+                      <span className="h-2.5 w-2.5 rounded-xs bg-accent-red inline-block" />
+                      Selected
+                    </span>
+                    <span className="flex items-center gap-1 text-slate-400">
+                      <span className="h-2.5 w-2.5 rounded-xs bg-slate-200 inline-block" />
+                      Past
+                    </span>
                   </div>
                 </div>
 
@@ -1103,7 +1021,7 @@ export default function AppointmentBookingClient() {
                           <Sun className="h-4 w-4 text-amber-500" />
                           <span>Morning / Daytime OPD ({selectedDoctor.opdTimings?.morning})</span>
                         </div>
-                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {morningSlots.map((slot) => {
                             const { isUnavailable, reason } = checkSlotStatus(slot);
                             const isSelected = selectedSlot === slot.time;
@@ -1147,7 +1065,7 @@ export default function AppointmentBookingClient() {
                             )
                           </span>
                         </div>
-                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {eveningSlots.map((slot) => {
                             const { isUnavailable, reason } = checkSlotStatus(slot);
                             const isSelected = selectedSlot === slot.time;
@@ -1273,36 +1191,21 @@ export default function AppointmentBookingClient() {
   )}
 </div>
 
-                {/* Field 3: Optional Age & Health Concern */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="col-span-1">
-                    <label htmlFor="booking-age" className="label">
-                      Age (Yrs)
-                    </label>
-                    <input
-                      id="booking-age"
-                      type="number"
-                      min={0}
-                      max={120}
-                      value={patientAge}
-                      onChange={(e) => setPatientAge(e.target.value)}
-                      placeholder="e.g. 45"
-                      className="field"
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <label htmlFor="booking-problem" className="label">
-                      Health Problem (Optional)
-                    </label>
-                    <input
-                      id="booking-problem"
-                      type="text"
-                      value={problem}
-                      onChange={(e) => setProblem(e.target.value)}
-                      placeholder="e.g. Knee pain, Fever..."
-                      className="field"
-                    />
-                  </div>
+                {/* Field 3: Optional Age */}
+                <div>
+                  <label htmlFor="booking-age" className="label">
+                    Age (Yrs)
+                  </label>
+                  <input
+                    id="booking-age"
+                    type="number"
+                    min={0}
+                    max={120}
+                    value={patientAge}
+                    onChange={(e) => setPatientAge(e.target.value)}
+                    placeholder="e.g. 45"
+                    className="field"
+                  />
                 </div>
 
                 {formError && (
@@ -1323,7 +1226,7 @@ export default function AppointmentBookingClient() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Locking Slot &amp; Confirming...</span>
+                      <span>Confirming Appointment...</span>
                     </>
                   ) : (
                     <>
@@ -1372,7 +1275,27 @@ export default function AppointmentBookingClient() {
                 <h3 className="text-sm font-bold text-text-dark">Senior Specialists in Saharanpur</h3>
               </div>
               <p className="text-xs text-text-muted leading-relaxed">
-                Direct OPD consultations with experienced specialists across Joint Replacement, Gynaecology, Pediatrics, General Medicine, and Surgery.
+                Direct OPD consultations with experienced specialists across{' '}
+                <Link href="/services/orthopedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  Orthopedics &amp; Joint Replacement
+                </Link>
+                ,{' '}
+                <Link href="/services/gynaecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  Gynaecology
+                </Link>
+                ,{' '}
+                <Link href="/services/pediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  Pediatrics
+                </Link>
+                ,{' '}
+                <Link href="/services/general-physician" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  General Medicine
+                </Link>
+                , and{' '}
+                <Link href="/services/general-surgery" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  General Surgery
+                </Link>
+                .
               </p>
             </div>
 
