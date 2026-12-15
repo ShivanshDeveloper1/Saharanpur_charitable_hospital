@@ -579,13 +579,13 @@ export default function AppointmentBookingClient() {
                     <span className="text-xs sm:text-sm font-bold leading-tight">
                       {item.label}
                     </span>
-                    {/* <span
-                      className={`mt-0.5 text-[11px] ${
-                        isActive ? 'text-slate-300' : 'text-text-muted'
-                      }`}
-                    >
-                      {item.sub}
-                    </span> */}
+                      {/* <span
+                        className={`mt-0.5 text-[11px] ${
+                          isActive ? 'text-slate-300' : 'text-text-muted'
+                        }`}
+                      >
+                        {item.sub}
+                      </span> */}
                   </button>
                 );
               })}
