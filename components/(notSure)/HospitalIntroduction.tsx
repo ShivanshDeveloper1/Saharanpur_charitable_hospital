@@ -56,7 +56,7 @@ export default function HospitalIntroduction({
         ]
   );
   return (
-    <section className="relative bg-[#0B0F17] text-white border-t border-b border-slate-800/80 overflow-hidden">
+    <section className="relative bg-primary-darker text-white border-t border-b border-primary-border/80 overflow-hidden">
       {/* Background Subtle Grid Pattern */}
       <div className="absolute inset-0 pointer-events-none opacity-10">
         <div className="max-w-7xl h-full mx-auto grid grid-cols-12 divide-x divide-slate-700/20">
@@ -72,7 +72,7 @@ export default function HospitalIntroduction({
           
           {/* Left Column: Hospital Image Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl group">
+            <div className="relative rounded-xl overflow-hidden border border-primary-border bg-primary-dark shadow-2xl group">
               
               {/* Hospital Image */}
               <div className="relative h-72 sm:h-80 w-full overflow-hidden">
@@ -85,10 +85,10 @@ export default function HospitalIntroduction({
                     e.target.src = "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000&auto=format&fit=crop";
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-darker via-transparent to-transparent"></div>
               </div>
               {/* Card Footer Badge */}
-              <div className="p-4 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+              <div className="p-4 bg-primary-dark/90 border-t border-primary-border flex items-center justify-between text-xs font-mono">
                 <span className="text-cyan-400 font-medium">SAHARANPUR CAMPUS</span>
                 {serviceSlug === "orthopedics" ? (
                   <span className="text-slate-400">ORTHOPEDICS</span>
@@ -115,7 +115,7 @@ export default function HospitalIntroduction({
                   EXCELLENCE IN {serviceTitle.toUpperCase()}
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 border border-slate-800 rounded-md text-xs font-mono text-slate-300 self-start">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary-surface/80 border border-primary-border rounded-md text-xs font-mono text-slate-200 self-start">
                 <svg className="w-3.5 h-3.5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                 </svg>
@@ -140,7 +140,7 @@ export default function HospitalIntroduction({
             </h2>
 
             {/* Description Paragraphs */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-primary-border/80 text-sm text-slate-200 leading-relaxed">
               <div>
                 <p>
                   {description ||
@@ -166,7 +166,7 @@ export default function HospitalIntroduction({
               <p
                 lang="hi"
                 style={{ fontFamily: "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif" }}
-                className="text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800/80 rounded-lg p-4"
+                className="text-sm text-slate-200 leading-relaxed bg-primary-dark/70 border border-primary-border/80 rounded-lg p-4"
               >
                 {hindiSummary}
               </p>
@@ -177,7 +177,7 @@ export default function HospitalIntroduction({
               {defaultHighlights.map((feat) => (
                 <div
                   key={feat.unit}
-                  className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg hover:border-slate-700 transition-colors"
+                  className="p-3 bg-primary-dark/80 border border-primary-border rounded-lg hover:bg-primary-surface hover:border-white/25 transition-colors"
                 >
                   <span className="text-[10px] font-mono text-cyan-400 block font-semibold">
                     {feat.unit}

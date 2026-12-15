@@ -86,14 +86,14 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   return (
     <div className="w-full min-h-screen bg-[#f8fafc] text-slate-800">
       {/* HERO */}
-      <section className="relative w-full h-[320px] md:h-[450px] flex items-end pb-12 overflow-hidden bg-slate-900">
+      <section className="relative w-full h-[320px] md:h-[450px] flex items-end pb-12 overflow-hidden bg-primary-dark">
         {heroImage && (
           <div
             className="absolute inset-0 bg-cover bg-center opacity-50"
             style={{ backgroundImage: `url("${heroImage}")` }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b36]/95 via-[#0d1b36]/65 to-[#0d1b36]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary-darker/95 via-primary-dark/65 to-primary-dark/20" />
 
         <div className="relative max-w-7xl mx-auto w-full px-6 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="md:max-w-xl">
@@ -124,7 +124,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                   href={`/services/${service.slug}/${p.slug}`}
                   className={`px-4 py-2 rounded-full text-sm border transition ${
                     p.id === problem.id
-                      ? "bg-slate-900 text-white border-slate-900"
+                      ? "bg-primary-dark text-white border-primary-dark"
                       : "bg-white text-slate-600 border-slate-200 hover:border-pink-400"
                   }`}
                 >
@@ -312,7 +312,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                     <img
                       src={doctor.image}
                       alt={doctor.name}
-                      className="w-24 h-24 rounded-2xl object-cover shrink-0"
+                      className="w-24 h-24 rounded-2xl object-cover object-top shrink-0"
                     />
                   )}
                   <div>

@@ -294,7 +294,7 @@ export default function DoctorProfileClient({
             {/* Department Internal Link Banner */}
             {doctor.departmentSlug && doctor.departmentName && (
               <section aria-labelledby="doctor-department-heading">
-                <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl p-6 sm:p-7 shadow-md border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="bg-gradient-to-r from-primary-dark to-primary-darker text-white rounded-xl p-6 sm:p-7 shadow-md border border-primary-border flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="space-y-1.5 max-w-xl">
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-medical-blue)] uppercase tracking-wider">
                       <Building2 className="w-3.5 h-3.5 text-[var(--color-accent-red)]" />

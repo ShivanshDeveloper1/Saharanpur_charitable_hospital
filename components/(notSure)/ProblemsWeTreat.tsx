@@ -52,7 +52,7 @@ const displayProblems = problems;
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-primary-dark leading-[1.1] uppercase font-heading">
-              Problems We <span className="text-transparent" style={{ WebkitTextStroke: '1.5px #090D16' }}>Treat</span>
+              Problems We <span className="text-transparent" style={{ WebkitTextStroke: '1.5px var(--color-primary-dark)' }}>Treat</span>
             </h2>
           </div>
           <div className="lg:col-span-4 flex flex-col justify-end">
