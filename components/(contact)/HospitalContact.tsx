@@ -163,7 +163,7 @@ export default function HospitalContact() {
       {/* 1. HERO SECTION with authentic hospital exterior */}
       <section className="relative min-h-[380px] w-full overflow-hidden bg-primary-dark py-16 sm:py-20">
         <Image
-          src="/hospital_assets/charitable_hospital_saharanpur.avif"
+          src="/hospital_assets/Saharanpur_charitable_hospital.png"
           alt="Saharanpur Charitable Hospital and Research Institute Building at Jail Chungi Dehradun Road Saharanpur"
           fill
           priority
