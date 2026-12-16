@@ -35,10 +35,10 @@ export default function DoctorSpecialist({
     philosophy: doctor.about ?? "Dedicated to restoring optimal health through precision treatments and compassionate care.",
     image: doctor.image,
     badge: isOrthopedicSurgeon
-      ? "CHIEF SURGEON"
+      ? "ORTHOPAEDICS"
       : isJaveriaFatimah
-        ? "GYNECOLOGY & OBSTETRICS"
-        : "CHIEF CONSULTANT",
+        ? "GYNAECOLOGY & OBSTETRICS"
+        : doctor.departmentName.toUpperCase(),
     slug: doctor.slug,
   };
 
@@ -52,10 +52,10 @@ export default function DoctorSpecialist({
               <span className="w-5 h-[2px] bg-accent-red"></span>
               <span className="text-xs uppercase font-mono tracking-widest text-accent-red font-bold">
                 {isOrthopedicSurgeon
-                  ? "ORTHOPEDIC CARE IN SAHARANPUR"
+                  ? "ORTHOPAEDIC CARE IN SAHARANPUR"
                   : isJaveriaFatimah
-                    ? "GYNECOLOGY & OBSTETRICS IN SAHARANPUR"
-                    : "EXPERT CLINICAL LEADERSHIP"}
+                    ? "GYNAECOLOGY & OBSTETRICS IN SAHARANPUR"
+                    : "CLINICAL CARE IN SAHARANPUR"}
               </span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight text-text-dark uppercase">

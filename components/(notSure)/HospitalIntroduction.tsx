@@ -27,14 +27,14 @@ export default function HospitalIntroduction({
     serviceSlug === "orthopedics"
       ? [
           { unit: "UNIT 01", title: "₹100 First Visit" },
-          { unit: "UNIT 02", title: "₹50 Follow-up within 1 Year" },
-          { unit: "UNIT 03", title: "OPD: 11 AM–2 PM" },
-          { unit: "UNIT 04", title: "OPD: 6 PM–9 PM" },
+          { unit: "UNIT 02", title: "₹50 Follow-up within 7 Days" },
+          { unit: "UNIT 03", title: "Morning OPD: 11 AM–2 PM" },
+          { unit: "UNIT 04", title: "In-House Digital X-Ray" },
         ]
       : serviceSlug === "gynaecology"
         ? [
             { unit: "UNIT 01", title: "₹100 First Visit" },
-            { unit: "UNIT 02", title: "₹50 Follow-up within 1 Year" },
+            { unit: "UNIT 02", title: "₹50 Follow-up within 7 Days" },
             { unit: "UNIT 03", title: "Daily OPD: 11 AM–6 PM" },
             { unit: "UNIT 04", title: "MBBS, DGO (Gynaecology)" },
           ]

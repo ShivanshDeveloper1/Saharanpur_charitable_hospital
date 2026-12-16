@@ -26,8 +26,8 @@ export const proceduresData: Procedure[] =
     "heading": "Above-elbow Full Plaster for Arm Fractures in Saharanpur",
     "shortDescription": "An above-elbow plaster cast stabilizes the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement at the elbow, it helps keep the bone or injured tissues in a healing position.",
     "originalName": "Above-elbow full plaster",
-    "title": "Above-elbow Full Plaster for Arm Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "An above-elbow plaster cast stabilizes the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement...",
+    "title": "Above-elbow Full Plaster for Arm Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Above-elbow full plaster cast for arm and elbow fractures at SCHARI, Saharanpur. Learn when it is advised, cast care, and warning signs.",
     "sections": [
       {
         "title": "When it may be needed",
@@ -65,8 +65,8 @@ export const proceduresData: Procedure[] =
     "heading": "Above-knee Plaster Cast for Leg and Knee Injuries",
     "shortDescription": "An above-knee full plaster cast keeps the knee, lower leg, and ankle from moving. It is used when a fracture or severe injury needs control of the leg above and below the affected area.",
     "originalName": "Above-knee full plaster",
-    "title": "Above-knee Plaster Cast for Leg and Knee Injuries in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "An above-knee full plaster cast keeps the knee, lower leg, and ankle from moving. It is used when a fracture or severe injury needs control of the leg...",
+    "title": "Above-knee Plaster Cast for Leg and Knee Injuries in Saharanpur | SCHARI",
+    "metaDescription": "Above-knee plaster cast for knee and leg fractures at SCHARI, Saharanpur. Indications, weight-bearing guidance, and follow-up care.",
     "sections": [
       {
         "title": "When it may be used",
@@ -104,8 +104,8 @@ export const proceduresData: Procedure[] =
     "heading": "Diagnostic Arthroscopy for Unexplained Joint Problems",
     "shortDescription": "Diagnostic arthroscopy uses a small camera inserted through tiny incisions to examine the inside of a joint. It allows the orthopedic surgeon to assess cartilage, ligaments, joint lining, and loose tissue when symptoms do not match the findings of examination or imaging.",
     "originalName": "Arthroscopy, diagnostic",
-    "title": "Diagnostic Arthroscopy for Unexplained Joint Problems in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Diagnostic arthroscopy uses a small camera inserted through tiny incisions to examine the inside of a joint. It allows the orthopedic surgeon to assess...",
+    "title": "Diagnostic Arthroscopy for Unexplained Joint Problems in Saharanpur | SCHARI",
+    "metaDescription": "Diagnostic arthroscopy for unexplained joint pain, swelling, or locking at SCHARI, Saharanpur. Overview, procedure steps, and aftercare.",
     "sections": [
       {
         "title": "When it may be considered",
@@ -143,8 +143,8 @@ export const proceduresData: Procedure[] =
     "heading": "Keyhole Arthroscopy for Joint Treatment",
     "shortDescription": "Operative arthroscopy is a minimally invasive joint procedure that uses a camera and specialized instruments through small openings. It is used to treat selected cartilage, ligament, meniscal, bony, or joint-lining problems identified during diagnosis.",
     "originalName": "Arthroscopy, operative",
-    "title": "Keyhole Arthroscopy for Joint Treatment in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Operative arthroscopy is a minimally invasive joint procedure that uses a camera and specialized instruments through small openings. It is used to...",
+    "title": "Keyhole Arthroscopy for Joint Treatment in Saharanpur | SCHARI",
+    "metaDescription": "Keyhole operative arthroscopy for meniscus, cartilage, and ligament problems at SCHARI, Saharanpur. Procedure details, recovery, and risks.",
     "sections": [
       {
         "title": "What can be treated",
@@ -182,8 +182,8 @@ export const proceduresData: Procedure[] =
     "heading": "Joint Aspiration and Intra-articular Injection in Saharanpur",
     "shortDescription": "Joint aspiration removes fluid from a swollen joint with a needle, while an intra-articular injection places selected medicine inside the joint. The two procedures may be performed separately or together after the cause of the swelling or pain has been assessed.",
     "originalName": "Aspiration or intra-articular injection",
-    "title": "Joint Aspiration and Intra-articular Injection in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Joint aspiration removes fluid from a swollen joint with a needle, while an intra-articular injection places selected medicine inside the joint. The...",
+    "title": "Joint Aspiration and Intra-articular Injection in Saharanpur | SCHARI",
+    "metaDescription": "Joint aspiration and intra-articular injection for swollen or painful joints at SCHARI, Saharanpur. Indications, procedure, and safety guidance.",
     "sections": [
       {
         "title": "Why they may be advised",
@@ -221,8 +221,8 @@ export const proceduresData: Procedure[] =
     "heading": "Colles Wrist Fracture Cast and Forearm Immobilization",
     "shortDescription": "A below-elbow plaster, often used after a Colles fracture, stabilizes the wrist and forearm while leaving the elbow free. It is applied after the broken wrist is checked and aligned.",
     "originalName": "Below-elbow plaster (Colles fracture)",
-    "title": "Colles Wrist Fracture Cast and Forearm Immobilization in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "A below-elbow plaster, often used after a Colles fracture, stabilizes the wrist and forearm while leaving the elbow free. It is applied after the...",
+    "title": "Colles Wrist Fracture Cast and Forearm Immobilization in Saharanpur | SCHARI",
+    "metaDescription": "Below-elbow plaster cast for Colles wrist fractures at SCHARI, Saharanpur. Cast care, finger mobility, warning signs, and X-ray follow-up.",
     "sections": [
       {
         "title": "What to expect",
@@ -260,8 +260,8 @@ export const proceduresData: Procedure[] =
     "heading": "Below-knee Plaster Cast for Ankle and Foot Injuries",
     "shortDescription": "A below-knee cast holds the ankle and foot steady while leaving the knee free. It is used for selected fractures and ligament injuries that require immobilization.",
     "originalName": "Below-knee full plaster",
-    "title": "Below-knee Plaster Cast for Ankle and Foot Injuries in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "A below-knee cast holds the ankle and foot steady while leaving the knee free. It is used for selected fractures and ligament injuries that require...",
+    "title": "Below-knee Plaster Cast for Ankle and Foot Injuries in Saharanpur | SCHARI",
+    "metaDescription": "Below-knee full plaster cast for ankle and foot fractures or sprains at SCHARI, Saharanpur. Fit, daily care, and when to seek urgent review.",
     "sections": [
       {
         "title": "When it is appropriate",
@@ -299,8 +299,8 @@ export const proceduresData: Procedure[] =
     "heading": "Bone Grafting for Fracture Healing and Bone Defects",
     "shortDescription": "Bone grafting places bone or a suitable graft material into a defect or around a bone that is not healing. The graft provides a structural scaffold and may encourage new bone formation.",
     "originalName": "Bone grafting",
-    "title": "Bone Grafting for Fracture Healing and Bone Defects in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Bone grafting places bone or a suitable graft material into a defect or around a bone that is not healing. The graft provides a structural scaffold and...",
+    "title": "Bone Grafting for Fracture Healing and Bone Defects in Saharanpur | SCHARI",
+    "metaDescription": "Orthopaedic bone grafting for non-healing fractures and bone defects at SCHARI, Saharanpur. Indications, graft types, recovery, and risks.",
     "sections": [
       {
         "title": "When it may be considered",
@@ -338,8 +338,8 @@ export const proceduresData: Procedure[] =
     "heading": "Closed Reduction for a Dislocated Joint",
     "shortDescription": "Closed reduction moves a dislocated joint back into place without an open surgical incision. It is a time-sensitive orthopedic procedure and is usually followed by immobilization and X-ray confirmation.",
     "originalName": "Closed reduction of dislocation",
-    "title": "Closed Reduction for a Dislocated Joint in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Closed reduction moves a dislocated joint back into place without an open surgical incision. It is a time-sensitive orthopedic procedure and is usually...",
+    "title": "Closed Reduction for a Dislocated Joint in Saharanpur | SCHARI",
+    "metaDescription": "Closed reduction of dislocated joints at SCHARI, Saharanpur. Safe hospital realignment, X-ray confirmation, immobilisation, and follow-up.",
     "sections": [
       {
         "title": "How it is done safely",
@@ -377,8 +377,8 @@ export const proceduresData: Procedure[] =
     "heading": "Closed Fracture Reduction with Plaster of Paris",
     "shortDescription": "Closed reduction aligns a broken bone without opening the skin. A plaster of Paris cast is then applied to hold the corrected position while the fracture heals.",
     "originalName": "Closed reduction of fracture with POP",
-    "title": "Closed Fracture Reduction with Plaster of Paris in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Closed reduction aligns a broken bone without opening the skin. A plaster of Paris cast is then applied to hold the corrected position while the...",
+    "title": "Closed Fracture Reduction with Plaster of Paris in Saharanpur | SCHARI",
+    "metaDescription": "Closed fracture reduction with plaster of Paris (POP) cast at SCHARI, Saharanpur. Candidate selection, procedure, follow-up X-rays, and risks.",
     "sections": [
       {
         "title": "How candidates are selected",
@@ -416,8 +416,8 @@ export const proceduresData: Procedure[] =
     "heading": "Laminectomy and Disc Excision for Nerve Compression",
     "shortDescription": "Laminectomy removes a small portion of vertebral bone to create more space around the spinal cord or nerve roots. Disc excision removes the part of a damaged disc that is pressing on a nerve.",
     "originalName": "Laminectomy or disc excision",
-    "title": "Laminectomy and Disc Excision for Nerve Compression in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Laminectomy removes a small portion of vertebral bone to create more space around the spinal cord or nerve roots. Disc excision removes the part of a...",
+    "title": "Laminectomy and Disc Excision for Nerve Compression in Saharanpur | SCHARI",
+    "metaDescription": "Laminectomy and disc excision for spinal nerve compression at SCHARI, Saharanpur. Indications, surgical overview, recovery, and risks.",
     "sections": [
       {
         "title": "When surgery may be considered",
@@ -455,8 +455,8 @@ export const proceduresData: Procedure[] =
     "heading": "Multiple Screw or Pin Fixation for Femoral Neck Fractures",
     "shortDescription": "Multiple pinning uses several pins or screws to stabilize a fracture in the neck of the femur. The implants keep the separated portions of the hip bone aligned so the fracture can heal.",
     "originalName": "Multiple pinning, neck of femur",
-    "title": "Multiple Screw or Pin Fixation for Femoral Neck Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Multiple pinning uses several pins or screws to stabilize a fracture in the neck of the femur. The implants keep the separated portions of the hip bone...",
+    "title": "Multiple Screw or Pin Fixation for Femoral Neck Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Multiple pin or screw fixation for femoral neck hip fractures at SCHARI, Saharanpur. Indications, procedure, weight-bearing, and follow-up.",
     "sections": [
       {
         "title": "When this option is considered",
@@ -494,8 +494,8 @@ export const proceduresData: Procedure[] =
     "heading": "Nail and Plate Fixation for Femoral Neck Fractures",
     "shortDescription": "Nail-plate fixation stabilizes a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant maintains alignment while the bone heals.",
     "originalName": "Nail plate fixation, neck of femur",
-    "title": "Nail and Plate Fixation for Femoral Neck Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Nail-plate fixation stabilizes a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant...",
+    "title": "Nail and Plate Fixation for Femoral Neck Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Nail and plate fixation for femoral neck fractures at SCHARI, Saharanpur. Implant selection, surgical overview, rehabilitation, and risks.",
     "sections": [
       {
         "title": "How the method is selected",
@@ -533,8 +533,8 @@ export const proceduresData: Procedure[] =
     "heading": "Open Surgery and Fixation for Finger or Toe Fractures",
     "shortDescription": "Open reduction and fixation places a broken finger or toe bone back in position through a surgical incision and holds it with a wire, screw, or small plate. It is considered when splinting alone cannot maintain alignment.",
     "originalName": "Open reduction and fixation, fingers or toes",
-    "title": "Open Surgery and Fixation for Finger or Toe Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Open reduction and fixation places a broken finger or toe bone back in position through a surgical incision and holds it with a wire, screw, or small...",
+    "title": "Open Surgery and Fixation for Finger or Toe Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Open reduction and fixation for displaced finger or toe fractures at SCHARI, Saharanpur. When surgery is needed, recovery, and risks.",
     "sections": [
       {
         "title": "When it may be needed",
@@ -572,8 +572,8 @@ export const proceduresData: Procedure[] =
     "heading": "Open Reduction and Internal Fixation for Long Bone Fractures",
     "shortDescription": "Open reduction and internal fixation (ORIF) aligns a long-bone fracture and holds it with a plate, intramedullary nail, screws, or another suitable implant. It is used when closed reduction or a cast cannot maintain the required alignment.",
     "originalName": "Open reduction and fixation, long bones",
-    "title": "Open Reduction and Internal Fixation for Long Bone Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Open reduction and internal fixation (ORIF) aligns a long-bone fracture and holds it with a plate, intramedullary nail, screws, or another suitable...",
+    "title": "Open Reduction and Internal Fixation for Long Bone Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Open reduction and internal fixation (ORIF) for femur, tibia, and humerus fractures at SCHARI, Saharanpur. Procedure, healing, and risks.",
     "sections": [
       {
         "title": "Which fractures may need ORIF",
@@ -611,8 +611,8 @@ export const proceduresData: Procedure[] =
     "heading": "Partial Hip Replacement for Femoral Neck Fracture",
     "shortDescription": "A partial hip replacement replaces the femoral head, or ball, while leaving the patient's natural hip socket in place. It is used most often for selected fractures of the femoral neck, especially when the socket cartilage is healthy.",
     "originalName": "Partial hip replacement",
-    "title": "Partial Hip Replacement for Femoral Neck Fracture in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "A partial hip replacement replaces the femoral head, or ball, while leaving the patient's natural hip socket in place. It is used most often for...",
+    "title": "Partial Hip Replacement for Femoral Neck Fracture in Saharanpur | SCHARI",
+    "metaDescription": "Partial hip replacement (hemiarthroplasty) for femoral neck fractures at SCHARI, Saharanpur. Indications, operation, recovery, and risks.",
     "sections": [
       {
         "title": "Why partial replacement may be chosen",
@@ -650,8 +650,8 @@ export const proceduresData: Procedure[] =
     "heading": "Removal of Orthopedic Nails, Wires, and Screws",
     "shortDescription": "Removal of nails, wires, or screws takes out metal implants that were used to stabilize a healed fracture. The procedure is not automatic; it is considered only when the benefit outweighs the risk.",
     "originalName": "Removal of nails, wires and screws",
-    "title": "Removal of Orthopedic Nails, Wires, and Screws in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Removal of nails, wires, or screws takes out metal implants that were used to stabilize a healed fracture. The procedure is not automatic; it is...",
+    "title": "Removal of Orthopedic Nails, Wires, and Screws in Saharanpur | SCHARI",
+    "metaDescription": "Surgical removal of orthopaedic nails, wires, and screws after fracture healing at SCHARI, Saharanpur. When removal is advised and risks.",
     "sections": [
       {
         "title": "Why removal may be recommended",
@@ -689,8 +689,8 @@ export const proceduresData: Procedure[] =
     "heading": "Plate Removal After Fracture Healing",
     "shortDescription": "Plate removal takes out a metal plate and its screws after a bone fracture has healed or when the hardware is causing a problem. The operation is selective rather than routine.",
     "originalName": "Removal of plates",
-    "title": "Plate Removal After Fracture Healing in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Plate removal takes out a metal plate and its screws after a bone fracture has healed or when the hardware is causing a problem. The operation is...",
+    "title": "Plate Removal After Fracture Healing in Saharanpur | SCHARI",
+    "metaDescription": "Orthopaedic plate removal after fracture union at SCHARI, Saharanpur. Indications, procedure overview, post-op protection, and risks.",
     "sections": [
       {
         "title": "When removal is considered",
@@ -728,8 +728,8 @@ export const proceduresData: Procedure[] =
     "heading": "Skeletal Traction for Fracture Alignment",
     "shortDescription": "Skeletal traction applies a steady pulling force through a pin placed in the bone. It maintains alignment in selected fractures and may prepare a patient for surgery or serve as treatment for a limited period.",
     "originalName": "Skeletal traction",
-    "title": "Skeletal Traction for Fracture Alignment in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Skeletal traction applies a steady pulling force through a pin placed in the bone. It maintains alignment in selected fractures and may prepare a...",
+    "title": "Skeletal Traction for Fracture Alignment in Saharanpur | SCHARI",
+    "metaDescription": "Skeletal traction for fracture alignment and stabilisation at SCHARI, Saharanpur. Application, monitoring, pin-site care, and risks.",
     "sections": [
       {
         "title": "How it is applied",
@@ -767,8 +767,8 @@ export const proceduresData: Procedure[] =
     "heading": "Skin Traction for Temporary Limb Alignment",
     "shortDescription": "Skin traction uses adhesive strapping or a bandage on the skin to pull gently on a limb. It does not involve a pin through the bone and is used for temporary comfort or alignment in selected injuries.",
     "originalName": "Skin traction",
-    "title": "Skin Traction for Temporary Limb Alignment in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Skin traction uses adhesive strapping or a bandage on the skin to pull gently on a limb. It does not involve a pin through the bone and is used for...",
+    "title": "Skin Traction for Temporary Limb Alignment in Saharanpur | SCHARI",
+    "metaDescription": "Skin traction for temporary hip or femur alignment at SCHARI, Saharanpur. Application, clinical monitoring, and limitations.",
     "sections": [
       {
         "title": "Where it may help",
@@ -806,8 +806,8 @@ export const proceduresData: Procedure[] =
     "heading": "Knee and Ankle Strapping for Ligament Sprains",
     "shortDescription": "Strapping supports a strained or sprained knee or ankle using tape or a firm bandage. It limits painful movement while pain, swelling, and ligament healing settle.",
     "originalName": "Strapping of knee or ankle",
-    "title": "Knee and Ankle Strapping for Ligament Sprains in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Strapping supports a strained or sprained knee or ankle using tape or a firm bandage. It limits painful movement while pain, swelling, and ligament...",
+    "title": "Knee and Ankle Strapping for Ligament Sprains in Saharanpur | SCHARI",
+    "metaDescription": "Knee and ankle strapping for ligament sprains at SCHARI, Saharanpur. When strapping helps, application, skin checks, and follow-up.",
     "sections": [
       {
         "title": "When strapping helps",
@@ -845,8 +845,8 @@ export const proceduresData: Procedure[] =
     "heading": "Tendon Repair or Lengthening for Injury and Tightness",
     "shortDescription": "Tendon lengthening or suturing treats a tendon that is cut or too tight to allow normal movement. A damaged tendon is repaired, while a tight tendon may be released or lengthened to improve position and function.",
     "originalName": "Tendon lengthening or suture",
-    "title": "Tendon Repair or Lengthening for Injury and Tightness in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Tendon lengthening or suturing treats a tendon that is cut or too tight to allow normal movement. A damaged tendon is repaired, while a tight tendon...",
+    "title": "Tendon Repair or Lengthening for Injury and Tightness in Saharanpur | SCHARI",
+    "metaDescription": "Tendon repair or lengthening surgery for tendon injuries and tightness at SCHARI, Saharanpur. Indications, splinting, physiotherapy, and risks.",
     "sections": [
       {
         "title": "What may indicate surgery",
@@ -884,8 +884,8 @@ export const proceduresData: Procedure[] =
     "heading": "Tension Band Wiring for Patella and Olecranon Fractures",
     "shortDescription": "Tension band wiring stabilizes fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert the pull into compression across the fracture.",
     "originalName": "Tension band wiring",
-    "title": "Tension Band Wiring for Patella and Olecranon Fractures in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Tension band wiring stabilizes fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert...",
+    "title": "Tension Band Wiring for Patella and Olecranon Fractures in Saharanpur | SCHARI",
+    "metaDescription": "Tension band wiring for displaced patella and olecranon fractures at SCHARI, Saharanpur. How it works, aftercare, and potential risks.",
     "sections": [
       {
         "title": "How it works",
@@ -923,8 +923,8 @@ export const proceduresData: Procedure[] =
     "heading": "Total Hip Replacement in Saharanpur",
     "shortDescription": "Total hip replacement resurfaces or replaces the femoral head and the acetabular socket with artificial parts. It is considered for advanced arthritis or selected fractures when pain and stiffness limit walking despite appropriate conservative or fracture treatment.",
     "originalName": "Total hip replacement",
-    "title": "Total Hip Replacement in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Total hip replacement resurfaces or replaces the femoral head and the acetabular socket with artificial parts. It is considered for advanced arthritis...",
+    "title": "Total Hip Replacement in Saharanpur | SCHARI",
+    "metaDescription": "Total hip replacement for advanced hip arthritis or selected fractures at SCHARI, Saharanpur. Suitability, procedure, recovery, and risks.",
     "sections": [
       {
         "title": "Who may benefit",
@@ -962,8 +962,8 @@ export const proceduresData: Procedure[] =
     "heading": "Total Knee Replacement for Advanced Knee Arthritis",
     "shortDescription": "A total knee replacement resurfaces the worn ends of the thigh bone and shin bone and is completed with a metal-and-polyethylene joint surface. It is considered when knee arthritis causes significant pain or disability after conservative care has not provided enough relief.",
     "originalName": "Total knee replacement",
-    "title": "Total Knee Replacement for Advanced Knee Arthritis in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "A total knee replacement resurfaces the worn ends of the thigh bone and shin bone and is completed with a metal-and-polyethylene joint surface. It is...",
+    "title": "Total Knee Replacement for Advanced Knee Arthritis in Saharanpur | SCHARI",
+    "metaDescription": "Total knee replacement for advanced knee osteoarthritis at SCHARI, Saharanpur. Assessment, surgical plan, rehabilitation, and PM-JAY support.",
     "sections": [
       {
         "title": "When surgery may be discussed",
@@ -1001,8 +1001,8 @@ export const proceduresData: Procedure[] =
     "heading": "Shoulder Replacement for Severe Shoulder Arthritis",
     "shortDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder arthritis or selected severe joint conditions when pain and movement remain limited despite nonsurgical care.",
     "originalName": "Total shoulder replacement",
-    "title": "Shoulder Replacement for Severe Shoulder Arthritis in Saharanpur | Dr. Saamarthya Gupta",
-    "metaDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder...",
+    "title": "Shoulder Replacement for Severe Shoulder Arthritis in Saharanpur | SCHARI",
+    "metaDescription": "Total shoulder replacement for severe shoulder arthritis at SCHARI, Saharanpur. Assessment, implant options, sling care, and physiotherapy.",
     "sections": [
       {
         "title": "How suitability is assessed",
@@ -1034,9 +1034,343 @@ export const proceduresData: Procedure[] =
         "answer": "Physiotherapy may help symptoms and movement, but it cannot replace lost joint surfaces. Surgery is considered only after the expected benefit is discussed."
       }
     ]
+  },
+  {
+    "slug": "partial-knee-replacement",
+    "heading": "Partial Knee Replacement for Single-Compartment Knee Arthritis",
+    "shortDescription": "Partial (unicompartmental) knee replacement resurfaces only the damaged compartment of the knee while preserving healthy cartilage, bone, and ligaments in the rest of the joint.",
+    "originalName": "Partial knee replacement",
+    "title": "Partial Knee Replacement in Saharanpur | SCHARI",
+    "metaDescription": "Partial knee replacement for single-compartment knee osteoarthritis at SCHARI, Saharanpur. Suitability, surgical overview, physiotherapy, and risks.",
+    "sections": [
+      {
+        "title": "When partial knee replacement may be considered",
+        "paragraphs": [
+          "Partial knee replacement may be discussed when osteoarthritis is limited to a single compartment of the knee, the main ligaments are intact, and persistent pain continues to restrict daily activities despite appropriate non-surgical care. Clinical examination and weight-bearing X-rays determine whether partial or total knee replacement is more appropriate."
+        ]
+      },
+      {
+        "title": "How the procedure is performed",
+        "paragraphs": [
+          "The surgeon removes damaged cartilage and bone from the affected compartment only and fits measured metal-and-polyethylene components, leaving the unaffected compartments and cruciate ligaments intact."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Rehabilitation includes pain management, guided walking, and physiotherapy. Risks include infection, blood clots, stiffness, persistent pain, implant loosening or wear, and progression of arthritis in other compartments of the knee over time.",
+          "Orthopaedic evaluation for knee arthritis and joint replacement is available at Saharanpur Charitable Hospital and Research Institute with Dr. Saamarthya Gupta and Dr. Himanshu Verma. Eligible patients may avail Ayushman Bharat PM-JAY coverage."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is partial knee replacement different from total knee replacement?",
+        "answer": "Partial knee replacement resurfaces only one worn compartment of the knee, whereas total knee replacement resurfaces all compartments. Suitability depends on X-ray findings, ligament stability, and clinical examination."
+      },
+      {
+        "question": "Is knee replacement covered under Ayushman Bharat PM-JAY at SCHARI?",
+        "answer": "Joint replacement is covered under PM-JAY for eligible patients. Bring your Ayushman card and a photo identity document during consultation."
+      }
+    ]
+  },
+  {
+    "slug": "laparoscopic-gallbladder-removal",
+    "heading": "Laparoscopic Gallbladder Removal (Cholecystectomy) in Saharanpur",
+    "shortDescription": "Laparoscopic cholecystectomy removes the gallbladder through small abdominal incisions using a camera and surgical instruments. It is the standard surgical option for symptomatic gallstones and gallbladder inflammation.",
+    "originalName": "Laparoscopic gallbladder removal",
+    "title": "Laparoscopic Gallbladder Removal in Saharanpur | SCHARI",
+    "metaDescription": "Laparoscopic gallbladder removal (cholecystectomy) for gallstones at SCHARI General Surgery, Saharanpur. Indications, procedure, recovery, and PM-JAY.",
+    "sections": [
+      {
+        "title": "When gallbladder removal may be advised",
+        "paragraphs": [
+          "Surgery is generally considered when gallstones cause repeated upper abdominal pain, gallbladder inflammation (cholecystitis), infection, or bile duct complications. Asymptomatic gallstones often only require monitoring unless specific clinical factors apply."
+        ]
+      },
+      {
+        "title": "How the procedure is performed",
+        "paragraphs": [
+          "Under general anaesthesia, the surgeon makes small incisions in the abdomen, inserts a laparoscope (camera) and instruments, carefully separates the gallbladder from the bile duct and blood supply, and removes it. In selected complex or inflamed cases, an open surgical approach may be chosen for safety."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Post-operative care includes pain control, wound monitoring, and gradual return to normal diet and daily activities as advised by the surgeon. Potential risks include bleeding, infection, bile leak, bile duct injury, blood clots, or conversion to open surgery.",
+          "Patients in Saharanpur can consult Dr. Ratnakar (MBBS, MS General Surgery) at Saharanpur Charitable Hospital and Research Institute. In-house ultrasound, blood tests, and X-ray are available prior to surgery, and most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I digest food normally without a gallbladder?",
+        "answer": "Yes. The liver continues to produce bile, which flows directly into the small intestine. Your surgeon will guide you on diet during recovery."
+      },
+      {
+        "question": "Are pre-surgery ultrasound and blood tests done at the hospital?",
+        "answer": "Yes. Blood tests, ultrasound, and X-ray are all available in-house at Saharanpur Charitable Hospital."
+      }
+    ]
+  },
+  {
+    "slug": "hernia-repair-surgery",
+    "heading": "Open and Laparoscopic Hernia Repair in Saharanpur",
+    "shortDescription": "Hernia repair surgery returns protruding tissue to its normal position and reinforces the weakened area of the abdominal wall, often using a surgical mesh. Both open and laparoscopic approaches are performed depending on clinical assessment.",
+    "originalName": "Hernia repair, open and laparoscopic",
+    "title": "Open and Laparoscopic Hernia Repair in Saharanpur | SCHARI",
+    "metaDescription": "Open and laparoscopic hernia repair for inguinal, umbilical, and ventral hernias at SCHARI General Surgery, Saharanpur. Assessment and aftercare.",
+    "sections": [
+      {
+        "title": "When hernia repair is recommended",
+        "paragraphs": [
+          "Inguinal, umbilical, and incisional hernias do not close on their own. Planned surgical repair may be advised to relieve discomfort and reduce the risk of bowel obstruction or strangulation. A hernia that becomes hard, painful, or cannot be pushed back requires emergency surgical assessment."
+        ]
+      },
+      {
+        "title": "Open vs laparoscopic repair",
+        "paragraphs": [
+          "In open repair, the surgeon accesses the hernia through a single incision over the site, reduces the tissue, and reinforces the wall with stitches or mesh. In laparoscopic repair, small incisions and a camera are used to place mesh behind the defect. The appropriate method depends on hernia type, size, previous surgeries, and overall fitness."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Patients are advised on wound care, gradual activity progression, and avoiding heavy lifting during healing. Possible risks include wound infection, fluid collection (seroma), bruising, chronic groin or incision pain, mesh-related complications, and hernia recurrence.",
+          "Dr. Ratnakar evaluates planned and emergency hernias at Saharanpur Charitable Hospital and Research Institute. Most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is surgical mesh always used in hernia repair?",
+        "answer": "Mesh is commonly used to strengthen the abdominal wall and lower recurrence risk, though the exact technique depends on the hernia size, location, and patient factors."
+      },
+      {
+        "question": "When is a hernia considered a medical emergency?",
+        "answer": "Come directly to the 24-hour casualty department if a hernia bulge becomes sudden, hard, very tender, discoloured, or accompanied by nausea and vomiting."
+      }
+    ]
+  },
+  {
+    "slug": "appendectomy",
+    "heading": "Appendectomy (Appendix Removal Surgery) in Saharanpur",
+    "shortDescription": "Appendectomy removes an inflamed or infected appendix to prevent rupture and abdominal infection. It may be performed by laparoscopic or open surgery depending on the clinical presentation.",
+    "originalName": "Appendectomy",
+    "title": "Appendectomy (Appendix Surgery) in Saharanpur | SCHARI",
+    "metaDescription": "Emergency and planned appendectomy (laparoscopic or open) at SCHARI General Surgery, Saharanpur. 24-hour surgical casualty and in-house tests.",
+    "sections": [
+      {
+        "title": "When appendectomy is needed",
+        "paragraphs": [
+          "Acute appendicitis typically causes pain starting near the navel and shifting to the lower right abdomen, often with fever, nausea, or loss of appetite. Prompt surgical evaluation is important because a ruptured appendix can cause serious intra-abdominal infection."
+        ]
+      },
+      {
+        "title": "How the operation is performed",
+        "paragraphs": [
+          "Under general anaesthesia, the appendix is removed either laparoscopically through small abdominal incisions or through a lower right abdominal incision (open appendectomy). The choice depends on how advanced the inflammation is and the surgeon's assessment."
+        ]
+      },
+      {
+        "title": "Aftercare and risks",
+        "paragraphs": [
+          "Post-operative care includes antibiotics when indicated, pain management, wound care, and gradual return to normal diet and movement. Risks include wound infection, intra-abdominal abscess, bleeding, bowel irritation, and anaesthesia-related risks.",
+          "24-hour emergency surgical assessment is available through the casualty department at Saharanpur Charitable Hospital and Research Institute, with planned surgical OPD conducted by Dr. Ratnakar."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What should I do if appendicitis pain starts at night?",
+        "answer": "Come directly to the 24-hour casualty department at Jail Chungi, Dehradun Road. Do not self-medicate with painkillers before clinical assessment."
+      },
+      {
+        "question": "Are blood tests and ultrasound available before appendicitis surgery?",
+        "answer": "Yes. In-house pathology, ultrasound, and X-ray are available at the hospital."
+      }
+    ]
+  },
+  {
+    "slug": "proctology-procedures",
+    "heading": "Proctology Procedures for Piles, Fissure, and Fistula in Saharanpur",
+    "shortDescription": "Proctology procedures evaluate and treat anorectal conditions including piles (haemorrhoids), anal fissures, perianal abscesses, and anal fistula when dietary and medical measures are not sufficient.",
+    "originalName": "Proctology procedures",
+    "title": "Proctology Procedures (Piles, Fissure & Fistula) in Saharanpur | SCHARI",
+    "metaDescription": "Assessment and surgical procedures for piles (haemorrhoids), anal fissure, and fistula at SCHARI General Surgery, Saharanpur.",
+    "sections": [
+      {
+        "title": "When a procedure may be considered",
+        "paragraphs": [
+          "Early piles and acute anal fissures often respond to a high-fibre diet, adequate hydration, stool softeners, and prescribed topical medication. Procedural or surgical management may be considered for persistent bleeding, prolapsing piles, chronic non-healing fissures, abscesses, or anal fistulas."
+        ]
+      },
+      {
+        "title": "Evaluation and surgical options",
+        "paragraphs": [
+          "A surgeon takes a detailed history and performs a gentle clinical examination to confirm the diagnosis and rule out other causes of rectal bleeding. Depending on the condition and stage, options may include drainage of an abscess, fissure release, fistula surgery, or haemorrhoid procedures."
+        ]
+      },
+      {
+        "title": "Recovery and risks",
+        "paragraphs": [
+          "Aftercare typically includes sitz baths, high-fibre diet, stool softeners, wound hygiene, and follow-up visits. Potential risks include temporary discomfort during bowel movements, bleeding, infection, delayed healing, or recurrence.",
+          "Patients can consult Dr. Ratnakar (MBBS, MS General Surgery) during evening OPD (4:00 PM to 6:00 PM) at Saharanpur Charitable Hospital and Research Institute."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should rectal bleeding always be examined by a doctor?",
+        "answer": "Yes. Although piles and fissures are common causes, bleeding during bowel movements should always be assessed by a qualified doctor to confirm the diagnosis."
+      },
+      {
+        "question": "Does every case of piles or fissure require surgery?",
+        "answer": "No. Mild or early cases are frequently managed with diet, bowel habit adjustments, and prescribed medicines. Surgery is discussed only when clinically indicated."
+      }
+    ]
+  },
+  {
+    "slug": "normal-operative-delivery",
+    "heading": "Normal Delivery and Operative Delivery (Caesarean Section) in Saharanpur",
+    "shortDescription": "Obstetric delivery services cover monitored vaginal (normal) delivery and caesarean section (C-section) when clinically indicated, supported by a labour room, operating theatre, inpatient beds, and paediatric newborn review.",
+    "originalName": "Normal and operative delivery",
+    "title": "Normal & Operative Delivery (C-Section) in Saharanpur | SCHARI",
+    "metaDescription": "Normal delivery and caesarean section (C-section) at SCHARI Gynaecology & Obstetrics, Saharanpur. Labour room, OT, paediatric newborn review & PM-JAY.",
+    "sections": [
+      {
+        "title": "Planning for delivery",
+        "paragraphs": [
+          "Antenatal check-ups throughout pregnancy help monitor maternal blood pressure, blood sugar, baby growth, and position. Normal vaginal delivery is supported where safe for mother and baby; caesarean section (operative delivery) is advised when medical or obstetric factors make it the safer option."
+        ]
+      },
+      {
+        "title": "Hospital facilities and newborn care",
+        "paragraphs": [
+          "The Gynaecology and Obstetrics department at Saharanpur Charitable Hospital has a labour room, operating theatre, inpatient beds, in-house ultrasound and laboratory, and 24/7 NICU support. Every newborn delivered at the hospital is reviewed by our paediatrician before discharge, with a scheduled day-7 follow-up."
+        ]
+      },
+      {
+        "title": "Postnatal recovery and Ayushman Bharat PM-JAY",
+        "paragraphs": [
+          "Postnatal care includes maternal recovery monitoring, wound care after operative delivery, and breastfeeding/lactation guidance. Delivery is covered under Ayushman Bharat PM-JAY for eligible patients—please register during pregnancy so paperwork is ready.",
+          "Dr. Javeria Fatimah (MBBS, DGO) conducts daily Gynaecology OPD from 11:00 AM to 6:00 PM at Saharanpur Charitable Hospital and Research Institute."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is delivery covered under Ayushman Bharat PM-JAY?",
+        "answer": "Delivery is covered under PM-JAY for eligible patients. Please register during pregnancy and bring your Ayushman card and photo identity document so paperwork is ready."
+      },
+      {
+        "question": "Will a paediatrician examine my newborn baby?",
+        "answer": "Yes. Our paediatrician reviews every newborn before discharge, and parents are given a day-7 follow-up appointment."
+      }
+    ]
+  },
+  {
+    "slug": "obstetric-gynaecological-ultrasound",
+    "heading": "In-House Obstetric and Gynaecological Ultrasound in Saharanpur",
+    "shortDescription": "In-house ultrasound imaging supports antenatal pregnancy monitoring as well as assessment of pelvic pain, PCOS/PCOD, uterine fibroids, and ovarian cysts.",
+    "originalName": "Ultrasound",
+    "title": "In-House Ultrasound (PCPNDT Registered) in Saharanpur | SCHARI",
+    "metaDescription": "In-house obstetric and gynaecological ultrasound at SCHARI, Saharanpur. PCPNDT Act registered unit with same-day reporting for most scans.",
+    "sections": [
+      {
+        "title": "When ultrasound is advised",
+        "paragraphs": [
+          "In obstetrics, ultrasound helps confirm pregnancy, estimate gestational age, and monitor fetal growth and placental position. In gynaecology, pelvic ultrasound helps evaluate uterine fibroids, ovarian cysts, PCOS/PCOD, and causes of pelvic pain or abnormal bleeding."
+        ]
+      },
+      {
+        "title": "What to expect during the scan",
+        "paragraphs": [
+          "Ultrasound uses sound waves rather than radiation. Depending on the scan advised, you may be asked to arrive with a comfortably full bladder. Because radiology and pathology are in-house at Saharanpur Charitable Hospital, most reports are issued the same day."
+        ]
+      },
+      {
+        "title": "PCPNDT Act Compliance",
+        "paragraphs": [
+          "Our ultrasound unit is registered under the PCPNDT Act. Determination of the sex of a foetus is a criminal offence and is never carried out or disclosed here.",
+          "Ultrasound is integrated with daily Gynaecology and Obstetrics OPD (11:00 AM to 6:00 PM) with Dr. Javeria Fatimah at Saharanpur Charitable Hospital and Research Institute."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is ultrasound available inside Saharanpur Charitable Hospital?",
+        "answer": "Yes. Ultrasound is available in-house, and most reports are issued the same day. Our unit is registered under the PCPNDT Act, and the sex of the foetus is never disclosed."
+      },
+      {
+        "question": "Do I need to bring any documents for a pregnancy ultrasound?",
+        "answer": "Yes. Please bring a valid photo identity document, your doctor's prescription, and previous antenatal reports as required under PCPNDT Act regulations."
+      }
+    ]
   }
-]
-;
+];
+
+export interface ProcedureDepartmentMeta {
+  departmentSlug: string;
+  departmentName: string;
+  specialtySchema: string;
+  label: string;
+  doctorSlugs: string[];
+  isUltrasound?: boolean;
+}
+
+const GENERAL_SURGERY_SLUGS = new Set([
+  "laparoscopic-gallbladder-removal",
+  "hernia-repair-surgery",
+  "appendectomy",
+  "proctology-procedures",
+]);
+
+const GYNAECOLOGY_SLUGS = new Set([
+  "normal-operative-delivery",
+  "obstetric-gynaecological-ultrasound",
+]);
+
+export function getProcedureDepartment(slug: string): ProcedureDepartmentMeta {
+  if (GENERAL_SURGERY_SLUGS.has(slug)) {
+    return {
+      departmentSlug: "general-surgery",
+      departmentName: "General and Laparoscopic Surgery",
+      specialtySchema: "Surgical",
+      label: "General & Laparoscopic Surgery procedure",
+      doctorSlugs: ["dr-ratnakar"],
+    };
+  }
+  if (GYNAECOLOGY_SLUGS.has(slug)) {
+    return {
+      departmentSlug: "gynaecology",
+      departmentName: "Gynaecology and Obstetrics",
+      specialtySchema: "Gynecologic",
+      label: "Gynaecology & Obstetrics service",
+      doctorSlugs: ["dr-javeria-fatimah"],
+      isUltrasound: slug === "obstetric-gynaecological-ultrasound",
+    };
+  }
+  return {
+    departmentSlug: "orthopedics",
+    departmentName: "Orthopaedics and Joint Replacement",
+    specialtySchema: "Orthopedic",
+    label: "Orthopaedic procedure",
+    doctorSlugs: ["dr-saamarthya-gupta", "dr-himanshu-verma"],
+  };
+}
+
+export function getProceduresByDepartment(departmentSlug: string): Procedure[] {
+  return proceduresData.filter(
+    (procedure) => getProcedureDepartment(procedure.slug).departmentSlug === departmentSlug
+  );
+}
+
+export function getProceduresForDoctor(doctorSlug: string): Procedure[] {
+  return proceduresData.filter((procedure) =>
+    getProcedureDepartment(procedure.slug).doctorSlugs.includes(doctorSlug)
+  );
+}
 
 export function getProcedureBySlug(slug: string): Procedure | undefined {
   return proceduresData.find((procedure) => procedure.slug === slug);

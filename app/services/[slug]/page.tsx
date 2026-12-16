@@ -32,12 +32,11 @@ const dots = (color: string) => ({
 const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 const SERVICE_TITLES: Record<string, string> = {
-  orthopedics: "Orthopedic Hospital in Saharanpur | SCHARI",
-  gynaecology: "Gynaecology & Maternity Care in Saharanpur | SCHARI",
-  pediatrics: "Pediatrics & Child Care Hospital in Saharanpur | SCHARI",
-  "general-physician":
-    "General Medicine Hospital in Saharanpur | SCHARI",
-  "general-surgery": "General & Laparoscopic Surgery in Saharanpur | SCHARI",
+  orthopedics: "Orthopaedics and Joint Replacement | SCHARI",
+  gynaecology: "Gynaecology and Obstetrics | SCHARI",
+  pediatrics: "Paediatrics | SCHARI Saharanpur",
+  "general-physician": "General Medicine | SCHARI Saharanpur",
+  "general-surgery": "General and Laparoscopic Surgery | SCHARI",
 };
 
 export async function generateStaticParams() {
@@ -208,11 +207,6 @@ export default async function ServicePage({
                     opens: "11:00",
                     closes: "14:00",
                   },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    opens: "18:00",
-                    closes: "21:00",
-                  },
                 ],
               }
             : service.slug === "gynaecology"
@@ -247,7 +241,7 @@ export default async function ServicePage({
                           "Friday",
                           "Saturday",
                         ],
-                        opens: "10:00",
+                        opens: "11:00",
                         closes: "13:00",
                       },
                       {

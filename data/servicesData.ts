@@ -81,61 +81,41 @@ export const servicesData: ServiceItem[] = [
 {
     id: 1,
     slug: "orthopedics",
-    title: "Orthopedics",
-    subtitle: "Advanced Orthopedic Care",
-    keywords: [
-      "orthopedic hospital in Saharanpur",
-      "orthopedic hospital in Saharanpur Uttar Pradesh",
-      "orthopedic hospital in Saharanpur 247001",
-      "orthopedic hospital near me",
-      "best orthopedic hospital in Saharanpur",
-      "orthopedic department in Saharanpur",
-      "bone and joint hospital Saharanpur",
-      "orthopedic care in Saharanpur",
-      "orthopedic treatment near me Saharanpur",
-      "SCHARI orthopedic department",
-      "Saharanpur Charitable Hospital orthopedics",
-    ],
-    doctorSlug: "dr-saamarthya-gupta", 
+    title: "Orthopaedics and Joint Replacement",
+    subtitle: "Bone, Joint & Spine Care",
+    keywords: [],
+    doctorSlug: "dr-saamarthya-gupta",
     description:
-      "Looking for an orthopedic hospital in Saharanpur? Explore joint, sports injury, fracture and back care at Saharanpur Charitable Hospital.",
+      "Our orthopaedic department treats bone, joint and spine conditions in adults. We treat everything from fractures and sports injuries to long-standing arthritis, and we perform knee and hip replacements.",
+    metaDescription:
+      "Treatment for arthritis, fractures, ligament injuries and back pain. Knee and hip replacement. OPD ₹100.",
     hindiSummary:
-      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का परामर्श उपलब्ध है। पहली OPD फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है (OPD समय: सुबह 11:00–2:00 और शाम 6:00–9:00)।",
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, आर्थराइटिस, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, लैब और फिजियोथेरेपी सहायता उपलब्ध है। डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00) परामर्श देते हैं। पहली OPD फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
     images: [
       "/services/saharanpur_charitable_hospital_orthopedic_department.jpg",
       "/services/orthopedic_service_saharanpur_charitable_hospital.jpg"
-      // "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
     ],
-    tags: ["Joint Replacement", "Arthroscopy", "Spine Care"],
+    tags: ["Joint Replacement", "Arthroscopy", "Fracture & Spine Care"],
     doctor: {
       name: "Dr. Saamarthya Gupta",
-      title: "Senior Consultant Surgeon & Chief Surgeon at Saharanpur Charitable Hospital and Research Institute",
+      title: "Orthopaedic Surgeon",
       qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
-      experience: "10+ years of surgical experience",
-      philosophy:
-        "Orthopedic assessment and treatment options depend on the diagnosis, examination, and individual needs.",
-      image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
-      badge: "CHIEF SURGEON",
-      url: "/doctor/dr-saamarthya-gupta", 
+      experience: "10 years of surgical experience",
+      philosophy: "",
+      image: "/doctors/samarthya_gupta_orthopedic_surgen.png",
+      badge: "",
+      url: "/doctor/dr-saamarthya-gupta",
     },
   problems: [
   {
     id: "01",
     slug: "knee-pain-arthritis",
     track: "Reconstructive",
-    keywords: [
-  "knee pain treatment in Saharanpur",
-  "knee arthritis treatment Saharanpur",
-  "knee pain doctor Saharanpur",
-  "ghutne ka dard treatment Saharanpur",
-  "knee pain while walking in Saharanpur",
-  "knee pain treatment near me Saharanpur",
-  
-],
-    title: "Knee Pain & Arthritis",
+    keywords: [],
+    title: "Knee Pain & Osteoarthritis",
     description:
-      "Ghutne mein dard, soojan, ya seedhiyan chadhne mein dikkat? Saharanpur mein knee pain ke liye assessment book karein. Treatment ka faisla jaanch aur dard ke kaaran par depend karta hai.",
+      "Assessment and treatment options for knee pain, swelling, stiffness, and osteoarthritis in Saharanpur. Care depends on clinical examination, X-ray findings, and individual needs.",
     img: "/services/kneePain_saharanpur_charitable_hospital.png",
     symptoms: [
       "Pain while walking or climbing stairs",
@@ -209,191 +189,126 @@ export const servicesData: ServiceItem[] = [
     id: "02",
     slug: "ligament-tears",
     track: "Sports Injury",
-    title: "Ligament Tears (ACL/PCL)",
-    keywords: [
-  "ACL tear treatment Saharanpur",
-  "PCL tear treatment Saharanpur",
-  "ACL and PCL ligament injury assessment Saharanpur",
-  "ACL reconstruction consultation Saharanpur",
-],
+    title: "Ligament Tears (ACL/PCL) & Sports Injuries",
+    keywords: [],
     description:
-      "Learn about ACL and PCL injury assessment and treatment options in Saharanpur. The right plan depends on the injury, examination findings, and activity needs.",
-    img: "https://images.unsplash.com/photo-1597764690523-15bea4c581c9?q=80&w=1000&auto=format&fit=crop",
+      "Assessment and treatment options for ACL/PCL ligament tears, meniscus injuries, ankle sprains, and shoulder or joint sports injuries in Saharanpur.",
+    img: "/services/dr-saamarthya-gupta-best-orthopedic-doctor-sports-injury-specialist-saharanpur.jpg",
     symptoms: [
       "A popping sound at the time of injury",
-      "Rapid swelling within the first few hours",
-      "Knee feeling unstable or giving way",
-      "Difficulty putting full weight on the leg",
-      "Limited range of motion",
+      "Rapid swelling within the first few hours after a sports or exercise injury",
+      "Knee feeling unstable, locking, or giving way",
+      "Difficulty putting full weight on the leg or limited range of motion",
+      "Shoulder pain while lifting or throwing, or an ankle that repeatedly rolls",
     ],
     content: [
       {
-        heading: "What Are ACL and PCL Ligament Tears?",
-        body: "The anterior cruciate ligament (ACL) and posterior cruciate ligament (PCL) help stabilise the knee. These ligaments can be injured during sports, sudden changes of direction, falls, or road accidents. A tear may cause pain, swelling, restricted movement, or a feeling that the knee cannot support your weight.",
+        heading: "What Are ACL, PCL, and Common Sports Injuries?",
+        body: "The anterior cruciate ligament (ACL) and posterior cruciate ligament (PCL) help stabilise the knee. Along with meniscus tears, ankle ligament sprains, shoulder injuries, hamstring strains, and tennis or golfer's elbow, these injuries can occur during sports, gym workouts, sudden changes of direction, falls, or road accidents.",
       },
       {
-        heading: "Common Causes and Symptoms of Ligament Injuries",
-        body: "ACL and PCL injuries may occur during pivoting movements, sudden stops, direct impact, or twisting injuries. Symptoms can include a popping sensation, rapid swelling, difficulty bending the knee, and instability while walking or playing sports. A suspected ligament tear should be assessed rather than diagnosed from symptoms alone.",
+        heading: "What to Do in the First Few Days",
+        body: "For a fresh injury, rest the joint, apply ice in short sessions, use gentle compression, and keep the limb raised when possible. Avoid forcing movement through sharp pain, and do not take painkillers without medical advice. Seek same-day assessment if you cannot bear weight, the joint looks deformed, swelling is rapid, or you felt a pop with immediate instability.",
       },
       {
-        heading: "How Is an ACL or PCL Tear Diagnosed?",
-        body: "An orthopedic specialist may examine knee stability, movement, swelling, and the circumstances of the injury. X-rays may help identify associated bone injuries, while an MRI may be recommended to assess ligament damage and other structures such as the meniscus. The examination and imaging findings help guide the treatment plan.",
+        heading: "How Ligament and Sports Injuries Are Diagnosed",
+        body: "An orthopaedic specialist reviews how the injury happened and examines joint stability, movement, and swelling. X-rays may help rule out associated bone fractures, while an MRI may be recommended to evaluate ligament, meniscus, or tendon damage. Bring previous scans or reports if available.",
       },
       {
-        heading: "ACL and PCL Tear Treatment Options",
-        body: "Treatment depends on the ligament involved, the severity of the tear, knee stability, associated injuries, and your activity goals. Some injuries can be managed with rehabilitation, strengthening exercises, activity modification, and a brace when appropriate. Selected patients, particularly those with significant instability or combined injuries, may be considered for ligament reconstruction surgery.",
+        heading: "Treatment Options & Arthroscopic Reconstruction",
+        body: "Treatment depends on the injury, stability, and your activity goals. Many sports injuries and partial tears improve with physiotherapy, strengthening exercises, activity modification, and prescribed medication or bracing. Selected patients with significant instability or combined injuries may be considered for arthroscopic keyhole surgery or ligament reconstruction, followed by structured rehabilitation.",
       },
       {
-        heading: "What Is Arthroscopic Ligament Reconstruction?",
-        body: "Arthroscopic ligament reconstruction is a surgical option in which a surgeon uses small incisions and a camera to help treat certain knee injuries. When reconstruction is indicated, a graft may be used to restore stability. The procedure, recovery timeline, and expected results vary by injury and patient. Surgery is followed by a structured rehabilitation programme.",
+        heading: "Recovery and Returning to Sport",
+        body: "Recovery varies with the injury and treatment plan. For ACL reconstruction, rehabilitation commonly spans several months before returning to pivoting sports. Return to training should be guided by strength, stability, and clearance from your treating orthopaedic team.",
       },
       {
-        heading: "When Should You Consult an ACL or PCL Specialist?",
-        body: "Seek an orthopedic assessment if your knee gives way, remains swollen after an injury, feels unstable, or prevents you from returning to normal activities. Dr. Saamarthya Gupta can assess a suspected ACL or PCL injury at SCHARI in Saharanpur and discuss appropriate options.",
+        heading: "Disclaimer",
+        body: "This page is general information and not medical advice. Please consult a qualified doctor about your own condition.",
       },
     ],
     faqs: [
       {
-        question: "Which doctor should I consult for an ACL tear in Saharanpur?",
+        question: "Does every ACL tear or sports injury require surgery?",
         answer:
-          "An orthopedic specialist experienced in knee and sports injuries can assess a suspected ACL tear. At SCHARI in Saharanpur, you can request a consultation to discuss your symptoms, examination, imaging, and treatment options.",
+          "No. Many sports injuries and some ACL injuries can be managed without surgery through physiotherapy, strengthening, and activity modification. Surgery is considered when instability, locking, or associated structural damage requires it.",
       },
       {
-        question: "Does every ACL tear require surgery?",
+        question: "What is arthroscopy?",
         answer:
-          "No. Some ACL injuries can be managed without surgery using rehabilitation and activity modification. Reconstruction may be considered for significant instability, associated injuries, or when the patient's activity goals make it appropriate.",
-      },
-      {
-        question: "How much does ACL reconstruction surgery cost?",
-        answer:
-          "The cost varies with the procedure, graft and fixation materials, investigations, hospital stay, and rehabilitation requirements. Contact SCHARI for current pricing and a patient-specific estimate.",
-      },
-      {
-        question: "How long does recovery from ACL reconstruction take?",
-        answer:
-          "Recovery commonly takes several months and may take around 9–12 months or longer before return to demanding pivoting sports. Progress depends on healing, strength, knee stability, and rehabilitation milestones; return to sport should be cleared by the treating team.",
+          "Arthroscopy is a keyhole procedure using a small camera and instruments through tiny incisions to assess or treat selected joint problems. Suitability, risks, and recovery are discussed individually with your orthopaedic surgeon.",
       },
       {
         question: "Can I walk with a torn ACL?",
         answer:
-          "Some people can walk with an ACL tear, while others experience pain, swelling, or instability. Being able to walk does not rule out a serious injury. An orthopedic assessment can help determine the extent of damage.",
+          "Some people can walk after an ACL tear while others experience pain, swelling, or giving way. Being able to walk does not rule out a significant ligament or meniscus injury, so an orthopaedic examination is advisable.",
+      },
+      {
+        question: "What should I bring to my consultation?",
+        answer:
+          "Bring any previous X-rays, MRI scans, prescriptions, and medical reports along with details of how and when the injury occurred.",
       },
     ],
   },
 
   {
-  id: "03",
-  slug: "sports-injury-arthritis-saharanpur",
-  track: "Sports Medicine & Joint Care",
-  keywords: [
-    "sports injury treatment Saharanpur",
-    "sports injury assessment Saharanpur",
-    "sports injury treatment near me Saharanpur",
-    "sports injury doctor Saharanpur",
-    "khel ki chot ka ilaaj Saharanpur",
-    "joint injury after sports or exercise Saharanpur",
-    "knee sports injury assessment Saharanpur",
-    "shoulder sports injury treatment Saharanpur",
-    "ankle sprain treatment Saharanpur",
-    "return to sport after injury Saharanpur",
-    "sports injury care in Saharanpur",
-  ],
-  title: "Sports Injury",
-  description:
-    "Khel ke dauran ya exercise ke baad joint pain, soojan, ya instability ho rahi hai? Dr. Saamarthya Gupta can assess the injury at SCHARI in Saharanpur and discuss suitable next steps.",
-  img: "/services/dr-saamarthya-gupta-best-orthopedic-doctor-sports-injury-specialist-saharanpur.jpg",
-  symptoms: [
-    "Pain or swelling after a sports, gym, or running injury",
-    "Knee giving way, locking, or feeling unstable",
-    "Shoulder pain while lifting or throwing",
-    "Ankle that keeps rolling or stays weak after a sprain",
-    "Joint stiffness that gets worse in the morning or after activity",
-    "Difficulty returning to your sport or daily routine",
-  ],
-  content: [
-    {
-      heading: "Sports Injury Assessment in Saharanpur",
-      body: "Sports injuries and joint arthritis can affect school and college players, gym-goers, runners, cricketers, and people with physically demanding routines. A sprain, ligament tear, or meniscus injury can cause pain and limit activity. Dr. Saamarthya Gupta can assess the injury at SCHARI in Saharanpur and discuss options based on your condition and activity goals.",
-    },
-    {
-      heading: "Common Sports Injuries",
-      body: "Problems that may need assessment include ACL and meniscus tears, ankle ligament sprains, shoulder injuries, hamstring strains, tennis or golfer's elbow, and stress injuries from repeated activity. Treatment options depend on the diagnosis and may include non-surgical care or a procedure when indicated.",
-    },
-    {
-      heading: "What to Do in the First Few Days",
-      body: "For a fresh injury, rest the joint, apply ice in short sessions, use gentle compression, and keep the limb raised when possible. Avoid forcing movement through sharp pain, and do not take painkillers without medical advice. If you cannot bear weight, the joint looks deformed, it is very swollen, or you feel a pop with instant instability, get it checked the same day.",
-    },
-    {
-      heading: "How Sports Injuries Are Diagnosed",
-      body: "Dr. Saamarthya Gupta may review how the injury happened, your symptoms, and your sporting or daily activity, then examine the affected joint. X-rays or MRI may be considered depending on the suspected injury. Bring previous scans, prescriptions, or medical reports if you have them.",
-    },
-    {
-      heading: "Treatment Options at SCHARI",
-      body: "Treatment depends on the injury and examination findings. Options may include activity modification, prescribed medicines, physiotherapy, or a procedure when clinically appropriate. Surgery is not needed for every injury; discuss the potential benefits and risks with the treating surgeon.",
-    },
-    {
-      heading: "Recovery and Returning to Sport",
-      body: "Recovery depends on the injury, your age, fitness level, and rehabilitation plan. Physiotherapy may focus on restoring range of motion, strength, and balance. Ask your treating clinician when to resume training and how to increase activity safely.",
-    },
-    {
-      heading: "When Should You See a Sports Injury Doctor?",
-      body: "Consider an assessment if pain persists, swelling returns, the joint feels unstable, or the injury keeps you from your usual activities. Seek prompt medical care for severe pain, numbness, fever with a hot swollen joint, or inability to walk. You can request an appointment with Dr. Saamarthya Gupta at SCHARI in Saharanpur.",
-    },
-    {
-      heading: "How to Choose a Sports Injury Doctor in Saharanpur",
-      body: "When choosing a sports injury doctor, ask how the injury will be assessed, what the examination or imaging shows, and which treatment options are appropriate. Bring previous reports and ask about follow-up and rehabilitation before deciding on a treatment plan.",
-    },
-  ],
-  faqs: [
-    {
-      question: "Which doctor should I see for a sports injury in Saharanpur?",
-      answer:
-        "An orthopedic specialist is the right doctor to assess sports injuries such as ligament tears, meniscus injuries, and shoulder problems. You can book a consultation at SCHARI in Saharanpur for a full evaluation.",
-    },
-    {
-      question: "Can a sports injury be treated without surgery?",
-      answer:
-        "Many sports injuries improve with rest, physiotherapy, strengthening exercises, and medication prescribed by a doctor. Surgery is considered only when non-surgical treatment does not give adequate function or stability.",
-    },
-    {
-      question: "What is arthroscopy and is it safe?",
-      answer:
-        "Arthroscopy is a keyhole procedure where a small camera and instruments are used to examine and treat a joint through tiny incisions. Whether it is suitable for you depends on your diagnosis, and your orthopedic doctor will explain the risks and benefits before any decision.",
-    },
-    {
-      question: "How long does it take to return to sports after an injury?",
-      answer:
-        "Recovery time varies with the type of injury, the treatment chosen, and how consistently you follow rehabilitation. Your doctor will give you a step-by-step plan rather than a fixed date.",
-    },
-    {
-      question: "Can arthritis develop after a sports injury?",
-      answer:
-        "Yes. Some injuries to cartilage or ligaments can increase the risk of arthritis over time. Early evaluation and proper rehabilitation can help reduce this risk and protect the joint.",
-    },
-    {
-      question: "What should I bring to my first consultation?",
-      answer:
-        "Bring any X-rays, MRI scans, previous prescriptions, and medical reports, along with a short note about when the injury happened and what activity caused it.",
-    },
-  ],
-},
-
-
-
-
+    id: "03",
+    slug: "fractures-trauma",
+    track: "Trauma Care",
+    keywords: [],
+    title: "Fractures & Trauma",
+    description:
+      "Evaluation, plaster immobilisation, closed reduction, and surgical fracture fixation for bone injuries and orthopaedic trauma in Saharanpur.",
+    img: "/services/orthopedic_service_saharanpur_charitable_hospital.jpg",
+    symptoms: [
+      "Severe pain after a fall, road accident, or direct impact",
+      "Visible deformity, swelling, or bruising over a bone or joint",
+      "Inability to bear weight or move the injured limb",
+      "Numbness, tingling, or coldness in fingers or toes after injury",
+      "Open wound over a suspected broken bone",
+    ],
+    content: [
+      {
+        heading: "What Is an Orthopaedic Fracture or Trauma Injury?",
+        body: "A fracture is a partial or complete break in a bone caused by a fall, sports impact, road traffic accident, or weakened bone structure. Fractures can range from stable hairline cracks to displaced or open fractures requiring urgent surgical care.",
+      },
+      {
+        heading: "Common Causes",
+        body: "Road accidents, slips and falls at home or work, sports collisions, and age-related bone thinning (osteoporosis) are frequent causes of arm, wrist, leg, ankle, and hip fractures.",
+      },
+      {
+        heading: "When to Seek Urgent Medical Care",
+        body: "Come directly to the 24-hour emergency department for severe pain after trauma, visible limb deformity, an open wound over the bone, inability to walk or move the limb, or numbness and colour change in the fingers or toes.",
+      },
+      {
+        heading: "How Fractures Are Assessed and Treated at SCHARI",
+        body: "Assessment begins with clinical examination and in-house digital X-ray, with most reports issued the same day. Stable fractures may be treated with splints or plaster casts, while displaced or unstable fractures may require closed reduction or internal fixation (plates, screws, nails, or wires) followed by physiotherapy. Treatment depends on individual examination and imaging findings.",
+      },
+      {
+        heading: "Disclaimer",
+        body: "This page is general information and not medical advice. Please consult a qualified doctor about your own condition.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is X-ray available at the hospital for suspected fractures?",
+        answer:
+          "Yes. Saharanpur Charitable Hospital offers in-house digital X-ray, and most reports are issued the same day.",
+      },
+      {
+        question: "What should I do if a fracture or accident happens at night?",
+        answer:
+          "Come directly to the 24-hour emergency and casualty department at Jail Chungi, Dehradun Road. No prior appointment is needed.",
+      },
+    ],
+  },
 
   {
     id: "04",
     slug: "chronic-back-pain",
     track: "Spine Health",
-    title: "Chronic Back Pain",
-    keywords: [
-  "back pain treatment Saharanpur",
-  "lower back pain doctor Saharanpur",
-  "chronic back pain treatment Saharanpur",
-  "slipped disc assessment Saharanpur",
-  "back pain treatment near me Saharanpur",
-],
+    title: "Back Pain & Sciatica",
+    keywords: [],
     description:
       "Assessment and personalized treatment options for persistent back pain, disc problems, and spinal conditions.",
     img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1000&auto=format&fit=crop",
@@ -464,13 +379,7 @@ export const servicesData: ServiceItem[] = [
     slug: "hip-shoulder-pain",
     track: "Joint Care",
     title: "Hip & Shoulder Joint Pain",
-    keywords: [
-  "hip pain treatment Saharanpur",
-  "hip pain doctor Saharanpur",
-  "shoulder pain treatment Saharanpur",
-  "frozen shoulder assessment Saharanpur",
-  "hip and shoulder pain treatment near me Saharanpur",
-],
+    keywords: [],
     description:
       "Diagnosis and treatment options for persistent hip pain, shoulder pain, stiffness, and joint movement problems.",
     img: "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
@@ -537,124 +446,91 @@ export const servicesData: ServiceItem[] = [
   },
 ],
     why: {
-      title: "Why Choose Our Orthopedic Unit",
-      subtitle: "Orthopedic consultations and appointment details in Saharanpur",
+      title: "Orthopaedic Facilities & Consultants",
+      subtitle: "Orthopaedic assessment, imaging, and surgical care in Saharanpur",
       points: [
-        "Dr. Saamarthya Gupta is the Senior Consultant Surgeon and Chief Surgeon",
-        "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
-        "OPD hours: 11:00 AM–2:00 PM and 6:00 PM–9:00 PM",
-        "Consultation fee: ₹100 first visit; ₹50 follow-up within one year",
+        "Operating theatres, inpatient beds, in-house digital X-ray and laboratory, and physiotherapy support",
+        "Consultants: Dr. Saamarthya Gupta (Morning OPD 11:00 AM–2:00 PM) and Dr. Himanshu Verma (Evening OPD 5:00 PM–7:00 PM)",
+        "Walk in to the OPD desk during consulting hours or call +91 89288 72030",
+        "Consultation fee: ₹100 first visit; ₹50 follow-up (only within 7 days of first visit); PM-JAY cashless joint replacement for eligible patients",
       ],
     },
     steps: {
-      title: "3 Easy Steps to Start Your Recovery",
+      title: "How to Plan Your Visit",
       items: [
         {
-          title: "Book Your Appointment Online",
+          title: "Walk In or Request an Appointment",
           description:
-            "Choose a convenient date and time using the form on this page.",
+            "Register at the OPD desk during consulting hours, call +91 89288 72030, or book online.",
         },
         {
-          title: "Consult Your Orthopedic Specialist",
+          title: "Clinical Examination & Imaging",
           description:
-            "The specialist reviews your history, examines your joint, and discusses any tests that may be needed.",
+            "Your orthopaedic surgeon reviews your symptoms and history, examines the joint, and advises X-ray or further tests if needed.",
         },
         {
-          title: "Start Your Personalized Treatment",
+          title: "Individualised Care Plan",
           description:
-            "Receive a clear plan that may include therapy, medication, or surgery, with follow-up support.",
+            "Discuss appropriate non-surgical or surgical options, rehabilitation, and follow-up.",
         },
       ],
     },
-    testimonials: [
-      {
-        name: "Rajesh K.",
-        location: "Saharanpur",
-        rating: 5,
-        text: "I had knee pain for almost two years and could barely climb stairs. The doctor explained every option clearly and I am now walking comfortably again.",
-      },
-      {
-        name: "Sunita M.",
-        location: "Saharanpur",
-        rating: 5,
-        text: "The team was caring and patient. My back pain has improved a lot after the treatment plan and physiotherapy sessions.",
-      },
-      {
-        name: "Amit S.",
-        location: "Haridwar",
-        rating: 5,
-        text: "After my ligament injury, the arthroscopic surgery was smooth and the recovery guidance was excellent. I got back to playing cricket.",
-      },
-    ],
+    testimonials: [],
     faqs: [
       {
-        question: "Who is the orthopedic surgeon at Saharanpur Charitable Hospital?",
+        question: "Do I need an appointment?",
         answer:
-          "Dr. Saamarthya Gupta is the Senior Consultant Surgeon and Chief Surgeon at SCHARI. His qualifications are MBBS, MS, FIJR (Fellowship in Joint Replacement), and Gold Medallist. He has 10+ years of surgical experience.",
+          "No. You can register at the OPD desk during consulting hours, call +91 89288 72030, or request a slot online.",
       },
       {
-        question: "What is the OPD doctor consultation fee for orthopedics?",
+        question: "Is knee replacement covered under Ayushman Bharat?",
         answer:
-          "The orthopedic consultation fee is ₹100 for a first visit and ₹50 for a follow-up within one year.",
+          "Joint replacement is covered under PM-JAY for eligible patients. Bring your Ayushman card and a photo identity document.",
       },
       {
-        question: "When should I consider knee replacement surgery in Saharanpur?",
+        question: "Do you have an X-ray facility?",
         answer:
-          "Knee replacement may be discussed when knee arthritis causes ongoing pain and limits daily activities. Whether surgery is suitable depends on an orthopedic assessment, imaging, and the treatment options already considered.",
+          "Yes. We offer in-house digital X-ray, and most reports are issued the same day.",
       },
       {
-        question: "Are Ayushman Bharat PM-JAY and cashless health insurance accepted for orthopedic surgeries?",
+        question: "Who are the orthopaedic consultants and what are their OPD hours?",
         answer:
-          "Please contact the hospital to confirm whether PM-JAY or a particular insurance or cashless plan is accepted for your procedure. Eligibility and approval can vary.",
+          "Dr. Saamarthya Gupta (MBBS, MS, FIJR, Gold Medallist) attends morning OPD from 11:00 AM to 2:00 PM (no evening OPD). Dr. Himanshu Verma (MBBS, MS Orthopaedics) attends evening OPD from 5:00 PM to 7:00 PM.",
       },
       {
-        question: "Where is the orthopedic department located and what are the OPD timings?",
+        question: "What is the OPD consultation fee for orthopaedics?",
         answer:
-          "The hospital is at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. Orthopedic OPD hours are 11:00 AM–2:00 PM and 6:00 PM–9:00 PM. Please contact the hospital to confirm the schedule for the day you plan to visit.",
+          "The orthopaedic consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
       },
     ],
   },
   {
     id: 2,
     slug: "gynaecology",
-    title: "Gynaecology",
-    subtitle: "Pregnancy, maternity & women's health",
-    keywords: [
-      "gynaecology services Saharanpur",
-      "gynaecology department Saharanpur",
-      "maternity hospital in Saharanpur",
-      "pregnancy care Saharanpur",
-      "antenatal care Saharanpur",
-      "high-risk pregnancy care Saharanpur",
-      "normal delivery and C-section care Saharanpur",
-      "PCOS PCOD care Saharanpur",
-      "menstrual health Saharanpur",
-      "uterine fibroid and ovarian cyst care Saharanpur",
-      "postnatal care Saharanpur",
-    ],
+    title: "Gynaecology and Obstetrics",
+    subtitle: "Antenatal, Delivery & Women's Health",
+    keywords: [],
     doctorSlug: "dr-javeria-fatimah",
     description:
-      "Gynaecology and maternity consultations in Saharanpur with Dr. Javeria Fatimah (MBBS, DGO), who has 8+ years of clinical experience. Listed care areas include antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual concerns, fibroid and ovarian cyst assessment, and postnatal guidance.",
+      "Our gynaecology department provides antenatal care, delivery and postnatal care, along with treatment for gynaecological conditions in women of all ages.",
     metaDescription:
-      "Gynaecology & maternity care at SCHARI Saharanpur: pregnancy & high-risk pregnancy care, PCOS/PCOD, fibroids, ovarian cysts. Daily OPD 11 AM–6 PM, ₹100 fee.",
+      "Antenatal care, delivery, PCOS, fibroids and postnatal care. Daily OPD, ultrasound in house.",
     hindiSummary:
-      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक है; पहली फीस ₹100 और 1 वर्ष के भीतर फॉलो-अप ₹50 है।",
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, प्रसव, इन-हाउस अल्ट्रासाउंड (PCPNDT एक्ट पंजीकृत), PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
     ],
-    tags: ["Maternity", "PCOS Care", "Laparoscopy"],
+    tags: ["Maternity", "PCOS Care", "In-House Ultrasound"],
     doctor: {
       name: "Dr. Javeria Fatimah",
-      title: "Gynecologist & Obstetrician",
+      title: "Gynaecologist & Obstetrician",
       qualification: "MBBS, DGO (Gynaecology)",
-      experience: "8+ years of clinical experience",
-      philosophy:
-        "Clinical focus includes pregnancy and antenatal care, high-risk pregnancy, PCOS/PCOD, menstrual concerns, and postnatal care.",
-      image:
-        "/doctors/Javeria_Fatimah_ gynecologist.jpeg",
-      badge: "GYNECOLOGY & OBSTETRICS",
+      experience: "8 years of clinical experience",
+      philosophy: "",
+      image: "/doctors/Javeria_Fatima_Gynaecologis.png",
+      badge: "",
       url: "/doctor/dr-javeria-fatimah"
     },
     problems: [
@@ -662,41 +538,45 @@ export const servicesData: ServiceItem[] = [
         id: "01",
         slug: "high-risk-pregnancy",
         track: "Maternity",
-        title: "High-Risk Pregnancy",
+        title: "Antenatal & High-Risk Pregnancy Care",
         description:
-          "Assessment and follow-up for pregnancies that may need closer clinical attention.",
+          "Antenatal check-ups, fetal monitoring, delivery planning, postnatal care, and closer clinical follow-up for high-risk pregnancies.",
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         metaDescription:
-          "High-risk pregnancy assessment, antenatal care and fetal monitoring at SCHARI, Dehradun Road, Saharanpur. Gynaecology OPD daily 11 AM–6 PM; ₹100 first visit.",
+          "Antenatal check-ups, high-risk pregnancy care, delivery and postnatal follow-up at SCHARI, Dehradun Road, Saharanpur. Daily OPD 11 AM–6 PM.",
         faqs: [
           {
             question: "Which signs during pregnancy need prompt medical attention?",
-            answer: "Bleeding or severe abdominal pain, reduced or unusual baby movements, swelling of the face or hands with headache, blood pressure that rises during pregnancy, or a gestational diabetes diagnosis should be reviewed by a doctor promptly.",
+            answer: "Bleeding or severe abdominal pain, fluid leaking from the vagina, reduced or unusual baby movements, swelling of the face or hands with headache, rising blood pressure, or severe lasting morning sickness should be reviewed by a doctor promptly.",
           },
           {
-            question: "Where can I get high-risk pregnancy follow-up in Saharanpur?",
-            answer: "The gynaecology department at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, lists antenatal care and fetal monitoring. OPD is open daily from 11:00 AM to 6:00 PM; the first consultation is ₹100 and a follow-up within one year is ₹50.",
+            question: "Does SCHARI Saharanpur provide delivery, ultrasound, and postnatal care?",
+            answer: "Yes. Services include antenatal check-ups and monitoring, normal and operative delivery (C-section), in-house ultrasound (PCPNDT Act registered; foetal sex is never disclosed), paediatric newborn review before discharge, and postnatal and lactation guidance.",
           },
         ],
         symptoms: [
-          "Blood pressure that rises during pregnancy",
-          "Gestational diabetes diagnosis",
+          "Missed period or confirmed pregnancy needing antenatal care",
+          "Blood pressure that rises during pregnancy or gestational diabetes",
           "Reduced or unusual baby movements",
           "Swelling of face or hands with headache",
-          "Bleeding or severe abdominal pain",
+          "Bleeding, fluid leaking, or severe lower abdominal pain",
         ],
         content: [
           {
-            heading: "Understanding High-Risk Pregnancy",
-            body: "A pregnancy may need closer clinical review because of a patient's health, pregnancy history, or a concern that develops during pregnancy. A clinician assesses each situation individually.",
+            heading: "Antenatal and High-Risk Pregnancy Care",
+            body: "Regular antenatal consultations help monitor maternal health and fetal growth throughout pregnancy. Some pregnancies require closer clinical review because of blood pressure, gestational diabetes, previous pregnancy history, or concerns that arise during pregnancy.",
           },
           {
-            heading: "Antenatal Care and Monitoring",
-            body: "Dr. Javeria's listed services include antenatal care and fetal monitoring. The doctor can discuss which follow-up and monitoring are appropriate for each pregnancy.",
+            heading: "In-House Ultrasound & Monitoring",
+            body: "Ultrasound and laboratory investigations are available in-house. Our ultrasound unit is registered under the PCPNDT Act; determination of the sex of a foetus is a criminal offence and is never carried out here.",
           },
           {
-            heading: "Discussing Next Steps",
-            body: "Bring relevant medical and pregnancy history to the consultation. Dr. Javeria can review the information and discuss appropriate next steps.",
+            heading: "Delivery and Postnatal Care",
+            body: "Services include normal and operative delivery (caesarean section), with a labour room, operating theatre, inpatient beds, and paediatric review of every newborn before discharge. Postnatal recovery and lactation guidance are also provided. Eligible patients are covered under Ayushman Bharat PM-JAY.",
+          },
+          {
+            heading: "Disclaimer",
+            body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
           },
         ],
       },
@@ -786,102 +666,103 @@ export const servicesData: ServiceItem[] = [
       },
       {
         id: "04",
-        slug: "pregnancy-care",
-        track: "Maternity",
-        title: "Pregnancy Care",
+        slug: "menstrual-menopausal-health",
+        track: "Women's Health",
+        title: "Menstrual Irregularities & Menopausal Health",
         description:
-          "Antenatal checkups, pregnancy monitoring, and guidance throughout pregnancy.",
+          "Clinical evaluation and management for irregular or heavy periods, adolescent menstrual concerns, and menopausal symptoms.",
         img: "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
         metaDescription:
-          "Pregnancy and antenatal checkups, delivery care discussion and postnatal guidance at SCHARI, Saharanpur. Daily OPD 11 AM–6 PM; ₹100 first consultation.",
+          "Menstrual irregularities, adolescent gynaecology and menopausal health consultations at SCHARI, Saharanpur. Daily OPD 11 AM–6 PM.",
         faqs: [
           {
-            question: "Does SCHARI Saharanpur provide delivery and postnatal care?",
-            answer: "Listed services include care related to normal delivery and cesarean section, as well as postnatal recovery and lactation guidance. Patients can discuss care options during a consultation.",
+            question: "When should I consult a gynaecologist for irregular or heavy periods?",
+            answer: "Consult a gynaecologist if cycles are consistently irregular, bleeding is unusually heavy or prolonged, bleeding occurs between periods or after menopause, or period pain disrupts daily activities.",
           },
           {
-            question: "When should I see a doctor during pregnancy?",
-            answer: "Spotting or bleeding, pain in the lower abdomen, fluid leaking from the vagina, or severe or lasting morning sickness should be reviewed by a doctor.",
+            question: "Are blood tests and ultrasound available in-house for menstrual evaluation?",
+            answer: "Yes. Both in-house pathology and ultrasound are available at Saharanpur Charitable Hospital to support clinical evaluation.",
           },
         ],
         symptoms: [
-          "A missed period or positive home test",
-          "Morning sickness that is severe or lasting",
-          "Spotting or bleeding",
-          "Pain in the lower abdomen",
-          "Fluid leaking from the vagina",
+          "Irregular, delayed, or missed menstrual cycles",
+          "Heavy or prolonged menstrual bleeding",
+          "Severe menstrual cramps or pelvic pain",
+          "Hot flushes, sleep disturbance, or mood changes around menopause",
+          "Bleeding after menopause",
         ],
         content: [
           {
-            heading: "Complete Antenatal Journey",
-            body: "Antenatal consultations provide an opportunity to discuss pregnancy progress, health concerns, and the next steps in care.",
+            heading: "Menstrual, Adolescent, and Menopausal Care",
+            body: "Women's hormonal and reproductive health changes across adolescence, reproductive years, and menopause. Irregular cycles, heavy bleeding, painful periods, or menopausal symptoms can be evaluated in daily OPD.",
           },
           {
-            heading: "Discussing Delivery Care",
-            body: "Dr. Javeria's listed services include care related to normal delivery and cesarean section. Patients can discuss their questions and care options during a consultation.",
+            heading: "Assessment and Management",
+            body: "Evaluation includes a review of menstrual history, symptoms, and—where clinically indicated—blood tests or in-house ultrasound. Management is tailored to the underlying cause and individual needs.",
           },
           {
-            heading: "Postnatal Care",
-            body: "Listed postnatal services include recovery and lactation guidance after delivery.",
+            heading: "Disclaimer",
+            body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
           },
         ],
       },
     ],
     why: {
-      title: "Gynaecology Care at SCHARI",
-      subtitle: "Meet the specialist and review the department's listed care areas",
+      title: "Gynaecology & Maternity Facilities",
+      subtitle: "Department facilities and consultation details at SCHARI",
       points: [
-        "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience.",
-        "Her listed clinical focus includes pregnancy care, high-risk pregnancy, PCOS/PCOD, menstrual concerns, fibroids, and ovarian cysts.",
-        "Listed services include antenatal care, fetal monitoring, gynecological laparoscopic procedures, and postnatal guidance.",
-        "Consultations are available in Hindi, English, and Urdu.",
+        "Labour room, operating theatre, inpatient beds, in-house ultrasound (PCPNDT Act registered) and laboratory",
+        "Paediatrician reviews every newborn delivered at the hospital before discharge",
+        "Consultant: Dr. Javeria Fatimah (MBBS, DGO) — daily OPD 11:00 AM–6:00 PM in Hindi, English, and Urdu",
+        "Consultation ₹100 first visit; ₹50 follow-up (only within 7 days of first visit); delivery covered under Ayushman Bharat PM-JAY for eligible patients",
       ],
     },
     steps: {
-      title: "3 Easy Steps",
+      title: "How to Plan Your Visit",
       items: [
         {
-          title: "Book a Consultation",
+          title: "Walk In or Call to Book",
           description:
-            "Use the hospital's appointment page or call to confirm availability.",
+            "Register at the OPD desk daily between 11:00 AM and 6:00 PM, call +91 89288 72030, or book online.",
         },
         {
           title: "Consult With Your Specialist",
           description:
-            "Discuss your symptoms, medical history, and questions with Dr. Javeria.",
+            "Discuss your symptoms, pregnancy or menstrual history, and previous reports with Dr. Javeria Fatimah.",
         },
         {
-          title: "Discuss Next Steps",
+          title: "Investigations & Follow-Up",
           description:
-            "The doctor can explain the assessment and care options relevant to your situation.",
+            "Complete any advised in-house ultrasound or laboratory tests and review your care plan.",
         },
       ],
     },
+    testimonials: [],
     faqs: [
       {
-        question: "Who provides gynaecology and obstetric consultations at SCHARI?",
+        question: "Is ultrasound available at the hospital?",
         answer:
-          "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8+ years of clinical experience. She consults at Saharanpur Charitable Hospital and Research Institute in Saharanpur.",
+          "Yes. Ultrasound is available in-house. Our unit is registered under the PCPNDT Act, and the sex of the foetus is never disclosed.",
+      },
+      {
+        question: "Is delivery covered under Ayushman Bharat?",
+        answer:
+          "Delivery is covered under PM-JAY for eligible patients. Please register during pregnancy so the paperwork is ready.",
+      },
+      {
+        question: "Will a paediatrician see my baby?",
+        answer:
+          "Yes. Our paediatrician reviews every newborn before discharge.",
       },
       {
         question: "What are the gynaecology OPD hours and consultation fees?",
         answer:
-          "Dr. Javeria's OPD is open every day from 11:00 AM to 6:00 PM. The first consultation is ₹100. A follow-up visit within one year is ₹50.",
+          "Gynaecology OPD is open daily from 11:00 AM to 6:00 PM. The first consultation is ₹100, and a follow-up visit is ₹50 only if the patient returns within 7 days of the first visit.",
       },
       {
-        question: "What gynaecology and maternity services are listed?",
+        question: "What gynaecological conditions are treated in this department?",
         answer:
-          "Listed services include antenatal care and fetal monitoring, care related to normal delivery and cesarean section, PCOS/PCOD management, menstrual health, assessment of fibroids and ovarian cysts, gynecological laparoscopic procedures, and postnatal and lactation guidance.",
-      },
-      {
-        question: "What concerns can I discuss with the gynaecology specialist?",
-        answer:
-          "Patients can discuss pregnancy care, PCOS/PCOD, irregular or heavy periods, pelvic pain, fibroids, ovarian cysts, reproductive infections, and adolescent health with Dr. Javeria.",
-      },
-      {
-        question: "Which languages does Dr. Javeria speak?",
-        answer:
-          "Dr. Javeria speaks Hindi, English, and Urdu.",
+          "Conditions include antenatal and high-risk pregnancy, PCOS/PCOD, menstrual irregularities, uterine fibroids, ovarian cysts, and adolescent and menopausal health.",
       },
     ],
   },
@@ -889,49 +770,43 @@ export const servicesData: ServiceItem[] = [
   {
     id: 3,
     slug: "pediatrics",
-    title: "Pediatrics",
-    subtitle: "Child Healthcare & Immunization",
-    keywords: [
-      "children hospital in Saharanpur",
-      "pediatric hospital Saharanpur",
-      "child care hospital Saharanpur",
-      "newborn care hospital Saharanpur",
-      "NICU hospital Saharanpur",
-      "child vaccination center Saharanpur",
-      "pediatrics department Saharanpur",
-      "SCHARI hospital Saharanpur",
-    ],
-    doctorSlug: "dr-surekha-meena", 
-    description: "Comprehensive child healthcare, newborn care and vaccination in Saharanpur. Led by Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) with 24/7 NICU, childhood asthma, growth monitoring, and routine immunization at ₹100 OPD.",
-    metaDescription: "Pediatrics & child care at SCHARI, Dehradun Road, Saharanpur: newborn care, NICU, child vaccination, asthma & growth monitoring. ₹100 OPD consultation.",
-    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के शिशु रोग विभाग में नवजात शिशु देखभाल, NICU, बच्चों का टीकाकरण, अस्थमा व एलर्जी और ग्रोथ मॉनिटरिंग की सुविधा उपलब्ध है। OPD परामर्श फीस ₹100 है।",
+    title: "Paediatrics",
+    subtitle: "Newborn, Infant & Child Healthcare",
+    keywords: [],
+    doctorSlug: "dr-surekha-meena",
+    description:
+      "Our paediatric department cares for newborns, infants and children. We cover routine immunisation, growth monitoring, childhood illness, inpatient care, and 24/7 NICU support.",
+    metaDescription:
+      "Newborn care, immunisation, childhood illness and growth monitoring. Morning and evening OPD.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के शिशु रोग विभाग में नवजात शिशु देखभाल, 24×7 NICU, बच्चों का टीकाकरण (राष्ट्रीय एवं IAP शेड्यूल), अस्थमा व एलर्जी, बुखार, दस्त और ग्रोथ मॉनिटरिंग की सुविधा उपलब्ध है। OPD समय: सुबह 11:00–1:00 और शाम 6:00–7:00 बजे। पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 OPD",
     icon: Baby,
     images: [
      '/services/padiatrics_saharanpur_charitable_hospital.webp',
     ],
-    tags: ["Vaccination", "Newborn Care", "Growth Monitoring"],
+    tags: ["Immunisation", "Newborn & 24/7 NICU", "Growth Monitoring"],
     doctor: {
       name: "Dr. Surekha Meena",
-      title: "Chief Consultant Pediatrician",
+      title: "Paediatrician",
       qualification: "MBBS, DCH, DNB (Paediatrics)",
-      experience: "10 years + of clinical practice",
-      philosophy: "Gentle, compassionate healthcare ensuring every child grows up healthy, strong, and resilient.",
-      image: "/doctors/surekha_meena_paediatrics.jpeg",
-      badge: "HEAD OF PEDIATRICS",
-      url:"/doctor/dr-surekha-meena"
+      experience: "10 years of clinical experience",
+      philosophy: "",
+      image: "/doctors/surekha_meena_paediatrics.png",
+      badge: "",
+      url: "/doctor/dr-surekha-meena"
     },
     problems: [
    {
     id: "01",
     slug: "vaccination-schedules",
-    track: "Immunization",
-    title: "Vaccination Schedules",
+    track: "Immunisation",
+    title: "Immunisation Schedules",
     description:
-      "Complete WHO-compliant immunization tracking and administration.",
+      "National immunisation schedule and Indian Academy of Paediatrics (IAP) vaccines with individual immunisation record cards.",
     img: "/services/vaccination_shedule.webp",
     metaDescription:
-      "Child vaccination in Saharanpur: immunization schedule review, missed-dose catch-up and vaccination records at SCHARI pediatrics. ₹100 OPD.",
+      "Child immunisation in Saharanpur: national schedule and IAP vaccines, catch-up doses and vaccination cards at SCHARI.",
     faqs: [
       {
         question: "What should I do if my child missed a vaccine dose?",
@@ -1122,52 +997,98 @@ export const servicesData: ServiceItem[] = [
         body: "A balanced diet with enough protein, iron, calcium, and vitamins supports growth. Your pediatrician can suggest age-appropriate foods and supplements only when they are needed.",
       },
       {
-        heading: "When Should You Consult a Pediatrician?",
+        heading: "When Should You Consult a Paediatrician?",
         body: "Consult a doctor if your child has stopped gaining weight, seems to have lost skills they previously had, or is not meeting milestones for their age. Early support often makes a big difference.",
+      },
+    ],
+  },
+  {
+    id: "05",
+    slug: "fevers-diarrhoea",
+    track: "Childhood Illness",
+    title: "Childhood Fevers & Diarrhoea",
+    description:
+      "Assessment and inpatient or outpatient care for childhood fevers, infections, diarrhoea, and dehydration.",
+    img: "/services/padiatrics_saharanpur_charitable_hospital.webp",
+    metaDescription:
+      "Assessment and care for childhood fevers, infections, diarrhoea and dehydration at SCHARI Paediatrics, Saharanpur.",
+    faqs: [
+      {
+        question: "When does a child with fever or diarrhoea need urgent hospital care?",
+        answer: "Come directly to the 24-hour emergency department if your child is drowsy, not feeding or unable to keep fluids down, breathing fast, has sunken eyes or very few wet nappies, or has a high fever that is not settling.",
+      },
+      {
+        question: "Are blood tests and inpatient paediatric beds available at SCHARI?",
+        answer: "Yes. In-house pathology, paediatric inpatient beds, and 24-hour emergency cover are available at the hospital.",
+      },
+    ],
+    symptoms: [
+      "Persistent or high fever",
+      "Loose motions or repeated vomiting",
+      "Dry mouth, crying without tears, or fewer wet nappies",
+      "Refusal to feed or unusual drowsiness",
+      "Fast or difficult breathing",
+    ],
+    content: [
+      {
+        heading: "Childhood Fevers, Infections, and Diarrhoea",
+        body: "Viral and bacterial infections, seasonal fevers, and stomach upsets are common in infants and children. Diarrhoea and vomiting can lead to dehydration quickly in young children if fluids are not replaced.",
+      },
+      {
+        heading: "When to Seek Urgent Care",
+        body: "Bring your child to the 24-hour casualty department immediately if they are drowsy, not feeding, breathing fast, vomiting repeatedly, or showing signs of dehydration.",
+      },
+      {
+        heading: "Assessment and Treatment",
+        body: "Evaluation includes clinical examination and in-house laboratory tests where indicated. Care may involve oral rehydration, prescribed medicines, or inpatient monitoring and intravenous fluids when needed.",
+      },
+      {
+        heading: "Disclaimer",
+        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
       },
     ],
   },
     ],
 
     why: {
-  title: "Why Choose Our Pediatric Care",
-  subtitle: "Gentle, expert care for every stage of childhood",
+  title: "Paediatric Facilities & Care",
+  subtitle: "Newborn, infant, and child healthcare at SCHARI",
   points: [
-    "Experienced pediatrician  with 10+ years of child care",
-    "Complete immunization and growth monitoring under one roof",
-    "Kid-friendly, comforting environment",
-    "Clear guidance for parents at every visit",
+    "Paediatric beds, 24/7 NICU, in-house laboratory, and 24-hour emergency cover",
+    "Immunisation clinic offering national schedule and IAP vaccines with immunisation record cards",
+    "Newborn review before discharge, day-7 follow-up, and growth and developmental monitoring",
+    "Consultant: Dr. Surekha Meena (OPD 11:00 AM–1:00 PM & 6:00 PM–7:00 PM); ₹100 first visit, ₹50 follow-up (only within 7 days of first visit)",
   ],
 },
 steps: {
-  title: "3 Easy Steps to Your Child's Care",
+  title: "How to Plan Your Visit",
   items: [
-    { title: "Book Your Appointment Online", description: "Choose a convenient date and time using the form on this page." },
-    { title: "Consult Your Pediatrician", description: "The doctor examines your child and reviews their history." },
-    { title: "Follow the Care Plan", description: "Receive clear guidance, treatment, and follow-up visits." },
+    { title: "Walk In or Request an Appointment", description: "Register at the OPD desk during consulting hours, call +91 89288 72030, or book online." },
+    { title: "Consult Your Paediatrician", description: "The doctor examines your child, reviews growth or immunisation records, and advises any tests needed." },
+    { title: "Follow the Care Plan", description: "Receive clear treatment, feeding or immunisation guidance, and scheduled follow-up." },
   ],
 },
 testimonials: [],
     faqs: [
       {
-        question: "Who is the lead child specialist and pediatrician at Saharanpur Charitable Hospital?",
-        answer: "Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) is the Chief Consultant Pediatrician at SCHARI. With over 10 years of clinical experience, she specializes in newborn care, Level 2 NICU stabilization, routine childhood immunization, growth tracking, and pediatric asthma management.",
+        question: "Do you give the government immunisations?",
+        answer: "Yes. We provide the vaccines in the national schedule, and the additional vaccines advised by the Indian Academy of Paediatrics (IAP).",
       },
       {
-        question: "What is the consultation fee for pediatric OPD?",
-        answer: "The pediatric OPD consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days. Pediatric emergency and neonatal ICU support are active 24 hours a day, 365 days a year.",
+        question: "My baby was born here. When should the first visit be?",
+        answer: "We ask you to bring your baby back on day seven. The appointment is given at discharge.",
       },
       {
-        question: "Does the hospital have a dedicated NICU for premature or jaundiced babies?",
-        answer: "Yes. Saharanpur Charitable Hospital features an advanced Neonatal Intensive Care Unit (NICU) equipped with warmers, phototherapy units, multipara monitors, and syringe pumps for critical care of premature or low-birth-weight newborns.",
+        question: "Do you keep an immunisation record?",
+        answer: "Yes. We issue a card at the first visit and record every dose given.",
       },
       {
-        question: "Are complete IAP and WHO childhood vaccination schedules available?",
-        answer: "Yes. We maintain a full inventory of WHO and Indian Academy of Pediatrics (IAP) approved vaccines with strict cold-chain monitoring for infants, toddlers, and adolescents.",
+        question: "Is 24/7 NICU and emergency paediatric care available?",
+        answer: "Yes. Saharanpur Charitable Hospital provides 24/7 NICU support, paediatric inpatient beds, in-house laboratory testing, and 24-hour emergency cover.",
       },
       {
-        question: "When should I bring my child for emergency pediatric care?",
-        answer: "Seek immediate hospital care for breathing difficulty, persistent high fever exceeding 102°F, continuous vomiting or inability to retain fluids, extreme lethargy, bluish lips, or sudden allergic rashes. Our casualty and pediatric teams are available 24/7.",
+        question: "What are the paediatric OPD timings and consultation fee?",
+        answer: "Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) consults from 11:00 AM to 1:00 PM and 6:00 PM to 7:00 PM. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
       },
     ],
   },
@@ -1175,37 +1096,31 @@ testimonials: [],
     id: 4,
     slug: "general-physician",
     title: "General Medicine",
-    subtitle: "Internal Medicine & Primary Care",
-    keywords: [
-      "general physician in Saharanpur",
-      "general medicine hospital in Saharanpur",
-      "internal medicine department Saharanpur",
-      "senior general physician Saharanpur",
-      "diabetes and blood pressure hospital Saharanpur",
-      "fever dengue typhoid hospital Saharanpur",
-      "routine health checkup Saharanpur",
-      "charitable hospital general medicine Saharanpur",
-      "SCHARI hospital Saharanpur",
-    ],
+    subtitle: "Internal Medicine & Adult Care",
+    keywords: [],
     doctorSlug: "dr-rajendran-pillai",
-    description: "Experienced General Medicine & Internal Medicine department at Saharanpur Charitable Hospital (Dehradun Road). Evaluation and care for fever, dengue, diabetes, BP, and thyroid with 24/7 emergency & lab. ₹100 OPD (₹50 follow-up within 7 days).",
-    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल मेडिसिन विभाग में बुखार, डेंगू, टाइफाइड, डायबिटीज (शुगर), ब्लड प्रेशर और थायरॉयड का परामर्श उपलब्ध है। नई OPD फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है। 24×7 इमरजेंसी और इन-हाउस पैथोलॉजी लैब की सुविधा उपलब्ध है।",
+    description:
+      "Our general medicine department evaluates and manages adult medical conditions, including sudden illness and long-term disease.",
+    metaDescription:
+      "Diabetes, blood pressure, thyroid, and fevers including dengue and typhoid—in-house pathology.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल मेडिसिन विभाग में टाइप 2 डायबिटीज, हाई ब्लड प्रेशर, थायरॉयड, कोलेस्ट्रॉल, डेंगू, टाइफाइड, मलेरिया और श्वसन संक्रमण का परामर्श उपलब्ध है। इन-हाउस पैथोलॉजी लैब (अधिकांश रिपोर्ट उसी दिन), डिजिटल ECG, एक्स-रे और 24×7 इमरजेंसी सुविधा उपलब्ध है। OPD समय: सुबह 11:00–2:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50।",
     discount: "₹100 OPD",
     icon: Stethoscope,
     images: [
       'https://plus.unsplash.com/premium_photo-1673953509975-576678fa6710?q=80&w=1170&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1170&auto=format&fit=crop'
     ],
-    tags: ["Diabetes Care", "Hypertension", "Health Screening"],
+    tags: ["Diabetes & BP Care", "Fever & Infections", "In-House Pathology"],
     doctor: {
       name: "Dr. Rajendran Pillai",
-      title: "Senior General Medicine",
+      title: "Physician (General Medicine)",
       qualification: "MBBS, MD (General Medicine)",
-      experience: "40+ years of clinical practice",
-      philosophy: "Thorough clinical evaluation, clear guidance, and structured long-term follow-up for adult and senior health.",
-      image: "/doctors/rajendra_pillai_General Medicine.jpeg",
-      badge: "INTERNAL MEDICINE",
-      url:"/doctor/dr-rajendran-pillai"
+      experience: "Over 40 years of clinical experience",
+      philosophy: "",
+      image: "/doctors/rajendra_pillai_General Medicine.png",
+      badge: "",
+      url: "/doctor/dr-rajendran-pillai"
     },
     problems: [
      {
@@ -1255,7 +1170,7 @@ testimonials: [],
       },
       {
         question: "How much does a diabetes or BP follow-up visit cost at Saharanpur Charitable Hospital?",
-        answer: "A new General Medicine OPD visit is ₹100, and follow-up visits within 7 days are ₹50, making regular chronic care affordable for families in Saharanpur.",
+        answer: "A first General Medicine OPD visit is ₹100, and a follow-up visit is ₹50 only if the patient returns within 7 days of the first visit.",
       },
     ],
     
@@ -1403,152 +1318,185 @@ testimonials: [],
       },
     ],
   },
+  {
+    id: "05",
+    slug: "respiratory-older-adult-care",
+    track: "Internal Medicine",
+    title: "Respiratory Infections & Older Adult Care",
+    description:
+      "Evaluation and ongoing follow-up for respiratory and chest infections as well as general health concerns in older adults.",
+    img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1170&auto=format&fit=crop",
+    metaDescription:
+      "Respiratory and chest infection evaluation and medical care for older adults at SCHARI General Medicine, Saharanpur.",
+    faqs: [
+      {
+        question: "Are X-ray and digital ECG available for chest symptoms?",
+        answer: "Yes. Digital X-ray, digital ECG, and in-house pathology are available at Saharanpur Charitable Hospital, with most reports issued the same day.",
+      },
+      {
+        question: "When should breathlessness or chest pain be treated as an emergency?",
+        answer: "Chest pain or sudden breathlessness requires immediate evaluation. Come directly to the 24-hour emergency department without waiting for an OPD slot.",
+      },
+    ],
+    symptoms: [
+      "Persistent cough, phlegm, or wheezing",
+      "Shortness of breath or chest discomfort",
+      "Fever with chills and body ache",
+      "Fatigue, weakness, or multiple chronic medicines in older adults",
+      "Swelling of feet or fluctuating blood pressure and sugar",
+    ],
+    content: [
+      {
+        heading: "Respiratory Infections and Older Adult Health",
+        body: "Chest infections, seasonal respiratory illnesses, and overlapping chronic conditions in older adults benefit from careful clinical review and regular monitoring.",
+      },
+      {
+        heading: "In-House Diagnostics & Follow-Up",
+        body: "Evaluation may include physical examination, blood tests (CBC, sugar, kidney and liver panels), digital X-ray, and ECG—all available in-house so most reports are issued the same day.",
+      },
+      {
+        heading: "Disclaimer",
+        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+      },
+    ],
+  },
     ],
      why: {
-    title: "Why Choose Our General Medicine Department",
-    subtitle: "Accessible internal medicine, diagnostics, and 24/7 care in Saharanpur",
+    title: "General Medicine Facilities & Care",
+    subtitle: "In-house diagnostics, adult chronic care, and 24-hour emergency support",
     points: [
-      "Senior internal medicine consultation with 40+ years of clinical experience",
-      "Charitable OPD fees: ₹100 first visit and ₹50 follow-up within 7 days",
-      "24/7 emergency unit, inpatient wards, and in-house pathology & ECG diagnostics",
-      "Conveniently located at Jail Chungi, Dehradun Road, Saharanpur",
+      "In-house pathology (CBC, HbA1c, lipid profile, thyroid function, dengue, typhoid, malaria) with most reports issued the same day",
+      "Digital ECG, digital X-ray, inpatient beds, and 24-hour emergency cover",
+      "Consultant: Dr. Rajendran Pillai (MBBS, MD General Medicine) — OPD 11:00 AM–2:00 PM",
+      "Consultation ₹100 first visit; ₹50 follow-up (only within 7 days of first visit); walk in to the OPD desk or call +91 89288 72030",
     ],
   },
   steps: {
-    title: "3 Easy Steps to Better Health",
+    title: "How to Plan Your Visit",
     items: [
       {
-        title: "Book Your Appointment Online",
+        title: "Walk In or Call to Book",
         description:
-          "Choose a convenient date and time using the form on this page.",
+          "Register at the OPD desk between 11:00 AM and 2:00 PM, call +91 89288 72030, or book online.",
       },
       {
         title: "Consult Your Physician",
         description:
-          "Your doctor reviews your symptoms and history, examines you, and advises the right tests.",
+          "Your doctor reviews your symptoms and history, examines you, and advises any in-house tests needed.",
       },
       {
         title: "Follow Your Care Plan",
         description:
-          "Receive a clear plan with medication, lifestyle guidance, and follow-up visits.",
+          "Receive a clear plan with medication, lifestyle guidance, and regular follow-up.",
       },
     ],
   },
-  testimonials: [], // add real patient reviews here
+  testimonials: [],
     faqs: [
       {
-        question: "What facilities are available in the General Medicine department at SCHARI Saharanpur?",
-        answer: "Saharanpur Charitable Hospital provides daily General Medicine OPD (11:00 AM to 2:00 PM), 24/7 emergency and casualty care, in-house pathology testing (CBC, Dengue, Typhoid, HbA1c, Lipid Profile, Thyroid), digital ECG, X-ray, and inpatient ward support.",
+        question: "Are blood tests done at the hospital?",
+        answer: "Yes. Our pathology laboratory is in-house, and we issue most reports the same day.",
       },
       {
-        question: "What is the consultation fee for General Medicine OPD?",
-        answer: "The General Medicine OPD consultation fee is ₹100 for a new visit and ₹50 for a follow-up visit within 7 days.",
+        question: "Can I come for a fever at night?",
+        answer: "Yes. Our emergency department is open 24 hours, and no appointment is needed.",
       },
       {
-        question: "Can chronic conditions like Diabetes and High Blood Pressure be managed at this hospital?",
-        answer: "Yes. Our General Medicine department provides structured evaluation, HbA1c and blood pressure monitoring, and ongoing follow-up care for diabetes, hypertension, thyroid, and cholesterol conditions.",
+        question: "Do you manage diabetes and blood pressure long term?",
+        answer: "Yes. We provide regular review, monitoring, and follow-up for both.",
       },
       {
-        question: "What emergency care is available for Dengue, Typhoid, and Malaria fevers?",
-        answer: "SCHARI offers 24/7 emergency admission, rapid in-house blood testing (CBC, platelet count, NS1 dengue antigen, typhoid, and malaria panels), intravenous hydration, and continuous medical supervision.",
-      },
-      {
-        question: "Where is Saharanpur Charitable Hospital located and which areas does it serve?",
-        answer: "The hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur (247001), serving patients from Saharanpur city as well as Deoband, Behat, Nakur, Gangoh, and nearby towns.",
+        question: "What are the General Medicine OPD timings and consultation fee?",
+        answer: "Dr. Rajendran Pillai (MBBS, MD General Medicine) conducts OPD from 11:00 AM to 2:00 PM. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
       },
     ],
   },
   {
     id: 5,
     slug: "general-surgery",
-    title: "General Surgery",
-    subtitle: "Minimally Invasive Procedures",
-    keywords: [
-      "general surgery hospital in Saharanpur",
-      "laparoscopic surgery hospital Saharanpur",
-      "gallbladder stone surgery Saharanpur",
-      "hernia surgery hospital Saharanpur",
-      "piles fissure treatment Saharanpur",
-      "appendicitis surgery Saharanpur",
-      "general surgery department Saharanpur",
-      "SCHARI hospital Saharanpur",
-    ],
+    title: "General and Laparoscopic Surgery",
+    subtitle: "Open & Laparoscopic Surgical Care",
+    keywords: [],
     doctorSlug: "dr-ratnakar",
-    description: "Advanced laparoscopic and general surgery hospital in Saharanpur. Led by Dr. Ratnakar (MBBS, MS General Surgery) for gallbladder stones, hernia repair, piles, fissure, fistula, and emergency appendicitis at ₹100 OPD.",
-    metaDescription: "General & laparoscopic surgery at SCHARI, Dehradun Road, Saharanpur: hernia, gallbladder stones, appendicitis, piles & fissures. ₹100 surgical OPD.",
-    hindiSummary: "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल सर्जरी विभाग में हर्निया, पित्त की पथरी (गॉलब्लैडर स्टोन), अपेंडिक्स, बवासीर (पाइल्स) और फिशर का परामर्श उपलब्ध है। ज़रूरत होने पर दूरबीन (लेप्रोस्कोपिक) या ओपन सर्जरी की जाती है। OPD फीस ₹100 है।",
+    description:
+      "Our surgical department performs planned and emergency general surgery by both open and laparoscopic methods.",
+    metaDescription:
+      "Hernia, gallstones, appendicitis and proctology. Open and laparoscopic surgery. 24-hour emergency.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल एवं लेप्रोस्कोपिक सर्जरी विभाग में हर्निया, पित्त की पथरी (गॉलब्लैडर), अपेंडिक्स, बवासीर (पाइल्स), फिशर, फिस्टुला और 24×7 इमरजेंसी सर्जरी की सुविधा उपलब्ध है। ओपन और लेप्रोस्कोपिक दोनों पद्धतियों से सर्जरी की जाती है। OPD समय: शाम 4:00–6:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 OPD",
     icon: Activity,
     images: [
-      // 'https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop',
-      // 'https://plus.unsplash.com/premium_photo-1664304348972-8deac29e27c8?q=80&w=1016&auto=format&fit=crop'
       '/services/general_surgery_saharanpurCharitable_hospital.jpg',
       '/services/general-surgery-department-saharanpur-charitable-hospital.jpg'
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
     doctor: {
       name: "Dr. Ratnakar",
-      title: "Chief Laparoscopic & General Surgeon",
+      title: "General & Laparoscopic Surgeon",
       qualification: "MBBS, MS (General Surgery)",
-      experience: "10+ Years Surgical Excellence",
-      philosophy: "Precision surgery with minimal scars and rapid patient mobilization.",
+      experience: "10 years of surgical experience",
+      philosophy: "",
       image: "/doctors/dr_ratnakar_general_surgery.jpeg",
-      badge: "LEAD SURGEON",
-      url:"/doctor/dr-ratnakar"
+      badge: "",
+      url: "/doctor/dr-ratnakar"
     },
     problems: [
     {
     id: "01",
     slug: "hernia-gallstones",
-    track: "Abdominal",
+    track: "Abdominal Surgery",
     title: "Hernia & Gallstones",
-    description: "Advanced single-incision laparoscopic corrections.",
+    description: "Evaluation and open or laparoscopic surgical care for abdominal wall hernias and symptomatic gallstones.",
     img: "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
-    metaDescription: "Hernia assessment and repair options (open or laparoscopic) in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 surgical OPD.",
+    metaDescription: "Hernia repair (open and laparoscopic) and laparoscopic gallbladder stone removal at SCHARI General Surgery, Saharanpur.",
     faqs: [
       {
         question: "When is a hernia an emergency?",
-        answer: "A hernia that becomes hard, tender, or cannot be pushed back, especially with vomiting, needs emergency care.",
+        answer: "A hernia that becomes hard, tender, or cannot be pushed back—especially with vomiting or severe pain—needs emergency care.",
       },
       {
-        question: "How is a hernia treated?",
-        answer: "Hernias are generally treated with surgical repair, which may be done by open or laparoscopic methods, often using a mesh. Suitability depends on your condition and the surgeon's assessment.",
+        question: "Do all gallstones need surgery?",
+        answer: "No. Surgery is usually considered when gallstones cause repeated pain, inflammation, infection, or bile duct complications. Stones without symptoms are often monitored.",
+      },
+      {
+        question: "How are hernias and symptomatic gallstones treated?",
+        answer: "Hernias are generally treated with open or laparoscopic surgical repair (often with mesh). Symptomatic gallstones are commonly treated with laparoscopic gallbladder removal (cholecystectomy). Suitability depends on clinical assessment.",
       },
     ],
     symptoms: [
-      "A bulge or lump in the groin or abdomen",
-      "Discomfort that increases when coughing or lifting",
-      "Pain in the upper right abdomen after fatty meals",
-      "Nausea or vomiting",
-      "Bloating or indigestion",
+      "A bulge or lump in the groin or abdomen that increases on coughing or lifting",
+      "Sudden pain in the upper right or middle abdomen after fatty meals",
+      "Pain spreading to the back or right shoulder",
+      "Nausea, vomiting, bloating, or indigestion",
+      "Fever with abdominal pain or yellowing of the skin or eyes",
     ],
     content: [
       {
         heading: "What Are a Hernia and Gallstones?",
-        body: "A hernia occurs when an organ or tissue pushes through a weak area of the abdominal wall, forming a bulge. Gallstones are hard deposits that form in the gallbladder and may cause pain or blockage.",
+        body: "A hernia occurs when an organ or tissue pushes through a weak area of the abdominal wall, forming a bulge. Gallstones are hard mineral deposits that form in the gallbladder and may cause episodes of pain, inflammation (cholecystitis), or bile duct blockage.",
       },
       {
         heading: "Common Causes and Risk Factors",
-        body: "Hernias may be linked to heavy lifting, chronic cough, constipation, obesity, or previous surgery. Gallstones are more common with obesity, rapid weight loss, a family history, and in women.",
+        body: "Hernias may be linked to heavy lifting, chronic cough, constipation, obesity, or previous abdominal surgery. Gallstones are more common with obesity, rapid weight loss, family history, and in women.",
       },
       {
         heading: "Symptoms You Should Not Ignore",
-        body: "A hernia that becomes hard, tender, or cannot be pushed back, especially with vomiting, needs emergency care. Severe abdominal pain with fever or yellowing of the eyes with gallstones also needs urgent attention.",
+        body: "A hernia that becomes hard, tender, or irreducible—especially with vomiting—requires emergency evaluation. Severe constant upper abdominal pain, fever with chills, or yellowing of the eyes and skin also needs urgent hospital assessment.",
       },
       {
         heading: "How Are They Diagnosed?",
-        body: "A surgeon examines the area and may advise an ultrasound scan. Gallstones are commonly confirmed on ultrasound, and hernias are often diagnosed on examination.",
+        body: "A surgeon examines the abdomen and may advise in-house ultrasound and blood tests. Gallstones are commonly confirmed on ultrasound, and hernias are usually diagnosed on clinical examination.",
       },
       {
-        heading: "Treatment Options",
-        body: "Hernias are generally treated with surgical repair, which may be done by open or laparoscopic methods, often using a mesh. Gallstones that cause symptoms are commonly treated by laparoscopic removal of the gallbladder. Suitability depends on your condition.",
+        heading: "Treatment Options (Open & Laparoscopic Surgery)",
+        body: "Hernias are generally repaired by open or laparoscopic surgery, often using surgical mesh. Symptomatic gallstones are commonly treated by laparoscopic cholecystectomy (gallbladder removal through small incisions with a camera). Suitability, risks, and post-operative diet and activity guidance are discussed individually by your surgeon.",
       },
       {
-        heading: "When Should You Consult a Surgeon?",
-        body: "Consult a surgeon if you notice a new or growing lump, repeated pain after meals, or discomfort that interferes with daily life. Early assessment can prevent complications.",
+        heading: "Disclaimer",
+        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
       },
     ],
-   
   },
   {
     id: "02",
@@ -1658,318 +1606,101 @@ testimonials: [],
   },
   {
     id: "04",
-    slug: "gallbladder-surgery",
-    track: "Abdominal Surgery",
-    title: "Gallbladder Surgery",
+    slug: "surgical-emergencies-abdominal-pain",
+    track: "Emergency Surgery",
+    title: "Surgical Emergencies & Abdominal Pain",
     description:
-      "Assessment and treatment options for symptomatic gallstones and gallbladder conditions.",
-    img: "/services/Gallblader.jpeg",
-    metaDescription: "Gallbladder stone (gallstone) assessment and laparoscopic gallbladder removal in Saharanpur at SCHARI General Surgery, Dehradun Road. ₹100 OPD.",
+      "24-hour surgical assessment for acute abdominal pain, obstructed hernias, abscesses, and surgical trauma.",
+    img: "/services/general_surgery_saharanpurCharitable_hospital.jpg",
+    metaDescription:
+      "24-hour surgical emergency assessment for acute abdominal pain and trauma at SCHARI, Dehradun Road, Saharanpur.",
     faqs: [
       {
-        question: "Do all gallstones need surgery?",
-        answer: "No. Surgery is usually considered when gallstones cause repeated pain, inflammation, infection, or complications such as bile duct blockage. Stones without symptoms are often only monitored.",
+        question: "What happens in a surgical emergency at night?",
+        answer: "Come directly to the casualty department. Surgical assessment is available at any hour.",
       },
       {
-        question: "What is laparoscopic gallbladder removal?",
-        answer: "Laparoscopic cholecystectomy removes the gallbladder through small incisions with a camera. Compared with open surgery, it generally involves smaller scars and a shorter hospital stay, though suitability depends on the patient.",
+        question: "Are pre-surgery blood tests, ultrasound, and X-ray available in-house?",
+        answer: "Yes. Blood tests, ultrasound, and X-ray are all available in-house.",
       },
     ],
     symptoms: [
-      "Sudden pain in the upper right or middle abdomen",
-      "Pain spreading to the back or right shoulder",
-      "Nausea and vomiting after meals",
-      "Fever with abdominal pain",
-      "Yellowing of the skin or eyes",
+      "Sudden or worsening severe abdominal pain",
+      "Persistent vomiting or inability to pass stool or gas",
+      "A painful, hard lump in the groin or abdomen",
+      "Abdominal injury following a fall or road accident",
+      "High fever with abdominal tenderness or swelling",
     ],
     content: [
       {
-        heading: "What Does the Gallbladder Do?",
-        body: "The gallbladder stores bile, a fluid that helps digest fats. When stones form or the gallbladder becomes inflamed, it can cause episodes of pain and digestive problems.",
+        heading: "When Abdominal Pain Needs Surgical Assessment",
+        body: "Severe or rapidly worsening abdominal pain, obstructed hernias, acute appendicitis, perforated ulcers, and blunt or penetrating trauma require timely surgical evaluation.",
       },
       {
-        heading: "When Is Surgery Needed?",
-        body: "Surgery is usually considered when gallstones cause repeated pain, inflammation (cholecystitis), infection, or complications such as blockage of the bile duct. Not all gallstones need surgery; stones without symptoms are often only monitored.",
+        heading: "24-Hour Casualty & In-House Support",
+        body: "Come directly to the casualty department at any hour without an appointment. Operating theatres, inpatient beds, intensive care, ultrasound, X-ray, and pathology laboratory are available in-house.",
       },
       {
-        heading: "Symptoms You Should Not Ignore",
-        body: "Severe constant abdominal pain, fever with chills, or yellowing of the skin and eyes needs urgent medical assessment, as these can signal a serious gallbladder or bile duct problem.",
-      },
-      {
-        heading: "Laparoscopic Gallbladder Removal",
-        body: "The most common operation is laparoscopic cholecystectomy, done through small incisions with a camera. Compared with open surgery, it generally involves smaller scars and a shorter hospital stay, though suitability depends on the patient.",
-      },
-      {
-        heading: "Life After Gallbladder Removal",
-        body: "Most people return to normal activities and eating after recovery. Your surgeon will advise on diet, wound care, and when to resume work and exercise.",
+        heading: "Disclaimer",
+        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
       },
     ],
   },
     ],
        why: {
-    title: "Why Choose Our Surgical Unit",
-    subtitle: "Safe, modern surgery with a focus on faster recovery",
+    title: "Surgical Facilities & Care",
+    subtitle: "Planned and emergency open and laparoscopic surgery in Saharanpur",
     points: [
-      "Senior surgeon with over 10+ years of surgical experience (MBBS, MS General Surgery)",
-      "Minimally invasive laparoscopic options where appropriate",
-      "Clear advice on whether you need surgery or can be treated without it",
-      "Complete care from diagnosis and surgery to follow-up",
+      "Operating theatres, inpatient beds, intensive care, ultrasound, and in-house laboratory",
+      "Open and laparoscopic surgery for hernia, gallstones, appendicitis, and proctology",
+      "Emergency surgical assessment available 24 hours via the casualty department",
+      "Consultant: Dr. Ratnakar (OPD 4:00 PM–6:00 PM); ₹100 first visit, ₹50 follow-up (only within 7 days of first visit); PM-JAY empanelled",
     ],
   },
   steps: {
-    title: "3 Easy Steps to Your Treatment",
+    title: "How to Plan Your Visit",
     items: [
       {
-        title: "Book Your Appointment Online",
+        title: "Walk In or Call to Book",
         description:
-          "Choose a convenient date and time using the form on this page.",
+          "Register at the OPD desk between 4:00 PM and 6:00 PM, call +91 89288 72030, or book online. For emergencies, come directly to casualty 24/7.",
       },
       {
         title: "Consult Your Surgeon",
         description:
-          "Your surgeon examines you, reviews your reports, and advises the tests you need.",
+          "Your surgeon examines you, reviews reports, and advises any in-house blood tests, ultrasound, or X-ray needed.",
       },
       {
         title: "Plan Your Treatment",
         description:
-          "Receive a clear plan with treatment options, timing, and recovery guidance.",
+          "Receive a clear non-surgical or surgical plan, pre-authorisation guidance for PM-JAY/insurance, and follow-up instructions.",
       },
     ],
   },
-  testimonials: [], // add real patient reviews here
+  testimonials: [],
     faqs: [
       {
-        question: "Who is the lead laparoscopic and general surgeon at Saharanpur Charitable Hospital?",
-        answer: "Dr. Ratnakar (MBBS, MS General Surgery) is the Chief Laparoscopic & General Surgeon at SCHARI. With over 10 years of surgical experience, he specializes in laparoscopic cholecystectomy (gallbladder stones), hernia repairs, appendicitis, and proctology treatments (piles, fissures, and fistula).",
+        question: "Is surgery covered under Ayushman Bharat?",
+        answer: "Most general surgical procedures are covered under PM-JAY for eligible patients. Bring your Ayushman card and a photo identity document.",
       },
       {
-        question: "What is the consultation fee for the surgery OPD?",
-        answer: "The surgical consultation fee is ₹100 for a new visit and ₹50 for a repeat consultation within 7 days. Pre-surgical ultrasound and laboratory diagnostics are provided in-house at subsidized rates.",
+        question: "Are pre-surgery tests done here?",
+        answer: "Yes. Blood tests, ultrasound, and X-ray are all available in-house.",
       },
       {
-        question: "What are the benefits of laparoscopic (keyhole) surgery over open surgery?",
-        answer: "Laparoscopic surgery involves small incisions, minimal blood loss, significantly reduced post-operative pain, lower risk of wound infection, and faster return to normal daily activities. Most patients are discharged within 24 to 48 hours.",
+        question: "What happens in a surgical emergency at night?",
+        answer: "Come directly to the casualty department. Surgical assessment is available at any hour.",
       },
       {
-        question: "Are surgeries covered under Ayushman Bharat PM-JAY and cashless health insurance?",
-        answer: "Yes. Saharanpur Charitable Hospital is impaneled for Ayushman Bharat PM-JAY and major private cashless health insurances. We also offer fixed, affordable cash packages with zero hidden fees.",
+        question: "Are both open and laparoscopic surgery available?",
+        answer: "Yes. Our surgical department performs planned and emergency general surgery by both open and laparoscopic methods. Suitability and recovery plans are discussed individually by your surgeon.",
       },
       {
-        question: "How is emergency appendicitis or acute surgical pain handled?",
-        answer: "SCHARI operates 24/7 round-the-clock emergency casualty and surgical triage. Emergency appendectomy, trauma stabilization, and acute abdominal pain management are available at all times.",
+        question: "What are the General Surgery OPD timings and consultation fee?",
+        answer: "Dr. Ratnakar (MBBS, MS General Surgery) conducts OPD from 4:00 PM to 6:00 PM. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
       },
     ]
   },
-  // {
-  //   id: 6,
-  //   slug: "urology",
-  //   title: "Urology",
-  //   subtitle: "Advanced Urological Care",
-  //   description: "Specialized urological treatments utilizing minimally invasive endoscopic and laser stone removal technologies.",
-
-  //    doctorSlug: "dr-ratnakar",
-    
-
-    
-    
-  //   discount: "15% OFF",
-  //   icon: Activity,
-  //   images: [
-  //     'https://images.unsplash.com/photo-1559757175-9e351c9a1301?w=600&auto=format&fit=crop',
-  //     'https://images.unsplash.com/photo-1559757175-0828e13882ed?w=600&auto=format&fit=crop'
-  //   ],
-  //   tags: ["Kidney Stones", "Prostate Care", "Laser Surgery"],
-  //   doctor: {
-  //     name: "Dr. Puneet Singhal, M.Ch",
-  //     title: "Consultant Urologist & Transplant Surgeon",
-  //     qualification: "MS Surgery, M.Ch Urology (AIIMS)",
-  //     experience: "12+ Years Urological Care",
-  //     philosophy: "Advanced laser solutions for kidney stones and prostate health with painless recovery.",
-  //     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop",
-  //     badge: "UROLOGY SPECIALIST"
-  //   },
-  //   problems: [
-  //   {
-  //   id: "01",
-  //   slug: "kidney-stones",
-  //   track: "Endourology",
-  //   title: "Kidney Stones (RIRS/PCNL)",
-  //   description:
-  //     "Laser-assisted stone treatment through minimally invasive techniques.",
-  //   img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
-  //   symptoms: [
-  //     "Severe pain in the side or back that comes in waves",
-  //     "Pain that spreads to the lower abdomen or groin",
-  //     "Blood in the urine",
-  //     "Nausea or vomiting",
-  //     "Burning or frequent urination",
-  //   ],
-  //   content: [
-  //     {
-  //       heading: "What Are Kidney Stones?",
-  //       body: "Kidney stones are hard mineral deposits that form inside the kidneys. They may stay in the kidney or travel down the urinary tract, causing pain, bleeding, or blockage.",
-  //     },
-  //     {
-  //       heading: "Common Causes",
-  //       body: "Not drinking enough water, a diet high in salt or certain foods, family history, some medical conditions, and repeated urinary infections can all contribute to stone formation.",
-  //     },
-  //     {
-  //       heading: "Symptoms You Should Not Ignore",
-  //       body: "Severe pain with fever or chills, vomiting that does not stop, or being unable to pass urine needs urgent medical attention, as it may signal infection or blockage.",
-  //     },
-  //     {
-  //       heading: "How Are Kidney Stones Diagnosed?",
-  //       body: "A urologist reviews your symptoms and may advise urine tests, an ultrasound, or a CT scan to find the size and location of the stone.",
-  //     },
-  //     {
-  //       heading: "Treatment Options",
-  //       body: "Small stones may pass with fluids and medicines. Larger or troublesome stones may need procedures such as shock wave lithotripsy, RIRS (retrograde intrarenal surgery) using a flexible scope and laser, or PCNL (percutaneous nephrolithotomy) for large stones. Your urologist will advise what suits you.",
-  //     },
-  //     {
-  //       heading: "Preventing Stones from Coming Back",
-  //       body: "Drinking plenty of water, limiting salt, and following dietary advice based on your stone type can lower the chance of recurrence. Follow-up tests may be advised.",
-  //     },
-  //   ],
-    
-  // },
-  // {
-  //   id: "02",
-  //   slug: "bph-prostate-health",
-  //   track: "Prostate",
-  //   title: "BPH & Prostate Health",
-  //   description:
-  //     "Evaluation and treatment options for benign prostate enlargement.",
-  //   img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
-  //   symptoms: [
-  //     "Weak or slow urine stream",
-  //     "Needing to urinate often, especially at night",
-  //     "Feeling the bladder is not completely empty",
-  //     "Difficulty starting urination",
-  //     "Sudden urge to urinate",
-  //   ],
-  //   content: [
-  //     {
-  //       heading: "What Is BPH?",
-  //       body: "Benign prostatic hyperplasia (BPH) is a non-cancerous enlargement of the prostate gland that commonly occurs as men get older. It can press on the urine pipe and cause urinary symptoms.",
-  //     },
-  //     {
-  //       heading: "Why Does It Matter?",
-  //       body: "Untreated BPH can lead to repeated urinary infections, bladder stones, or the sudden inability to pass urine. Treating symptoms early improves comfort and protects the bladder and kidneys.",
-  //     },
-  //     {
-  //       heading: "When to Seek Urgent Care",
-  //       body: "If you cannot pass urine at all, have severe lower abdominal pain, or see blood in the urine with fever, get medical help immediately.",
-  //     },
-  //     {
-  //       heading: "How Is BPH Evaluated?",
-  //       body: "A urologist will ask about symptoms and examine you. Tests may include urine tests, a PSA blood test, an ultrasound, and a urine flow test.",
-  //     },
-  //     {
-  //       heading: "Treatment Options",
-  //       body: "Treatment depends on how much the symptoms bother you. Options include lifestyle changes, medicines to relax the prostate or reduce its size, and surgical procedures such as TURP or laser enucleation when medicines are not enough.",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "03",
-  //   slug: "urinary-tract-problems",
-  //   track: "Urinary Health",
-  //   title: "Urinary Tract Problems",
-  //   description:
-  //     "Evaluation of urinary discomfort, frequent urination, and other urinary symptoms.",
-  //   img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
-  //   symptoms: [
-  //     "Burning sensation while urinating",
-  //     "Frequent or urgent need to urinate",
-  //     "Cloudy or foul-smelling urine",
-  //     "Lower abdominal or pelvic pain",
-  //     "Blood in the urine",
-  //   ],
-  //   content: [
-  //     {
-  //       heading: "What Are Urinary Tract Problems?",
-  //       body: "These include infections of the bladder or kidneys, bladder irritation, difficulty passing urine, and other conditions affecting how urine is stored and passed.",
-  //     },
-  //     {
-  //       heading: "Common Causes",
-  //       body: "Bacterial infection is a common cause. Others include kidney stones, an enlarged prostate, narrowing of the urine pipe, diabetes, and not drinking enough fluids.",
-  //     },
-  //     {
-  //       heading: "Symptoms You Should Not Ignore",
-  //       body: "Fever with chills, pain in the back or side, vomiting, or blood in the urine needs prompt assessment, as the infection may have reached the kidneys.",
-  //     },
-  //     {
-  //       heading: "How Is the Cause Found?",
-  //       body: "A urologist may order a urine test and culture, blood tests, an ultrasound, or other tests to find the cause, especially if infections keep coming back.",
-  //     },
-  //     {
-  //       heading: "Treatment and Prevention",
-  //       body: "Infections are usually treated with antibiotics chosen after testing. Drinking enough water, not holding urine for long, and treating underlying causes help prevent recurrence.",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "04",
-  //   slug: "prostate-enlargement",
-  //   track: "Men’s Health",
-  //   title: "Prostate Enlargement",
-  //   description:
-  //     "Assessment and management options for urinary symptoms associated with an enlarged prostate.",
-  //   img: "https://plus.unsplash.com/premium_photo-1681967162693-4ad328adef4f?q=80&w=1152&auto=format&fit=crop",
-  //   symptoms: [
-  //     "Waking up several times at night to urinate",
-  //     "Urine stream that stops and starts",
-  //     "Dribbling after urinating",
-  //     "Straining to pass urine",
-  //     "Repeated urinary infections",
-  //   ],
-  //   content: [
-  //     {
-  //       heading: "Understanding Prostate Enlargement",
-  //       body: "The prostate gland sits below the bladder and surrounds the urine pipe. As it grows with age, it can narrow the pipe and make urination difficult.",
-  //     },
-  //     {
-  //       heading: "Who Is at Risk?",
-  //       body: "Prostate enlargement is very common in men over 50 and becomes more common with age. A family history may also increase the chance of developing symptoms.",
-  //     },
-  //     {
-  //       heading: "Diagnostic Evaluation",
-  //       body: "Evaluation may include a symptom score, physical examination, urine test, PSA blood test, ultrasound, and a urine flow test. A PSA test is discussed with your doctor along with its benefits and limits.",
-  //     },
-  //     {
-  //       heading: "Management Options",
-  //       body: "Mild symptoms may be managed with lifestyle changes such as reducing evening fluids and caffeine. Medicines are commonly used for moderate symptoms, and surgery such as TURP or laser procedures may be considered when other treatment is not enough.",
-  //     },
-  //     {
-  //       heading: "When Should You Consult a Urologist?",
-  //       body: "See a urologist if urinary symptoms affect your sleep or daily life, you have repeated infections, or you notice blood in the urine. Inability to pass urine is an emergency.",
-  //     },
-  //   ],
-  // },
-  //   ],
-  //   faqs: [
-  //     {
-  //       question: "What conditions does a urologist treat?",
-  //       answer: "Urologists treat conditions involving the urinary tract and male reproductive system, including kidney stones, prostate problems, and urinary difficulties."
-  //     },
-  //     {
-  //       question: "What are the common symptoms of kidney stones?",
-  //       answer: "Symptoms may include severe pain in the side or back, blood in the urine, nausea, or painful urination. Severe pain with fever or difficulty passing urine requires urgent medical attention."
-  //     },
-  //     {
-  //       question: "Do all kidney stones require surgery?",
-  //       answer: "No. Treatment depends on the stone's size, location, symptoms, and complications. Some stones pass naturally, while others need medical or procedural treatment."
-  //     },
-  //     {
-  //       question: "What is an enlarged prostate?",
-  //       answer: "Benign prostate enlargement can cause frequent urination, a weak urine stream, or difficulty emptying the bladder. A urologist can assess symptoms and discuss treatment options."
-  //     },
-  //     {
-  //       question: "When should I consult a urologist?",
-  //       answer: "Consider a consultation for recurring urinary symptoms, blood in the urine, suspected kidney stones, or persistent difficulty passing urine. Inability to urinate requires urgent medical care."
-  //     }
-  //   ]
-  // }
 ];
 
 export function getServiceBySlug(slug: string) {

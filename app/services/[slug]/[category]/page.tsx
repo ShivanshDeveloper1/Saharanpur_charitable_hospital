@@ -13,11 +13,11 @@ interface PageProps {
 }
 
 const ORTHOPEDIC_CONDITION_TITLES: Record<string, string> = {
-  "knee-pain-arthritis": "Knee Pain Treatment in Saharanpur | SCHARI",
-  "ligament-tears": "ACL & PCL Tear Treatment in Saharanpur | SCHARI",
-  "sports-injury-arthritis-saharanpur": "Sports Injury Treatment in Saharanpur | SCHARI",
-  "chronic-back-pain": "Back Pain Treatment in Saharanpur | SCHARI",
-  "hip-shoulder-pain": "Hip & Shoulder Pain Treatment in Saharanpur | SCHARI",
+  "knee-pain-arthritis": "Knee Pain & Osteoarthritis Care in Saharanpur | SCHARI",
+  "ligament-tears": "ACL/PCL Tears & Sports Injury Care in Saharanpur | SCHARI",
+  "fractures-trauma": "Fractures & Trauma Care in Saharanpur | SCHARI",
+  "chronic-back-pain": "Back Pain & Sciatica Care in Saharanpur | SCHARI",
+  "hip-shoulder-pain": "Hip & Shoulder Pain Care in Saharanpur | SCHARI",
 };
 
 const GENERAL_PHYSICIAN_CONDITION_TITLES: Record<string, string> = {
@@ -25,27 +25,29 @@ const GENERAL_PHYSICIAN_CONDITION_TITLES: Record<string, string> = {
   "fever-infections": "Fever & Dengue Care in Saharanpur | SCHARI",
   "routine-health-checkups": "Routine Health Checkup in Saharanpur | SCHARI",
   "thyroid-cholesterol": "Thyroid & Cholesterol Care in Saharanpur | SCHARI",
+  "respiratory-older-adult-care": "Respiratory & Older Adult Care in Saharanpur | SCHARI",
 };
 
 const GYNECOLOGY_CONDITION_TITLES: Record<string, string> = {
-  "high-risk-pregnancy": "High-Risk Pregnancy Care in Saharanpur | SCHARI",
-  "pcos-pcod": "PCOS & PCOD Treatment in Saharanpur | SCHARI",
+  "high-risk-pregnancy": "Antenatal & High-Risk Pregnancy Care in Saharanpur | SCHARI",
+  "pcos-pcod": "PCOS & PCOD Care in Saharanpur | SCHARI",
   "fibroids-ovarian-cysts": "Fibroids & Ovarian Cysts Care in Saharanpur | SCHARI",
-  "pregnancy-care": "Pregnancy & Antenatal Care in Saharanpur | SCHARI",
+  "menstrual-menopausal-health": "Menstrual & Menopausal Health in Saharanpur | SCHARI",
 };
 
 const PEDIATRICS_CONDITION_TITLES: Record<string, string> = {
-  "vaccination-schedules": "Child Vaccination in Saharanpur | SCHARI",
+  "vaccination-schedules": "Child Immunisation in Saharanpur | SCHARI",
   "asthma-allergies": "Child Asthma & Allergy Care in Saharanpur | SCHARI",
   "newborn-health": "Newborn Baby Care in Saharanpur | SCHARI",
   "growth-monitoring": "Child Growth Monitoring in Saharanpur | SCHARI",
+  "fevers-diarrhoea": "Childhood Fevers & Diarrhoea Care in Saharanpur | SCHARI",
 };
 
 const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
   "hernia-gallstones": "Hernia & Gallstone Surgery in Saharanpur | SCHARI",
-  "piles-fissures": "Piles & Fissure Treatment in Saharanpur | SCHARI",
+  "piles-fissures": "Piles & Fissure Care in Saharanpur | SCHARI",
   "appendicitis": "Appendicitis Surgery in Saharanpur | SCHARI",
-  "gallbladder-surgery": "Gallbladder Stone Surgery in Saharanpur | SCHARI",
+  "surgical-emergencies-abdominal-pain": "Surgical Emergencies & Abdominal Pain in Saharanpur | SCHARI",
 };
 
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
@@ -107,23 +109,9 @@ export async function generateMetadata({
     ? rawImage
     : `${BASE_URL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
 
-  const keywords = Array.from(
-    new Set([
-      ...(problem.keywords ?? []),
-      ...(service.slug === "orthopedics"
-        ? []
-        : [
-            `${problem.title.toLowerCase()} saharanpur`,
-            `${problem.title.toLowerCase()} treatment saharanpur`,
-            `${problem.title.toLowerCase()} hospital saharanpur`,
-          ]),
-    ])
-  );
-
   return {
     title,
     description,
-    ...(keywords.length ? { keywords } : {}),
     alternates: {
       canonical: url,
     },

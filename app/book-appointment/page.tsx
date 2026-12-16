@@ -10,7 +10,7 @@ const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 export const metadata: Metadata = {
   title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
   description:
-    'Book an OPD doctor appointment online in Saharanpur at SCHARI (Jail Chungi, Dehradun Road). Choose 2-hour OPD slots across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 first visit, ₹50 follow-up.',
+    'Book an OPD doctor appointment online in Saharanpur at SCHARI (Jail Chungi, Dehradun Road). Choose 2-hour OPD slots across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 first visit, ₹50 follow-up within 7 days.',
   keywords: [
     'online doctor appointment booking Saharanpur',
     'hospital appointment booking in Saharanpur',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
     description:
-      'Book an online OPD appointment at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 2-hour OPD slots across 5 medical departments. ₹100 New OPD, ₹50 Follow-Up.',
+      'Book an online OPD appointment at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 2-hour OPD slots across 5 medical departments. ₹100 First Visit, ₹50 Follow-Up within 7 Days.',
     url: `${SITE}/book-appointment`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
     description:
-      'Book a 2-hour OPD appointment slot online in Saharanpur across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 First Visit, ₹50 Follow-Up.',
+      'Book a 2-hour OPD appointment slot online in Saharanpur across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 First Visit, ₹50 Follow-Up within 7 Days.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };
@@ -185,7 +185,7 @@ export default function BookAppointmentPage() {
             name: 'What are the doctor consultation fees at Saharanpur Charitable Hospital?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The OPD consultation fee is ₹100 for a new consultation and ₹50 for a repeat follow-up visit within 7 days. Fees are payable directly at the hospital reception upon arrival. Cash, UPI, cashless insurance, and Ayushman Bharat PM-JAY are accepted.',
+              text: 'The OPD consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit. Fees are payable directly at the hospital reception upon arrival. Cash, UPI, cashless insurance, and Ayushman Bharat PM-JAY are accepted.',
             },
           },
           {

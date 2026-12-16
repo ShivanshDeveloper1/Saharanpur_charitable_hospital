@@ -8,21 +8,21 @@ import { SITE_URL } from "@/lib/site";
 const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
-  "dr-saamarthya-gupta": "Orthopedic Surgeon",
-  "dr-rajendran-pillai": "Senior General Medicine",
-  "dr-ratnakar": "Surgeon",
-  "dr-javeria-fatimah": "Gynecologist",
-  "dr-surekha-meena": "Pediatrician",
-  "dr-himanshu-verma": "Orthopedist",
+  "dr-saamarthya-gupta": "Orthopaedic Surgeon",
+  "dr-rajendran-pillai": "Physician (General Medicine)",
+  "dr-ratnakar": "General & Laparoscopic Surgeon",
+  "dr-javeria-fatimah": "Gynaecologist & Obstetrician",
+  "dr-surekha-meena": "Paediatrician",
+  "dr-himanshu-verma": "Orthopaedic Surgeon",
 };
 
 const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
-  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta, orthopedic surgeon in Saharanpur. MBBS, MS, FIJR, Gold Medallist; 10+ years of surgical experience. View OPD hours.",
-  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD General Medicine), senior general physician in Saharanpur with 40+ years experience. Morning OPD 11 AM–2 PM at SCHARI; ₹100 fee, ₹50 follow-up within 7 days.",
-  "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) in Saharanpur for laparoscopic gallbladder, hernia, appendicitis & piles care. 10+ years experience; ₹100 OPD.",
-  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynecologist and obstetrician in Saharanpur. She has 8+ years of experience. Daily OPD: 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within one year.",
-  "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) in Saharanpur with 10+ years experience in newborn care, IAP vaccination & child health. ₹100 OPD.",
-  "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) in Saharanpur for trauma, joint replacement & arthroscopy. Evening OPD 5–7 PM at SCHARI; ₹100 fee.",
+  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS, FIJR, Gold Medallist), orthopaedic surgeon in Saharanpur. Morning OPD 11 AM–2 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD General Medicine) in Saharanpur with over 40 years experience. Morning OPD 11 AM–2 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) in Saharanpur for gallbladder, hernia, appendicitis & proctology. OPD 4–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynaecologist & obstetrician in Saharanpur. Daily OPD 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) in Saharanpur for newborn care, immunisation & child health. OPD 11 AM–1 PM & 6–7 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) in Saharanpur for trauma, joint replacement & arthroscopy. Evening OPD 5–7 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
 };
 
 interface Props {
@@ -175,12 +175,7 @@ export default async function DoctorProfilePage({ params }: Props) {
             }
           : {}),
         telephone: "+918928872030",
-        priceRange:
-          doctor.slug === "dr-saamarthya-gupta" ||
-          doctor.slug === "dr-javeria-fatimah" ||
-          doctor.slug === "dr-rajendran-pillai"
-            ? "₹50–₹100"
-            : doctor.consultationFee || "₹100",
+        priceRange: "₹50–₹100",
         address: {
           "@type": "PostalAddress",
           streetAddress: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",

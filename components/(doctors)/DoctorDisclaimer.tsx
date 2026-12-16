@@ -17,7 +17,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import type { Doctor } from "@/data/doctors";
-import { proceduresData } from "@/data/procedure";
+import { getProceduresForDoctor } from "@/data/procedure";
 
 interface DoctorProfileClientProps {
   doctor: Doctor;
@@ -48,6 +48,7 @@ export default function DoctorProfileClient({
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
   const isSaamarthyaGupta = doctor.slug === "dr-saamarthya-gupta";
   const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
+  const doctorProcedures = getProceduresForDoctor(doctor.slug);
   const whatsappMessage = encodeURIComponent(
     `Hello, I would like to consult Dr. ${cleanName} (${doctor.specialty}) at Saharanpur Charitable Hospital.`
   );
@@ -70,8 +71,8 @@ export default function DoctorProfileClient({
               <span>
                 {doctor.doctorType ||
                   (isSaamarthyaGupta
-                    ? "Senior Consultant Surgeon & Chief Surgeon"
-                    : "Specialist Consultant")}
+                    ? "Orthopaedic Surgeon"
+                    : "Consultant")}
               </span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
@@ -225,7 +226,7 @@ export default function DoctorProfileClient({
             )}
 
             {/* Procedures & Treatments Offered */}
-            {doctor.slug === "dr-saamarthya-gupta" ? (
+            {doctorProcedures.length > 0 ? (
               <section aria-labelledby="doctor-procedures-heading">
                 <h2
                   id="doctor-procedures-heading"
@@ -233,32 +234,44 @@ export default function DoctorProfileClient({
                 >
                   Procedures & Clinical Services
                 </h2>
-                <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200">
-                  <p className="text-xs text-[var(--color-text-muted)] mb-3">
-                    Orthopedic procedures and treatments available for assessment at Saharanpur Charitable Hospital and Research Institute:
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {proceduresData.map((procedure) => (
-                      <Link
-                        key={procedure.slug}
-                        href={`/procedure/${procedure.slug}`}
-                        className="group rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
-                      >
-                        <span className="flex items-start gap-2">
-                          <Stethoscope className="w-4 h-4 mt-0.5 text-[var(--color-accent-red)] shrink-0" />
-                          <span className="text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
-                            {procedure.heading}
+                <div className="bg-[var(--background)] rounded-xl p-5 sm:p-6 border border-slate-200 space-y-5">
+                  {doctor.proceduresOffered && doctor.proceduresOffered.length > 0 && (
+                    <div className="flex flex-wrap gap-2.5">
+                      {doctor.proceduresOffered.map((procedure, idx) => (
+                        <span
+                          key={idx}
+                          className="inline-flex items-center gap-1.5 bg-[var(--color-medical-blue)]/40 border border-blue-200 text-[var(--color-medical-line)] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold"
+                        >
+                          <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent-red)] shrink-0" />
+                          <span>{procedure}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div>
+                    <p className="text-xs text-[var(--color-text-muted)] mb-3">
+                      Detailed procedure guides available at Saharanpur Charitable Hospital and Research Institute:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {doctorProcedures.map((procedure) => (
+                        <Link
+                          key={procedure.slug}
+                          href={`/procedure/${procedure.slug}`}
+                          className="group rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
+                        >
+                          <span className="flex items-start gap-2">
+                            <Stethoscope className="w-4 h-4 mt-0.5 text-[var(--color-accent-red)] shrink-0" />
+                            <span className="text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                              {procedure.heading}
+                            </span>
                           </span>
-                        </span>
-                        {/* <span className="mt-2 block pl-6 text-xs leading-5 text-[var(--color-text-muted)]">
-                          {procedure.shortDescription}
-                        </span> */}
-                        <span className="mt-3 inline-flex items-center gap-1 pl-6 text-xs font-bold text-[var(--color-medical-line)]">
-                          View procedure
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </span>
-                      </Link>
-                    ))}
+                          <span className="mt-3 inline-flex items-center gap-1 pl-6 text-xs font-bold text-[var(--color-medical-line)]">
+                            View procedure
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </section>
@@ -373,10 +386,10 @@ export default function DoctorProfileClient({
                         : "OPD & Emergency Helpline"}
                     </h3>
                     <a
-                      href="tel:+919837045239"
+                      href="tel:+918928872030"
                       className="text-[var(--color-text-dark)] hover:text-[var(--color-accent-red)] font-semibold text-sm"
                     >
-                      +91 98370 45239
+                      +91 89288 72030
                     </a>
                   </div>
                 </div>
@@ -395,11 +408,7 @@ export default function DoctorProfileClient({
                   {doctor.consultationFee || "₹100"}
                 </div>
                 <p className="text-xs text-[var(--color-text-muted)] mt-1">
-                  {isSaamarthyaGupta
-                    ? "First visit ₹100; follow-up within one year ₹50."
-                    : isJaveriaFatimah
-                      ? "First visit ₹100; follow-up within one year ₹50."
-                    : "Subsidized charitable hospital fee"}
+                  First visit ₹100; follow-up ₹50 (only within 7 days of first visit).
                 </p>
               </div>
 
@@ -443,11 +452,11 @@ export default function DoctorProfileClient({
                 </button>
 
                 <a
-                  href="tel:+919837045239"
+                  href="tel:+918928872030"
                   className="w-full bg-white hover:bg-slate-50 text-[var(--color-text-dark)] border border-slate-300 font-semibold py-2.5 px-4 rounded-xl shadow-2xs transition duration-200 text-center flex items-center justify-center gap-2 text-sm"
                 >
                   <Phone className="w-4 h-4 text-[var(--color-accent-red)]" />
-                  <span>Call +91 98370 45239</span>
+                  <span>Call +91 89288 72030</span>
                 </a>
 
                 <a
@@ -512,7 +521,7 @@ export default function DoctorProfileClient({
               ? "For hospital assistance, call "
               : "For emergency trauma or urgent surgical triage, call "}
             <strong className="text-[var(--color-text-dark)]">
-              +91 98370 45239
+              +91 89288 72030
             </strong>{" "}
             {isJaveriaFatimah
               ? "or visit Saharanpur Charitable Hospital at Jail Chungi, Dehradun Road, Saharanpur."

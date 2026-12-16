@@ -10,9 +10,24 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/gynecology",
-destination: "/services/gynaecology",
-permanent: true,
-      }
+        destination: "/services/gynaecology",
+        permanent: true,
+      },
+      {
+        source: "/services/orthopedics/sports-injury-arthritis-saharanpur",
+        destination: "/services/orthopedics/ligament-tears",
+        permanent: true,
+      },
+      {
+        source: "/services/gynaecology/pregnancy-care",
+        destination: "/services/gynaecology/high-risk-pregnancy",
+        permanent: true,
+      },
+      {
+        source: "/services/general-surgery/gallbladder-surgery",
+        destination: "/services/general-surgery/hernia-gallstones",
+        permanent: true,
+      },
     ];
   },
   images: {

@@ -40,7 +40,7 @@ const STATS = [
   {
     value: '₹100',
     label: 'Subsidized First OPD Fee',
-    detail: '₹50 repeat consultation • Fixed transparent pricing',
+    detail: '₹50 follow-up within 7 days • Fixed transparent pricing',
   },
   {
     value: '40+ Yrs',
@@ -170,7 +170,7 @@ const CORE_VALUES = [
   {
     title: 'Fixed, Transparent & Subsidized Pricing',
     description:
-      'First-time OPD consultation is fixed at ₹100 and repeat OPD is ₹50. For surgeries and inpatient care, we maintain transparent, fixed packages so families never face surprise billing.',
+      'First-time OPD consultation is ₹100, and a follow-up visit within 7 days of the first visit is ₹50. For surgeries and inpatient care, we maintain transparent, fixed packages so families never face surprise billing.',
     icon: Award,
   },
   {
@@ -188,7 +188,7 @@ const ABOUT_FAQS = [
   },
   {
     q: 'What are the OPD consultation fees at Saharanpur Charitable Hospital?',
-    a: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a repeat follow-up OPD consultation is ₹50.',
+    a: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a follow-up OPD consultation is ₹50 only if the patient returns within 7 days of the first visit.',
   },
   {
     q: 'Does the hospital provide 24/7 emergency, ICU, and ambulance services?',
@@ -254,7 +254,7 @@ export default function AboutHospital() {
                 🏥 24/7 Emergency, ICU &amp; NICU
               </span>
               <span className="rounded-lg bg-white/10 border border-white/10 px-3.5 py-2 text-white">
-                🩺 First OPD ₹100 • Repeat ₹50
+                🩺 First OPD ₹100 • Follow-up within 7 Days ₹50
               </span>
               <span className="rounded-lg bg-white/10 border border-white/10 px-3.5 py-2 text-white">
                 🤝 Cash, Cashless &amp; Ayushman PM-JAY

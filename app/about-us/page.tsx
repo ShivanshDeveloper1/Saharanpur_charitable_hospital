@@ -213,7 +213,7 @@ export default function AboutPage() {
             name: 'What are the OPD consultation fees at Saharanpur Charitable Hospital?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a repeat follow-up OPD consultation is ₹50.',
+              text: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a follow-up OPD consultation is ₹50 only if the patient returns within 7 days of the first visit.',
             },
           },
           {

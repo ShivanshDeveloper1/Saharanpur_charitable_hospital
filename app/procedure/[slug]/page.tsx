@@ -3,7 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Phone } from "lucide-react";
 import { getDoctorBySlug } from "@/data/doctors";
-import { getProcedureBySlug, proceduresData } from "@/data/procedure";
+import {
+  getProcedureBySlug,
+  getProcedureDepartment,
+  getProceduresByDepartment,
+  proceduresData,
+} from "@/data/procedure";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
 const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
@@ -29,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `${SITE}/procedure/${procedure.slug}`;
   const title = procedure.title.replace(/\s*\|\s*Dr\.\s*Saamarthya Gupta$/, "");
-  const description = procedure.shortDescription;
+  const description = procedure.metaDescription || procedure.shortDescription;
 
   return {
     title,
@@ -56,11 +61,17 @@ export default async function ProcedurePage({ params }: Props) {
   const procedure = getProcedureBySlug(slug);
   if (!procedure) notFound();
 
-  const doctor = getDoctorBySlug("dr-saamarthya-gupta");
+  const dept = getProcedureDepartment(procedure.slug);
+  const consultants = dept.doctorSlugs
+    .map((doctorSlug) => getDoctorBySlug(doctorSlug))
+    .filter((doc): doc is NonNullable<typeof doc> => Boolean(doc));
   const pageUrl = `${SITE}/procedure/${procedure.slug}`;
-  const index = proceduresData.findIndex((item) => item.slug === procedure.slug);
-  const previousProcedure = proceduresData[(index - 1 + proceduresData.length) % proceduresData.length];
-  const nextProcedure = proceduresData[(index + 1) % proceduresData.length];
+  const deptProcedures = getProceduresByDepartment(dept.departmentSlug);
+  const index = deptProcedures.findIndex((item) => item.slug === procedure.slug);
+  const previousProcedure =
+    deptProcedures[(index - 1 + deptProcedures.length) % deptProcedures.length] || procedure;
+  const nextProcedure =
+    deptProcedures[(index + 1) % deptProcedures.length] || procedure;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -70,7 +81,7 @@ export default async function ProcedurePage({ params }: Props) {
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: procedure.heading,
-        description: procedure.shortDescription,
+        description: procedure.metaDescription || procedure.shortDescription,
         isPartOf: {
           "@type": "WebSite",
           "@id": `${SITE}/#website`,
@@ -81,7 +92,7 @@ export default async function ProcedurePage({ params }: Props) {
           "@type": "MedicalProcedure",
           name: procedure.originalName,
         },
-        specialty: "Orthopedic",
+        specialty: dept.specialtySchema,
         medicalAudience: {
           "@type": "Patient",
         },
@@ -98,8 +109,8 @@ export default async function ProcedurePage({ params }: Props) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Dr. Saamarthya Gupta",
-            item: `${SITE}/doctor/dr-saamarthya-gupta`,
+            name: dept.departmentName,
+            item: `${SITE}/services/${dept.departmentSlug}`,
           },
           {
             "@type": "ListItem",
@@ -140,13 +151,13 @@ export default async function ProcedurePage({ params }: Props) {
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
               <Link href="/" className="text-slate-300 hover:text-white">Home</Link>
               <span aria-hidden="true" className="text-slate-500">/</span>
-              <Link href="/doctor/dr-saamarthya-gupta" className="text-slate-300 hover:text-white">
-                Dr. Saamarthya Gupta
+              <Link href={`/services/${dept.departmentSlug}`} className="text-slate-300 hover:text-white">
+                {dept.departmentName}
               </Link>
             </nav>
 
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-medical-blue)]">
-              Orthopedic procedure
+              {dept.label}
             </p>
             <h1 className="max-w-4xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
               {procedure.heading}
@@ -199,6 +210,20 @@ export default async function ProcedurePage({ params }: Props) {
               </section>
             )}
 
+            {dept.isUltrasound && (
+              <section className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
+                <p className="font-bold">PCPNDT Act Notice</p>
+                <p className="mt-1">
+                  Our ultrasound unit is registered under the PCPNDT Act. Determination of the sex of a foetus is a criminal offence and is never carried out here.
+                </p>
+              </section>
+            )}
+
+            <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs leading-6 text-[var(--color-text-muted)]">
+              The information on this page is general and is not medical advice. It is not a substitute for consultation, diagnosis or treatment by a qualified doctor. Please speak to a doctor about your own condition.
+            </section>
+
+            {deptProcedures.length > 1 && (
             <nav aria-label="Related procedures" className="mt-10 grid gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2">
               <Link
                 href={`/procedure/${previousProcedure.slug}`}
@@ -225,13 +250,14 @@ export default async function ProcedurePage({ params }: Props) {
                 </span>
               </Link>
             </nav>
+            )}
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            {doctor && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            {consultants.map((doctor) => (
+              <section key={doctor.slug} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-accent-red)]">
-                  Orthopedic consultation
+                  {dept.departmentName}
                 </p>
                 <h2 className="mt-2 text-xl font-bold text-[var(--color-text-dark)]">
                   {doctor.name}
@@ -250,7 +276,7 @@ export default async function ProcedurePage({ params }: Props) {
                   View Doctor Profile
                 </Link>
               </section>
-            )}
+            ))}
 
             <section className="rounded-2xl border border-slate-200 bg-[var(--color-medical-blue)]/25 p-5">
               <h2 className="text-lg font-bold text-[var(--color-text-dark)]">
@@ -268,10 +294,10 @@ export default async function ProcedurePage({ params }: Props) {
                 Request an appointment
               </Link>
               <Link
-                href="/services/orthopedics"
+                href={`/services/${dept.departmentSlug}`}
                 className="mt-3 block text-sm font-bold text-[var(--color-medical-line)] hover:underline"
               >
-                Explore Orthopedics Department
+                Explore {dept.departmentName}
               </Link>
             </section>
           </aside>

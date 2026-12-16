@@ -59,11 +59,7 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
                     Consultation Fee
                   </span>
                   <span className="text-xl font-bold text-white">
-                    {doctor.slug === "dr-saamarthya-gupta"
-                      ? "₹100 first visit / ₹50 follow-up"
-                      : isJaveriaFatimah
-                        ? "₹100 first visit / ₹50 follow-up within one year"
-                      : doctor.consultationFee || "₹100"}
+                    ₹100 first visit / ₹50 (within 7 days)
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-300">
@@ -154,7 +150,7 @@ export default function DoctorFaq({ doctor }: DoctorFaqProps) {
           <div className="bg-[var(--background)] px-6 py-5 sm:px-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               Need assistance or want to confirm OPD availability today? Call our hospital helpline at{" "}
-              <strong className="text-[var(--color-text-dark)] font-semibold">+91 98370 45239</strong>.
+              <strong className="text-[var(--color-text-dark)] font-semibold">+91 89288 72030</strong>.
             </div>
             <Link
               href="/book-appointment"

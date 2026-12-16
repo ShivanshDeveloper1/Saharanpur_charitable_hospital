@@ -1,279 +1,1040 @@
 ================================================================================
-SAHARANPUR CHARITABLE HOSPITAL AND RESEARCH INSTITUTE (SCHARI)
-DOCTOR APPOINTMENT BOOKING SYSTEM — MASTER IMPLEMENTATION PLAN
-File: plan.txt
-Target URL: /book-appointment
+SCHARI WEBSITE DATA AUDIT, SOURCE VALIDATION & IMPLEMENTATION PLAN
 ================================================================================
+Hospital: Saharanpur Charitable Hospital and Research Institute (SCHARI)
+Audit Date: 16 December 2026
+Status: AUDIT COMPLETE — AWAITING USER APPROVAL BEFORE ANY FILE EDITS
 
-PROJECT GOAL & CORE PHILOSOPHY
---------------------------------------------------------------------------------
-Build a mobile-first, ultra-simple, high-trust interactive Doctor Appointment
-Booking System at `/book-appointment` for Saharanpur Charitable Hospital.
+AUTHORITATIVE SOURCE REVIEWED:
+- File found in public/pdf/:
+  public/pdf/SCHARI Website Copy Rewritten FINAL VERSION.docx
+  ("Strategic Advisory to SCHARI — Website Text — Every page, ready to publish",
+  15 December 2026, authored by Kuunal Verma)
+- Important Note: There are NO .pdf files inside public/pdf/ or elsewhere in the
+  repository. That .docx document is the sole source file present in public/pdf/
+  and is treated as the primary source of truth for this audit.
 
-The interface is designed so that even a first-time smartphone user or elderly
-patient in Saharanpur can book an appointment in under 30 seconds without
-confusion, typing complex forms, or needing an email address.
-
-STRICT SCOPE & ARCHITECTURE RULES
---------------------------------------------------------------------------------
-1. Single Source of Truth:
-   - Doctor profiles, photos, specialties, and OPD timings come strictly from
-     `data/doctors.ts`.
-   - Symptom/problem tags come from `data/servicesData.ts` to help patients who
-     do not know medical terms find the right specialist.
-2. Strict Isolation:
-   - Only create `/book-appointment` (`app/book-appointment/page.tsx`) and its
-     dedicated booking component/API.
-   - Do NOT modify `app/globals.css`, `Navbar`, Doctor pages, Services pages,
-     or the existing homepage booking section.
-3. Confirmed Hospital Scheduling Rules:
-   - Operating Days: Monday to Saturday (Regular OPD).
-   - Sunday Rule: Regular OPD is closed on Sundays. Selecting Sunday displays a
-     clear "Sunday OPD Closed — 24/7 Emergency & Trauma Open (+91 89288 72030)"
-     notice.
-   - Confirmed Doctor Timings (from `data/doctors.ts`):
-     * Dr. Saamarthya Gupta (Orthopedics / Joint Replacement):
-       Morning: 11:00 AM - 02:00 PM | Evening: 06:00 PM - 09:00 PM
-       (Note: "6:00 AM - 9:00 PM" in data is normalized to 06:00 PM - 09:00 PM)
-     * Dr. Rajendran Pillai (General Medicine):
-       Morning: 11:00 AM - 02:00 PM
-     * Dr. Ratnakar (General Surgery):
-       Evening: 04:00 PM - 05:00 PM
-     * Dr. Javeria Fatimah (Gynaecology & Obstetrics):
-       Daytime Shift: 11:00 AM - 06:00 PM
-     * Dr. Surekha Meena (Paediatrics):
-       Morning: 10:00 AM - 01:00 PM | Evening: 06:00 PM - 07:00 PM
-   - Consultation Fee Options:
-     * New Consultation (First Visit): ₹100
-     * Follow-Up / Repeat OPD (Within 7 Days): ₹50
-
+COMPLIANCE & SCHEMA BASELINE:
+1. AGENTS.md & NMC Advertising Guidelines (October 2026):
+   Both AGENTS.md and the DOCX compliance note prohibit patient testimonials/
+   reviews, promotional titles/badges, superlative claims, guaranteed medical
+   outcomes/recovery timelines, and keyword-stuffed blocks.
+   Per AGENTS.md: No restricted content has been modified or deleted
+   automatically. Every instance is documented in Section 6 below for explicit
+   user review and approval.
+2. Strict Development & Schema Constraints:
+   - Do NOT change existing TypeScript interfaces (ServiceItem, ProblemItem,
+     Doctor, Procedure) or property names.
+   - Do NOT remove fields required by frontend components.
+   - All future additions/updates must strictly follow existing object shapes.
 
 ================================================================================
-PHASE 1 — COMPLETE FRONTEND UI (UI-FIRST IMPLEMENTATION)
+1. WHAT INFORMATION CURRENTLY EXISTS
 ================================================================================
 
-Step 1.1: Data Normalization & Slot Generator Helper
---------------------------------------------------------------------------------
-- Create a clean utility inside the booking module that reads `doctorsData` from
-  `data/doctors.ts` and `servicesData` from `data/servicesData.ts`.
-- Automatically parse each doctor's `opdTimings.morning` and `opdTimings.evening`
-  strings into 15-minute individual slots (Option A):
-  * Example (11:00 AM - 02:00 PM) ->
-    `11:00 AM`, `11:15 AM`, `11:30 AM`, `11:45 AM`, `12:00 PM` ... `01:45 PM`.
-  * Normalize Dr. Saamarthya Gupta's evening string (`"6:00 AM - 9:00 PM"`) safely
-    to `06:00 PM - 09:00 PM`.
-- Generate a 7-day rolling date strip starting from Today (showing Day Name,
-  Date, and Month, e.g., "Today, 16 Nov", "Tue, 17 Nov"), visually marking
-  Sundays as "Emergency Only".
+A. data/servicesData.ts (1,978 lines)
+--------------------------------------
+Interfaces: ProblemContent, ProblemFaq, ProblemItem, ServiceItem.
+5 active clinical departments (id: 1 to 5), 21 problem/condition sub-pages, and
+1 commented-out department:
 
-Step 1.2: Dual Filter Bar (Specialty + Common Symptoms)
---------------------------------------------------------------------------------
-- Provide two intuitive ways for patients to filter doctors:
-  1. Specialty Pills:
-     - `All Doctors (5)`
-     - `Orthopedics (Bone & Joint)`
-     - `General Medicine (Fever / BP / Sugar)`
-     - `General Surgery (Stone / Piles)`
-     - `Gynaecology (Pregnancy & Women Care)`
-     - `Paediatrics (Child & Newborn Specialist)`
-  2. Quick Symptom Chips (from `data/servicesData.ts`):
-     - Tapping a symptom like "Knee Pain & Arthritis", "Diabetes & BP",
-       "Pregnancy Care", "Child Vaccination", or "Gallstones "
-       automatically highlights the matching doctor.
+1) id: 1 | slug: "orthopedics" | title: "Orthopedics"
+   - Linked doctor: doctorSlug: "dr-saamarthya-gupta"
+   - Has: keywords (11 items), description, hindiSummary, discount ("₹100 First Visit"),
+     images (2), tags (3), doctor sub-object (badge: "CHIEF SURGEON"), why (4 points),
+     steps (3 items), testimonials (3 items: Rajesh K., Sunita M., Amit S.), faqs (5).
+   - Missing: metaDescription.
+   - Problems (5):
+     * 01: knee-pain-arthritis ("Knee Pain & Arthritis")
+     * 02: ligament-tears ("Ligament Tears (ACL/PCL)")
+     * 03: sports-injury-arthritis-saharanpur ("Sports Injury")
+     * 04: chronic-back-pain ("Chronic Back Pain")
+     * 05: hip-shoulder-pain ("Hip & Shoulder Joint Pain")
 
-Step 1.3: StageShow-Inspired Bento Doctor Grid
---------------------------------------------------------------------------------
-- Apply the installed `stageshow` Bento design principles:
-  * Visual Hierarchy & Contrast:
-    - Lead/Selected Doctor Card spans a wider focal tile (`lg:col-span-7` or
-      featured hero card) while supporting doctor cards sit cleanly alongside
-      with clear visual weight, generous breathing room, and zero clutter.
-  * Each Doctor Bento Tile displays:
-    - Authentic doctor photograph from `data/doctors.ts`.
-    - Doctor Name, Qualification badge, and Experience pill (`10+ Yrs`, `40+ Yrs`).
-    - Specialty & plain-language conditions treated (top 3 pills).
-    - Live OPD Shift badges (Morning & Evening hours) and `₹100 OPD` tag.
-    - Single prominent action button: "Select Doctor & Choose Time".
+2) id: 2 | slug: "gynaecology" | title: "Gynaecology"
+   - Linked doctor: doctorSlug: "dr-javeria-fatimah"
+   - Has: keywords (11 items), description, metaDescription, hindiSummary,
+     discount ("₹100 First Visit"), images (2), tags (3), doctor sub-object
+     (badge: "GYNECOLOGY & OBSTETRICS"), why (4 points), steps (3 items), faqs (5).
+   - Missing: testimonials property (undefined).
+   - Problems (4):
+     * 01: high-risk-pregnancy ("High-Risk Pregnancy")
+     * 02: pcos-pcod ("PCOS / PCOD Management")
+     * 03: fibroids-ovarian-cysts ("Fibroids & Ovarian Cysts")
+     * 04: pregnancy-care ("Pregnancy Care")
 
-Step 1.4: Interactive Date, Consultation Type & Time Slot Picker
---------------------------------------------------------------------------------
-- Once a doctor is selected, smoothly reveal/scroll to the Interactive Slot
-  Booking Panel (using `framer-motion` layout transitions):
-  1. Consultation Type Toggle:
-     - Card A: `New Consultation — ₹100` (First-time visit)
-     - Card B: `Repeat Follow-Up — ₹50` (Within 7 days of previous visit)
-  2. 7-Day Horizontal Date Selector:
-     - Easy tap targets for mobile thumbs.
-     - If Sunday is selected, display a clear emergency card with a direct
-       click-to-call button (`+91 89288 72030`) instead of regular OPD slots.
-  3. Morning & Evening 15-Minute Time Slot Grid:
-     - Grouped clearly into "Morning OPD Slots" and "Evening OPD Slots" with
-       sun/moon icons.
-     - Slot States:
-       * Available: Crisp white button with dark text & hover border.
-       * Selected: Highlighted in `bg-accent-red` (`#E11D48`) with white text
-         and checkmark.
-       * Booked / Unavailable: Muted gray with strikethrough and `disabled`
-         attribute so two people cannot select the same slot.
-     - In Phase 1, booked slots are tracked in temporary client state (with a
-       few realistic pre-booked demo slots + newly booked slots locking
-       immediately upon submission).
+3) id: 3 | slug: "pediatrics" | title: "Pediatrics"
+   - Linked doctor: doctorSlug: "dr-surekha-meena"
+   - Has: keywords (8 items), description, metaDescription, hindiSummary,
+     discount ("₹100 OPD"), icon (Baby), images (1), tags (3), doctor sub-object
+     (badge: "HEAD OF PEDIATRICS"), why (4 points), steps (3 items),
+     testimonials: [], faqs (5).
+   - Problems (4):
+     * 01: vaccination-schedules ("Vaccination Schedules")
+     * 02: asthma-allergies ("Asthma & Allergies")
+     * 03: newborn-health ("Newborn Health")
+     * 04: growth-monitoring ("Growth Monitoring")
 
-Step 1.5: Ultra-Simple 3-Field Patient Details Form
---------------------------------------------------------------------------------
-- Designed for maximum simplicity (no email required):
-  1. Patient Full Name * (Text input, large font)
-  2. 10-Digit Mobile Number * (`type="tel"`, numeric keypad on mobile)
-  3. Patient Age & Brief Problem (Optional — e.g., "Age 52, Knee pain")
-- Live Booking Summary Card showing:
-  * Doctor Photo & Name
-  * Selected Date & Exact 15-Minute Time Slot
-  * Visit Type (`₹100 New` or `₹50 Follow-Up` — Pay at Hospital Counter)
-- Instant Confirmation Ticket View:
-  * Upon booking, animate into a Digital OPD Appointment Slip with a Token ID,
-    Print/Save option, and hospital location reminder (Jail Chungi, Dehradun Rd).
+4) id: 4 | slug: "general-physician" | title: "General Medicine"
+   - Linked doctor: doctorSlug: "dr-rajendran-pillai"
+   - Has: keywords (9 items), description, hindiSummary, discount ("₹100 OPD"),
+     icon (Stethoscope), images (2), tags (3), doctor sub-object
+     (badge: "INTERNAL MEDICINE"), why (4 points), steps (3 items),
+     testimonials: [], faqs (5).
+   - Missing: metaDescription.
+   - Problems (4):
+     * 01: diabetes-blood-pressure ("Diabetes & Blood Pressure")
+     * 02: fever-infections ("Fever & Infections")
+     * 03: routine-health-checkups ("Routine Health Checkups")
+     * 04: thyroid-cholesterol ("Thyroid & Cholesterol Management")
 
-Step 1.6: Server Component SEO Wrapper (`app/book-appointment/page.tsx`)
---------------------------------------------------------------------------------
-- Keep `app/book-appointment/page.tsx` as a fast Next.js Server Component.
-- Export complete SEO metadata:
-  * Title: `Book Doctor Appointment Online | Saharanpur Charitable Hospital`
-  * Canonical: `https://www.schari.in/book-appointment`
-  * JSON-LD Schema: `MedicalWebPage`, `Hospital`, and `BreadcrumbList`.
-- Render the interactive client component `components/(booking)/AppointmentBookingClient.tsx`.
+5) id: 5 | slug: "general-surgery" | title: "General Surgery"
+   - Linked doctor: doctorSlug: "dr-ratnakar"
+   - Has: keywords (8 items), description, metaDescription, hindiSummary,
+     discount ("₹100 OPD"), icon (Activity), images (2), tags (3),
+     doctor sub-object (badge: "LEAD SURGEON"), why (4 points), steps (3 items),
+     testimonials: [], faqs (5).
+   - Problems (4):
+     * 01: hernia-gallstones ("Hernia & Gallstones")
+     * 02: piles-fissures ("Piles & Fissures")
+     * 03: appendicitis ("Appendicitis")
+     * 04: gallbladder-surgery ("Gallbladder Surgery")
 
+6) Commented-out service (lines 1763–1972):
+   - id: 6 | slug: "urology" | "Urology" (Dr. Puneet Singhal, M.Ch).
+
+B. data/doctors.ts (428 lines)
+-------------------------------
+Interfaces: DoctorFaqItem, Doctor.
+6 doctors currently listed (all share email "saharanpurcharitablehospital@gmail.com"
+and consultationFee: "₹100"):
+
+1) id: "1" | Dr. Saamarthya Gupta (slug: "dr-saamarthya-gupta")
+   - Specialty: "Orthopedics / Joint Replacement"
+   - Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist"
+   - Experience: "10+ years of surgical experience"
+   - opdTimings: { morning: "11:00 AM - 02:00 PM" } (evening missing in object!)
+   - registrationNumber: null
+   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (7).
+
+2) id: "2" | Dr. Rajendran Pillai (slug: "dr-rajendran-pillai")
+   - Specialty: "General Medicine"
+   - Qualification: "MBBS, MD (General Medicine)"
+   - Experience: "40+ years"
+   - doctorType: "Senior General Medicine (MD Medicine)"
+   - opdTimings: { morning: "11:00 AM - 02:00 PM" }
+   - registrationNumber: null
+   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (5).
+
+3) id: "3" | Dr. Ratnakar (slug: "dr-ratnakar")
+   - Specialty: "General Surgery"
+   - Qualification: "MBBS, MS (General Surgery)"
+   - Experience: "10 years +"
+   - opdTimings: { evening: "04:00 PM - 06:00 PM" }
+   - registrationNumber: null
+   - conditionsTreated (6), proceduresOffered (5 — line 200 is blank where Hernia Repair was likely deleted),
+     languagesSpoken: ["Hindi", "English"], faqs (5).
+
+4) id: "4" | Dr. Javeria Fatimah (slug: "dr-javeria-fatimah")
+   - Specialty: "Gynaecology & Obstetrics"
+   - Qualification: "MBBS, DGO (Gynaecology)"
+   - Experience: "8+ years"
+   - opdTimings: { morning: "11:00 AM - 06:00 PM" }
+   - registrationNumber: "75259"
+   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English", "Urdu"], faqs (6).
+
+5) id: "5" | Dr. Surekha Meena (slug: "dr-surekha-meena")
+   - Specialty: "Paediatrics"
+   - Qualification: "MBBS, DCH, DNB (Paediatrics)"
+   - Experience: "10 years +"
+   - opdTimings: { morning: "11:00 AM - 01:00 PM", evening: "6:00 PM - 7:00 PM " }
+   - registrationNumber: null
+   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (6).
+
+6) id: "6" | Dr. Himanshu Verma (slug: "dr-himanshu-verma")
+   - Specialty: "Orthopedics / Joint Replacement"
+   - Qualification: "MBBS, MS (Orthopaedics)"
+   - Experience: "5 years +"
+   - opdTimings: { evening: "05:00 PM - 07:00 PM" }
+   - doctorType: "Visiting Consultant"
+   - registrationNumber: null
+   - conditionsTreated (7), proceduresOffered (9), languagesSpoken: ["Hindi", "English"], faqs (5).
+
+C. data/procedure.ts (1,043 lines)
+----------------------------------
+Interfaces: ProcedureSection, ProcedureFaq, Procedure.
+Contains 26 procedures — ALL 26 (100%) are Orthopedic procedures:
+ 1. above-elbow-full-plaster          (Above-elbow full plaster)
+ 2. above-knee-full-plaster           (Above-knee full plaster)
+ 3. diagnostic-arthroscopy            (Arthroscopy, diagnostic)
+ 4. operative-arthroscopy             (Arthroscopy, operative)
+ 5. joint-aspiration-injection        (Aspiration or intra-articular injection)
+ 6. colles-wrist-fracture-cast        (Below-elbow plaster (Colles fracture))
+ 7. below-knee-full-plaster           (Below-knee full plaster)
+ 8. bone-grafting                     (Bone grafting)
+ 9. closed-reduction-dislocation      (Closed reduction of dislocation)
+10. closed-fracture-reduction-pop     (Closed reduction of fracture with POP)
+11. laminectomy-disc-excision         (Laminectomy or disc excision)
+12. femoral-neck-multiple-pinning     (Multiple pinning, neck of femur)
+13. femoral-neck-nail-plate-fixation  (Nail plate fixation, neck of femur)
+14. finger-toe-fracture-fixation      (Open reduction and fixation, fingers or toes)
+15. long-bone-orif                    (Open reduction and fixation, long bones)
+16. partial-hip-replacement           (Partial hip replacement)
+17. removal-nails-wires-screws        (Removal of nails, wires and screws)
+18. removal-orthopedic-plates         (Removal of plates)
+19. skeletal-traction                 (Skeletal traction)
+20. skin-traction                     (Skin traction)
+21. knee-ankle-strapping              (Strapping of knee or ankle)
+22. tendon-repair-lengthening         (Tendon lengthening or suture)
+23. tension-band-wiring               (Tension band wiring)
+24. total-hip-replacement             (Total hip replacement)
+25. total-knee-replacement            (Total knee replacement)
+26. total-shoulder-replacement        (Total shoulder replacement)
+
+D. Frontend Components & Pages Depending on These 3 Files
+---------------------------------------------------------
+- app/services/[slug]/page.tsx (uses servicesData, getServiceBySlug, getDoctorBySlug;
+  has hardcoded SERVICE_TITLES and openingHoursSpecification by service.slug)
+- app/services/[slug]/[category]/page.tsx (uses servicesData, getServiceBySlug, getDoctorBySlug;
+  has hardcoded condition title maps and builds a keywords meta array)
+- components/(services)/EevrySubService.tsx (uses ServiceItem & ProblemItem; renders why,
+  steps, testimonials, faqs, problem.symptoms, problem.content, doctor sub-object)
+- components/(notSure)/DoctorSpecialist.tsx, HospitalIntroduction.tsx, ProblemsWeTreat.tsx,
+  FrequesntlyAskedQuestion.tsx
+- components/(Homepage)/ServicesGrid.tsx, DoctorsSection.tsx
+- app/doctor/[slug]/page.tsx (uses doctorsData; has hardcoded DOCTOR_ROLES,
+  DOCTOR_META_DESCRIPTIONS, opdDays, priceRange)
+- components/(doctors)/DoctorDisclaimer.tsx (renders Dr. Saamarthya Gupta's profile
+  with ALL proceduresData cards at lines 228–264; uses hardcoded phone +91 98370 45239
+  and Gmail at lines 363–380, 446–451, 515)
+- app/procedure/[slug]/page.tsx (CRITICAL: hardcodes getDoctorBySlug("dr-saamarthya-gupta"),
+  "Orthopedic procedure", "Orthopedic consultation", /services/orthopedics, and
+  specialty: "Orthopedic" in JSON-LD for EVERY procedure!)
+- app/sitemap.ts, components/(booking)/AppointmentBookingClient.tsx,
+  components/(Navbar)/Navbar.tsx, MobileMenu.tsx, app/about-us/page.tsx, app/page.tsx,
+  data/footerData.tsx.
 
 ================================================================================
-PHASE 2 — API, MONGODB SLOT LOCKING & GMAIL NOTIFICATION
+2. WHAT INFORMATION MATCHES THE DOCX SOURCE OF TRUTH
 ================================================================================
 
-Step 2.1: MongoDB Appointment Schema (`models/Appointment.ts`)
---------------------------------------------------------------------------------
-- Reuse the existing `lib/db.ts` (`connectDB()`) Mongoose connection.
-- Create `models/Appointment.ts` with the following fields:
-  * `tokenNumber`: String (e.g., `SCH-20261116-014`)
-  * `doctorId`: String
-  * `doctorSlug`: String (indexed)
-  * `doctorName`: String
-  * `specialty`: String
-  * `date`: String (`YYYY-MM-DD`, indexed)
-  * `timeSlot`: String (e.g., `"11:15 AM"`)
-  * `consultationType`: `"new"` (`₹100`) | `"followup"` (`₹50`)
-  * `fee`: Number (`100` or `50`)
-  * `patientName`: String
-  * `patientPhone`: String
-  * `patientAge`: String (optional)
-  * `problem`: String (optional)
-  * `status`: `"confirmed"` | `"cancelled"`
-  * `createdAt`: Date
-- CRITICAL CONCURRENCY LOCK:
-  * Add a compound unique index in MongoDB:
-    `AppointmentSchema.index({ doctorSlug: 1, date: 1, timeSlot: 1 }, { unique: true });`
-  * This guarantees at the database level that two visitors can NEVER book the
-    same doctor at the same date and time slot, even if they click Submit at the
-    exact same millisecond.
+1. Institution Identity & Address:
+   - Name: Saharanpur Charitable Hospital and Research Institute (SCHARI).
+   - Address: Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh,
+     Saharanpur, Uttar Pradesh 247001.
+   - Catchment area: Saharanpur city plus Deoband, Behat, Nakur, and Gangoh.
 
-Step 2.2: Slot Availability GET & Booking POST API (`app/api/appointments/route.ts`)
---------------------------------------------------------------------------------
-- `GET /api/appointments?doctorSlug=...&date=YYYY-MM-DD`
-  * Queries MongoDB for all confirmed `timeSlot` values for that doctor and date.
-  * Returns `{ bookedSlots: ["11:00 AM", "11:30 AM", ...] }` so the UI marks
-    those slots as unavailable in real time.
-- `POST /api/appointments`
-  * Validates input fields with `zod` (Doctor slug exists in `doctorsData`,
-    valid date, valid Monday-Saturday check, valid 10-digit Indian phone number,
-    valid consultation type).
-  * Attempts to insert the booking into MongoDB.
-  * If MongoDB returns duplicate key error (`code === 11000`), responds with
-    HTTP `409 Conflict`: *"This time slot was just booked by another patient.
-    Please pick the next available time."*
-  * Generates a clean daily token number.
+2. Five Active Clinical Departments:
+   - Orthopaedics and Joint Replacement
+   - Gynaecology and Obstetrics
+   - Paediatrics
+   - General Medicine
+   - General and Laparoscopic Surgery
 
-Step 2.3: Gmail Notification via Nodemailer (`adarshrajput9040@gmail.com`)
---------------------------------------------------------------------------------
-- Uses `process.env.EMAIL_USER` (`adarshrajput9040@gmail.com`) and
-  `process.env.EMAIL_PASS` configured in `.env`.
-- Sends a formatted HTML Appointment Alert Email to `EMAIL_USER` containing:
-  * Subject: `New OPD Booking [Token #SCH-...] - Dr. [Name] - [Date] at [Time]`
-  * Patient Name, Phone Number (with one-tap `tel:` link for reception), and Age
-  * Doctor Name & Department
-  * Appointment Date & Exact 15-Minute Time Slot
-  * Visit Type & Fee (`New Consultation - ₹100` or `Repeat Follow-Up - ₹50`)
-  * Patient's stated symptom/problem
+3. Six Consultants, Degrees, Experience & Languages:
+   - Dr. Saamarthya Gupta — MBBS, MS, FIJR (Fellowship in Joint Replacement), 10 years, Hindi & English.
+   - Dr. Himanshu Verma — MBBS, MS (Orthopaedics), 5 years, Hindi & English.
+   - Dr. Javeria Fatimah — MBBS, DGO (Gynaecology), 8 years, Hindi, English, Urdu.
+   - Dr. Surekha Meena — MBBS, DCH, DNB (Paediatrics), 10 years, Hindi & English.
+   - Dr. Rajendran Pillai — MBBS, MD (General Medicine), 40+ years, Hindi & English.
+   - Dr. Ratnakar — MBBS, MS (General Surgery), 10 years, Hindi & English.
 
-Step 2.4: Frontend-to-API Wiring & Confirmation Slip
---------------------------------------------------------------------------------
-- Connect `AppointmentBookingClient.tsx` to fetch live booked slots from
-  `GET /api/appointments` whenever a user switches the selected doctor or date.
-- Connect the Submit button to `POST /api/appointments`.
-- Display the confirmed Digital Appointment Slip with:
-  * Token Number, Doctor, Date, Time, and Fee (`₹100` / `₹50`).
-  * "Print / Save Appointment Slip" button.
-  * Optional "Send Slip to Hospital WhatsApp (+91 89288 72030)" button.
+4. Base Fee Amounts:
+   - First OPD consultation fee: ₹100; follow-up fee amount: ₹50 (window unconfirmed in DOCX).
 
+5. Core OPD Timings (where present):
+   - Dr. Saamarthya Gupta morning: 11:00–14:00 (and 18:00–21:00 in FAQ/Hindi text).
+   - Dr. Himanshu Verma: 17:00–19:00.
+   - Dr. Javeria Fatimah: 11:00–18:00, daily.
+   - Dr. Surekha Meena: 11:00–13:00 and 18:00–19:00 (in opdTimings object).
+   - Dr. Rajendran Pillai: 11:00–14:00.
+   - Dr. Ratnakar: 16:00–18:00 (in opdTimings object).
 
+6. Core Departmental Scope & Infrastructure:
+   - Orthopaedics: knee/hip osteoarthritis, ACL/PCL ligament tears, fractures/trauma,
+     back pain/sciatica, shoulder/hip pain, joint stiffness; knee/hip replacement,
+     arthroscopy, fracture fixation; in-house X-ray and lab.
+   - Gynaecology: antenatal & high-risk pregnancy, PCOS/PCOD, menstrual irregularities,
+     uterine fibroids, ovarian cysts, adolescent health, normal/operative delivery,
+     postnatal care.
+   - Paediatrics: newborn care & jaundice, feeding difficulty/poor weight gain,
+     childhood asthma/wheezing, immunisation (national + IAP), growth monitoring.
+   - General Medicine: Type 2 diabetes, hypertension, thyroid & cholesterol,
+     dengue/typhoid/malaria, in-house pathology & digital ECG, 24-hour emergency.
+   - General Surgery: hernia, gallstones, appendicitis, piles/fissure/fistula,
+     open & laparoscopic surgery, 24-hour emergency, Ayushman Bharat PM-JAY coverage.
 
-
-
-
-
-
-
-
-
-
-
+7. Clinical Tone in data/procedure.ts:
+   - All 26 entries use measured, factual, non-promissory clinical explanations
+     with no patient testimonials or guaranteed outcome claims.
 
 ================================================================================
-SEPARATE ARCHITECTURAL BLUEPRINT (DO NOT IMPLEMENT NOW)
-PHASE 3 — AI VOICE APPOINTMENT BOOKING ASSISTANT (APPROACH 2)
-================================================================================
-*Note: As instructed, this section is a standalone technical specification for
-future reference only and will NOT be built during Phase 1 or Phase 2.*
-
-Overview of Chosen Architecture (Approach 2)
---------------------------------------------------------------------------------
-- Technology Stack:
-  1. Speech-to-Text (Input): Browser native `webkitSpeechRecognition` /
-     `SpeechRecognition` configured with bilingual support (`hi-IN` for Hindi /
-     Hinglish and `en-IN` for Indian English).
-  2. Conversational Brain & Tool Use: Google Gemini API (`@google/genai`,
-     model `gemini-2.5-flash`) with Function Calling tools connected directly
-     to `doctorsData` and `/api/appointments`.
-  3. Text-to-Speech (Output): Google TTS (`google-tts-api` or Cloud TTS /
-     Browser `speechSynthesis` fallback with `hi-IN` and `en-IN` natural voices).
-
-How the Voice Conversation Flow Works
---------------------------------------------------------------------------------
-1. Floating Mic Button ("Bol Kar Appointment Book Karein / Book by Voice"):
-   - Patient taps the microphone icon and speaks naturally in Hindi, Hinglish,
-     or English (e.g., *"Mujhe ghutne mein dard hai, kal subah 11 baje dikhana hai"*
-     or *"I need an orthopedic doctor tomorrow at 11 AM"*).
-2. Gemini Function Calling Tools:
-   - Tool 1: `checkDoctorAvailability(specialtyOrSymptom, date, preferredTime)`
-     * Maps symptoms ("ghutne ka dard" -> Orthopedics -> Dr. Saamarthya Gupta).
-     * Queries MongoDB (`GET /api/appointments`) for that date.
-     * If `11:00 AM` is already booked, finds the nearest open slots (e.g.,
-       `11:15 AM` and `11:30 AM`).
-   - Tool 2: `createVoiceAppointment(doctorSlug, date, timeSlot, patientName, phone, visitType)`
-     * Books the slot in MongoDB and triggers the Nodemailer Gmail notification
-       to `adarshrajput9040@gmail.com`.
-3. Handling Unavailable Slots Gracefully:
-   - If the requested slot is taken, Gemini responds naturally:
-     *"Dr. Saamarthya Gupta ka 11:00 AM slot book ho chuka hai. Kya main aapka
-     appointment 11:15 AM ya 11:30 AM par book kar doon?"*
-4. Google TTS Audio Playback:
-   - The assistant's text reply is converted to clear spoken audio via Google TTS
-     and played back automatically while simultaneously highlighting the selected
-     doctor and slot on the screen.
-
-Expected Costs & Complexity (Phase 3 Reference)
---------------------------------------------------------------------------------
-- Speech Recognition (Browser Web Speech API): ₹0 (Free, built into Chrome/Android).
-- Gemini 2.5 Flash API (`@google/genai`): Free tier covers up to 1,500 requests/day;
-  paid tier costs < ₹0.05 per conversation.
-- Google TTS: Free via standard TTS endpoint or ~₹300 per 1 million characters
-  on Google Cloud TTS (virtually free for hospital volume).
+3. WHAT INFORMATION DOES NOT MATCH (MISMATCHES, BUGS & UNSUPPORTED CLAIMS)
 ================================================================================
 
+1. Follow-Up Fee Validity Window Conflict (CRITICAL):
+   - Orthopedics (servicesData.ts lines 103, 546, 598; doctors.ts lines 56, 93)
+     and Gynaecology (servicesData.ts lines 641, 678, 869; doctors.ts lines 244, 286)
+     state "within one year".
+   - Pediatrics (servicesData.ts line 1158), General Medicine (servicesData.ts lines
+     1191, 1192, 1258, 1354, 1412, 1445; doctors.ts lines 122, 123, 154), and
+     General Surgery (servicesData.ts line 1747) state "within 7 days".
+   - DOCX Section 9 & "What I still need": "Follow-up ₹ 50 within [confirm the window]."
 
+2. Dr. Saamarthya Gupta Missing Evening OPD in doctors.ts (BUG):
+   - doctors.ts line 51: opdTimings: { morning: "11:00 AM - 02:00 PM" } omits evening.
+   - DOCX Sections 3 & 8 (and doctors.ts lines 56 & 93) specify 11:00–14:00 AND 18:00–21:00.
+
+3. Dr. Ratnakar OPD Timing Mismatch in doctors.ts (BUG):
+   - doctors.ts line 227 (faqs[4]) states "between 04:00 PM and 07:00 PM".
+   - DOCX Sections 7 & 8 and doctors.ts line 179 specify 04:00 PM - 06:00 PM (16:00 to 18:00).
+
+4. Dr. Surekha Meena OPD Timing Mismatch in doctors.ts & Service Page Schema (BUG):
+   - doctors.ts line 353 (faqs[5]) states "between 10:00 AM and 01:00 PM".
+   - app/services/[slug]/page.tsx line 250 JSON-LD states opens: "10:00".
+   - DOCX Sections 5 & 8 and doctors.ts line 303 specify 11:00 AM - 01:00 PM and 6:00 PM - 7:00 PM.
+
+5. NICU Claims in Paediatrics Not Supported by DOCX (MAJOR DISCREPANCY):
+   - servicesData.ts lines 899, 905, 906, 907, 1154, 1158, 1161–1163 advertise
+     "24/7 NICU", "Level 2 NICU stabilization", and "warmers, phototherapy units,
+     multipara monitors, and syringe pumps". (Also in HospitalIntroduction.tsx line 49,
+     ProblemsWeTreat.tsx line 178, about-us/page.tsx lines 208, 224.)
+   - DOCX does NOT mention NICU anywhere (not Home, About, or Paediatrics).
+     DOCX Section 5 Facilities says only: "Paediatric beds, laboratory, and emergency
+     cover at all hours."
+
+6. Gynaecology Procedures/Services Not Supported by DOCX:
+   - servicesData.ts lines 647, 762, 779, 836, 874 and doctors.ts lines 261–263 list:
+     "Gynecological Laparoscopic Procedures", "Cervical Cancer Screening (Pap Smears)",
+     and "Infertility Counseling & Evaluation".
+   - DOCX Section 4 lists only: "Antenatal check-ups and monitoring", "Normal and
+     operative delivery", "Ultrasound", "Postnatal review".
+
+7. Orthopedics Ayushman Bharat PM-JAY FAQ Contradicts DOCX:
+   - servicesData.ts line 608 says: "Please contact the hospital to confirm whether
+     PM-JAY or a particular insurance or cashless plan is accepted for your procedure."
+   - DOCX Section 3 explicitly confirms: "Joint replacement is covered under PM-JAY for
+     eligible patients. Bring your Ayushman card and a photo identity document."
+
+8. General Surgery Unsupported Claims & Techniques:
+   - servicesData.ts line 1505 (hernia-gallstones): "Advanced single-incision
+     laparoscopic corrections" — DOCX states "open and laparoscopic", not single-incision.
+   - servicesData.ts lines 1569, 1598 (piles-fissures): mentions "banding, laser
+     treatment" — DOCX lists only "Proctology procedures".
+   - servicesData.ts line 1747: claims pre-surgical tests are at "subsidized rates"
+     (not in DOCX).
+   - servicesData.ts line 1755: claims "fixed, affordable cash packages with zero
+     hidden fees" (not in DOCX).
+
+9. Doctor-Specific Mismatches / Unsupported Additions (doctors.ts & servicesData.ts):
+   - Dr. Saamarthya Gupta: "Gold Medallist" (servicesData.ts lines 114, 544, 593;
+     doctors.ts lines 49, 55, 56, 81, 85) and "Joint Injections & PRP Therapy"
+     (doctors.ts line 74) are not in DOCX.
+   - Dr. Himanshu Verma: doctorType "Visiting Consultant" (doctors.ts line 369) and
+     "Pelvic & Acetabular Surgery", "Hand & Wrist Surgery", "Shoulder Replacement
+     Surgery", "Spine Surgery" (doctors.ts lines 372, 382–385, 392–396) are not in
+     DOCX (DOCX lists: trauma, joint replacement, arthroscopy, deformity correction).
+     Also proceduresOffered duplicates "Joint Replacement Surgery" at line 390.
+   - Dr. Ratnakar: "Soft Tissue Lipomas & Cysts" (line 196) and "Minor Surgical
+     Excisions & Biopsies" (line 203) are not in DOCX.
+   - Dr. Rajendran Pillai: doctorType "Senior General Medicine (MD Medicine)" (line 118)
+     is non-standard phrasing; "Comprehensive Annual Health Checks" and "Personalized
+     Diabetic Diet Guidance" (lines 139, 143) are not in DOCX.
+
+10. Official Email & Telephone Conflicts:
+    - Email: "saharanpurcharitablehospital@gmail.com" appears across all 6 doctors in
+      doctors.ts (lines 52, 120, 181, 241, 304, 370), DoctorDisclaimer.tsx (line 363),
+      footerData.tsx (line 13), app/page.tsx (line 84), app/about-us/page.tsx (line 88).
+      DOCX Section 11 explicitly directs: "Replace the Gmail address everywhere.
+      A hospital at this scale should not publish one."
+    - Phone numbers: "+91 89288 72030" (services/[slug]/page.tsx, doctor/[slug]/page.tsx,
+      footerData.tsx, app/page.tsx, about-us/page.tsx, WhatsApp CTA) conflicts with
+      "+91 98370 45239" (DoctorDisclaimer.tsx lines 376, 446, 515).
+
+11. Department Naming, Hinglish Copy, and Image Paths:
+    - Department titles in servicesData.ts ("Orthopedics", "Pediatrics", "General
+      Surgery") vs DOCX ("Orthopaedics and Joint Replacement", "Paediatrics",
+      "General and Laparoscopic Surgery").
+    - Hinglish descriptions in servicesData.ts lines 138 (knee-pain-arthritis) and
+      303 (sports-injury-arthritis-saharanpur) vs clean English across DOCX and other
+      problems.
+    - Doctor image mismatch: doctors.ts uses .png files while servicesData.ts uses
+      .jpeg files (including a space in "/doctors/Javeria_Fatimah_ gynecologist.jpeg").
+
+12. Other Site-Wide Mismatches Observed Outside the 3 Data Files:
+    - data/footerData.tsx line 11: landmark "Near I.P.S Home" (DOCX: "opposite District
+      Jail, Beribagh"); line 24: certifications: ["NABH"] (not in DOCX); lines 63–69:
+      googleRating: 4.9, googleReviews: 1500, patientsTreated: "2,000+", doctorsCount: "10+"
+      (not in DOCX; review/rating claims prohibited by AGENTS.md & NMC).
+    - app/about-us/page.tsx lines 134–165: omits Dr. Himanshu Verma from employee JSON-LD
+      and sets foundingDate: "2024" (DOCX asks for confirmed year of establishment).
+
+================================================================================
+4. WHAT INFORMATION IS MISSING
+================================================================================
+
+A. Missing from data/servicesData.ts
+------------------------------------
+- Orthopedics (id: 1):
+  * metaDescription property is missing.
+  * Second consultant Dr. Himanshu Verma (MBBS, MS Orthopaedics, OPD 17:00–19:00)
+    is completely absent from the Orthopedics service section.
+  * "Fractures and trauma" is missing as a problem item in problems[].
+  * Facilities list (operating theatres, inpatient beds, in-house digital X-ray &
+    lab, physiotherapy support) and walk-in OPD desk booking option are missing.
+  * 2 DOCX FAQs missing ("Do I need an appointment?", "Do you have an X-ray facility?").
+
+- Gynaecology (id: 2):
+  * Menstrual irregularities and Menopausal health ("Adolescent and menopausal
+    health" in DOCX) are missing from problems[].
+  * In-house Ultrasound service and mandatory PCPNDT Act registration / sex
+    determination disclaimer are missing.
+  * Department facilities (labour room, operating theatre, inpatient beds, ultrasound,
+    laboratory, paediatric support for the newborn) are missing.
+  * ALL 3 DOCX FAQs are missing.
+
+- Paediatrics (id: 3):
+  * "Fevers and infections" and "Diarrhoea and dehydration" are missing from problems[].
+  * "Inpatient paediatric care", day-7 newborn follow-up visit instruction, and
+    immunisation record card policy are missing.
+  * ALL 3 DOCX FAQs are missing.
+
+- General Medicine (id: 4):
+  * metaDescription property is missing.
+  * "Respiratory and chest infections" and "Health concerns in older adults" are
+    missing from problems[].
+  * Explicit mention of "same-day pathology reports" and 24-hour fever emergency
+    walk-in care are missing from FAQs/overview.
+  * 2 DOCX FAQs missing ("Are blood tests done at the hospital?", "Can I come for
+    a fever at night?").
+
+- General & Laparoscopic Surgery (id: 5):
+  * "Abdominal pain needing surgical assessment" and "Surgical emergencies and
+    trauma" coverage missing in problems[]/overview.
+  * Department facilities (operating theatres, inpatient beds, ICU, ultrasound,
+    laboratory, 24-hour emergency surgical assessment) are incomplete.
+  * 2 DOCX FAQs missing ("Are pre-surgery tests done here?", "What happens in a
+    surgical emergency at night?").
+
+B. Missing from data/doctors.ts
+-------------------------------
+- Dr. Saamarthya Gupta: Missing opdTimings.evening ("06:00 PM - 09:00 PM");
+  missing registrationNumber.
+- Dr. Ratnakar: Missing "Hernia Repair (Open & Laparoscopic)" in proceduresOffered
+  (line 200 is an empty line!); missing follow-up fee ₹50 mention; missing
+  registrationNumber.
+- Dr. Javeria Fatimah: Missing "Menopausal Health" in conditionsTreated; missing
+  "Ultrasound" in proceduresOffered (if performed/listed under Gynaecology).
+- Dr. Surekha Meena: Missing follow-up fee ₹50 mention; missing registrationNumber.
+- Dr. Himanshu Verma: Missing follow-up fee ₹50 mention; missing registrationNumber.
+- Dr. Rajendran Pillai: Missing registrationNumber.
+- All 6 doctors: Missing hospital-domain official email.
+
+C. Missing from data/procedure.ts
+---------------------------------
+- Partial knee replacement is missing (DOCX Section 3 explicitly lists "Total and
+  partial knee replacement"; procedure.ts only has total-knee-replacement).
+- ALL non-orthopedic procedures from the DOCX are missing:
+  * General & Laparoscopic Surgery: Laparoscopic gallbladder removal, Hernia repair
+    (open & laparoscopic), Appendectomy, Proctology procedures.
+  * Gynaecology & Obstetrics: Normal and operative delivery, Ultrasound (with
+    PCPNDT disclaimer).
+- Reference to Dr. Himanshu Verma alongside Dr. Saamarthya Gupta for shared
+  orthopedic procedures (replacement, arthroscopy, fracture fixation).
+- Complete, non-truncated metaDescription strings (all 26 end in "...").
+- Standard medical disclaimer (DOCX Section 14).
+
+D. General Hospital Information Missing Across the Site (DOCX Sections 1, 2, 9–14)
+-----------------------------------------------------------------------------------
+- Shivatmay Public Charitable Trust attribution (missing from About & Footer).
+- Free meals for every admitted patient (3 meals a day at no charge, regardless of
+  treatment or payment method; dietary requests via ward sister) — completely missing.
+- Dedicated Insurance & Cashless Treatment page (48-hr planned pre-auth, 24-hr
+  emergency notification, 4-step process, insurer-decided coverage caveat, insurer/
+  TPA logo strip, insurance desk contact — and NO published approval time).
+- Patient Information page/section (what to bring checklist, planned vs emergency
+  admission, same-day lab/imaging reports, free meals, visiting hours).
+- Emergency red-flag symptom list (6 emergency indicators from DOCX Section 11).
+- Facility capacities & operational constants (inpatient beds, ICU beds, HDU beds,
+  OT count, year of establishment, standard OPD hours, visiting hours, confirmed
+  phone numbers, hospital-domain email).
+- Standard condition-page disclaimer & PCPNDT Act disclaimer (DOCX Section 14).
+
+================================================================================
+5. WHAT NEEDS TO BE ADDED
+================================================================================
+
+1. data/servicesData.ts (preserving ServiceItem & ProblemItem interfaces):
+   - Add metaDescription to Orthopedics and General Medicine, and align all 5
+     metaDescription fields to DOCX Section 13 (<155 chars).
+   - Add missing DOCX department FAQs to all 5 services (see Section 8).
+   - Add department facilities, walk-in OPD booking guidance, and Ayushman Bharat
+     PM-JAY eligibility clarity in service descriptions/why/steps.
+   - Add missing condition entries if user chooses to keep full problem coverage:
+     * Orthopedics: "Fractures & Trauma"
+     * Gynaecology: "Menstrual Irregularities & Menopausal Health"
+     * Paediatrics: "Childhood Fevers & Diarrhoea" (or separate entries)
+     * General Medicine: "Respiratory & Chest Infections", "Older Adult Care"
+     * General Surgery: "Emergency & Acute Abdominal Surgery"
+   - Note Dr. Himanshu Verma in Orthopedics department overview/why/FAQs (since
+     ServiceItem.doctor is a single object for the department card, keep the primary
+     doctor object schema intact and list both consultants in department copy/FAQs).
+
+2. data/doctors.ts (preserving Doctor interface):
+   - Add opdTimings.evening: "06:00 PM - 09:00 PM" to Dr. Saamarthya Gupta.
+   - Restore/add "Hernia Repair (Open & Laparoscopic)" to Dr. Ratnakar's
+     proceduresOffered (replacing the blank line at line 200).
+   - Add "Menopausal Health" to Dr. Javeria Fatimah's conditionsTreated.
+   - Add confirmed medical registrationNumber values for all 6 doctors.
+   - Add confirmed follow-up fee window (₹50 within [X]) consistently across all
+     6 doctors' bios/FAQs.
+   - Replace Gmail with confirmed hospital-domain email on all 6 entries.
+
+3. data/procedure.ts (preserving Procedure interface):
+   - Add "partial-knee-replacement" (Orthopaedics).
+   - Subject to user choosing Option B in Section 9/10: add General Surgery
+     procedures (laparoscopic gallbladder removal, open & laparoscopic hernia repair,
+     appendectomy, proctology procedures) and Gynaecology procedures/services
+     (normal & operative delivery, obstetric/gynaecological ultrasound with PCPNDT
+     disclaimer), plus update app/procedure/[slug]/page.tsx & DoctorDisclaimer.tsx.
+
+4. General Website Pages (Outside the 3 Data Files — Phase 2 if approved):
+   - Add Trust name + Free 3 Meals/Day policy + confirmed bed/OT/ICU/HDU counts +
+     all 6 doctors to About page and Homepage.
+   - Create /insurance page (or section) matching DOCX Section 10.
+   - Create /patient-information page (or integrate into /book-appointment) matching
+     DOCX Section 9.
+   - Add Emergency red-flag list & confirmed phones/email to Contact page.
+   - Add site-wide condition disclaimer and PCPNDT Act disclaimer (DOCX Section 14).
+
+================================================================================
+6. WHAT NEEDS TO BE CORRECTED OR REMOVED
+   (INCLUDING MANDATORY AGENTS.md RESTRICTED CONTENT AUDIT)
+================================================================================
+
+--------------------------------------------------------------------------------
+PART A: AGENTS.md RESTRICTED WEBSITE CONTENT REPORT
+        [DO NOT AUTO-CHANGE — REQUIRES EXPLICIT USER APPROVAL]
+--------------------------------------------------------------------------------
+Per AGENTS.md ("Restricted Website Content — Do Not Change Automatically") and
+DOCX Compliance Note (NMC October 2026 guidelines), the following restricted
+content currently exists in the inspected files:
+
+1. PATIENT TESTIMONIALS / REVIEWS:
+   - Where: data/servicesData.ts lines 569–588 (Orthopedics testimonials array:
+     "Rajesh K.", "Sunita M.", "Amit S." with 5-star ratings);
+     data/servicesData.ts lines 1150, 1437, 1739 (comments: "// add real patient reviews here").
+     (Also noted outside data/: data/footerData.tsx lines 63–69 googleRating: 4.9,
+     googleReviews: 1500; app/page.tsx PatientStories, PatientTestimonials, TreatmentResults.)
+   - Why restricted: AGENTS.md prohibits patient testimonials, ratings, or anonymous
+     patient quotes; NMC October 2026 guidelines prohibit testimonials.
+   - Suggested factual alternative: Set testimonials: [] in Orthopedics (preserves
+     ServiceItem schema; EevrySubService.tsx hides the section when empty) and
+     remove placeholder review comments.
+
+2. PROMOTIONAL TITLES / BADGES:
+   - Where:
+     * data/servicesData.ts lines 113, 119, 543, 593 ("Senior Consultant Surgeon &
+       Chief Surgeon", badge: "CHIEF SURGEON").
+     * data/servicesData.ts lines 916, 921, 1153, 1154 ("Chief Consultant Pediatrician",
+       badge: "HEAD OF PEDIATRICS", "lead child specialist").
+     * data/servicesData.ts lines 1491, 1496, 1742, 1743 ("Chief Laparoscopic & General
+       Surgeon", badge: "LEAD SURGEON", "lead laparoscopic and general surgeon").
+     * data/doctors.ts lines 118, 122 ("Senior General Medicine"), line 183 ("Expert
+       general surgeon"), line 306 ("Dedicated Paediatrician").
+     * (Also noted in UI components: DoctorDisclaimer.tsx line 73 fallback "Senior
+       Consultant Surgeon & Chief Surgeon"; DoctorSpecialist.tsx lines 38, 41, 58
+       "CHIEF SURGEON", "CHIEF CONSULTANT", "EXPERT CLINICAL LEADERSHIP".)
+   - Why restricted: AGENTS.md prohibits "LEAD SURGEON", "Chief Surgeon", or similar
+     self-promotional labels; DOCX Section 8 states "No adjectives, no philosophy
+     statements, no badges."
+   - Suggested factual alternative: Use plain specialty titles ("Orthopaedic Surgeon",
+     "Gynaecologist and Obstetrician", "Paediatrician", "Physician (General Medicine)",
+     "General and Laparoscopic Surgeon") and set doctor.badge to "" (empty string —
+     EevrySubService.tsx line 319 conditionally hides the badge when empty) or neutral
+     department name.
+
+3. SUPERLATIVE CLAIMS & PROMOTIONAL ADJECTIVES:
+   - Where:
+     * data/servicesData.ts line 1493: "10+ Years Surgical Excellence" (verbatim
+       banned phrase listed in AGENTS.md!).
+     * data/servicesData.ts line 91: "best orthopedic hospital in Saharanpur".
+     * data/servicesData.ts lines 85 ("Advanced Orthopedic Care"), 905 ("Comprehensive
+       child healthcare"), 1134 ("Gentle, expert care"), 1162 ("advanced Neonatal
+       Intensive Care Unit"), 1477 ("Advanced laparoscopic..."), 1494 ("Precision
+       surgery with minimal scars and rapid patient mobilization"), 1505 ("Advanced
+       single-incision laparoscopic corrections"), 1711 ("Safe, modern surgery with
+       a focus on faster recovery"), 1755 ("fixed, affordable cash packages with zero
+       hidden fees").
+     * data/servicesData.ts lines 114, 544, 593 & data/doctors.ts lines 49, 55, 56,
+       81, 85 ("Gold Medallist" — omitted from DOCX; confirm if factual credential
+       or should be removed to align with DOCX).
+     * (Also noted outside data/: app/page.tsx lines 23, 27, 30 "Best hospital in
+       Saharanpur" / "Top hospital in Saharanpur"; app/about-us/page.tsx line 208
+       "tertiary-level multi-specialty services... Gold Medallist".)
+   - Why restricted: AGENTS.md prohibits superlative/promotional claims like "10+ Years
+     Surgical Excellence"; NMC prohibits superlatives.
+   - Suggested factual alternative: Plain, verifiable statements from DOCX (e.g.,
+     "10 years of surgical experience", "Orthopaedics and Joint Replacement",
+     "Open and laparoscopic surgery").
+
+4. GUARANTEED OUTCOMES & RECOVERY TIMELINES:
+   - Where:
+     * data/servicesData.ts line 919: "ensuring every child grows up healthy, strong,
+       and resilient".
+     * data/servicesData.ts line 1751: "significantly reduced post-operative pain...
+       Most patients are discharged within 24 to 48 hours."
+     * data/doctors.ts line 223: "Patients experience significantly reduced
+       postoperative pain, minimal scarring, minimal blood loss, shorter hospital
+       stays, and a much faster return to regular work."
+   - Why restricted: AGENTS.md prohibits statements suggesting guaranteed medical
+     results or recovery timelines; DOCX compliance note prohibits outcome claims.
+   - Suggested factual alternative: State neutrally that laparoscopic surgery uses
+     small incisions and a camera, and that recovery time and hospital stay depend
+     on the procedure and individual clinical assessment.
+
+5. KEYWORD BLOCKS / KEYWORD-STUFFED ARRAYS:
+   - Where:
+     * data/servicesData.ts lines 86–98 (orthopedics), 127–135 (knee-pain), 213–218
+       (ligament-tears), 288–300 (sports-injury), 390–396 (chronic-back-pain),
+       467–473 (hip-shoulder-pain), 622–634 (gynaecology), 894–903 (pediatrics),
+       1179–1189 (general-physician), 1466–1475 (general-surgery).
+     * (Also noted outside data/: app/services/[slug]/[category]/page.tsx lines
+       110–121; app/page.tsx lines 20–31; app/about-us/page.tsx lines 13–22.)
+   - Why restricted: AGENTS.md states "Do not add keyword-stuffed blocks or sections";
+     DOCX Section 13 states "No keyword lists anywhere."
+   - Suggested factual alternative: Set keywords: [] on all ServiceItem and ProblemItem
+     entries (keywords is optional in both interfaces; pages render normally without
+     keyword meta arrays).
+
+--------------------------------------------------------------------------------
+PART B: NON-RESTRICTED FACTUAL CORRECTIONS & CLEANUPS (PENDING APPROVAL)
+--------------------------------------------------------------------------------
+- Fix Dr. Saamarthya Gupta opdTimings in doctors.ts to include evening
+  "06:00 PM - 09:00 PM".
+- Fix Dr. Ratnakar FAQ line 227 ("07:00 PM" -> "06:00 PM") and restore missing
+  "Hernia Repair (Open & Laparoscopic)" at doctors.ts line 200.
+- Fix Dr. Surekha Meena FAQ line 353 ("10:00 AM" -> "11:00 AM") and align
+  app/services/[slug]/page.tsx line 250 ("10:00" -> "11:00").
+- Standardize follow-up fee validity window across all files once confirmed by user.
+- Resolve/remove unconfirmed NICU, Gynaecology laparoscopy/Pap smear/infertility,
+  single-incision/laser proctology, PRP, and Dr. Himanshu Verma extra sub-specialties
+  pending user confirmation.
+- Replace Hinglish problem descriptions in servicesData.ts (lines 138, 303) with
+  clear English matching the rest of the site (while keeping hindiSummary/aboutHindi
+  if desired).
+- Replace truncated metaDescription strings ending in "..." across all 26 entries
+  in procedure.ts, and change "| Dr. Saamarthya Gupta" in procedure.ts titles to
+  "| SCHARI".
+- Replace Gmail address across doctors.ts (and other files) once official hospital
+  domain email is confirmed.
+- Reconcile phone number conflict (+91 89288 72030 vs +91 98370 45239).
+- Decide on commented-out Urology block in servicesData.ts (lines 1763–1972).
+
+================================================================================
+7. WHICH INFORMATION BELONGS IN WHICH FILE AND SECTION
+================================================================================
+
+1. data/servicesData.ts (Department & Condition Education Intent)
+   - Belongs here:
+     * Department title, factual subtitle, concise description, metaDescription (<155 chars).
+     * Department-level conditions treated, department facilities (OT, beds, X-ray,
+       ultrasound, lab, physiotherapy, 24-hr emergency cover), walk-in OPD booking
+       guidance, and department-level FAQs (PM-JAY eligibility, diagnostic facilities,
+       emergency access, newborn paediatric check).
+     * Minimal, factual doctor reference object (name, plain specialty title,
+       qualification, factual experience, neutral summary, image, empty/neutral badge,
+       url to /doctor/[slug]) — NO long doctor bio or duplicate doctor FAQs.
+     * Condition educational articles (problems[]) following DOCX Section 12 4-part
+       structure (What it is / Common causes / When to see a doctor / How it is
+       assessed and treated + Disclaimer).
+
+2. data/doctors.ts (Consultant / Physician Profile Intent)
+   - Belongs here:
+     * Doctor name, specialty, plain doctorType, Qualification, factual Experience,
+       registrationNumber, languagesSpoken, consultationFee + follow-up policy,
+       exact opdTimings (morning/evening), official hospital email, address, videoUrl.
+     * Concise, factual doctor bio (about / aboutHindi) per DOCX Section 8.
+     * Doctor-specific conditionsTreated and proceduresOffered.
+     * Doctor-specific FAQs (who the doctor is, qualifications, exact OPD hours/days,
+       consultation fee, what reports to bring, how to book with this doctor).
+   - Does NOT belong here: Generic disease tutorials, hospital-wide facility lists,
+     or marketing claims.
+
+3. data/procedure.ts (Specific Medical Procedure Intent)
+   - Belongs here:
+     * Procedure-specific patient guides: heading, originalName, shortDescription,
+       complete metaDescription (<155 chars), structured sections (when considered,
+       how performed, aftercare & warning signs, risks/limitations, medical
+       disclaimer), and procedure-specific FAQs.
+   - Does NOT belong here: Full doctor CVs, department overviews, or hospital-wide
+     FAQs.
+
+4. Other Website Sections (General / Institutional / Operational Info)
+   - Homepage (app/page.tsx & components/(Homepage)/*):
+     5 departments, facility counts, Free 3 Meals/Day policy, Ayushman Bharat &
+     insurer logo strip, 24-hr emergency phone, address, standard OPD hours.
+   - About Page (app/about-us/page.tsx & AboutHospital.tsx):
+     Shivatmay Public Charitable Trust, year of establishment, catchment towns
+     (Saharanpur, Deoband, Behat, Nakur, Gangoh), charitable fee model, full
+     facility inventory, Free Meals policy, all 6 doctors in JSON-LD.
+   - Insurance & Cashless Page (NEW recommended route /insurance, DOCX Section 10):
+     Empanelled insurers/TPAs, 48-hr planned vs 24-hr emergency pre-auth process,
+     4-step workflow, what to bring, policy coverage caveat, insurance desk contact
+     (NO published approval time).
+   - Patient Information (NEW route /patient-information or inside /book-appointment,
+     DOCX Section 9): Fees & follow-up window, PM-JAY, insurance summary, what to
+     bring checklist, planned vs emergency admission, same-day reports, free meals +
+     dietary note, visiting hours.
+   - Contact & Emergency Page (app/contact/page.tsx):
+     24-hr casualty instructions, 6 emergency warning signs, confirmed phone numbers,
+     hospital-domain email, address, OPD hours.
+   - Footer & Disclaimers (data/footerData.tsx, Footer.tsx, condition/procedure pages):
+     Trust attribution, corrected landmark ("opposite District Jail, Beribagh"),
+     general medical disclaimer on every condition/procedure page, PCPNDT Act
+     disclaimer on Gynaecology & ultrasound pages.
+
+================================================================================
+8. WHAT NEEDS TO BE ADDED TO FAQs
+================================================================================
+
+A. data/servicesData.ts — Department FAQs
+-----------------------------------------
+1) Orthopaedics (currently 5 FAQs):
+   - ADD: "Do I need an appointment?" -> "No. You can register at the OPD desk
+     during consulting hours."
+   - ADD: "Do you have an X-ray facility?" -> "Yes. We offer in-house digital
+     X-ray, and most reports are issued the same day."
+   - UPDATE FAQ #4 (Ayushman Bharat): Change "Please contact the hospital to confirm"
+     to DOCX wording: "Joint replacement is covered under PM-JAY for eligible
+     patients. Bring your Ayushman card and a photo identity document."
+   - UPDATE FAQ #1 (Doctor): Include both Dr. Saamarthya Gupta and Dr. Himanshu
+     Verma without "Chief Surgeon" / "Gold Medallist" promotional framing.
+   - UPDATE FAQ #2 (Fee): Align follow-up window once confirmed.
+
+2) Gynaecology & Obstetrics (currently 5 FAQs — MISSING ALL 3 DOCX FAQs):
+   - ADD: "Is ultrasound available at the hospital?" -> "Yes. Ultrasound is available
+     in-house. Our unit is registered under the PCPNDT Act, and the sex of the
+     foetus is never disclosed."
+   - ADD: "Is delivery covered under Ayushman Bharat?" -> "Delivery is covered under
+     PM-JAY for eligible patients. Please register during pregnancy so the paperwork
+     is ready."
+   - ADD: "Will a paediatrician see my baby?" -> "Yes. Our paediatrician reviews
+     every newborn before discharge."
+   - TRIM/MOVE: Consolidate redundant doctor-bio/language FAQs (#1, #5) into
+     doctors.ts so the department page focuses on department services and logistics.
+
+3) Paediatrics (currently 5 FAQs — MISSING ALL 3 DOCX FAQs):
+   - ADD: "Do you give the government immunisations?" -> "Yes. We provide the
+     vaccines in the national schedule, and the additional vaccines advised by the
+     Indian Academy of Paediatrics." (Confirm with user which are charged.)
+   - ADD: "My baby was born here. When should the first visit be?" -> "We ask you
+     to bring your baby back on day seven. The appointment is given at discharge."
+   - ADD: "Do you keep an immunisation record?" -> "Yes. We issue a card at the
+     first visit and record every dose given."
+   - REVIEW/UPDATE: Resolve NICU FAQ (#3) and follow-up window (#2) and remove
+     "lead/Chief" title (#1) pending user confirmation.
+
+4) General Medicine (currently 5 FAQs):
+   - ADD/ALIGN: "Are blood tests done at the hospital?" -> "Yes. Our pathology
+     laboratory is in-house, and we issue most reports the same day."
+   - ADD/ALIGN: "Can I come for a fever at night?" -> "Yes. Our emergency
+     department is open 24 hours, and no appointment is needed."
+   - KEEP/ALIGN: "Do you manage diabetes and blood pressure long term?" -> "Yes. We
+     provide regular review, monitoring, and follow-up for both."
+   - ALIGN: Follow-up window in fee FAQ (#2) once confirmed; move generic address FAQ
+     to Contact/Footer if redundant.
+
+5) General & Laparoscopic Surgery (currently 5 FAQs):
+   - ALIGN: "Is surgery covered under Ayushman Bharat?" -> "Most general surgical
+     procedures are covered under PM-JAY for eligible patients." (Remove unconfirmed
+     "fixed, affordable cash packages with zero hidden fees" claim.)
+   - ADD: "Are pre-surgery tests done here?" -> "Yes. Blood tests, ultrasound, and
+     X-ray are all available in-house."
+   - ADD: "What happens in a surgical emergency at night?" -> "Come directly to the
+     casualty department. Surgical assessment is available at any hour."
+   - UPDATE: Fix FAQ #1 ("lead/Chief"), FAQ #2 ("subsidized rates" & follow-up
+     window), and FAQ #3 (24–48 hour discharge claim).
+
+B. data/doctors.ts — Doctor FAQs
+--------------------------------
+- Fix Dr. Ratnakar FAQ #5 (line 227): "04:00 PM and 07:00 PM" -> "04:00 PM to 06:00 PM".
+- Fix Dr. Ratnakar FAQ #4 (line 223): Rewrite laparoscopic recovery FAQ without
+  guaranteed outcome/faster-return claims.
+- Fix Dr. Surekha Meena FAQ #6 (line 353): "10:00 AM and 01:00 PM" -> "11:00 AM to
+  01:00 PM and 06:00 PM to 07:00 PM".
+- Add ₹50 follow-up fee (with confirmed window) to Dr. Ratnakar, Dr. Surekha Meena,
+  and Dr. Himanshu Verma OPD fee FAQs.
+- Ensure Dr. Saamarthya Gupta FAQs reflect confirmed follow-up window and Gold
+  Medallist decision.
+
+================================================================================
+9. WHAT NEEDS TO BE UPDATED IN procedure.ts (AND ITS FRONTEND DEPENDENCIES)
+================================================================================
+
+1. Audit Summary of Current procedure.ts:
+   - Contains 26 procedures; 100% are Orthopedic.
+   - Tone is clinically responsible and already compliant with AGENTS.md (no
+     testimonials, no superlatives, no guaranteed outcomes).
+
+2. Required Fixes to Existing 26 Entries:
+   - Fix truncated metaDescription on all 26 entries (currently cut off with "..."
+     mid-sentence; rewrite to complete <155-char descriptions).
+   - Remove "| Dr. Saamarthya Gupta" from all 26 title strings; replace with
+     "| SCHARI" to prevent SEO cannibalization with the doctor profile page.
+   - Update consultant mentions inside closing paragraphs so orthopedic procedures
+     acknowledge the Orthopaedics department / both Dr. Saamarthya Gupta and
+     Dr. Himanshu Verma where appropriate (rather than exclusively naming one doctor).
+   - Append or include the standard DOCX Section 14 medical disclaimer consistently.
+
+3. Missing Orthopedic Procedure:
+   - ADD: "partial-knee-replacement" (Partial Knee Replacement / Unicompartmental
+     Knee Replacement) — DOCX Section 3 explicitly lists "Total and partial knee
+     replacement".
+
+4. Orthopedic Entries Needing User Confirmation (Not Named in DOCX):
+   - "laminectomy-disc-excision" (page text itself notes neurosurgical/specialist
+     referral may be needed; DOCX mentions "Back pain and sciatica" under conditions
+     but does NOT list spine surgery under Orthopaedics procedures).
+   - "total-shoulder-replacement" (DOCX Orthopaedics lists only knee and hip
+     replacement).
+   - Confirm whether all remaining trauma/casting/traction/hardware-removal
+     procedures in the 26-item list are actively performed at SCHARI.
+
+5. Non-Orthopedic Procedures Missing from procedure.ts (From DOCX):
+   - General and Laparoscopic Surgery (DOCX Section 7):
+     1) Laparoscopic gallbladder removal (Cholecystectomy)
+     2) Hernia repair (Open and Laparoscopic)
+     3) Appendectomy
+     4) Proctology procedures (Piles, Fissure, Fistula)
+   - Gynaecology and Obstetrics (DOCX Section 4):
+     5) Normal and operative delivery (Cesarean section)
+     6) Ultrasound (Obstetric & Gynaecological — must include PCPNDT Act disclaimer)
+
+6. CRITICAL FRONTEND COUPLING WARNING (Must Decide Option A vs Option B):
+   - app/procedure/[slug]/page.tsx currently hardcodes:
+     * getDoctorBySlug("dr-saamarthya-gupta") (line 59)
+     * Breadcrumb "Dr. Saamarthya Gupta" (lines 101, 144)
+     * Eyebrow "Orthopedic procedure" (line 149)
+     * Sidebar "Orthopedic consultation" & "Explore Orthopedics Department" (lines 234, 274)
+     * JSON-LD specialty: "Orthopedic" (line 84)
+   - components/(doctors)/DoctorDisclaimer.tsx lines 228–264 renders ALL items in
+     proceduresData on Dr. Saamarthya Gupta's profile page!
+   - If non-orthopedic procedures are added to procedure.ts without updating those
+     two frontend files, a Gynaecology Delivery or Gallbladder Surgery page would
+     incorrectly show Dr. Saamarthya Gupta as the surgeon and link to Orthopedics!
+   - Implementation Options for User Decision:
+     * Option A (Strict 3-data-file scope first): Update the 26 existing entries +
+       add partial-knee-replacement in procedure.ts only; defer General Surgery &
+       Gynaecology procedures until frontend routing updates are approved.
+     * Option B (Recommended complete solution): Add General Surgery & Gynaecology
+       procedures to procedure.ts AND update app/procedure/[slug]/page.tsx and
+       DoctorDisclaimer.tsx using a slug-to-department/doctor mapping (preserving
+       the Procedure interface 100% unchanged, or adding only optional fields).
+
+================================================================================
+10. INFORMATION NEEDING FURTHER CONFIRMATION FROM USER
+================================================================================
+
+Please confirm/approve the following items before implementation begins:
+
+ 1. Follow-up Fee Validity Window:
+    Is the ₹50 follow-up fee valid for 7 days or 1 year (or different per department)?
+ 2. NICU Facility Status:
+    Does SCHARI have a 24/7 Level-2 NICU (currently in servicesData.ts & about-us),
+    or should all NICU mentions be removed to match the DOCX?
+ 3. Medical Registration Numbers:
+    Provide registration numbers for all 6 doctors (and confirm whether "75259"
+    for Dr. Javeria Fatimah is accurate).
+ 4. Official Telephone Numbers:
+    Confirm the correct hospital reception, 24-hour emergency, and insurance desk
+    numbers, and clarify "+91 89288 72030" vs "+91 98370 45239".
+ 5. Official Hospital Email:
+    Provide the official domain email (e.g., info@schari.in) to replace
+    "saharanpurcharitablehospital@gmail.com".
+ 6. Hospital Operational & Facility Numbers (DOCX Placeholders):
+    - Total inpatient beds (general + private wards)
+    - ICU beds & HDU beds
+    - Number of operating theatres
+    - Year of establishment (currently "2024" in footerData.tsx & about-us/page.tsx)
+    - Standard OPD hours & Inpatient visiting hours
+    - Full list of empanelled insurers and TPAs (plus logos)
+ 7. Paediatrics Vaccination Pricing:
+    Which IAP/additional vaccines are charged vs free national-schedule vaccines?
+ 8. Unverified Clinical Services Not in DOCX:
+    - Gynaecology: Keep or remove "Gynecological Laparoscopic Procedures",
+      "Cervical Cancer Screening (Pap Smears)", "Infertility Counseling & Evaluation"?
+    - Orthopaedics: Keep or remove "Gold Medallist" (Dr. Saamarthya), "Joint
+      Injections & PRP Therapy", "Visiting Consultant" (Dr. Himanshu), and
+      Dr. Himanshu's Pelvic/Acetabular, Hand/Wrist, Shoulder Replacement, Spine?
+    - procedure.ts: Confirm "laminectomy-disc-excision", "total-shoulder-replacement",
+      and whether all 26 listed orthopedic procedures are performed at SCHARI.
+    - General Surgery: Keep or remove "single-incision laparoscopic", "banding /
+      laser treatment" for piles, "Soft Tissue Lipomas & Cysts", "Minor Surgical
+      Excisions & Biopsies"?
+    - Certifications: Is "NABH" in footerData.tsx line 24 accurate or remove?
+ 9. Explicit Approval for AGENTS.md Restricted Content Changes (Section 6 Part A):
+    Approve clearing Orthopedics testimonials, replacing promotional badges/titles
+    (CHIEF SURGEON, HEAD OF PEDIATRICS, LEAD SURGEON, etc.), replacing "10+ Years
+    Surgical Excellence" & superlatives, removing 24–48 hr / outcome guarantees,
+    and clearing keyword-stuffed arrays.
+10. Condition Pages Strategy (21 current problems[] vs DOCX Section 12's 8 articles):
+    Keep all current URLs (to preserve SEO equity) and add missing DOCX conditions,
+    OR consolidate duplicate condition pages (e.g., hernia-gallstones vs
+    gallbladder-surgery) with redirects?
+11. procedure.ts Scope:
+    Choose Option A (Orthopedic-only for now) or Option B (Add General Surgery &
+    Gynaecology procedures + update app/procedure/[slug]/page.tsx & DoctorDisclaimer.tsx).
+12. Spelling & Hindi Copy:
+    Adopt DOCX British/Indian English spelling in display text ("Orthopaedics",
+    "Paediatrics", "Immunisation", "Diarrhoea") while keeping URL slugs unchanged?
+    Retain and update hindiSummary / aboutHindi to match confirmed English facts?
+13. Commented-out Urology Block (servicesData.ts lines 1763–1972):
+    Leave commented out or remove cleanly?
+
+================================================================================
+11. POTENTIAL SEO KEYWORD CANNIBALIZATION AUDIT
+================================================================================
+
+1. Service Pages vs Doctor Profile Pages:
+   - Issue: Orthopedics & Gynaecology service pages currently embed full doctor
+     qualification bios and identical "Who is the doctor / What are the OPD
+     timings" FAQs that duplicate /doctor/[slug].
+   - Fix: /services/[slug] targets department + treatments + hospital facilities +
+     PM-JAY; /doctor/[slug] targets consultant credentials, schedule, and booking.
+
+2. Condition Pages (/services/[slug]/[category]) vs Procedure Pages (/procedure/[slug]):
+   - Overlapping pairs found:
+     * /services/orthopedics/knee-pain-arthritis <-> /procedure/total-knee-replacement
+     * /services/orthopedics/hip-shoulder-pain <-> /procedure/total-hip-replacement,
+       partial-hip-replacement, total-shoulder-replacement
+     * /services/orthopedics/chronic-back-pain <-> /procedure/laminectomy-disc-excision
+     * /services/orthopedics/ligament-tears <-> /procedure/diagnostic-arthroscopy,
+       operative-arthroscopy
+   - Fix: Condition pages target symptoms, causes, when to see a doctor, and overall
+     non-surgical + surgical assessment (linked to the procedure page); Procedure
+     pages target surgical steps, indications, risks, and post-procedure care.
+
+3. Internal Duplicate Condition Pages Inside servicesData.ts:
+   - General Surgery: "hernia-gallstones" (id "01") and "gallbladder-surgery" (id "04")
+     BOTH target gallstones and laparoscopic cholecystectomy!
+     Fix: Separate "hernia-gallstones" into Hernia-focused content (or split into
+     Hernia Care vs Gallstones) and keep Gallbladder Surgery distinct, or consolidate
+     per DOCX Section 12.
+   - Orthopedics: "sports-injury-arthritis-saharanpur" (id "03") duplicates both
+     "knee-pain-arthritis" (id "01") and "ligament-tears" (id "02").
+     Fix: Focus each problem strictly on its distinct clinical scope (arthritis vs
+     acute ACL/PCL tear vs general sports sprains/overuse injuries).
+   - Gynaecology: "pregnancy-care" vs "high-risk-pregnancy" — keep "pregnancy-care"
+     focused on routine antenatal/delivery/postnatal care and "high-risk-pregnancy"
+     focused on hypertension, gestational diabetes, and closer monitoring.
+
+4. Procedure Pages vs Dr. Saamarthya Gupta's Profile:
+   - Issue: All 26 procedure.ts titles end with "| Dr. Saamarthya Gupta", causing
+     26 pages to compete with /doctor/dr-saamarthya-gupta for his name.
+   - Fix: Standardize procedure.ts title suffix to "| SCHARI" (note:
+     app/procedure/[slug]/page.tsx line 31 already strips "| Dr. Saamarthya Gupta"
+     at runtime, so cleaning the data aligns the source of truth).
+
+5. Keyword-Stuffed Arrays & Repeated Global FAQs:
+   - Issue: Repeating "SCHARI hospital Saharanpur", "best...", "near me", and
+     identical address/fee FAQs across 5 services, 21 problems, and 6 doctors dilutes
+     topical authority.
+   - Fix: Clear keywords[] arrays (per DOCX Section 13: "No keyword lists anywhere"),
+     apply DOCX Section 13 clean Title Tags and <155-char Meta Descriptions:
+     * Home: "Saharanpur Charitable Hospital and Research Institute"
+     * About: "About us | SCHARI Saharanpur"
+     * Orthopaedics: "Orthopaedics and Joint Replacement | SCHARI"
+     * Gynaecology: "Gynaecology and Obstetrics | SCHARI"
+     * Paediatrics: "Paediatrics | SCHARI Saharanpur"
+     * General Medicine: "General Medicine | SCHARI Saharanpur"
+     * Surgery: "General and Laparoscopic Surgery | SCHARI"
+     * Doctors: "Our doctors | SCHARI Saharanpur"
+     * Insurance: "Insurance and cashless treatment | SCHARI"
+     * Contact: "Contact and emergency | SCHARI Saharanpur"
+
+================================================================================
+12. FILE-BY-FILE IMPLEMENTATION CHECKLIST (WAIT FOR APPROVAL BEFORE EXECUTING)
+================================================================================
+
+PHASE 1: CORE DATA FILES (Strict Schema Preservation)
+
+[ ] 1. data/servicesData.ts
+    - Preserve ServiceItem, ProblemItem, ProblemContent, ProblemFaq interfaces and
+      all existing required properties and URL slugs.
+    - (After approval) Remove Orthopedics testimonials (set testimonials: []).
+    - (After approval) Remove promotional titles/badges, superlatives, outcome/
+      timeline guarantees, and clear keywords: [] across all 5 services & problems.
+    - Update department titles/subtitles/descriptions/metaDescriptions (<155 chars)
+      per DOCX Section 13.
+    - Fix follow-up fee validity window consistently across all 5 services.
+    - Resolve NICU, Gynaecology extra services, General Surgery extra claims, and
+      commented-out Urology block per user confirmation.
+    - Add Dr. Himanshu Verma mention, facilities, walk-in booking, and updated
+      PM-JAY FAQ to Orthopaedics; add all missing DOCX FAQs to all 5 departments.
+    - Replace Hinglish problem descriptions (lines 138, 303) with clean English.
+    - Add missing DOCX condition entries and refine overlapping condition copy to
+      eliminate cannibalization.
+    - Update hindiSummary blocks to reflect confirmed English facts.
+
+[ ] 2. data/doctors.ts
+    - Preserve Doctor and DoctorFaqItem interfaces and all required properties.
+    - Add evening OPD ("06:00 PM - 09:00 PM") to Dr. Saamarthya Gupta.
+    - Fix Dr. Ratnakar FAQ timing ("07:00 PM" -> "06:00 PM") and restore "Hernia
+      Repair (Open & Laparoscopic)" in proceduresOffered (line 200).
+    - Fix Dr. Surekha Meena FAQ timing ("10:00 AM" -> "11:00 AM").
+    - Update registrationNumber for all 6 doctors (once provided).
+    - Replace Gmail with confirmed official hospital email across all 6 entries.
+    - Update about / aboutHindi / conditionsTreated / proceduresOffered / FAQs to
+      match DOCX Section 8 (no promotional adjectives, verified procedures only,
+      consistent follow-up fee window, aligned image extensions).
+
+[ ] 3. data/procedure.ts
+    - Preserve Procedure, ProcedureSection, ProcedureFaq interfaces.
+    - Replace all 26 truncated metaDescription strings ending in "..." with full
+      <155-char descriptions.
+    - Update all 26 titles from "| Dr. Saamarthya Gupta" to "| SCHARI".
+    - Update closing orthopedic paragraphs to reference Orthopaedics / both
+      Dr. Saamarthya Gupta and Dr. Himanshu Verma where appropriate.
+    - Add "partial-knee-replacement".
+    - Add DOCX Section 14 medical disclaimer consistently.
+    - Review/update laminectomy-disc-excision and total-shoulder-replacement per
+      user confirmation.
+    - (If Option B approved) Add General Surgery (4) & Gynaecology (2, with PCPNDT
+      disclaimer) procedures.
+
+PHASE 2: FRONTEND & OTHER SITE SECTIONS (Only If Approved by User)
+
+[ ] 4. app/procedure/[slug]/page.tsx & components/(doctors)/DoctorDisclaimer.tsx
+    - Replace hardcoded "dr-saamarthya-gupta" / "Orthopedic" / "/services/orthopedics"
+      with a slug-to-department/doctor map (supports multi-specialty procedures
+      without breaking Procedure schema).
+    - Reconcile phone number (+91 89288 72030 vs +91 98370 45239) and replace Gmail.
+
+[ ] 5. app/services/[slug]/page.tsx & app/services/[slug]/[category]/page.tsx
+    - Fix Paediatrics openingHoursSpecification ("10:00" -> "11:00").
+    - Align SERVICE_TITLES & meta descriptions with DOCX Section 13.
+    - Remove keyword meta list builder and fix NICU/hardcoded text if changed.
+
+[ ] 6. components/(notSure)/DoctorSpecialist.tsx & HospitalIntroduction.tsx &
+       ProblemsWeTreat.tsx
+    - Remove hardcoded promotional fallback badges ("CHIEF SURGEON", "CHIEF
+      CONSULTANT") and unconfirmed NICU highlights if instructed.
+
+[ ] 7. app/page.tsx, app/about-us/page.tsx, data/footerData.tsx, & New/Contact Pages
+    - Add Shivatmay Public Charitable Trust, Free 3 Meals/Day policy, confirmed
+      bed/ICU/HDU/OT counts, year of establishment, and all 6 doctors in About
+      JSON-LD.
+    - Fix footer landmark ("opposite District Jail, Beribagh"), remove unverified
+      NABH/Google rating/review counts if approved, replace Gmail.
+    - Create /insurance (DOCX Section 10) and /patient-information (DOCX Section 9)
+      if requested, and update Contact page with 6 emergency red flags.
+
+PHASE 3: VERIFICATION (After Implementation)
+[ ] 8. Run `npx tsc --noEmit` to confirm zero TypeScript errors.
+[ ] 9. Run `npm run build` to verify all static routes (`/services/*`, `/doctor/*`,
+       `/procedure/*`) build cleanly with zero runtime or schema errors.
+
+================================================================================
+END OF PLAN — NO EXISTING PROJECT FILES HAVE BEEN MODIFIED
+================================================================================

@@ -198,7 +198,7 @@ const BOOKING_FAQS = [
   {
     question: 'What are the doctor consultation fees at Saharanpur Charitable Hospital?',
     answer:
-      'The OPD consultation fee is ₹100 for a new consultation and ₹50 for a repeat follow-up visit within 7 days. Fees are payable directly at the hospital reception upon arrival. Cash, UPI, cashless insurance, and Ayushman Bharat PM-JAY are accepted.',
+      'The OPD consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit. Fees are payable directly at the hospital reception upon arrival. Cash, UPI, cashless insurance, and Ayushman Bharat PM-JAY are accepted.',
   },
   {
     question: 'Where is Saharanpur Charitable Hospital located and what are the OPD timings?',
@@ -886,9 +886,9 @@ export default function AppointmentBookingClient() {
                 }`}
               >
                 <span className="block text-[10px] font-bold uppercase tracking-wider opacity-90">
-                  Within 7 Days
+                  Only Within 7 Days
                 </span>
-                <span className="text-sm sm:text-base font-extrabold">Repeat OPD • ₹50</span>
+                <span className="text-sm sm:text-base font-extrabold">7-Day Follow-Up • ₹50</span>
               </button>
             </div>
           </div>
@@ -1139,7 +1139,7 @@ export default function AppointmentBookingClient() {
                     <span className="text-sm font-extrabold text-text-dark">
                       ₹{visitType === 'new' ? 100 : 50}{' '}
                       <span className="text-[11px] font-normal">
-                        ({visitType === 'new' ? 'First Visit' : 'Repeat Follow-up'})
+                        ({visitType === 'new' ? 'First Visit' : 'Follow-Up within 7 Days'})
                       </span>
                     </span>
                   </div>
@@ -1263,7 +1263,7 @@ export default function AppointmentBookingClient() {
                 <h3 className="text-sm font-bold text-text-dark">Transparent Charitable OPD</h3>
               </div>
               <p className="text-xs text-text-muted leading-relaxed">
-                Doctor consultation fee is ₹100 for first visits and ₹50 for repeat visits within 7 days. Pay at reception with cash, UPI, or Ayushman Bharat PM-JAY.
+                Doctor consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only within 7 days of the first visit. Pay at reception with cash, UPI, or Ayushman Bharat PM-JAY.
               </p>
             </div>
 
