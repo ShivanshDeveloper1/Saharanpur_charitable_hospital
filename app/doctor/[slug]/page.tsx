@@ -106,7 +106,7 @@ const SPECIALTY_SCHEMA_MAP: Record<string, string> = {
   "dr-ratnakar": "https://schema.org/Surgical",
   "dr-javeria-fatimah": "https://schema.org/Gynecologic",
   "dr-surekha-meena": "https://schema.org/Pediatric",
-  "dr-himanshu-verma": "https://schema.org/Orthopedic",
+  "dr-himanshu-verma": "https://schema.org/Musculoskeletal",
 };
 
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -199,24 +199,12 @@ export default async function DoctorProfilePage({ params }: Props) {
             addressCountry: "IN",
           },
         },
-        areaServed: [
-          "Saharanpur",
-          "Deoband",
-          "Nakur",
-          "Gangoh",
-          "Roorkee",
-          "Behat",
-        ],
+        areaServed: ["Saharanpur"],
         ...(openingHours.length > 0 ? { openingHoursSpecification: openingHours } : {}),
         knowsAbout: [
           ...(doctor.conditionsTreated || []),
           ...(doctor.proceduresOffered || []),
         ],
-        availableService: {
-          "@type": "MedicalBusiness",
-          name: doctor.departmentName,
-          url: `${SITE_URL}/services/${doctor.departmentSlug}`,
-        },
       },
       {
         "@type": "BreadcrumbList",

@@ -243,7 +243,7 @@ export default function DoctorSpecialist({
                     href={`/doctor/${doc.slug}`} 
                     className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-white/30 group text-center"
                   >
-                    <span>VIEW PROFILE</span>
+                    <span>View {doc.name}&apos;s profile</span>
                   </Link>
                 </div>
               </div>

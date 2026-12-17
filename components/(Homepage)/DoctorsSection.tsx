@@ -149,7 +149,7 @@ export default function DoctorsSection() {
                     transition={{ duration: 0.2 }}
                     className="flex w-full items-center justify-between gap-3 rounded-xl bg-accent-red px-4 py-2.5 font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-primary-dark"
                   >
-                    <span className="text-sm">Book Appointment</span>
+                    <span className="text-sm">View {doctor.name}&apos;s profile</span>
 
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-accent-red transition-transform duration-300 group-hover:translate-x-1">
                       <FaArrowRightLong className="-rotate-45" />

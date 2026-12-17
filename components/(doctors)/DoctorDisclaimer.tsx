@@ -81,7 +81,7 @@ export default function DoctorProfileClient({
               <p className="text-blue-200 text-base sm:text-lg mt-1 font-medium">
                 {isJaveriaFatimah
                   ? "Gynecologist & Obstetrician in Saharanpur"
-                  : doctor.specialty}
+                  : `${doctor.specialty} in Saharanpur`}
               </p>
 
               {/* Badges row */}
@@ -329,11 +329,7 @@ export default function DoctorProfileClient({
                     href={`/services/${doctor.departmentSlug}`}
                     className="inline-flex items-center justify-center gap-2 bg-[var(--color-accent-red)] hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow transition shrink-0"
                   >
-                    <span>
-                      {isJaveriaFatimah
-                        ? "Explore Gynaecology Services"
-                        : "Explore Department"}
-                    </span>
+                    <span>{`View ${doctor.departmentName} services in Saharanpur`}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

@@ -7,6 +7,7 @@ import MobileBottomBar from "@/components/(Homepage)/MobileBottomBar";
 import Footer from "@/components/(Homepage)/Footer";
 import Script from "next/script";
 import AdSenseScript from "@/components/AdSenseScript";
+import PhoneClickTracker from "@/components/analytics/PhoneClickTracker";
 import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
@@ -179,6 +180,7 @@ export default function RootLayout({
         />
 
         <Navbar />
+        <PhoneClickTracker />
         <WhatsAppButton />
         <main className="flex-grow">{children}</main>
         <MobileBottomBar />

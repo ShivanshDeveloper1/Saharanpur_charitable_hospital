@@ -8,7 +8,6 @@ export const footerData = {
     name: "Saharanpur Charitable Hospital and Research Institute",
      shortName: "SCHARI",
     address: "Jail Chungi, Saharanpur, Uttar Pradesh 247001",
-    landmark: "Near I.P.S Home",
     phone: "+91-8928872030",
     email: "saharanpurcharitablehospital@gmail.com",
     logoUrl: "/saharanpur_charitable_logo.jpg",

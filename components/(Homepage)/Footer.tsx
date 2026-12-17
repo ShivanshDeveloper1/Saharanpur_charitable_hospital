@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaFacebookF, FaYoutube, FaInstagram, FaLinkedinIn, FaArrowRight, FaStar } from "react-icons/fa6";
+import { FaFacebookF, FaYoutube, FaInstagram, FaLinkedinIn, FaArrowRight } from "react-icons/fa6";
 import { footerData } from "@/data/footerData";
 
 
@@ -190,18 +190,8 @@ export default function Footer() {
               </Link>
 
               <div className="flex flex-col items-center text-left sm:items-start">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-text-light">
-                    4.8/5
-                  </span>
-                  <div className="flex gap-0.5 text-text-light">
-                    {[...Array(5)].map((_, i) => (
-                      <FaStar key={i} className="h-3 w-3" />
-                    ))}
-                  </div>
-                </div>
                 <span className="mt-0.5 text-xs font-medium text-medical-blue/80">
-                  Trusted by 1K+ Patients
+                  Saharanpur, Uttar Pradesh
                 </span>
               </div>
             </div>

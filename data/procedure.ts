@@ -1271,7 +1271,7 @@ export const proceduresData: Procedure[] =
   },
   {
     "slug": "obstetric-gynaecological-ultrasound",
-    "heading": "In-House Obstetric and Gynaecological Ultrasound in Saharanpur",
+    "heading": " Gynaecological Ultrasound in Saharanpur",
     "shortDescription": "In-house ultrasound imaging supports antenatal pregnancy monitoring as well as assessment of pelvic pain, PCOS/PCOD, uterine fibroids, and ovarian cysts.",
     "originalName": "Ultrasound",
     "title": "In-House Ultrasound (PCPNDT Registered) in Saharanpur | SCHARI",

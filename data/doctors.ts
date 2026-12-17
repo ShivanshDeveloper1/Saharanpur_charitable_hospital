@@ -255,7 +255,7 @@ export const doctorsData: Doctor[] = [
     proceduresOffered: [
       "Antenatal Care & Fetal Monitoring",
       "Normal Delivery & Caesarean Section (C-Section)",
-      "In-House Obstetric & Gynaecological Ultrasound",
+      "Obstetric & Gynaecological Ultrasound",
       "Gynaecological Laparoscopic Procedures",
       "Cervical Cancer Screening (Pap Smears)",
       "Infertility Counselling & Evaluation",

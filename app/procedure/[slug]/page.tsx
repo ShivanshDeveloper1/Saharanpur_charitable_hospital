@@ -210,14 +210,14 @@ export default async function ProcedurePage({ params }: Props) {
               </section>
             )}
 
-            {dept.isUltrasound && (
+            {/* {dept.isUltrasound && (
               <section className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
                 <p className="font-bold">PCPNDT Act Notice</p>
                 <p className="mt-1">
                   Our ultrasound unit is registered under the PCPNDT Act. Determination of the sex of a foetus is a criminal offence and is never carried out here.
                 </p>
               </section>
-            )}
+            )} */}
 
             <section className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs leading-6 text-[var(--color-text-muted)]">
               The information on this page is general and is not medical advice. It is not a substitute for consultation, diagnosis or treatment by a qualified doctor. Please speak to a doctor about your own condition.

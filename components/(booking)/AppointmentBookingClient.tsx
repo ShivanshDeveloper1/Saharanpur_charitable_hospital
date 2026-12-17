@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { doctorsData, type Doctor } from '@/data/doctors';
 import { servicesData } from '@/data/servicesData';
+import { trackDataLayerEvent } from '@/lib/analytics';
 
 interface TimeSlot {
   time: string;
@@ -229,6 +230,7 @@ export default function AppointmentBookingClient() {
   const [patientAge, setPatientAge] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInFlightRef = useRef(false);
 
   const [confirmedBooking, setConfirmedBooking] = useState<ConfirmedBooking | null>(null);
 
@@ -313,6 +315,7 @@ export default function AppointmentBookingClient() {
   // Handle form submission with real MongoDB API + Gmail Notification
   async function handleBookingSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submissionInFlightRef.current) return;
     setFormError(null);
 
     if (selectedDate.isSunday) {
@@ -343,12 +346,14 @@ export default function AppointmentBookingClient() {
       return;
     }
 
-   if (!/^[6-9]\d{9}$/.test(digitsOnlyPhone)) {
-  setFormError('Please enter a valid 10-digit Indian mobile number.');
-  return;
-}
+    if (!/^[6-9]\d{9}$/.test(digitsOnlyPhone)) {
+      setFormError('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
 
+    submissionInFlightRef.current = true;
     setIsSubmitting(true);
+    trackDataLayerEvent('appointment_form_submit');
 
     try {
       const response = await fetch('/api/appointments', {
@@ -374,6 +379,7 @@ export default function AppointmentBookingClient() {
       }
 
       const serverAppt = result.appointment;
+      trackDataLayerEvent('appointment_booking_success');
 
       const bookingRecord: ConfirmedBooking = {
         tokenNumber: serverAppt?.tokenNumber || `SCH-${Math.floor(100 + Math.random() * 900)}`,
@@ -394,9 +400,12 @@ export default function AppointmentBookingClient() {
       setTimeout(() => {
         confirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 100);
-    } catch (err: any) {
-      setFormError(err.message || 'Network error. Please try again.');
+    } catch (err: unknown) {
+      setFormError(
+        err instanceof Error ? err.message : 'Network error. Please try again.'
+      );
     } finally {
+      submissionInFlightRef.current = false;
       setIsSubmitting(false);
     }
   }
