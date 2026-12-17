@@ -46,15 +46,15 @@ export const doctorsData: Doctor[] = [
     specialty: "Orthopaedics & Joint Replacement",
     image: "/doctors/samarthya_gupta_orthopedic_surgen.png",
     Experience: "10 years of surgical experience",
-    Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
+    Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement)",
     consultationFee: "₹100",
     doctorType: "Orthopaedic Surgeon",
     opdTimings: { morning: "11:00 AM - 02:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
         videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist, and 10 years of surgical experience. He treats bone and joint conditions in adults, and his clinical work includes knee and hip replacement, arthroscopic surgery, and trauma. Morning OPD hours are 11:00 AM to 2:00 PM; consultation is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
-    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS, FIJR – जॉइंट रिप्लेसमेंट फेलोशिप, गोल्ड मेडलिस्ट) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं और उन्हें 10 वर्षों का सर्जिकल अनुभव है। वे घुटने व कूल्हे के रिप्लेसमेंट, आर्थ्रोस्कोपिक सर्जरी और फ्रैक्चर व ट्रॉमा का उपचार करते हैं। OPD समय: केवल सुबह 11:00 से दोपहर 2:00 बजे तक। पहली विजिट फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप विजिट फीस ₹50 है।",
+    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS, FIJR (Fellowship in Joint Replacement) and 10 years of surgical experience. He treats bone and joint conditions in adults, and his clinical work includes knee and hip replacement, arthroscopic surgery, and trauma. Morning OPD hours are 11:00 AM to 2:00 PM; consultation is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
+    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS, FIJR – जॉइंट रिप्लेसमेंट फेलोशिप) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं और उन्हें 10 वर्षों का सर्जिकल अनुभव है। वे घुटने व कूल्हे के रिप्लेसमेंट, आर्थ्रोस्कोपिक सर्जरी और फ्रैक्चर व ट्रॉमा का उपचार करते हैं। OPD समय: केवल सुबह 11:00 से दोपहर 2:00 बजे तक। पहली विजिट फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप विजिट फीस ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: null,
     departmentSlug: "orthopedics",
@@ -79,7 +79,7 @@ export const doctorsData: Doctor[] = [
     faqs: [
       {
         question: "What qualifications does Dr. Saamarthya Gupta have?",
-        answer: "Dr. Saamarthya Gupta holds MBBS, MS, and FIJR (Fellowship in Joint Replacement), Gold Medallist, with 10 years of surgical experience.",
+        answer: "Dr. Saamarthya Gupta holds MBBS, MS, and FIJR (Fellowship in Joint Replacement), with 10 years of surgical experience.",
       },
       {
         question: "Which orthopaedic conditions can I consult Dr. Saamarthya Gupta for in Saharanpur?",

@@ -25,12 +25,20 @@ export interface ProblemItem {
   faqs?: ProblemFaq[];
 }
 
+export interface ServiceHighlight {
+  label: string;
+  value: string;
+}
+
 export interface ServiceItem {
   id: number;
   slug: string;
   title: string;
+  seoTitle: string;
+  h1: string;
   subtitle: string;
   description: string;
+  introDetails: string;
   discount: string;
   icon?: any;
   images: string[];
@@ -39,16 +47,8 @@ export interface ServiceItem {
   hindiSummary?: string;
   metaDescription?: string;
   doctorSlug?: string;
-  doctor: {
-    name: string;
-    title: string;
-    qualification: string;
-    experience: string;
-    philosophy: string;
-    image: string;
-    badge: string;
-    url:string;
-  };
+  doctorSlugs: string[];
+  highlights: ServiceHighlight[];
   problems: ProblemItem[];
   why?: {
     title: string;
@@ -62,12 +62,6 @@ export interface ServiceItem {
       description: string;
     }[];
   };
-  testimonials?: {
-    name: string;
-    rating: number;
-    text: string;
-    location: string;
-  }[];
   faqs: {
     question: string;
     answer: string;
@@ -82,31 +76,32 @@ export const servicesData: ServiceItem[] = [
     id: 1,
     slug: "orthopedics",
     title: "Orthopaedics and Joint Replacement",
+    seoTitle: "Orthopaedic Hospital in Saharanpur – Knee, Hip & Fracture Care",
+    h1: "Orthopaedic Hospital in Saharanpur",
     subtitle: "Bone, Joint & Spine Care",
     keywords: [],
     doctorSlug: "dr-saamarthya-gupta",
+    doctorSlugs: ["dr-saamarthya-gupta", "dr-himanshu-verma"],
     description:
-      "Our orthopaedic department treats bone, joint and spine conditions in adults. We treat everything from fractures and sports injuries to long-standing arthritis, and we perform knee and hip replacements.",
+      "Our orthopaedic department treats bone, joint, and spine conditions in adults — from fractures and ligament injuries to arthritis, knee and hip replacement.",
+    introDetails:
+      "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM). In-house digital X-ray, pathology lab, operating theatres, and physiotherapy support are available on site.",
     metaDescription:
-      "Treatment for arthritis, fractures, ligament injuries and back pain. Knee and hip replacement. OPD ₹100.",
+      "Knee and hip pain, arthritis, fractures, ligament injuries and back pain treated at SCHARI, Dehradun Road, Saharanpur. Morning and evening OPD, ₹100 first visit.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, आर्थराइटिस, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, लैब और फिजियोथेरेपी सहायता उपलब्ध है। डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00) परामर्श देते हैं। पहली OPD फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
+    highlights: [
+      { label: "First Visit OPD", value: "₹100" },
+      { label: "Follow-Up (7 Days)", value: "₹50" },
+      { label: "OPD Timings", value: "11 AM–2 PM & 5–7 PM" },
+      { label: "Diagnostics", value: "In-House Digital X-Ray" },
+    ],
     images: [
       "/services/saharanpur_charitable_hospital_orthopedic_department.jpg",
       "/services/orthopedic_service_saharanpur_charitable_hospital.jpg"
     ],
     tags: ["Joint Replacement", "Arthroscopy", "Fracture & Spine Care"],
-    doctor: {
-      name: "Dr. Saamarthya Gupta",
-      title: "Orthopaedic Surgeon",
-      qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist",
-      experience: "10 years of surgical experience",
-      philosophy: "",
-      image: "/doctors/samarthya_gupta_orthopedic_surgen.png",
-      badge: "",
-      url: "/doctor/dr-saamarthya-gupta",
-    },
   problems: [
   {
     id: "01",
@@ -193,7 +188,7 @@ export const servicesData: ServiceItem[] = [
     keywords: [],
     description:
       "Assessment and treatment options for ACL/PCL ligament tears, meniscus injuries, ankle sprains, and shoulder or joint sports injuries in Saharanpur.",
-    img: "/services/dr-saamarthya-gupta-best-orthopedic-doctor-sports-injury-specialist-saharanpur.jpg",
+    img: "/services/sports-injury-acl-assessment-saharanpur.jpg",
     symptoms: [
       "A popping sound at the time of injury",
       "Rapid swelling within the first few hours after a sports or exercise injury",
@@ -475,7 +470,6 @@ export const servicesData: ServiceItem[] = [
         },
       ],
     },
-    testimonials: [],
     faqs: [
       {
         question: "Do I need an appointment?",
@@ -495,7 +489,7 @@ export const servicesData: ServiceItem[] = [
       {
         question: "Who are the orthopaedic consultants and what are their OPD hours?",
         answer:
-          "Dr. Saamarthya Gupta (MBBS, MS, FIJR, Gold Medallist) attends morning OPD from 11:00 AM to 2:00 PM (no evening OPD). Dr. Himanshu Verma (MBBS, MS Orthopaedics) attends evening OPD from 5:00 PM to 7:00 PM.",
+          "Dr. Saamarthya Gupta (MBBS, MS, FIJR) attends morning OPD from 11:00 AM to 2:00 PM (no evening OPD). Dr. Himanshu Verma (MBBS, MS Orthopaedics) attends evening OPD from 5:00 PM to 7:00 PM.",
       },
       {
         question: "What is the OPD consultation fee for orthopaedics?",
@@ -508,31 +502,32 @@ export const servicesData: ServiceItem[] = [
     id: 2,
     slug: "gynaecology",
     title: "Gynaecology and Obstetrics",
+    seoTitle: "Gynaecologist in Saharanpur – Pregnancy & Women's Health | SCHARI",
+    h1: "Gynaecology & Maternity Care in Saharanpur",
     subtitle: "Antenatal, Delivery & Women's Health",
     keywords: [],
     doctorSlug: "dr-javeria-fatimah",
+    doctorSlugs: ["dr-javeria-fatimah"],
     description:
       "Our gynaecology department provides antenatal care, delivery and postnatal care, along with treatment for gynaecological conditions in women of all ages.",
+    introDetails:
+      "Dr. Javeria Fatimah (MBBS, DGO) consults daily from 11:00 AM to 6:00 PM. In-house ultrasound (PCPNDT Act registered), labour room, operating theatre, and newborn paediatric review before discharge are available on site.",
     metaDescription:
-      "Antenatal care, delivery, PCOS, fibroids and postnatal care. Daily OPD, ultrasound in house.",
+      "Antenatal care, delivery, PCOS, fibroids and postnatal care with Dr. Javeria Fatimah (MBBS, DGO). Daily OPD 11 AM–6 PM, in-house ultrasound. ₹100 OPD, Saharanpur.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, प्रसव, इन-हाउस अल्ट्रासाउंड (PCPNDT एक्ट पंजीकृत), PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
+    highlights: [
+      { label: "First Visit OPD", value: "₹100" },
+      { label: "Follow-Up (7 Days)", value: "₹50" },
+      { label: "Daily OPD", value: "11:00 AM–6:00 PM" },
+      { label: "In-House Facility", value: "Ultrasound & Labour Room" },
+    ],
     images: [
       "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
     ],
     tags: ["Maternity", "PCOS Care", "In-House Ultrasound"],
-    doctor: {
-      name: "Dr. Javeria Fatimah",
-      title: "Gynaecologist & Obstetrician",
-      qualification: "MBBS, DGO (Gynaecology)",
-      experience: "8 years of clinical experience",
-      philosophy: "",
-      image: "/doctors/Javeria_Fatima_Gynaecologis.png",
-      badge: "",
-      url: "/doctor/dr-javeria-fatimah"
-    },
     problems: [
       {
         id: "01",
@@ -737,7 +732,6 @@ export const servicesData: ServiceItem[] = [
         },
       ],
     },
-    testimonials: [],
     faqs: [
       {
         question: "Is ultrasound available at the hospital?",
@@ -771,31 +765,32 @@ export const servicesData: ServiceItem[] = [
     id: 3,
     slug: "pediatrics",
     title: "Paediatrics",
+    seoTitle: "Child Specialist in Saharanpur – Newborn Care & Vaccination",
+    h1: "Paediatrics & Child Care in Saharanpur",
     subtitle: "Newborn, Infant & Child Healthcare",
     keywords: [],
     doctorSlug: "dr-surekha-meena",
+    doctorSlugs: ["dr-surekha-meena"],
     description:
       "Our paediatric department cares for newborns, infants and children. We cover routine immunisation, growth monitoring, childhood illness, inpatient care, and 24/7 NICU support.",
+    introDetails:
+      "Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) consults Monday to Saturday from 11:00 AM–1:00 PM and 6:00 PM–7:00 PM. National and IAP schedule vaccines, immunisation record cards, inpatient beds, and 24/7 NICU support are available.",
     metaDescription:
-      "Newborn care, immunisation, childhood illness and growth monitoring. Morning and evening OPD.",
+      "Newborn care, vaccination (national and IAP), fevers, asthma and growth checks with Dr. Surekha Meena. OPD 11–1 & 6–7 PM, ₹100 first visit, Dehradun Road.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के शिशु रोग विभाग में नवजात शिशु देखभाल, 24×7 NICU, बच्चों का टीकाकरण (राष्ट्रीय एवं IAP शेड्यूल), अस्थमा व एलर्जी, बुखार, दस्त और ग्रोथ मॉनिटरिंग की सुविधा उपलब्ध है। OPD समय: सुबह 11:00–1:00 और शाम 6:00–7:00 बजे। पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
-    discount: "₹100 OPD",
+    discount: "₹100 First Visit",
+    highlights: [
+      { label: "First Visit OPD", value: "₹100" },
+      { label: "Follow-Up (7 Days)", value: "₹50" },
+      { label: "OPD Timings", value: "11 AM–1 PM & 6–7 PM" },
+      { label: "Newborn Support", value: "24/7 NICU & Vaccines" },
+    ],
     icon: Baby,
     images: [
      '/services/padiatrics_saharanpur_charitable_hospital.webp',
     ],
     tags: ["Immunisation", "Newborn & 24/7 NICU", "Growth Monitoring"],
-    doctor: {
-      name: "Dr. Surekha Meena",
-      title: "Paediatrician",
-      qualification: "MBBS, DCH, DNB (Paediatrics)",
-      experience: "10 years of clinical experience",
-      philosophy: "",
-      image: "/doctors/surekha_meena_paediatrics.png",
-      badge: "",
-      url: "/doctor/dr-surekha-meena"
-    },
     problems: [
    {
     id: "01",
@@ -804,7 +799,7 @@ export const servicesData: ServiceItem[] = [
     title: "Immunisation Schedules",
     description:
       "National immunisation schedule and Indian Academy of Paediatrics (IAP) vaccines with individual immunisation record cards.",
-    img: "/services/vaccination_shedule.webp",
+    img: "/services/vaccination_shedule.png",
     metaDescription:
       "Child immunisation in Saharanpur: national schedule and IAP vaccines, catch-up doses and vaccination cards at SCHARI.",
     faqs: [
@@ -854,7 +849,7 @@ export const servicesData: ServiceItem[] = [
     slug: "asthma-allergies",
     track: "Respiratory",
     title: "Asthma & Allergies",
-    description: "Pediatric pulmonary care and allergy management.",
+    description: "Evaluation and management of childhood asthma, wheezing, and allergies, including trigger assessment and inhaler or nebulisation guidance.",
     img: "/services/asthmaandallergies_sahranpur.webp",
     metaDescription:
       "Childhood asthma and allergy care in Saharanpur: trigger assessment, inhaler and nebulization guidance at SCHARI pediatrics, Dehradun Road. ₹100 OPD.",
@@ -1068,7 +1063,6 @@ steps: {
     { title: "Follow the Care Plan", description: "Receive clear treatment, feeding or immunisation guidance, and scheduled follow-up." },
   ],
 },
-testimonials: [],
     faqs: [
       {
         question: "Do you give the government immunisations?",
@@ -1096,39 +1090,40 @@ testimonials: [],
     id: 4,
     slug: "general-physician",
     title: "General Medicine",
+    seoTitle: "General Physician in Saharanpur – Diabetes, BP & Fever Care",
+    h1: "General Medicine Hospital in Saharanpur",
     subtitle: "Internal Medicine & Adult Care",
     keywords: [],
     doctorSlug: "dr-rajendran-pillai",
+    doctorSlugs: ["dr-rajendran-pillai"],
     description:
       "Our general medicine department evaluates and manages adult medical conditions, including sudden illness and long-term disease.",
+    introDetails:
+      "Dr. Rajendran Pillai (MBBS, MD General Medicine) conducts morning OPD from 11:00 AM to 2:00 PM. In-house pathology laboratory with same-day reporting for most tests, digital ECG, X-ray, and 24-hour emergency support are available.",
     metaDescription:
-      "Diabetes, blood pressure, thyroid, and fevers including dengue and typhoid—in-house pathology.",
+      "Diabetes, blood pressure, thyroid and fevers (dengue, typhoid) managed by Dr. Rajendran Pillai, MD. In-house lab, OPD 11 AM–2 PM, ₹100 first visit, Saharanpur.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल मेडिसिन विभाग में टाइप 2 डायबिटीज, हाई ब्लड प्रेशर, थायरॉयड, कोलेस्ट्रॉल, डेंगू, टाइफाइड, मलेरिया और श्वसन संक्रमण का परामर्श उपलब्ध है। इन-हाउस पैथोलॉजी लैब (अधिकांश रिपोर्ट उसी दिन), डिजिटल ECG, एक्स-रे और 24×7 इमरजेंसी सुविधा उपलब्ध है। OPD समय: सुबह 11:00–2:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50।",
-    discount: "₹100 OPD",
+    discount: "₹100 First Visit",
+    highlights: [
+      { label: "First Visit OPD", value: "₹100" },
+      { label: "Follow-Up (7 Days)", value: "₹50" },
+      { label: "Morning OPD", value: "11:00 AM–2:00 PM" },
+      { label: "Diagnostics", value: "In-House Lab & ECG" },
+    ],
     icon: Stethoscope,
     images: [
       'https://plus.unsplash.com/premium_photo-1673953509975-576678fa6710?q=80&w=1170&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1170&auto=format&fit=crop'
     ],
     tags: ["Diabetes & BP Care", "Fever & Infections", "In-House Pathology"],
-    doctor: {
-      name: "Dr. Rajendran Pillai",
-      title: "Physician (General Medicine)",
-      qualification: "MBBS, MD (General Medicine)",
-      experience: "Over 40 years of clinical experience",
-      philosophy: "",
-      image: "/doctors/rajendra_pillai_General Medicine.png",
-      badge: "",
-      url: "/doctor/dr-rajendran-pillai"
-    },
     problems: [
      {
     id: "01",
     slug: "diabetes-blood-pressure",
     track: "Metabolic",
     title: "Diabetes & Blood Pressure",
-    description: "Structured monitoring and medication management.",
+    description: "Diagnosis, regular blood sugar and BP monitoring, medication review, and diet guidance for adults with Type 2 diabetes or hypertension.",
     img: "/services/dibaties_bloodPressure_sahranpurCharitableHospital.jpg",
     symptoms: [
       "Increased thirst and frequent urination",
@@ -1180,7 +1175,7 @@ testimonials: [],
     slug: "fever-infections",
     track: "Acute Care",
     title: "Fever & Infections",
-    description: "Rapid diagnostic panels and targeted recovery therapies.",
+    description: "Clinical evaluation and in-house blood testing for viral fevers, dengue, malaria, typhoid, and seasonal infections.",
     img: "https://plus.unsplash.com/premium_photo-1661595297918-ddeafaaf5b8a?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Fever with chills or sweating",
@@ -1391,7 +1386,6 @@ testimonials: [],
       },
     ],
   },
-  testimonials: [],
     faqs: [
       {
         question: "Are blood tests done at the hospital?",
@@ -1415,32 +1409,33 @@ testimonials: [],
     id: 5,
     slug: "general-surgery",
     title: "General and Laparoscopic Surgery",
+    seoTitle: "Hernia, Gallstone & Piles Surgery in Saharanpur | SCHARI",
+    h1: "General Surgery in Saharanpur",
     subtitle: "Open & Laparoscopic Surgical Care",
     keywords: [],
     doctorSlug: "dr-ratnakar",
+    doctorSlugs: ["dr-ratnakar"],
     description:
       "Our surgical department performs planned and emergency general surgery by both open and laparoscopic methods.",
+    introDetails:
+      "Dr. Ratnakar (MBBS, MS General Surgery) conducts evening OPD from 4:00 PM to 6:00 PM, with 24-hour casualty assessment for surgical emergencies. Operating theatres, inpatient beds, ICU, ultrasound, and in-house lab are available on site.",
     metaDescription:
-      "Hernia, gallstones, appendicitis and proctology. Open and laparoscopic surgery. 24-hour emergency.",
+      "Open and laparoscopic surgery for hernia, gallstones, appendicitis, piles, fissure and fistula with Dr. Ratnakar, MS. Evening OPD 4–6 PM, ₹100, Saharanpur.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल एवं लेप्रोस्कोपिक सर्जरी विभाग में हर्निया, पित्त की पथरी (गॉलब्लैडर), अपेंडिक्स, बवासीर (पाइल्स), फिशर, फिस्टुला और 24×7 इमरजेंसी सर्जरी की सुविधा उपलब्ध है। ओपन और लेप्रोस्कोपिक दोनों पद्धतियों से सर्जरी की जाती है। OPD समय: शाम 4:00–6:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
-    discount: "₹100 OPD",
+    discount: "₹100 First Visit",
+    highlights: [
+      { label: "First Visit OPD", value: "₹100" },
+      { label: "Follow-Up (7 Days)", value: "₹50" },
+      { label: "Evening OPD", value: "4:00 PM–6:00 PM" },
+      { label: "Surgical Care", value: "Open & Laparoscopic OT" },
+    ],
     icon: Activity,
     images: [
       '/services/general_surgery_saharanpurCharitable_hospital.jpg',
       '/services/general-surgery-department-saharanpur-charitable-hospital.jpg'
     ],
     tags: ["Laparoscopy", "Hernia Repair", "Appendectomy"],
-    doctor: {
-      name: "Dr. Ratnakar",
-      title: "General & Laparoscopic Surgeon",
-      qualification: "MBBS, MS (General Surgery)",
-      experience: "10 years of surgical experience",
-      philosophy: "",
-      image: "/doctors/dr_ratnakar_general_surgery.jpeg",
-      badge: "",
-      url: "/doctor/dr-ratnakar"
-    },
     problems: [
     {
     id: "01",
@@ -1677,7 +1672,6 @@ testimonials: [],
       },
     ],
   },
-  testimonials: [],
     faqs: [
       {
         question: "Is surgery covered under Ayushman Bharat?",

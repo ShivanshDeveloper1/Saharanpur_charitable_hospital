@@ -3,13 +3,15 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import type { ServiceItem as Service, ProblemItem as Problem } from "@/data/servicesData";
+import type { Doctor } from "@/data/doctors";
 
 interface SpecialtyPageProps {
   service: Service;
   problem: Problem;
+  doctor?: Doctor;
 }
 
-export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) {
+export default function SpecialtyPage({ service, problem, doctor }: SpecialtyPageProps) {
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -24,8 +26,6 @@ export default function SpecialtyPage({ service, problem }: SpecialtyPageProps) 
   // Optional service-level data (may be missing for some services)
   const why = service.why;
   const steps = service.steps;
-  const testimonials = service.testimonials ?? [];
-  const doctor = service.doctor;
 
   // Use problem-specific FAQs if they exist, otherwise fall back to service FAQs
   const faqs = problem.faqs?.length ? problem.faqs : service.faqs ?? [];
@@ -112,7 +112,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* LEFT COLUMN */}
           <div className="lg:col-span-7 space-y-16">
@@ -245,35 +245,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
               </section>
             )}
 
-            {/* TESTIMONIALS */}
-            {testimonials.length > 0 && (
-              <section>
-                <h2 className="text-2xl md:text-3xl font-semibold text-slate-900 mb-8">
-                  Patient Stories
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {testimonials.map((t) => (
-                    <figure
-                      key={t.name}
-                      className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm"
-                    >
-                      <div className="text-amber-400 mb-3" aria-label={`${t.rating} out of 5 stars`}>
-                        {"★".repeat(t.rating)}
-                        <span className="text-slate-200">{"★".repeat(5 - t.rating)}</span>
-                      </div>
-                      <blockquote className="text-slate-600 text-sm leading-relaxed">
-                        “{t.text}”
-                      </blockquote>
-                      <figcaption className="mt-4 text-sm font-semibold text-slate-900">
-                        {t.name}
-                        <span className="font-normal text-slate-500"> · {t.location}</span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            )}
-
             {/* FAQ */}
             {faqs.length > 0 && (
               <section>
@@ -316,43 +287,34 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                     />
                   )}
                   <div>
-                    {doctor.badge && (
-                      <span className="inline-block text-[10px] font-bold tracking-widest text-pink-600 bg-pink-50 px-2 py-1 rounded mb-2">
-                        {doctor.badge}
-                      </span>
-                    )}
                     <h3 className="font-bold text-slate-900">{doctor.name}</h3>
-                    <p className="text-sm text-slate-600 mt-1">{doctor.title}</p>
-                    {doctor.qualification && (
-                      <p className="text-sm text-slate-500 mt-1">{doctor.qualification}</p>
+                    <p className="text-sm text-slate-600 mt-1">
+                      {doctor.doctorType || doctor.specialty}
+                    </p>
+                    {doctor.Qualification && (
+                      <p className="text-sm text-slate-500 mt-1">{doctor.Qualification}</p>
                     )}
-                    {doctor.experience && (
-                      <p className="text-sm text-slate-500 mt-1">{doctor.experience}</p>
+                    {doctor.Experience && (
+                      <p className="text-sm text-slate-500 mt-1">{doctor.Experience}</p>
                     )}
-                    {doctor.philosophy && (
-                      <p className="text-sm text-slate-600 italic mt-3">
-                        “{doctor.philosophy}”
+                    {doctor.about && (
+                      <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+                        {doctor.about}
                       </p>
                     )}
 
                     {/* KNOW MORE LINK */}
-                    {
-                      doctor.url && (
-                        <div className="mt-4">
-                          <Link  href={doctor.url}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 hover:text-pink-700 transition-colors group"
-            >Know More
-            <span className="transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>   
-
-                          </div>
-                      )
-                    }
-
-
-
+                    <div className="mt-4">
+                      <Link
+                        href={`/doctor/${doctor.slug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 hover:text-pink-700 transition-colors group"
+                      >
+                        View profile
+                        <span className="transition-transform duration-200 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -472,7 +434,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

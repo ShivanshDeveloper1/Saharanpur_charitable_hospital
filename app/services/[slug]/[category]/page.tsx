@@ -234,7 +234,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
             "@type": "ListItem",
             position: 2,
             name: "Services",
-            item: `${BASE_URL}/#services-section`,
+            item: `${BASE_URL}/services`,
           },
           {
             "@type": "ListItem",
@@ -279,6 +279,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
       <SpecialtyPage
         service={serviceData}
         problem={problem}
+        doctor={doctor}
       />
     </>
   );

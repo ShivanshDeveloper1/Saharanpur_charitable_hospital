@@ -1,8 +1,8 @@
-
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Plus } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -16,122 +16,128 @@ interface FrequesntlyAskedQuestionProps {
 
 const defaultFaqs: FAQItem[] = [
   {
-    question: "What orthopedic problems do you treat?",
-    answer:
-      "We provide care for knee pain, arthritis, fractures, sports injuries, joint problems, and other bone-related conditions. Our team helps patients understand their condition and available treatment options.",
-  },
-  {
-    question: "When should I consult an orthopedic doctor?",
-    answer:
-      "You should consider consulting an orthopedic doctor if you have persistent joint pain, swelling, difficulty walking, restricted movement, or an injury that is not improving.",
-  },
-  {
     question: "Do I need an appointment before visiting?",
     answer:
-      "Booking an appointment in advance can help reduce waiting time and make your visit more convenient. Please contact our hospital team to confirm appointment availability.",
+      "You can walk in to the OPD desk during consulting hours, call +91 89288 72030, or book an appointment online.",
+  },
+  {
+    question: "What is the OPD consultation fee?",
+    answer:
+      "The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
   },
   {
     question: "What should I bring to my consultation?",
     answer:
-      "Please bring any previous medical reports, X-rays, MRI or other scan results, current medication details, and relevant prescriptions to help the doctor assess your condition.",
+      "Please bring a photo identity document, any previous medical reports, scans, prescriptions, and your Ayushman Bharat or health insurance card if applicable.",
   },
 ];
+
+const ACCORDION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const FrequesntlyAskedQuestion = ({
   faqs = defaultFaqs,
   serviceTitle,
 }: FrequesntlyAskedQuestionProps) => {
-  const [openItems, setOpenItems] = useState<number[]>([0]);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const activeFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
 
   const toggleItem = (index: number) => {
-    setOpenItems((current) =>
-      current.includes(index)
-        ? current.filter((item) => item !== index)
-        : [...current, index]
-    );
+    setOpenIndex((current) => (current === index ? null : index));
   };
 
   return (
-    <section className="bg-background py-16 sm:py-20 lg:py-28">
+    <section
+      aria-labelledby="service-faq-heading"
+      className="bg-surface py-16 lg:py-24"
+    >
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        {/* Sticky Left Heading */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <span className="h-[2px] w-6 bg-accent-red" />
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-red">
+              Patient Support
+            </span>
+          </div>
 
-        {/* Left heading */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <span className="mb-4 inline-flex items-center rounded-full border border-medical-line/20 bg-medical-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-medical-line">
-            Patient Support
-          </span>
-
-          <h2 className="max-w-md text-3xl font-bold leading-tight text-text-dark sm:text-4xl lg:text-5xl">
-            Frequently Asked{" "}
-            <span className="text-medical-line">Questions</span>
+          <h2
+            id="service-faq-heading"
+            className="max-w-md text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-primary-dark"
+          >
+            Frequently Asked Questions
           </h2>
 
-          <p className="mt-5 max-w-md text-base leading-7 text-text-muted">
-            Have questions about your {serviceTitle ? `${serviceTitle.toLowerCase()} care in Saharanpur` : "care"}? Find helpful answers
-            before planning your visit.
+          <p className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-text-muted">
+            Common questions about{" "}
+            {serviceTitle
+              ? `${serviceTitle.toLowerCase()} consultations and facilities at SCHARI, Saharanpur`
+              : "visiting Saharanpur Charitable Hospital"}
+            .
           </p>
-
-          <div className="mt-8 hidden h-1 w-16 rounded-full bg-accent-red lg:block" />
         </div>
 
-        {/* Right accordion */}
+        {/* Right Smooth Framer Motion Accordion */}
         <div className="divide-y divide-medical-line/15 border-y border-medical-line/20">
           {activeFaqs.map((faq, index) => {
-            const isOpen = openItems.includes(index);
+            const isOpen = openIndex === index;
 
             return (
-              <div key={faq.question} className="py-1">
+              <div key={faq.question}>
                 <button
                   type="button"
                   onClick={() => toggleItem(index)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${index}`}
-                  className="group flex w-full items-center justify-between gap-5 py-5 text-left sm:py-6"
+                  className="group flex w-full items-center justify-between gap-5 py-5 text-left"
                 >
                   <span
-                    className={`text-base font-semibold leading-7 transition-colors sm:text-lg ${
+                    className={`text-base font-semibold leading-snug transition-colors sm:text-lg ${
                       isOpen
-                        ? "text-medical-line"
+                        ? "text-primary-dark"
                         : "text-text-dark group-hover:text-medical-line"
                     }`}
                   >
-                    <span className="mr-3 text-sm font-medium text-text-muted/70">
-                      0{index + 1}
-                    </span>
                     {faq.question}
                   </span>
 
                   <span
-                    className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all ${
+                    className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
                       isOpen
-                        ? "border-medical-line bg-medical-line text-white"
-                        : "border-medical-line/20 bg-white text-medical-line group-hover:border-medical-line"
+                        ? "border-primary-dark bg-primary-dark text-white"
+                        : "border-medical-line/25 bg-background text-primary-dark group-hover:border-primary-dark"
                     }`}
                   >
-                    {isOpen ? (
-                      <Minus size={17} />
-                    ) : (
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.22, ease: ACCORDION_EASE }}
+                      className="flex items-center justify-center"
+                    >
                       <Plus size={17} />
-                    )}
+                    </motion.span>
                   </span>
                 </button>
 
-                <div
-                  id={`faq-answer-${index}`}
-                  hidden={!isOpen}
-                  className="pb-6 pl-0 pr-12 sm:pl-10"
-                >
-                  <p className="max-w-2xl text-sm leading-7 text-text-muted sm:text-base">
-                    {faq.answer}
-                  </p>
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-answer-${index}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.26, ease: ACCORDION_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 pr-10 max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

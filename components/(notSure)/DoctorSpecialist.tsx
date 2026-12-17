@@ -1,272 +1,227 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import type { Doctor } from '@/data/doctors';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Clock, Languages, ShieldCheck } from "lucide-react";
+import type { Doctor } from "@/data/doctors";
+import { Reveal } from "@/components/(notSure)/ServiceMotion";
 
 interface DoctorSpecialistProps {
   doctor?: Doctor;
+  doctors?: Doctor[];
   serviceTitle?: string;
-  serviceSlug?: string;
 }
 
-export default function DoctorSpecialist({ 
-  doctor, 
-  serviceTitle = "Specialist", 
-  serviceSlug = "general" 
+function formatOpdTimings(timings?: Doctor["opdTimings"]): string[] {
+  if (!timings) return [];
+  const slots: string[] = [];
+  if (timings.morning) slots.push(`Morning: ${timings.morning}`);
+  if (timings.evening) slots.push(`Evening: ${timings.evening}`);
+  return slots;
+}
+
+export default function DoctorSpecialist({
+  doctor,
+  doctors,
+  serviceTitle = "Department",
 }: DoctorSpecialistProps) {
+  const doctorList: Doctor[] =
+    doctors && doctors.length > 0 ? doctors : doctor ? [doctor] : [];
 
-    if (!doctor) return null;   // doctor nahi mila to section hi hide
+  if (doctorList.length === 0) return null;
 
-  const isOrthopedicSurgeon = doctor.slug === "dr-saamarthya-gupta";
-  const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
+  const isMultiple = doctorList.length > 1;
+  const primaryDoctor = doctorList[0];
 
- const doc = {
-    name: doctor.name,
-    title: isOrthopedicSurgeon
-      ? "Orthopedic Surgeon"
-      : isJaveriaFatimah
-        ? "Gynecologist & Obstetrician"
-        : `${doctor.specialty} Specialist`,
-    qualification:
-      doctor.Qualification ??
-      (isOrthopedicSurgeon ? "Qualifications not listed" : "Advanced Board Certified Specialist"),
-    experience:
-      doctor.Experience ??
-      (isOrthopedicSurgeon ? "Experience not listed" : "10 years +"),
-    philosophy: doctor.about ?? "Dedicated to restoring optimal health through precision treatments and compassionate care.",
-    image: doctor.image,
-    badge: isOrthopedicSurgeon
-      ? "ORTHOPAEDICS"
-      : isJaveriaFatimah
-        ? "GYNAECOLOGY & OBSTETRICS"
-        : doctor.departmentName.toUpperCase(),
-    slug: doctor.slug,
-  };
+  const sectionEyebrow = isMultiple
+    ? `${serviceTitle} Specialists`
+    : primaryDoctor.doctorType || primaryDoctor.specialty;
+
+  const sectionHeading = isMultiple
+    ? `Consultants in ${serviceTitle}`
+    : `Meet ${primaryDoctor.name}`;
 
   return (
-    <div className="bg-background min-h-screen text-foreground antialiased selection:bg-accent-red selection:text-white">
-      <section className="max-w-[1480px] mx-auto px-6 lg:px-16 py-12 lg:py-20">
-        
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#355775]/20">
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-5 h-[2px] bg-accent-red"></span>
-              <span className="text-xs uppercase font-mono tracking-widest text-accent-red font-bold">
-                {isOrthopedicSurgeon
-                  ? "ORTHOPAEDIC CARE IN SAHARANPUR"
-                  : isJaveriaFatimah
-                    ? "GYNAECOLOGY & OBSTETRICS IN SAHARANPUR"
-                    : "CLINICAL CARE IN SAHARANPUR"}
-              </span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-text-dark uppercase">
-              {isOrthopedicSurgeon ? (
-                <>ORTHOPEDIC <span className="text-[#355775]">SURGEON</span></>
-              ) : isJaveriaFatimah ? (
-                <>GYNECOLOGIST & <span className="text-[#355775]">OBSTETRICIAN</span></>
-              ) : (
-                <>CONSULTING <span className="text-[#355775]">SPECIALIST</span></>
-              )}
-            </h2>
+    <section
+      aria-labelledby="department-doctors-heading"
+      className="bg-surface text-foreground border-b border-medical-line/15"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-24">
+        {/* Section Header */}
+        <Reveal className="pb-8 mb-12 border-b border-medical-line/20">
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <span className="h-[2px] w-6 bg-accent-red" />
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-red">
+              {sectionEyebrow}
+            </span>
           </div>
-          <div className="text-xs font-mono text-text-muted flex items-center gap-4">
-            <span>REF: SPEC-{serviceSlug.toUpperCase()}-LEAD</span>
-            <span className="text-[#355775]/30">/</span>
-            <span>PATIENT-FIRST CARE PATHWAY</span>
-          </div>
-        </div>
+          <h2
+            id="department-doctors-heading"
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-primary-dark"
+          >
+            {sectionHeading}
+          </h2>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          
-          {/* LEFT COLUMN: PORTRAIT */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div className="relative bg-primary-dark p-2.5 sm:p-3 border border-[#355775]/25 shadow-sm group">
-              <div className="relative overflow-hidden bg-primary-dark aspect-[3/4] max-h-[580px]">
-                <Image 
-                  src={doc.image} 
-                  alt={doc.name} 
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="w-full h-full object-cover object-top filter grayscale-[10%] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                />
-                <div className="absolute top-4 left-4 bg-primary-dark/85 backdrop-blur-md px-3 py-1.5 border border-[#355775]/30 z-10">
-                  <span className="text-[10px] font-mono tracking-widest text-[#DCEAF2] uppercase flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-red"></span>
-                    {doc.badge}
-                  </span>
-                </div>
-                {!isOrthopedicSurgeon && (
-                  <div className="absolute bottom-4 right-4 bg-primary-dark/85 backdrop-blur-md px-3 py-1.5 border border-[#355775]/30 z-10">
-                    <span className="text-[10px] font-mono tracking-wider text-white uppercase">
-                      {isJaveriaFatimah
-                        ? "DAILY OPD: 11 AM–6 PM"
-                        : "ACTIVE IN-CLINIC TODAY"}
-                    </span>
+        {/* Doctor Profiles */}
+        <div className={isMultiple ? "space-y-12" : ""}>
+          {doctorList.map((doc, idx) => {
+            const opdSlots = formatOpdTimings(doc.opdTimings);
+            const conditions = doc.conditionsTreated?.slice(0, 6) ?? [];
+            const procedures = doc.proceduresOffered?.slice(0, 6) ?? [];
+
+            return (
+              <Reveal key={doc.slug} delay={idx * 0.06}>
+                <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start rounded-2xl border border-medical-line/20 bg-background p-5 sm:p-8 lg:p-10 shadow-sm">
+                  {/* Portrait Column */}
+                  <div className="lg:col-span-4 space-y-3">
+                    <div className="group relative overflow-hidden rounded-2xl bg-primary-dark aspect-[4/5] max-h-[450px] w-full shadow-md">
+                      <Image
+                        src={doc.image}
+                        alt={`${doc.name}, ${doc.doctorType || doc.specialty} at Saharanpur Charitable Hospital`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary-darker/85 via-transparent to-transparent" />
+
+                      {/* OPD Timing Glass Overlay */}
+                      {opdSlots.length > 0 && (
+                        <div className="absolute bottom-3.5 left-3.5 right-3.5 rounded-xl border border-white/15 bg-primary-darker/80 backdrop-blur-md px-3.5 py-2.5 text-white">
+                          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-medical-blue">
+                            <Clock className="h-3.5 w-3.5 text-accent-red shrink-0" />
+                            <span>OPD Hours</span>
+                          </div>
+                          <p className="mt-0.5 text-xs font-medium text-white">
+                            {opdSlots.join(" · ")}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {doc.registrationNumber && (
+                      <div className="flex items-center gap-2.5 rounded-xl border border-medical-line/20 bg-surface px-4 py-3">
+                        <ShieldCheck className="h-4 w-4 text-primary-dark shrink-0" />
+                        <div>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+                            Medical Registration No.
+                          </span>
+                          <span className="text-sm font-semibold text-text-dark">
+                            {doc.registrationNumber}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              <div className="mt-3 px-2 py-2 flex items-center justify-between text-[11px] font-mono text-[#DCEAF2] border-t border-[#355775]/30">
-                <span className="text-text-muted">[{doc.title}]</span>
-                <span className="text-[#DCEAF2] font-semibold">CAMPUS ID: 0{serviceSlug.length}-MED</span>
-              </div>
-            </div>
+                  {/* Details Column */}
+                  <div className="lg:col-span-8 flex flex-col justify-between gap-7">
+                    <div className="space-y-5">
+                      {/* Header */}
+                      <div className="pb-5 border-b border-medical-line/15">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-medical-line">
+                          {doc.doctorType || doc.specialty}
+                        </p>
+                        <h3 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-dark tracking-tight">
+                          {doc.name}
+                        </h3>
+                        {(doc.Qualification || doc.Experience) && (
+                          <p className="mt-2 text-sm sm:text-base font-medium text-text-muted">
+                            {[doc.Qualification, doc.Experience]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        )}
+                      </div>
 
-            {isJaveriaFatimah ? (
-              <div className="mt-4 p-4 bg-surface border border-[#355775]/20 flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
-                    MEDICAL REGISTRATION NUMBER
-                  </p>
-                  <p className="text-sm font-semibold text-text-dark">
-                    {doctor.registrationNumber}
-                  </p>
-                </div>
-              </div>
-            ) : !isOrthopedicSurgeon ? (
-            <div className="mt-4 p-4 bg-surface border border-[#355775]/20 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-none bg-[#DCEAF2]/60 border border-[#355775]/30 flex items-center justify-center text-primary-dark">
-                  <svg className="w-4 h-4 text-primary-dark" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-text-muted">DIRECT VERIFICATION</p>
-                  <p className="text-xs font-semibold text-text-dark">State Medical Board Registered</p>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono uppercase text-[#355775] font-semibold bg-[#DCEAF2]/40 px-2 py-1 border border-[#355775]/20">CURRENT & ACTIVE</span>
-            </div>
-            ) : null}
-          </div>
+                      {/* Languages (fee is already shown once in Hero) */}
+                      {doc.languagesSpoken && doc.languagesSpoken.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-medical-line/20 bg-surface px-3.5 py-1.5 font-medium text-text-muted">
+                            <Languages className="h-3.5 w-3.5 text-primary-dark" />
+                            Speaks {doc.languagesSpoken.join(", ")}
+                          </span>
+                        </div>
+                      )}
 
-          {/* RIGHT COLUMN: DOCTOR INFO */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <div className="mb-6">
-                <div className="flex items-center gap-3 mb-2 flex-wrap">
-                  <span className="text-xs font-mono uppercase tracking-widest text-text-muted">{doc.title}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#355775]"></span>
-                  <span className="text-xs font-mono uppercase tracking-wider text-accent-red font-bold">[{serviceTitle} DIVISION]</span>
-                </div>
+                      {/* About */}
+                      {doc.about && (
+                        <p className="text-sm sm:text-base leading-relaxed text-text-dark max-w-[68ch]">
+                          {doc.about}
+                        </p>
+                      )}
 
-                <h3 className="text-3xl sm:text-5xl font-black uppercase text-text-dark tracking-tight leading-none mb-3">
-                  {doc.name}
-                </h3>
+                      {/* Conditions & Clinical Services (clean hairline 2-col layout) */}
+                      {(conditions.length > 0 || procedures.length > 0) && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-medical-line/15">
+                          {conditions.length > 0 && (
+                            <div>
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-primary-dark mb-3">
+                                Conditions Treated
+                              </h4>
+                              <ul className="space-y-2 text-xs sm:text-sm text-text-muted">
+                                {conditions.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5"
+                                  >
+                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-red" />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
 
-                <p className="text-base sm:text-lg text-[#355775] font-semibold tracking-wide">
-                  {doc.qualification}
-                </p>
-              </div>
+                          {procedures.length > 0 && (
+                            <div>
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-primary-dark mb-3">
+                                Clinical Services
+                              </h4>
+                              <ul className="space-y-2 text-xs sm:text-sm text-text-muted">
+                                {procedures.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5"
+                                  >
+                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-medical-line" />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
 
-              <div className="mb-8 p-6 bg-surface border-l-4 border-l-accent-red border-y border-r border-[#355775]/20 shadow-sm">
-                <p className="text-xs font-mono uppercase text-text-muted mb-2 tracking-wider">
-                  {isOrthopedicSurgeon || isJaveriaFatimah
-                    ? "PROFILE SUMMARY"
-                    : "CLINICAL PHILOSOPHY // DOCTOR STATEMENT"}
-                </p>
-                <p className="text-text-dark text-sm sm:text-base leading-relaxed">
-                  {isOrthopedicSurgeon || isJaveriaFatimah
-                    ? doc.philosophy
-                    : `“${doc.philosophy}”`}
-                </p>
-              </div>
+                    {/* Compact Action Bar */}
+                    <div className="rounded-xl bg-primary-dark p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <h4 className="text-base sm:text-lg font-bold text-white">
+                        Consult {doc.name}
+                      </h4>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div className="p-4 bg-surface border border-[#355775]/20">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">CREDENTIALS</span>
-                    <span className="text-xs font-mono text-[#355775] font-semibold">01</span>
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                        <Link
+                          href="/book-appointment"
+                          className="group inline-flex items-center justify-center gap-2 rounded-lg bg-accent-red hover:bg-accent-red/90 px-5 py-3 text-xs sm:text-sm font-semibold text-white transition-all whitespace-nowrap"
+                        >
+                          <span>Book Appointment</span>
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </Link>
+                        <Link
+                          href={`/doctor/${doc.slug}`}
+                          className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 px-5 py-3 text-xs sm:text-sm font-semibold text-white transition-all whitespace-nowrap"
+                        >
+                          View Profile
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">
-                    {isOrthopedicSurgeon || isJaveriaFatimah
-                      ? "QUALIFICATIONS"
-                      : "BOARD CERTIFICATION"}
-                  </h4>
-                  <p className="text-xs text-text-muted leading-relaxed">[{doc.qualification}]</p>
-                </div>
-
-                <div className="p-4 bg-surface border border-[#355775]/20">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">PRACTICE EXPERIENCE</span>
-                    <span className="text-xs font-mono text-[#355775] font-semibold">02</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-text-dark uppercase mb-1">
-                    {isOrthopedicSurgeon ? "SURGICAL EXPERIENCE" : "CLINICAL TENURE"}
-                  </h4>
-                  <p className="text-xs text-text-muted leading-relaxed">[{doc.experience}]</p>
-                </div>
-              </div>
-
-              {!isOrthopedicSurgeon && !isJaveriaFatimah && (
-              <div className="border-t border-b border-[#355775]/20 py-3 mb-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-text-dark">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-primary-dark"></span>
-                  {/* <span className="text-text-muted">SECOND OPINIONS:</span> */}
-                  <span className="font-bold">[AVAILABLE WEEKLY]</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-primary-dark"></span>
-                  <span className="text-text-muted">INSURANCE:</span>
-                  <span className="font-bold">[MAJOR NETWORKS ACCEPTED]</span>
-                </div>
-              </div>
-              )}
-            </div>
-
-            <div className="bg-primary-dark p-6 sm:p-8 border border-[#355775]/30 text-white">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div>
-                  {/* <div className="flex items-center gap-2 mb-1.5">
-                    <span className="inline-block w-2 h-2 rounded-full bg-accent-red animate-ping"></span>
-                    <span className="text-[11px] font-mono text-[#DCEAF2] tracking-wider uppercase font-semibold">NEXT AVAILABLE CLINIC: THIS WEEK</span>
-                  </div> */}
-                  <h4 className="text-lg sm:text-xl font-bold tracking-tight text-white uppercase">
-                    SCHEDULE CONSULTATION WITH {doc.name}
-                  </h4>
-                  <p className="text-xs text-[#DCEAF2]/80 mt-1">
-                    {isJaveriaFatimah
-                      ? "Discuss your symptoms and questions with Dr. Javeria."
-                      : "Direct clinical evaluation, diagnostics review, and individualized treatment pathways."}
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:flex-shrink-0 items-stretch sm:items-center gap-3 w-full sm:w-auto">
-                  <Link 
-                    href="/book-appointment" 
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-accent-red hover:bg-[#c9183d] text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-accent-red shadow-md group text-center"
-                  >
-                    <span>{isOrthopedicSurgeon ? "REQUEST CONSULTATION" : "BOOK ₹100 OPD"}</span>
-                  </Link>
-                  <Link 
-                    href={`/doctor/${doc.slug}`} 
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 border border-white/30 group text-center"
-                  >
-                    <span>View {doc.name}&apos;s profile</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
-
-        <div className="mt-16 pt-6 border-t border-[#355775]/20 flex flex-wrap items-center justify-between text-xs font-mono text-text-muted gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-primary-dark"></span>
-            <span>SECTION: CLINICAL_FACULTY </span>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link href="/#doctors-section" className="hover:text-text-dark cursor-pointer transition-colors">
-              {isJaveriaFatimah
-                ? "VIEW DOCTORS DIRECTORY"
-                : "VIEW SURGICAL TEAM DIRECTORY"}
-            </Link>
-         
-          </div>
-        </div>
-
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

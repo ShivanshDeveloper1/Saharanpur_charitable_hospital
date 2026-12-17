@@ -8,6 +8,7 @@ export const navData: NavItem[] = [
  
  {
   label: "Specialties",
+  href: "/services",
   children: [
     {
       label: "Orthopedics",
