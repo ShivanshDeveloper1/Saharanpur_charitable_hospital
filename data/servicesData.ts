@@ -18,6 +18,8 @@ export interface ProblemItem {
   title: string;
   description: string;
   metaDescription?: string;
+  hindiSummary?: string;
+  relatedProcedureSlugs?: string[];
   img: string;
   keywords?: string[];
   symptoms?: string[];
@@ -111,6 +113,16 @@ export const servicesData: ServiceItem[] = [
     title: "Knee Pain & Osteoarthritis",
     description:
       "Assessment and treatment options for knee pain, swelling, stiffness, and osteoarthritis in Saharanpur. Care depends on clinical examination, X-ray findings, and individual needs.",
+    metaDescription:
+      "Knee pain and osteoarthritis treatment in Saharanpur at SCHARI, Dehradun Road. Digital X-ray, physiotherapy, and knee replacement consultation. ₹100 OPD.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) में घुटने के दर्द, सूजन, अकड़न और ऑस्टियोआर्थराइटिस की जांच व उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, फिजियोथेरेपी और आवश्यकता होने पर नी रिप्लेसमेंट परामर्श मिलता है। ऑर्थोपेडिक OPD सुबह 11:00–2:00 व शाम 5:00–7:00 बजे; पहली फीस ₹100।",
+    relatedProcedureSlugs: [
+      "total-knee-replacement",
+      "partial-knee-replacement",
+      "joint-aspiration-injection",
+      "diagnostic-arthroscopy",
+    ],
     img: "/services/kneePain_saharanpur_charitable_hospital.png",
     symptoms: [
       "Pain while walking or climbing stairs",
@@ -188,6 +200,16 @@ export const servicesData: ServiceItem[] = [
     keywords: [],
     description:
       "Assessment and treatment options for ACL/PCL ligament tears, meniscus injuries, ankle sprains, and shoulder or joint sports injuries in Saharanpur.",
+    metaDescription:
+      "ACL/PCL ligament tear, meniscus injury, and sports injury care in Saharanpur at SCHARI, Dehradun Road. Arthroscopy evaluation and rehabilitation. ₹100 OPD.",
+    hindiSummary:
+      "खेल या चोट के कारण घुटने के लिगामेंट (ACL/PCL), मेनिस्कस टियर, टखने की मोच और कंधे की चोट का परामर्श सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। जांच के अनुसार दवा, फिजियोथेरेपी या आर्थ्रोस्कोपिक सर्जरी की सलाह दी जाती है। पहली OPD फीस ₹100 है।",
+    relatedProcedureSlugs: [
+      "operative-arthroscopy",
+      "diagnostic-arthroscopy",
+      "knee-ankle-strapping",
+      "tendon-repair-lengthening",
+    ],
     img: "/services/sports-injury-acl-assessment-saharanpur.jpg",
     symptoms: [
       "A popping sound at the time of injury",
@@ -254,6 +276,16 @@ export const servicesData: ServiceItem[] = [
     title: "Fractures & Trauma",
     description:
       "Evaluation, plaster immobilisation, closed reduction, and surgical fracture fixation for bone injuries and orthopaedic trauma in Saharanpur.",
+    metaDescription:
+      "Bone fracture and trauma care in Saharanpur at SCHARI, Dehradun Road. 24-hour emergency, in-house digital X-ray, plaster casting, and fracture fixation. ₹100 OPD.",
+    hindiSummary:
+      "गिरने या सड़क दुर्घटना से हड्डी टूटने (फ्रैक्चर), जोड़ खिसकने और ट्रॉमा के लिए सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी, इन-हाउस डिजिटल एक्स-रे, प्लास्टर और सर्जिकल फिक्सेशन की सुविधा उपलब्ध है।",
+    relatedProcedureSlugs: [
+      "long-bone-orif",
+      "closed-fracture-reduction-pop",
+      "closed-reduction-dislocation",
+      "colles-wrist-fracture-cast",
+    ],
     img: "/services/orthopedic_service_saharanpur_charitable_hospital.jpg",
     symptoms: [
       "Severe pain after a fall, road accident, or direct impact",
@@ -280,8 +312,8 @@ export const servicesData: ServiceItem[] = [
         body: "Assessment begins with clinical examination and in-house digital X-ray, with most reports issued the same day. Stable fractures may be treated with splints or plaster casts, while displaced or unstable fractures may require closed reduction or internal fixation (plates, screws, nails, or wires) followed by physiotherapy. Treatment depends on individual examination and imaging findings.",
       },
       {
-        heading: "Disclaimer",
-        body: "This page is general information and not medical advice. Please consult a qualified doctor about your own condition.",
+        heading: "Follow-Up & Bone Healing Monitoring",
+        body: "Repeat clinical checks and follow-up X-rays help confirm bone alignment and healing before a cast is removed or full weight-bearing resumes. Bring your discharge summary and earlier X-rays to every follow-up visit.",
       },
     ],
     faqs: [
@@ -306,6 +338,11 @@ export const servicesData: ServiceItem[] = [
     keywords: [],
     description:
       "Assessment and personalized treatment options for persistent back pain, disc problems, and spinal conditions.",
+    metaDescription:
+      "Back pain, slipped disc, and sciatica evaluation in Saharanpur at SCHARI, Dehradun Road. Non-surgical physiotherapy and spine care consultations. ₹100 OPD.",
+    hindiSummary:
+      "लंबे समय से कमर दर्द, स्लिप डिस्क, साइटिका (पैर में दर्द या झनझनाहट) और रीढ़ से जुड़ी समस्याओं की जांच सहारनपुर चैरिटेबल हॉस्पिटल के ऑर्थोपेडिक्स विभाग में उपलब्ध है। अधिकांश मामलों में दवा व फिजियोथेरेपी से उपचार किया जाता है। पहली OPD फीस ₹100 है।",
+    relatedProcedureSlugs: ["laminectomy-disc-excision"],
     img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Lower back pain lasting more than a few weeks",
@@ -377,6 +414,16 @@ export const servicesData: ServiceItem[] = [
     keywords: [],
     description:
       "Diagnosis and treatment options for persistent hip pain, shoulder pain, stiffness, and joint movement problems.",
+    metaDescription:
+      "Hip pain, frozen shoulder, and joint stiffness care in Saharanpur at SCHARI, Dehradun Road. In-house X-ray, physiotherapy, and joint replacement advice. ₹100 OPD.",
+    hindiSummary:
+      "कूल्हे के दर्द, फ्रोजन शोल्डर, कंधा उठाने में कठिनाई और जोड़ों की अकड़न का परामर्श सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। जांच के बाद फिजियोथेरेपी, दवा, इंजेक्शन या आवश्यकता होने पर जॉइंट रिप्लेसमेंट के विकल्प समझाए जाते हैं। पहली OPD फीस ₹100 है।",
+    relatedProcedureSlugs: [
+      "total-hip-replacement",
+      "partial-hip-replacement",
+      "total-shoulder-replacement",
+      "femoral-neck-nail-plate-fixation",
+    ],
     img: "https://images.unsplash.com/photo-1624716472114-a7c5f18ac832?q=80&w=1172&auto=format&fit=crop",
     symptoms: [
       "Pain in the groin, hip, or buttock",
@@ -539,6 +586,12 @@ export const servicesData: ServiceItem[] = [
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         metaDescription:
           "Antenatal check-ups, high-risk pregnancy care, delivery and postnatal follow-up at SCHARI, Dehradun Road, Saharanpur. Daily OPD 11 AM–6 PM.",
+        hindiSummary:
+          "सहारनपुर चैरिटेबल हॉस्पिटल में नियमित गर्भावस्था जांच, हाई-रिस्क प्रेगनेंसी (BP, शुगर या पिछली जटिलता), इन-हाउस अल्ट्रासाउंड (PCPNDT एक्ट पंजीकृत), सामान्य व सीज़ेरियन प्रसव और प्रसवोत्तर देखभाल उपलब्ध है। डॉ. जवेरिया फ़ातिमा की OPD प्रतिदिन 11:00–6:00 बजे; पहली फीस ₹100।",
+        relatedProcedureSlugs: [
+          "normal-operative-delivery",
+          "obstetric-gynaecological-ultrasound",
+        ],
         faqs: [
           {
             question: "Which signs during pregnancy need prompt medical attention?",
@@ -570,8 +623,8 @@ export const servicesData: ServiceItem[] = [
             body: "Services include normal and operative delivery (caesarean section), with a labour room, operating theatre, inpatient beds, and paediatric review of every newborn before discharge. Postnatal recovery and lactation guidance are also provided. Eligible patients are covered under Ayushman Bharat PM-JAY.",
           },
           {
-            heading: "Disclaimer",
-            body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+            heading: "Preparing for Your Antenatal Visit",
+            body: "Bring your previous antenatal card, blood test reports, ultrasound scans, and Ayushman Bharat card if eligible. Registering early during pregnancy helps the maternity team coordinate delivery planning and newborn follow-up smoothly.",
           },
         ],
       },
@@ -585,6 +638,9 @@ export const servicesData: ServiceItem[] = [
         img: "https://plus.unsplash.com/premium_photo-1661606400554-a2055d50ee08?q=80&w=1169&auto=format&fit=crop",
         metaDescription:
           "PCOS/PCOD evaluation and management in Saharanpur for irregular periods, acne, weight changes and difficulty conceiving. Daily OPD 11 AM–6 PM at SCHARI.",
+        hindiSummary:
+          "अनियमित पीरियड्स, चेहरे पर मुहांसे या अतिरिक्त बाल, वजन बढ़ना और गर्भधारण में कठिनाई जैसे PCOS/PCOD लक्षणों की जांच सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। इन-हाउस अल्ट्रासाउंड और ब्लड टेस्ट की सुविधा है। प्रतिदिन OPD 11:00–6:00 बजे; पहली फीस ₹100।",
+        relatedProcedureSlugs: ["obstetric-gynaecological-ultrasound"],
         faqs: [
           {
             question: "What symptoms may be linked to PCOS/PCOD?",
@@ -604,16 +660,24 @@ export const servicesData: ServiceItem[] = [
         ],
         content: [
           {
-            heading: "Common PCOS / PCOD Concerns",
-            body: "PCOS/PCOD may be associated with irregular or missed periods, acne, excess facial or body hair, weight changes, or difficulty conceiving. Symptoms vary from person to person.",
+            heading: "What Is PCOS / PCOD?",
+            body: "Polycystic Ovary Syndrome (PCOS/PCOD) is a common hormonal condition in women of reproductive age. It can affect menstrual cycle regularity, ovulation, skin, hair growth, and metabolism, and symptoms differ from one woman to another.",
           },
           {
-            heading: "Assessment and Management",
-            body: "A consultation may include a review of symptoms, menstrual history, and available reports. Medical treatment or lifestyle guidance may be discussed when appropriate.",
+            heading: "Common Symptoms & Long-Term Health",
+            body: "Many patients visit for delayed or missed periods, persistent acne, excess facial or body hair, weight changes, or difficulty conceiving. Early review also helps monitor blood sugar, thyroid function, and cholesterol where clinically relevant.",
           },
           {
-            heading: "Follow-Up Care",
-            body: "Follow-up recommendations depend on each patient's symptoms, health history, and treatment plan. Bring previous reports and a list of current medicines to the consultation.",
+            heading: "How PCOS / PCOD Is Diagnosed at SCHARI",
+            body: "Assessment starts with a detailed menstrual and symptom history. When clinically advised, your gynaecologist may recommend in-house blood tests (hormone, thyroid, or blood sugar panels) and a pelvic ultrasound, available on site at Saharanpur Charitable Hospital.",
+          },
+          {
+            heading: "Medical & Lifestyle Management Options",
+            body: "Management depends on your symptoms and whether you are planning a pregnancy. It may combine structured nutrition, regular physical activity, cycle-regulating medicines, or fertility counselling tailored to your individual assessment.",
+          },
+          {
+            heading: "Preparing for Your Consultation",
+            body: "Note the dates of your last few menstrual cycles and bring previous lab reports, ultrasound scans, and a list of current medicines. Dr. Javeria Fatimah consults daily from 11:00 AM to 6:00 PM at SCHARI, Dehradun Road.",
           },
         ],
       },
@@ -627,6 +691,9 @@ export const servicesData: ServiceItem[] = [
         img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=1000&auto=format&fit=crop",
         metaDescription:
           "Assessment and care options for uterine fibroids and ovarian cysts in Saharanpur, including heavy bleeding and pelvic pressure. Gynaecology OPD at SCHARI.",
+        hindiSummary:
+          "गर्भाशय में फाइब्रॉइड (रसौली) और ओवेरियन सिस्ट के कारण भारी रक्तस्राव, पेट के निचले हिस्से में दबाव या दर्द की जांच सहारनपुर चैरिटेबल हॉस्पिटल में की जाती है। इन-हाउस अल्ट्रासाउंड के बाद दवा, नियमित निगरानी या आवश्यक होने पर सर्जिकल विकल्प बताए जाते हैं। पहली OPD फीस ₹100।",
+        relatedProcedureSlugs: ["obstetric-gynaecological-ultrasound"],
         faqs: [
           {
             question: "What symptoms can fibroids or ovarian cysts cause?",
@@ -646,16 +713,24 @@ export const servicesData: ServiceItem[] = [
         ],
         content: [
           {
-            heading: "Pelvic Growths & Discomfort",
-            body: "Uterine fibroids and ovarian cysts may be associated with heavy or prolonged bleeding, pelvic pressure, frequent urination, or lower back discomfort.",
+            heading: "Understanding Uterine Fibroids and Ovarian Cysts",
+            body: "Uterine fibroids are non-cancerous growths in or on the uterus, while ovarian cysts are fluid-filled sacs on the ovary. Many are small and cause no trouble, while others lead to heavy bleeding, pelvic pressure, frequent urination, or lower back discomfort.",
           },
           {
-            heading: "Assessment and Care Options",
-            body: "Assessment and treatment depend on symptoms and clinical findings. The listed gynecological services include laparoscopic procedures; the doctor can discuss whether any procedure is appropriate for an individual case.",
+            heading: "Symptoms That Need Timely Evaluation",
+            body: "Consult a gynaecologist if you experience unusually heavy or prolonged periods, anaemia-related tiredness, persistent pelvic fullness, or pain. Sudden, severe lower abdominal pain with fever or vomiting needs urgent hospital assessment.",
           },
           {
-            heading: "Monitoring Over Time",
-            body: "The doctor can explain whether follow-up or treatment is appropriate after reviewing each patient's symptoms and clinical findings.",
+            heading: "In-House Diagnosis at SCHARI",
+            body: "Evaluation includes a clinical history, physical examination, and in-house pelvic ultrasound and blood tests (such as haemoglobin levels) to check size, location, and overall impact.",
+          },
+          {
+            heading: "Observation, Medicines, and Procedural Options",
+            body: "Not every fibroid or cyst requires surgery. Depending on size, symptoms, age, and fertility plans, your doctor may advise periodic monitoring, symptom-relieving medicines, or gynaecological surgical/laparoscopic procedures when clinically indicated.",
+          },
+          {
+            heading: "Follow-Up and What to Bring",
+            body: "Bring any earlier ultrasound scans and blood reports so your gynaecologist can compare changes over time during daily OPD (11:00 AM–6:00 PM).",
           },
         ],
       },
@@ -669,6 +744,9 @@ export const servicesData: ServiceItem[] = [
         img: "https://plus.unsplash.com/premium_photo-1702598564277-0984e20bafb7?q=80&w=1136&auto=format&fit=crop",
         metaDescription:
           "Menstrual irregularities, adolescent gynaecology and menopausal health consultations at SCHARI, Saharanpur. Daily OPD 11 AM–6 PM.",
+        hindiSummary:
+          "अनियमित या भारी पीरियड्स, पीरियड्स के दौरान तेज दर्द, किशोरावस्था की माहवारी समस्याएं और मेनोपॉज (रजोनिवृत्ति) से जुड़े लक्षणों के लिए सहारनपुर चैरिटेबल हॉस्पिटल में प्रतिदिन 11:00–6:00 बजे स्त्री रोग परामर्श उपलब्ध है। पहली OPD फीस ₹100 है।",
+        relatedProcedureSlugs: ["obstetric-gynaecological-ultrasound"],
         faqs: [
           {
             question: "When should I consult a gynaecologist for irregular or heavy periods?",
@@ -689,15 +767,23 @@ export const servicesData: ServiceItem[] = [
         content: [
           {
             heading: "Menstrual, Adolescent, and Menopausal Care",
-            body: "Women's hormonal and reproductive health changes across adolescence, reproductive years, and menopause. Irregular cycles, heavy bleeding, painful periods, or menopausal symptoms can be evaluated in daily OPD.",
+            body: "Hormonal and reproductive health shifts across adolescence, reproductive years, and menopause. Irregular cycles, heavy bleeding, severe cramps, or menopausal symptoms can be evaluated calmly in daily OPD.",
           },
           {
-            heading: "Assessment and Management",
-            body: "Evaluation includes a review of menstrual history, symptoms, and—where clinically indicated—blood tests or in-house ultrasound. Management is tailored to the underlying cause and individual needs.",
+            heading: "Common Causes of Cycle Changes",
+            body: "Irregular or heavy bleeding may stem from hormonal shifts, thyroid disorders, anaemia, PCOS, uterine fibroids, or perimenopause. Identifying the underlying cause avoids guesswork and guides safe treatment.",
           },
           {
-            heading: "Disclaimer",
-            body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+            heading: "Symptoms You Should Not Ignore",
+            body: "Seek evaluation if bleeding lasts more than seven days, requires frequent pad changes, occurs between periods, or starts again after menopause has been established.",
+          },
+          {
+            heading: "In-House Tests and Individualised Care",
+            body: "Your gynaecologist reviews your cycle history and, where clinically indicated, advises in-house blood tests (CBC, thyroid, sugar) or ultrasound. Care may include medicines, nutritional support for anaemia, cervical screening (Pap smear), and menopausal symptom guidance.",
+          },
+          {
+            heading: "Planning Your Visit at SCHARI",
+            body: "Daily Gynaecology OPD runs from 11:00 AM to 6:00 PM with Dr. Javeria Fatimah (Hindi, English, and Urdu spoken). Bring your cycle dates and any recent test reports.",
           },
         ],
       },
@@ -799,9 +885,11 @@ export const servicesData: ServiceItem[] = [
     title: "Immunisation Schedules",
     description:
       "National immunisation schedule and Indian Academy of Paediatrics (IAP) vaccines with individual immunisation record cards.",
-    img: "/services/vaccination_shedule.png",
+    img: "/services/vaccination_shedule.webp",
     metaDescription:
       "Child immunisation in Saharanpur: national schedule and IAP vaccines, catch-up doses and vaccination cards at SCHARI.",
+    hindiSummary:
+      "सहारनपुर चैरिटेबल हॉस्पिटल के शिशु रोग विभाग में बच्चों का राष्ट्रीय टीकाकरण (National Schedule) और IAP द्वारा अनुशंसित अतिरिक्त टीके उपलब्ध हैं। पहली विजिट पर टीकाकरण कार्ड दिया जाता है और छूटी हुई खुराक के लिए कैच-अप शेड्यूल तय किया जाता है। OPD: 11:00–1:00 व 6:00–7:00 बजे; पहली फीस ₹100।",
     faqs: [
       {
         question: "What should I do if my child missed a vaccine dose?",
@@ -853,6 +941,8 @@ export const servicesData: ServiceItem[] = [
     img: "/services/asthmaandallergies_sahranpur.webp",
     metaDescription:
       "Childhood asthma and allergy care in Saharanpur: trigger assessment, inhaler and nebulization guidance at SCHARI pediatrics, Dehradun Road. ₹100 OPD.",
+    hindiSummary:
+      "बच्चों में बार-बार खांसी, सांस फूलना, सीटी जैसी आवाज (व्हीज़िंग) और एलर्जी के लिए सहारनपुर चैरिटेबल हॉस्पिटल में शिशु रोग परामर्श, ट्रिगर पहचान और इनहेलर/नेबुलाइजेशन मार्गदर्शन उपलब्ध है। OPD: सुबह 11:00–1:00 व शाम 6:00–7:00 बजे; पहली फीस ₹100।",
     faqs: [
       {
         question: "What can trigger asthma and allergies in children?",
@@ -907,6 +997,8 @@ export const servicesData: ServiceItem[] = [
     img: "/services/newBornBabie_sahranpurCharitableHospital.png",
     metaDescription:
       "Newborn baby care in Saharanpur: feeding and weight checks, newborn jaundice assessment and parent guidance at SCHARI pediatrics. ₹100 OPD.",
+    hindiSummary:
+      "नवजात शिशु की जांच, पीलिया (जॉन्डिस), स्तनपान व वजन बढ़ोतरी की निगरानी और 24×7 NICU सहायता सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। यहाँ जन्मे हर नवजात की छुट्टी से पहले शिशु रोग विशेषज्ञ द्वारा जांच की जाती है। पहली OPD फीस ₹100।",
     faqs: [
       {
         question: "Is newborn jaundice serious?",
@@ -957,6 +1049,8 @@ export const servicesData: ServiceItem[] = [
     img: "/services/growthAndMontitoring.jpg",
     metaDescription:
       "Child growth and milestone monitoring in Saharanpur: height, weight and development checks with nutrition guidance at SCHARI pediatrics. ₹100 OPD.",
+    hindiSummary:
+      "बच्चे की लंबाई, वजन, पोषण और उम्र के अनुसार विकास (बैठना, चलना, बोलना) की नियमित जांच सहारनपुर चैरिटेबल हॉस्पिटल के शिशु रोग विभाग में उपलब्ध है। डॉ. सुरेखा मीणा OPD: 11:00–1:00 व 6:00–7:00 बजे; पहली फीस ₹100।",
     faqs: [
       {
         question: "What does growth monitoring include?",
@@ -1007,6 +1101,8 @@ export const servicesData: ServiceItem[] = [
     img: "/services/padiatrics_saharanpur_charitable_hospital.webp",
     metaDescription:
       "Assessment and care for childhood fevers, infections, diarrhoea and dehydration at SCHARI Paediatrics, Saharanpur.",
+    hindiSummary:
+      "बच्चों में तेज बुखार, उल्टी, दस्त और पानी की कमी (डिहाइड्रेशन) के लिए सहारनपुर चैरिटेबल हॉस्पिटल में इन-हाउस लैब जांच, ORS व दवा परामर्श, शिशु वार्ड और 24×7 इमरजेंसी सुविधा उपलब्ध है।",
     faqs: [
       {
         question: "When does a child with fever or diarrhoea need urgent hospital care?",
@@ -1038,8 +1134,8 @@ export const servicesData: ServiceItem[] = [
         body: "Evaluation includes clinical examination and in-house laboratory tests where indicated. Care may involve oral rehydration, prescribed medicines, or inpatient monitoring and intravenous fluids when needed.",
       },
       {
-        heading: "Disclaimer",
-        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+        heading: "Home Care & When to Return for Follow-Up",
+        body: "Continue small, frequent sips of ORS and age-appropriate feeds as advised by your paediatrician, and avoid giving unprescribed antibiotics or adult fever medicines. Return promptly if fever persists beyond two days or symptoms worsen.",
       },
     ],
   },
@@ -1124,6 +1220,10 @@ steps: {
     track: "Metabolic",
     title: "Diabetes & Blood Pressure",
     description: "Diagnosis, regular blood sugar and BP monitoring, medication review, and diet guidance for adults with Type 2 diabetes or hypertension.",
+    metaDescription:
+      "Type 2 diabetes and high blood pressure (hypertension) care in Saharanpur at SCHARI, Dehradun Road. In-house HbA1c, lab tests & ECG. Morning OPD ₹100.",
+    hindiSummary:
+      "टाइप 2 डायबिटीज (शुगर) और हाई ब्लड प्रेशर की नियमित जांच, दवा समायोजन और आहार मार्गदर्शन सहारनपुर चैरिटेबल हॉस्पिटल में डॉ. राजेंद्रन पिल्लई (MD जनरल मेडिसिन) द्वारा सुबह 11:00–2:00 बजे उपलब्ध है। इन-हाउस HbA1c, शुगर व ECG सुविधा; पहली फीस ₹100।",
     img: "/services/dibaties_bloodPressure_sahranpurCharitableHospital.jpg",
     symptoms: [
       "Increased thirst and frequent urination",
@@ -1176,6 +1276,10 @@ steps: {
     track: "Acute Care",
     title: "Fever & Infections",
     description: "Clinical evaluation and in-house blood testing for viral fevers, dengue, malaria, typhoid, and seasonal infections.",
+    metaDescription:
+      "Dengue, typhoid, malaria, and viral fever treatment in Saharanpur at SCHARI, Dehradun Road. Same-day in-house pathology lab & 24-hour emergency. ₹100 OPD.",
+    hindiSummary:
+      "वायरल बुखार, डेंगू, टाइफाइड, मलेरिया और मौसमी संक्रमण के लिए सहारनपुर चैरिटेबल हॉस्पिटल में इन-हाउस पैथोलॉजी लैब (अधिकांश रिपोर्ट उसी दिन), जनरल मेडिसिन OPD (11:00–2:00) और 24×7 इमरजेंसी सुविधा उपलब्ध है। पहली OPD फीस ₹100।",
     img: "https://plus.unsplash.com/premium_photo-1661595297918-ddeafaaf5b8a?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "Fever with chills or sweating",
@@ -1224,6 +1328,10 @@ steps: {
     title: "Routine Health Checkups",
     description:
       "Health assessments and screening recommendations based on your age and risk factors.",
+    metaDescription:
+      "Routine adult health checkups in Saharanpur at SCHARI, Dehradun Road. Physician review with in-house CBC, sugar, lipid, liver, kidney, thyroid & ECG tests. ₹100 OPD.",
+    hindiSummary:
+      "उम्र और स्वास्थ्य जोखिम के अनुसार नियमित हेल्थ चेकअप (CBC, शुगर, कोलेस्ट्रॉल, लिवर, किडनी, थायरॉयड और ECG) और फिजिशियन समीक्षा सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। सुबह की OPD 11:00–2:00 बजे; पहली फीस ₹100।",
     img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop",
     symptoms: [
       "No recent health checkup in the last year",
@@ -1272,6 +1380,10 @@ steps: {
     title: "Thyroid & Cholesterol Management",
     description:
       "Clinical evaluation and ongoing monitoring of thyroid function and cholesterol levels.",
+    metaDescription:
+      "Thyroid (TSH, T3, T4) and high cholesterol management in Saharanpur at SCHARI, Dehradun Road. In-house lab testing and morning physician OPD ₹100.",
+    hindiSummary:
+      "थायरॉयड (हाइपो/हाइपरथायरॉयडिज्म) और बढ़े हुए कोलेस्ट्रॉल के लिए इन-हाउस TSH व लिपिड प्रोफाइल जांच तथा नियमित दवा समीक्षा सहारनपुर चैरिटेबल हॉस्पिटल में सुबह 11:00–2:00 बजे उपलब्ध है। पहली OPD फीस ₹100।",
     img: "/services/Thyroid_and_Cholesterol_Management_sahranpur_charitable_hospital.webp",
     symptoms: [
       "Unexplained weight gain or weight loss",
@@ -1323,6 +1435,8 @@ steps: {
     img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1170&auto=format&fit=crop",
     metaDescription:
       "Respiratory and chest infection evaluation and medical care for older adults at SCHARI General Medicine, Saharanpur.",
+    hindiSummary:
+      "लगातार खांसी, सीने में संक्रमण, सांस फूलने और बुजुर्गों की बहु-रोग देखभाल (BP, शुगर, कमजोरी व दवा समीक्षा) के लिए सहारनपुर चैरिटेबल हॉस्पिटल में इन-हाउस एक्स-रे, ECG व पैथोलॉजी के साथ जनरल मेडिसिन OPD उपलब्ध है। पहली फीस ₹100।",
     faqs: [
       {
         question: "Are X-ray and digital ECG available for chest symptoms?",
@@ -1343,15 +1457,23 @@ steps: {
     content: [
       {
         heading: "Respiratory Infections and Older Adult Health",
-        body: "Chest infections, seasonal respiratory illnesses, and overlapping chronic conditions in older adults benefit from careful clinical review and regular monitoring.",
+        body: "Chest infections, seasonal coughs, bronchitis, and overlapping chronic conditions in older adults benefit from careful clinical review and coordinated follow-up rather than repeated self-medication.",
       },
       {
-        heading: "In-House Diagnostics & Follow-Up",
-        body: "Evaluation may include physical examination, blood tests (CBC, sugar, kidney and liver panels), digital X-ray, and ECG—all available in-house so most reports are issued the same day.",
+        heading: "Warning Signs Requiring Prompt Care",
+        body: "Come directly to the 24-hour emergency department for chest pain, sudden or worsening breathlessness, confusion, bluish lips, high persistent fever, or severe weakness.",
       },
       {
-        heading: "Disclaimer",
-        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+        heading: "In-House Diagnostics at SCHARI",
+        body: "Evaluation may include physical examination, blood tests (CBC, blood sugar, kidney and liver panels), digital chest X-ray, and digital ECG. All of these are available in-house, and most reports are issued the same day.",
+      },
+      {
+        heading: "Coordinated Care for Senior Citizens",
+        body: "Older adults often manage diabetes, high blood pressure, thyroid concerns, and multiple daily prescriptions together. Regular physician review helps avoid duplicate medicines, monitor kidney and heart health, and adjust doses safely.",
+      },
+      {
+        heading: "What to Bring to Your OPD Visit",
+        body: "Bring all current medicine strips or prescriptions, earlier blood test and ECG reports, and a photo ID. Dr. Rajendran Pillai conducts morning OPD from 11:00 AM to 2:00 PM at SCHARI, Dehradun Road.",
       },
     ],
   },
@@ -1445,6 +1567,12 @@ steps: {
     description: "Evaluation and open or laparoscopic surgical care for abdominal wall hernias and symptomatic gallstones.",
     img: "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
     metaDescription: "Hernia repair (open and laparoscopic) and laparoscopic gallbladder stone removal at SCHARI General Surgery, Saharanpur.",
+    hindiSummary:
+      "हर्निया (पेट या कमर में उभार) और पित्त की पथरी (गॉलब्लैडर स्टोन) की जांच तथा ओपन व लेप्रोस्कोपिक सर्जरी सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। इन-हाउस अल्ट्रासाउंड व आयुष्मान भारत PM-JAY सुविधा। डॉ. रत्नाकर OPD शाम 4:00–6:00 बजे; पहली फीस ₹100।",
+    relatedProcedureSlugs: [
+      "hernia-repair-surgery",
+      "laparoscopic-gallbladder-removal",
+    ],
     faqs: [
       {
         question: "When is a hernia an emergency?",
@@ -1488,8 +1616,8 @@ steps: {
         body: "Hernias are generally repaired by open or laparoscopic surgery, often using surgical mesh. Symptomatic gallstones are commonly treated by laparoscopic cholecystectomy (gallbladder removal through small incisions with a camera). Suitability, risks, and post-operative diet and activity guidance are discussed individually by your surgeon.",
       },
       {
-        heading: "Disclaimer",
-        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+        heading: "Preparing for Your Surgical Consultation",
+        body: "Bring your ultrasound report, blood tests, and Ayushman Bharat PM-JAY or health insurance card if applicable. Dr. Ratnakar conducts evening surgical OPD from 4:00 PM to 6:00 PM at SCHARI, Dehradun Road.",
       },
     ],
   },
@@ -1502,6 +1630,9 @@ steps: {
       "Evaluation and surgical treatment of piles, fissures, and related anorectal conditions.",
     img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1000&auto=format&fit=crop",
     metaDescription: "Piles and anal fissure evaluation and treatment in Saharanpur, from diet and medicines to procedures when needed. SCHARI General Surgery, ₹100 OPD.",
+    hindiSummary:
+      "बवासीर (पाइल्स), फिशर और फिस्टुला के कारण मल त्याग के समय खून आना, दर्द या सूजन का परामर्श सहारनपुर चैरिटेबल हॉस्पिटल के जनरल सर्जरी विभाग में उपलब्ध है। शुरुआती मामलों में आहार व दवा, और आवश्यक होने पर सर्जिकल उपचार किया जाता है। शाम OPD 4:00–6:00 बजे; पहली फीस ₹100।",
+    relatedProcedureSlugs: ["proctology-procedures"],
     faqs: [
       {
         question: "Should bleeding while passing stool always be checked?",
@@ -1555,6 +1686,9 @@ steps: {
       "Evaluation and surgical treatment planning for appendicitis, including laparoscopic approaches when appropriate.",
     img: "https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop",
     metaDescription: "Appendicitis evaluation and appendix removal (laparoscopic or open) in Saharanpur at SCHARI, Dehradun Road, with 24/7 emergency. ₹100 surgical OPD.",
+    hindiSummary:
+      "पेट के निचले दाहिने हिस्से में तेज दर्द, बुखार और उल्टी अपेंडिसाइटिस के लक्षण हो सकते हैं। सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी जांच, इन-हाउस अल्ट्रासाउंड और ओपन व लेप्रोस्कोपिक अपेंडिक्स सर्जरी की सुविधा उपलब्ध है।",
+    relatedProcedureSlugs: ["appendectomy"],
     faqs: [
       {
         question: "Why is appendicitis treated as an emergency?",
@@ -1609,6 +1743,13 @@ steps: {
     img: "/services/general_surgery_saharanpurCharitable_hospital.jpg",
     metaDescription:
       "24-hour surgical emergency assessment for acute abdominal pain and trauma at SCHARI, Dehradun Road, Saharanpur.",
+    hindiSummary:
+      "अचानक तेज पेट दर्द, फंसा हुआ हर्निया, अपेंडिक्स, आंत की रुकावट या दुर्घटना की चोट के लिए सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) में 24 घंटे इमरजेंसी सर्जिकल जांच, ऑपरेशन थिएटर, ICU, अल्ट्रासाउंड और लैब उपलब्ध है।",
+    relatedProcedureSlugs: [
+      "appendectomy",
+      "hernia-repair-surgery",
+      "laparoscopic-gallbladder-removal",
+    ],
     faqs: [
       {
         question: "What happens in a surgical emergency at night?",
@@ -1629,15 +1770,23 @@ steps: {
     content: [
       {
         heading: "When Abdominal Pain Needs Surgical Assessment",
-        body: "Severe or rapidly worsening abdominal pain, obstructed hernias, acute appendicitis, perforated ulcers, and blunt or penetrating trauma require timely surgical evaluation.",
+        body: "Severe or rapidly worsening abdominal pain, obstructed or irreducible hernias, acute appendicitis, perforated ulcers, painful abscesses, and blunt or penetrating abdominal trauma require prompt surgical evaluation.",
       },
       {
-        heading: "24-Hour Casualty & In-House Support",
-        body: "Come directly to the casualty department at any hour without an appointment. Operating theatres, inpatient beds, intensive care, ultrasound, X-ray, and pathology laboratory are available in-house.",
+        heading: "Warning Signs Not to Ignore",
+        body: "Do not delay hospital care or mask symptoms with repeated painkillers if you notice sudden rigid abdominal pain, persistent vomiting, inability to pass stool or gas, a hard tender groin swelling, or high fever with abdominal tenderness.",
       },
       {
-        heading: "Disclaimer",
-        body: "The information on this page is general and is not medical advice. Please speak to a qualified doctor about your own condition.",
+        heading: "24-Hour Casualty & In-House Diagnostics",
+        body: "Come directly to the casualty department at Jail Chungi, Dehradun Road at any hour without an appointment. In-house blood tests, ultrasound, digital X-ray, operating theatres, inpatient beds, and ICU support are available on site.",
+      },
+      {
+        heading: "Open & Laparoscopic Emergency Surgery",
+        body: "Depending on clinical findings and stability, your surgeon determines whether observation, intravenous fluids and antibiotics, or urgent open or laparoscopic surgery is appropriate.",
+      },
+      {
+        heading: "Insurance, Ayushman PM-JAY & Direct Helpline",
+        body: "Most eligible surgical procedures are covered under Ayushman Bharat PM-JAY and major cashless insurers. For urgent guidance on your way to the hospital, call our 24-hour helpline at +91 89288 72030.",
       },
     ],
   },

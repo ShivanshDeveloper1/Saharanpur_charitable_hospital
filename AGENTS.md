@@ -1,3 +1,5 @@
+- **AI Crawler Accessibility:** Whenever inspecting or modifying any website page, verify that all important content (pricing, services, doctor details, business information, FAQs, etc.) is accessible to search engines and AI crawlers in the HTML, and is not hidden behind JavaScript-only rendering. Never assume a page is AI-accessible just because it displays correctly in a browser. Check for crawler blocking, missing server-rendered content, and ensure important information is discoverable by both search engines and AI retrieval systems.
+
 Restricted Website Content — Do Not Change Automatically
 
 Before making any changes, check for the following:

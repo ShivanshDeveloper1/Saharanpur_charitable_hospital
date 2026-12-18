@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     'orthopedic gynaecology pediatrics appointment Saharanpur',
     'general physician surgery OPD booking Saharanpur',
     'SCHARI hospital appointment Saharanpur',
+    'doctor appointment',
   ],
   alternates: {
     canonical: `${SITE}/book-appointment`,

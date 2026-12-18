@@ -212,7 +212,7 @@ export default async function ServicePage({
         image: absoluteImage,
         telephone: "+918928872030",
         priceRange: "₹50 - ₹100",
-        hasMap: "https://share.google/UxFLqflDo4IQGqR4S",
+        hasMap: "https://share.google/GcdPnas8o8GYJB6Xt",
         geo: {
           "@type": "GeoCoordinates",
           latitude: 29.9651914,

@@ -1,12 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { servicesData, getServiceBySlug } from '@/data/servicesData';
-import { getDoctorBySlug } from '@/data/doctors';
+import { getDoctorBySlug, type Doctor } from '@/data/doctors';
+import { proceduresData } from '@/data/procedure';
 import { notFound } from 'next/navigation';
-import SpecialtyPage from '@/components/(services)/EevrySubService';
+import SpecialtyPage, {
+  type RelatedProcedureLink,
+} from '@/components/(services)/EevrySubService';
 import { SITE_URL } from '@/lib/site';
 
 const BASE_URL = SITE_URL.replace(/\/+$/, "");
+const GBP_URL = "https://share.google/GcdPnas8o8GYJB6Xt";
 
 interface PageProps {
   params: Promise<{ slug: string; category: string }>;
@@ -157,7 +161,21 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
     notFound();
   }
 
-  const doctor = service.doctorSlug ? getDoctorBySlug(service.doctorSlug) : undefined;
+  const doctors: Doctor[] = service.doctorSlugs
+    .map((docSlug) => getDoctorBySlug(docSlug))
+    .filter((d): d is Doctor => Boolean(d));
+
+  const relatedProcedures: RelatedProcedureLink[] = (
+    problem.relatedProcedureSlugs ?? []
+  )
+    .map((procSlug) => proceduresData.find((p) => p.slug === procSlug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map((p) => ({
+      slug: p.slug,
+      title: p.originalName || p.heading,
+      shortDescription: p.shortDescription,
+    }));
+
   const effectiveFaqs = problem.faqs?.length ? problem.faqs : (service.faqs ?? []);
   const pageUrl = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
   const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";
@@ -198,6 +216,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
             name: "Saharanpur Charitable Hospital and Research Institute",
             telephone: "+918928872030",
             priceRange: "₹50 - ₹100",
+            hasMap: GBP_URL,
             image: absoluteImage,
             address: {
               "@type": "PostalAddress",
@@ -209,15 +228,18 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
             },
           },
         },
-        ...(doctor
+        ...(doctors.length > 0
           ? {
-              physician: {
+              physician: doctors.map((doc) => ({
                 "@type": "Physician",
-                "@id": `${BASE_URL}/doctor/${doctor.slug}#physician`,
-                name: doctor.name,
-                jobTitle: doctor.specialty,
-                url: `${BASE_URL}/doctor/${doctor.slug}`,
-              },
+                "@id": `${BASE_URL}/doctor/${doc.slug}#physician`,
+                name: doc.name,
+                jobTitle: doc.doctorType || doc.specialty,
+                url: `${BASE_URL}/doctor/${doc.slug}`,
+                ...(doc.registrationNumber
+                  ? { identifier: doc.registrationNumber }
+                  : {}),
+              })),
             }
           : {}),
       },
@@ -274,12 +296,15 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <SpecialtyPage
         service={serviceData}
         problem={problem}
-        doctor={doctor}
+        doctors={doctors}
+        relatedProcedures={relatedProcedures}
       />
     </>
   );

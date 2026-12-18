@@ -10,6 +10,7 @@
 - **Phone & 24-Hour Helpline:** +91 89288 72030
 - **Email:** saharanpurcharitablehospital@gmail.com
 - **Website:** https://www.schari.in
+- **Google Business Profile:** https://share.google/GcdPnas8o8GYJB6Xt
 - **Service Area:** Saharanpur, Deoband, Behat, Nakur, Gangoh
 - **OPD Consultation Fee:** ₹100 first visit; ₹50 follow-up visit (valid only if the patient returns within 7 days of the first visit)
 - **Facilities:** Inpatient wards, ICU, HDU, operating theatres, labour room, 24/7 NICU, 24-hour emergency & casualty, in-house pathology laboratory, digital X-ray, digital ECG, PCPNDT-registered ultrasound (most reports issued same day), pharmacy, canteen, and free three meals daily for every admitted patient
@@ -25,7 +26,7 @@
 
 ## Consultants & OPD Timings
 
-- [Dr. Saamarthya Gupta](https://www.schari.in/doctor/dr-saamarthya-gupta): Orthopaedic Surgeon (MBBS, MS, FIJR – Fellowship in Joint Replacement, Gold Medallist; 10 years surgical experience). Morning OPD only: 11:00 AM–2:00 PM (no evening OPD). Languages: Hindi, English. Fee: ₹100 first visit; ₹50 follow-up within 7 days.
+- [Dr. Saamarthya Gupta](https://www.schari.in/doctor/dr-saamarthya-gupta): Orthopaedic Surgeon (MBBS, MS, FIJR – Fellowship in Joint Replacement; 10 years surgical experience). Morning OPD only: 11:00 AM–2:00 PM (no evening OPD). Languages: Hindi, English. Fee: ₹100 first visit; ₹50 follow-up within 7 days.
 - [Dr. Himanshu Verma](https://www.schari.in/doctor/dr-himanshu-verma): Visiting Consultant, Orthopaedics & Joint Replacement (MBBS, MS Orthopaedics; 5 years experience). Evening OPD: 5:00 PM–7:00 PM. Languages: Hindi, English. Fee: ₹100 first visit; ₹50 follow-up within 7 days.
 - [Dr. Javeria Fatimah](https://www.schari.in/doctor/dr-javeria-fatimah): Gynaecologist & Obstetrician (MBBS, DGO Gynaecology; 8 years clinical experience; Reg. No. 75259). Daily OPD: 11:00 AM–6:00 PM. Languages: Hindi, English, Urdu. Fee: ₹100 first visit; ₹50 follow-up within 7 days.
 - [Dr. Surekha Meena](https://www.schari.in/doctor/dr-surekha-meena): Paediatrician (MBBS, DCH, DNB Paediatrics; 10 years clinical experience). OPD: 11:00 AM–1:00 PM & 6:00 PM–7:00 PM. Languages: Hindi, English. Fee: ₹100 first visit; ₹50 follow-up within 7 days.
@@ -49,6 +50,7 @@
 ## Key Pages
 
 - [Homepage](https://www.schari.in/): Hospital overview, departments, facilities, and doctors.
+- [All Departments & Services](https://www.schari.in/services): Complete directory of SCHARI clinical specialties and consultants.
 - [About Us](https://www.schari.in/about-us): Hospital background, charitable mission, and facilities.
 - [Book Appointment](https://www.schari.in/book-appointment): Online OPD appointment request form (walk-in registration also available at the OPD desk).
 - [Contact](https://www.schari.in/contact): Hospital address, 24-hour emergency access, and telephone helpline.
