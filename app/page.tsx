@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/(Homepage)/Hero';
-import PatientStories from '../components/(Homepage)/PatientStories';
+import GoogleReviews from '@/components/(Homepage)/GoogleReviews';
 import ServicesGrid from '@/components/(Homepage)/ServicesGrid';
 import DoctorsSection from '@/components/(Homepage)/DoctorsSection';
 import ValueWeProvide from '@/components/(Homepage)/ValueWeProvide';
 import TreatmentResults from '@/components/(Homepage)/TreatmentResult';
 import BookingSection from '@/components/(Homepage)/BookAppointment';
-import PatientTestimonials from '@/components/(Homepage)/Reviews';
 import { SITE_URL } from '@/lib/site';
 
 const SITE = SITE_URL.replace(/\/+$/, '');
@@ -151,10 +150,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero />
-      <PatientStories />
+      <GoogleReviews />
       <ServicesGrid />
       <TreatmentResults />
-      <PatientTestimonials />
       <ValueWeProvide />
       <DoctorsSection />
       {/* <ContactSection /> */}
