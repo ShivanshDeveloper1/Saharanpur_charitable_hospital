@@ -17,7 +17,7 @@ const DOCTOR_ROLES: Record<string, string> = {
 };
 
 const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
-  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS, FIJR, Gold Medallist), orthopaedic surgeon in Saharanpur. Morning OPD 11 AM–2 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS – Orthopaedics, FIJR) for joint replacement and fracture care in Saharanpur. OPD: 11 AM–2 PM.",
   "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD General Medicine) in Saharanpur with over 40 years experience. Morning OPD 11 AM–2 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
   "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) in Saharanpur for gallbladder, hernia, appendicitis & proctology. OPD 4–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
   "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynaecologist & obstetrician in Saharanpur. Daily OPD 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",

@@ -114,7 +114,7 @@ const MobileMenu = ({ items }: MobileMenuProps) => {
                                   alt={doctor.name}
                                   fill
                                   sizes="36px"
-                                  className="object-cover"
+                                  className="object-cover object-top"
                                 />
                               </div>
                               <div className="flex min-w-0 flex-col">

@@ -1,27 +1,82 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Phone } from "lucide-react";
-import { SITE } from "@/lib/site"
+import { SITE } from "@/lib/site";
 
 // Only the image and the short message change. The H1 below never changes,
 // so Google always sees ONE clear main heading.
+// Swap `mobileSrc` with a portrait photo (e.g. 1080x1350) whenever ready.
 const slides = [
   {
-    src: "/hospital_assets/Saharanpur_Charitable_Hospital_Entrance.png",
-       alt: "Healthcare professionals in a clinical setting",
+    desktopSrc: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1797586191/Saharanpur_Charitable_Hospital_Entrance_jyoeb6.png",
+    mobileSrc: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1797586557/Saharanpur_Charitable_Hospital_And_Research_Institute_ntsllz.png",
+    alt: "Healthcare professionals in a clinical setting",
     message:
       "Ayushman Bharat beneficiaries can access eligible treatments at our hospital, subject to scheme rules.",
+    mobilePosition: "object-center",
+    desktopPosition: "md:object-center",
   },
   {
-    src: "/testimonials/samarthya_sir_testimonial.jpeg",
-     alt: "Medical care in a modern healthcare setting",
+    desktopSrc: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1797586537/samarthya_sir_testimonial_rth1gy.jpg",
+    mobileSrc: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1797586537/samarthya_sir_testimonial_rth1gy.jpg",
+    alt: "Medical care in a modern healthcare setting",
     message:
       "Explore our medical specialties, doctors, and available treatment services.",
+    mobilePosition: "object-top",
+    desktopPosition: "md:object-center",
   },
 ];
+
+function HeroSlideImage({
+  slide,
+  isActive,
+  isFirst,
+}: {
+  slide: (typeof slides)[number];
+  isActive: boolean;
+  isFirst: boolean;
+}) {
+  const common = {
+    alt: slide.alt,
+    fill: true,
+    sizes: "100vw",
+    quality: 75,
+    priority: isFirst,
+  };
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    ...common,
+    src: slide.desktopSrc,
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet, ...rest },
+  } = getImageProps({
+    ...common,
+    src: slide.mobileSrc,
+  });
+
+  return (
+    <picture
+      className={`pointer-events-none absolute inset-0 block h-full w-full transition-opacity duration-700 motion-reduce:transition-none ${
+        isActive ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes="100vw" />
+      <source media="(max-width: 767px)" srcSet={mobileSrcSet} sizes="100vw" />
+      <img
+        {...rest}
+        fetchPriority={isFirst ? "high" : "low"}
+        decoding={isFirst ? "sync" : "async"}
+        className={`h-full w-full object-cover ${slide.mobilePosition} ${slide.desktopPosition}`}
+      />
+    </picture>
+  );
+}
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
@@ -40,18 +95,13 @@ export default function Hero() {
       aria-label="Welcome"
       className="group relative h-[70vh] min-h-[540px] w-full overflow-hidden bg-primary-dark lg:h-[calc(100vh-140px)]"
     >
-      {/* Background images */}
+      {/* Responsive art-directed background images (loads only mobile OR desktop image) */}
       {slides.map((s, i) => (
-        <Image
-          key={s.src}
-          src={s.src}
-          alt={s.alt}
-          fill
-          sizes="100vw"
-          priority={i === 0} // first image = LCP, load it first
-          className={`object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
-            i === index ? "opacity-100" : "opacity-0"
-          }`}
+        <HeroSlideImage
+          key={s.desktopSrc}
+          slide={s}
+          isActive={i === index}
+          isFirst={i === 0}
         />
       ))}
 
@@ -65,7 +115,7 @@ export default function Hero() {
           <h1 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-md sm:text-5xl lg:text-7xl">
             Multi-Speciality Hospital in Saharanpur
             <span className="mt-4 block text-xl font-medium leading-snug tracking-normal text-white/85 sm:text-2xl lg:text-3xl">
-             Provinding Advanced Mediacal Care &amp; 24x7 emergency services, and expert specialists .
+              Provinding Advanced Mediacal Care &amp; 24x7 emergency services, and expert specialists .
             </span>
           </h1>
 
@@ -85,7 +135,6 @@ export default function Hero() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-           
             <a
               href={`tel:${SITE.phone}`}
               className="inline-flex h-12 items-center gap-2 rounded-full border border-white/40 px-6 font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-primary-dark"

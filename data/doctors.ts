@@ -46,15 +46,15 @@ export const doctorsData: Doctor[] = [
     specialty: "Orthopaedics & Joint Replacement",
     image: "/doctors/samarthya_gupta_orthopedic_surgen.png",
     Experience: "10 years of surgical experience",
-    Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement)",
+    Qualification: "MBBS, MS (Orthopaedics), FIJR (Fellowship in Joint Replacement)",
     consultationFee: "₹100",
     doctorType: "Orthopaedic Surgeon",
     opdTimings: { morning: "11:00 AM - 02:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
         videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS, FIJR (Fellowship in Joint Replacement) and 10 years of surgical experience. He treats bone and joint conditions in adults, and his clinical work includes knee and hip replacement, arthroscopic surgery, and trauma. Morning OPD hours are 11:00 AM to 2:00 PM; consultation is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
-    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS, FIJR – जॉइंट रिप्लेसमेंट फेलोशिप) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं और उन्हें 10 वर्षों का सर्जिकल अनुभव है। वे घुटने व कूल्हे के रिप्लेसमेंट, आर्थ्रोस्कोपिक सर्जरी और फ्रैक्चर व ट्रॉमा का उपचार करते हैं। OPD समय: केवल सुबह 11:00 से दोपहर 2:00 बजे तक। पहली विजिट फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप विजिट फीस ₹50 है।",
+    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement). His clinical work includes assessing adult bone and joint conditions such as osteoarthritis, knee and hip pain, ligament injuries, fractures, trauma, and spine-related or sciatic back pain. Depending on the diagnosis, care may include total or partial knee replacement, hip replacement, arthroscopic joint surgery, fracture fixation, joint injections including PRP therapy, or post-surgical rehabilitation. Suitability for a procedure is determined through an individual clinical assessment. Morning OPD hours are 11:00 AM to 2:00 PM; the consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days.",
+    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS – Orthopaedics, FIJR – Fellowship in Joint Replacement) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं। वे वयस्कों में ऑस्टियोआर्थराइटिस, घुटने और कूल्हे के दर्द, लिगामेंट की चोट, फ्रैक्चर, ट्रॉमा और रीढ़ या साइटिका से जुड़ी समस्याओं का आकलन करते हैं। जांच के अनुसार उपचार में घुटने या कूल्हे का रिप्लेसमेंट, आर्थ्रोस्कोपिक जॉइंट सर्जरी, फ्रैक्चर फिक्सेशन, PRP सहित जॉइंट इंजेक्शन या सर्जरी के बाद पुनर्वास शामिल हो सकता है। किसी प्रक्रिया की उपयुक्तता व्यक्तिगत चिकित्सकीय जांच के बाद तय होती है। OPD सुबह 11:00 बजे से दोपहर 2:00 बजे तक है। पहली विजिट फीस ₹100 और 7 दिनों के भीतर फॉलो-अप फीस ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: null,
     departmentSlug: "orthopedics",
@@ -79,7 +79,7 @@ export const doctorsData: Doctor[] = [
     faqs: [
       {
         question: "What qualifications does Dr. Saamarthya Gupta have?",
-        answer: "Dr. Saamarthya Gupta holds MBBS, MS, and FIJR (Fellowship in Joint Replacement), with 10 years of surgical experience.",
+        answer: "Dr. Saamarthya Gupta holds MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement), with 10 years of surgical experience.",
       },
       {
         question: "Which orthopaedic conditions can I consult Dr. Saamarthya Gupta for in Saharanpur?",
@@ -98,6 +98,10 @@ export const doctorsData: Doctor[] = [
         answer: "Bring a photo identity document, any previous X-rays, MRI or CT scans, prescriptions, and a list of current medicines, along with your Ayushman card or health insurance card if applicable.",
       },
       {
+        question: "Is Saharanpur Charitable Hospital empanelled under Ayushman Bharat?",
+        answer: " Yes Saharanpur Charitable Hospital and Research Institute is empanelled under Ayushman Bharat. Coverage for a specific treatment depends on scheme eligibility and applicable rules; contact the hospital to confirm before proceeding.",
+      },
+      {
         question: "How can I book an appointment with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital?",
         answer: "You can walk in to the OPD desk during consulting hours, call +91 89288 72030, or request an appointment online. The hospital is at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur.",
       },
@@ -108,7 +112,7 @@ export const doctorsData: Doctor[] = [
     name: "Dr. Rajendran Pillai",
     slug: "dr-rajendran-pillai",
     specialty: "General Medicine",
-    image: "/doctors/rajendra_pillai_General Medicine.png",
+    image: "https://res.cloudinary.com/dwyiwzh2b/image/upload/v1797587012/rajendra_pillai_General_Medicine_agqs59.png",
     Experience: "Over 40 years",
     Qualification: "MBBS, MD (General Medicine)",
     consultationFee: "₹100",
