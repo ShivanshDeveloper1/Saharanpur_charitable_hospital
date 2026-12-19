@@ -115,7 +115,7 @@ export default function Hero() {
           <h1 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-md sm:text-5xl lg:text-7xl">
             Multi-Speciality Hospital in Saharanpur
             <span className="mt-4 block text-xl font-medium leading-snug tracking-normal text-white/85 sm:text-2xl lg:text-3xl">
-              Provinding Advanced Mediacal Care &amp; 24x7 emergency services, and expert specialists .
+             Providing advanced medical care, 24/7 emergency services, and expert medical specialists.
             </span>
           </h1>
 

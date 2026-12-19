@@ -61,7 +61,7 @@ export const STORIES_DATA = {
       "Ghutno ki har pareshani ke ilaaj ke liye Dr. Saamarthya Gupta se milein",
     altText:
       "Dr. Saamarthya Gupta, Orthopedic and Joint Replacement Surgeon at Saharanpur Charitable Hospital",
-    image: "/doctors/samarthya_gupta_orthopedic_surgen.jpeg",
+    image: "/doctors/samarthya_gupta_orthopaedic_surgeon.jpeg",
     videoUrl:
       "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
   },

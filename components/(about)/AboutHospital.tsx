@@ -68,7 +68,7 @@ const DEPARTMENT_STORIES = [
       role: 'Founder & Chief Orthopedic Surgeon',
       qualification: 'MBBS, MS (Orthopedics), FIJR (Fellowship in Joint Replacement), Gold Medallist',
       experience: '10+ Years Experience',
-      image: '/doctors/samarthya_gupta_orthopedic_surgen.jpeg',
+      image: '/doctors/samarthya_gupta_orthopaedic_surgeon.jpeg',
       profileUrl: '/doctor/dr-saamarthya-gupta',
     },
   },
@@ -515,7 +515,7 @@ export default function AboutHospital() {
           >
             <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-2xl border-2 border-slate-100 shadow-xs">
               <Image
-                src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
+                src="/doctors/samarthya_gupta_orthopaedic_surgeon.jpeg"
                 alt="Dr. Saamarthya Gupta – Founder & Chief Orthopedic Surgeon at Saharanpur Charitable Hospital"
                 fill
                 sizes="144px"

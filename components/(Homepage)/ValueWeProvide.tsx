@@ -47,7 +47,7 @@ const rightValues = [
     icon: Award,
     title: "Trusted Professionals",
     description:
-      "Transparency & continuous learning allow our expert team to provide reliable care everytime.",
+      "Transparency & continuous learning allow our expert team to provide reliable care every time.",
   },
   {
     icon: Activity,
@@ -149,7 +149,7 @@ const ValueWeProvide = () => {
         <div className="p-6 flex items-center justify-center bg-bg-light">
           <div className="relative w-full h-[480px] lg:h-full min-h-[380px]  rounded-2xl overflow-hidden shadow-sm">
             <Image
-              src="/doctors/samarthya_gupta_orthopedic_surgen.jpeg"
+              src="/doctors/samarthya_gupta_orthopaedic_surgeon.jpeg"
               alt="Medical facility and equipment"
               fill
               sizes="(max-width: 1023px) calc(100vw - 5rem), (max-width: 1312px) calc(33.333vw - 59px), 379px"

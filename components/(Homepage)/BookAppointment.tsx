@@ -72,7 +72,7 @@ const handleSubmit = async (e) => {
                   (+91) 8928872030
                 </a>
                 <p className="text-text-muted mt-1 text-sm sm:text-base">
-                  Saharanpur  ,247001
+                  Saharanpur, 247001
                 </p>
               </div>
 
