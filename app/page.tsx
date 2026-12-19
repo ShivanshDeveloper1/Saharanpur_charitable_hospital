@@ -150,10 +150,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero />
-      <GoogleReviews />
+      
       <ServicesGrid />
       <TreatmentResults />
       <ValueWeProvide />
+      <GoogleReviews />
       <DoctorsSection />
       {/* <ContactSection /> */}
       <BookingSection />

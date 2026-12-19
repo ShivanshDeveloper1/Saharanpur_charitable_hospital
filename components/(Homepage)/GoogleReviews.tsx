@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { Roboto } from "next/font/google";
 import {
   BUSINESS_NAME,
   GOOGLE_PROFILE_URL,
@@ -9,12 +7,6 @@ import {
   type GoogleReview,
 } from "@/data/googleReviews";
 import { ExpandableText, NewBadge, RelativeTime } from "./GoogleReviewsClient";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 /* Google's default letter-avatar palette */
 const AVATAR_COLORS = [
@@ -118,28 +110,6 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         <div className="mt-2">
           <ExpandableText text={review.text} className="text-sm leading-5 text-[#3c4043]" />
         </div>
-
-        {/* Owner reply */}
-        {review.reply && (
-          <div className="mt-4 flex gap-3 border-l-2 border-[#dadce0] pl-3">
-            <Image
-              src="/saharanpur_charitable_logo.jpg"
-              alt=""
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0 rounded-full object-cover"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium leading-5 text-[#202124]">{BUSINESS_NAME}</p>
-              <p className="text-xs text-[#70757a]">
-                Owner • <RelativeTime date={review.reply.date} />
-              </p>
-              <div className="mt-1">
-                <ExpandableText text={review.reply.text} lines={3} className="text-sm leading-5 text-[#3c4043]" />
-              </div>
-            </div>
-          </div>
-        )}
       </article>
     </li>
   );
@@ -150,7 +120,8 @@ export default function GoogleReviews() {
   return (
     <section
       aria-labelledby="google-reviews-heading"
-      className={`${roboto.className} bg-white py-12 sm:py-16`}
+      style={{ fontFamily: "Roboto, Arial, sans-serif" }}
+      className="bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header – Google Business Profile style */}

@@ -1,9 +1,8 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import Image from 'next/image'
-import { ArrowRight, ArrowLeftRight } from 'lucide-react'
-import PatientTestimonials from './Reviews'
+import { ArrowLeftRight } from 'lucide-react'
 
 // Before & After Slider Component
 const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
@@ -72,21 +71,6 @@ const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
 }
 
 const TreatmentResults = () => {
-  // Load Elfsight Script Only Once. 
-  // Tip: Elfsight automatically caches responses in browser local storage/session, 
-  // but make sure to set the review limit (e.g. 10-15 items) inside your Elfsight Widget settings panel on their website.
-  useEffect(() => {
-    const scriptId = 'elfsight-platform-script'
-    
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script')
-      script.id = scriptId
-      script.src = 'https://elfsightcdn.com/platform.js'
-      script.async = true
-      document.body.appendChild(script)
-    }
-  }, [])
-
   return (
     <main className="min-h-screen bg-[var(--color-bg-light)] py-8 px-4 flex flex-col items-center justify-center">
       
@@ -112,13 +96,6 @@ const TreatmentResults = () => {
           afterImage="/testimonials/Rajendran_Pillai_patient_testimonial.JPG" 
         />
       </div>
-
-      {/* Elfsight Google Reviews Integration Section */}
-    
-       
-
-
-
     </main>
   )
 }
