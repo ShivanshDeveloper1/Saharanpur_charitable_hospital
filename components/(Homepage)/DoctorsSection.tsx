@@ -68,57 +68,21 @@ export default function DoctorsSection() {
                   />
                 </Link>
 
-                {/* Social links */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-surface/90 backdrop-blur-md px-3.5 py-2 rounded-full shadow-lg flex items-center gap-3">
-                  {doctor.socials.facebook && (
-                    <a
-                      href={doctor.socials.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${doctor.name}'s Facebook`}
-                      className="text-text-muted hover:text-blue-600 transition-colors"
-                    >
-                      <FaFacebookF className="w-4 h-4" />
-                    </a>
-                  )}
-
-                  {doctor.socials.instagram && (
-                    <a
-                      href={doctor.socials.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${doctor.name}'s Instagram`}
-                      className="text-text-muted hover:text-accent-red transition-colors"
-                    >
-                      <FaInstagram className="w-4 h-4" />
-                    </a>
-                  )}
-
-                  {doctor.socials.linkedin && (
-                    <a
-                      href={doctor.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${doctor.name}'s LinkedIn`}
-                      className="text-text-muted hover:text-blue-700 transition-colors"
-                    >
-                      <FaLinkedinIn className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
+          
+               
               </div>
 
               {/* Doctor details */}
               <div className="p-5 flex flex-1 flex-col">
                 {/* Name: always reserves 2 lines */}
                 <Link href={`/doctor/${doctor.slug}`} className="group/name">
-                  <h3 className="text-lg font-bold text-primary-dark leading-snug min-h-[3.5rem] line-clamp-2 group-hover/name:text-accent-red transition-colors">
+                  <h3 className="text-lg font-bold text-primary-dark leading-snug  line-clamp-2 group-hover/name:text-accent-red transition-colors">
                     {doctor.name}
                   </h3>
                 </Link>
 
                 {/* Specialty: always reserves 2 lines */}
-                <p className="text-xs text-text-muted font-normal leading-relaxed min-h-[2.5rem] line-clamp-2 mt-1">
+                <p className="text-xs text-text-muted font-normal leading-relaxed min-h-[2.5rem] line-clamp-2 ">
                   {doctor.specialty}
                 </p>
 

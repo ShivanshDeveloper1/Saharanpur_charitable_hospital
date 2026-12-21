@@ -1,27 +1,21 @@
-- **AI Crawler Accessibility:** Whenever inspecting or modifying any website page, verify that all important content (pricing, services, doctor details, business information, FAQs, etc.) is accessible to search engines and AI crawlers in the HTML, and is not hidden behind JavaScript-only rendering. Never assume a page is AI-accessible just because it displays correctly in a browser. Check for crawler blocking, missing server-rendered content, and ensure important information is discoverable by both search engines and AI retrieval systems.
 
-Restricted Website Content — Do Not Change Automatically
+## Restricted Medical Website Content — Approval Required
 
-Before making any changes, check for the following:
+When inspecting or modifying relevant website files, watch for:
 
-Patient testimonials/reviews: Do not use patient testimonials, ratings, or anonymous patient quotes.
+- **Patient testimonials/reviews:** No patient testimonials, ratings, anonymous quotes, Google review embeds, or copied patient reviews used for website promotion.
+- **Promotional titles:** No "LEAD SURGEON", "Chief Surgeon", or similar self-promotional labels.
+- **Superlative claims:** No "10+ Years Surgical Excellence" or similar unsupported promotional claims.
+- **Guaranteed outcomes:** No guaranteed treatment results, recovery timelines, or discharge promises.
+- **Keyword stuffing:** No keyword-stuffed blocks or sections.
+- **Unverified claims:** Flag medical, facility, accreditation, equipment, or experience claims that lack verification.
 
-Promotional titles/badges: Do not use "LEAD SURGEON", "Chief Surgeon", or similar self-promotional labels.
+### AI Agent Instructions
 
-Superlative claims: Do not use phrases like "10+ Years Surgical Excellence" or similar promotional claims.
+1. If restricted content exists in a file you inspect or modify, STOP and report its exact file path and location.
+2. Briefly explain the compliance concern and suggest factual alternatives.
+3. Wait for my explicit approval before changing, removing, or replacing anything.
+4. Never automatically modify restricted content.
+5. Do not scan unrelated files or the entire project just to check these rules.
 
-Guaranteed outcomes: Do not use statements suggesting guaranteed medical results or recovery timelines.
-
-Keyword blocks: Do not add keyword-stuffed blocks or sections.
-Important instructions for the AI agent:
-If any of the above content already exists in the files you inspect or modify:
-
-Stop and inform me exactly where it exists.
-
-Briefly explain why it is restricted.
-
-Suggest suitable factual alternatives.
-
-Wait for my explicit approval before removing, replacing, or modifying anything.
-
-Never automatically replace or delete restricted content.
+**Google Reviews:** Independently published reviews may remain on Google Business Profile. Do not copy, embed, or republish patient reviews for hospital promotion. Never disclose or confirm patient identity, treatment, or medical details in public replies.

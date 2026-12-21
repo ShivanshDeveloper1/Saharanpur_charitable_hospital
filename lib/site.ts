@@ -3,7 +3,7 @@
 export const SITE_URL = "https://www.schari.in";
 
 export const SITE = {
-  name: "Saharanpur Charitable Hospital",
+  name: "Saharanpur Charitable Hospital and Research Institute",
   url: "https://www.yourdomain.com",
   phone: "+918928872030", // used in tel: links
   phoneDisplay: "+91 8928872030",

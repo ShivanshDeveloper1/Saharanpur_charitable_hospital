@@ -8,7 +8,7 @@ import Footer from "@/components/(Homepage)/Footer";
 import Script from "next/script";
 import AdSenseScript from "@/components/AdSenseScript";
 import PhoneClickTracker from "@/components/analytics/PhoneClickTracker";
-import { SITE_URL } from "@/lib/site";
+import { SITE, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,9 +24,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default:
-      "Saharanpur Charitable Hospital | 24/7 Multi-Specialty Hospital in Saharanpur",
-    template: "%s | Saharanpur Charitable Hospital",
+    default: `${SITE.name} | Hospital in Saharanpur`,
+    template: `%s | ${SITE.name}`,
   },
 
   description:
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
     "Healthcare in Saharanpur",
   ],
 
-  applicationName: "Saharanpur Charitable Hospital",
+  applicationName: SITE.name,
 
   alternates: {
     canonical: "/",
@@ -52,11 +51,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Saharanpur Charitable Hospital",
-    title:
-      "Saharanpur Charitable Hospital | 24/7 Multi-Specialty Healthcare",
+    siteName: SITE.name,
+    title: `${SITE.name} | Hospital in Saharanpur`,
     description:
-      "Looking for quality healthcare in Saharanpur? Explore Orthopedics, Gynaecology,  Pediatrics and emergency care at Saharanpur Charitable Hospital. Open 24/7.",
+      `${SITE.name} in Saharanpur. Emergency services are available 24/7. View hospital services, doctor profiles and contact information.`,
     images: [
       {
         url: "/og-image.jpg",
@@ -69,9 +67,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Saharanpur Charitable Hospital | SCHARI",
+    title: `${SITE.name} | Hospital in Saharanpur`,
     description:
-      "24/7 Multi-Specialty Hospital in Saharanpur, providing comprehensive healthcare across multiple specialties.",
+      `${SITE.name} in Saharanpur. Emergency services are available 24/7. View hospital services, doctor profiles and contact information.`,
     images: ["/og-image.jpg"],
   },
 
@@ -124,12 +122,12 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "MedicalOrganization",
-              "name": "Saharanpur Charitable Hospital and Research Institute",
+              "name": SITE.name,
               "alternateName": ["Saharanpur Charitable Hospital", "SCHARI"],
               "url": SITE_URL,
               "logo": `${SITE_URL}/saharanpur_charitable_logo.jpg`,
               "image": `${SITE_URL}/hospital_assets/charitable_hospital_saharanpur.avif`,
-              "telephone": "+918928872030",
+              "telephone": SITE.phone,
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",
