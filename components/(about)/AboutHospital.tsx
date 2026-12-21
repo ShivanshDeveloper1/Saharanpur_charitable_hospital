@@ -383,7 +383,7 @@ export default function AboutHospital() {
               </div>
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 shadow-md">
                 <Image
-                  src="/hospital_interior.webp"
+                  src="/hospital_assets/scha_interior.jpg"
                   alt="Clean Patient Wards and Reception at Saharanpur Charitable Hospital"
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"

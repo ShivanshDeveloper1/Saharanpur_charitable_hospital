@@ -509,7 +509,7 @@ export default function HospitalContact() {
                 {!isReelPlaying ? (
                   <div className="relative h-full w-full">
                     <Image
-                      src="/hospital_interior.webp"
+                      src="/hospital_assets/scha_interior.jpg"
                       alt="Saharanpur Charitable Hospital Interior & Facilities Tour"
                       fill
                       sizes="320px"
