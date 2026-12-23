@@ -1,1041 +1,660 @@
 ================================================================================
-SCHARI WEBSITE DATA AUDIT, SOURCE VALIDATION & IMPLEMENTATION PLAN
-================================================================================
-Hospital: Saharanpur Charitable Hospital and Research Institute (SCHARI)
-Audit Date: 16 December 2026
-Status: AUDIT COMPLETE — AWAITING USER APPROVAL BEFORE ANY FILE EDITS
-
-AUTHORITATIVE SOURCE REVIEWED:
-- File found in public/pdf/:
-  public/pdf/SCHARI Website Copy Rewritten FINAL VERSION.docx
-  ("Strategic Advisory to SCHARI — Website Text — Every page, ready to publish",
-  15 December 2026, authored by Kuunal Verma)
-- Important Note: There are NO .pdf files inside public/pdf/ or elsewhere in the
-  repository. That .docx document is the sole source file present in public/pdf/
-  and is treated as the primary source of truth for this audit.
-
-COMPLIANCE & SCHEMA BASELINE:
-1. AGENTS.md & NMC Advertising Guidelines (October 2026):
-   Both AGENTS.md and the DOCX compliance note prohibit patient testimonials/
-   reviews, promotional titles/badges, superlative claims, guaranteed medical
-   outcomes/recovery timelines, and keyword-stuffed blocks.
-   Per AGENTS.md: No restricted content has been modified or deleted
-   automatically. Every instance is documented in Section 6 below for explicit
-   user review and approval.
-2. Strict Development & Schema Constraints:
-   - Do NOT change existing TypeScript interfaces (ServiceItem, ProblemItem,
-     Doctor, Procedure) or property names.
-   - Do NOT remove fields required by frontend components.
-   - All future additions/updates must strictly follow existing object shapes.
-
-================================================================================
-1. WHAT INFORMATION CURRENTLY EXISTS
+SEO & GEO STRATEGY PLAYBOOK: TOTAL HIP & KNEE REPLACEMENT SURGERY & COST PAGES
+Hospital: Saharanpur Charitable Hospital and Research Institute
+Address : Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh,
+          Saharanpur, Uttar Pradesh 247001
+Phone   : +91 89288 72030 | Domain: https://www.schari.in
+Prepared: 23 December 2026
 ================================================================================
 
-A. data/servicesData.ts (1,978 lines)
---------------------------------------
-Interfaces: ProblemContent, ProblemFaq, ProblemItem, ServiceItem.
-5 active clinical departments (id: 1 to 5), 21 problem/condition sub-pages, and
-1 commented-out department:
+NOTE ON ACCURACY & COMPLIANCE:
+- All exact hospital-specific package tariffs, ward rates, and TPA lists are
+  marked [CONFIRM WITH HOSPITAL ADMIN]. Never publish unverified prices.
+- Market benchmark ranges mentioned in Section 1 and Section 6 are publicly
+  observed Saharanpur/Tier-2/Tier-3 reference ranges for planning context only.
+- Search volumes and keyword difficulty must be verified in Google Keyword
+  Planner / Google Search Console (do not rely on guessed numbers).
+- Follow NMC advertising guidelines and project AGENTS.md rules throughout:
+  no patient testimonials, no promotional titles, no superlatives, no guaranteed
+  outcomes, no fixed recovery timelines or insurer approval-time promises,
+  no keyword stuffing, use "Saharanpur Charitable Hospital" / "Charitable
+  Hospital" in patient-facing copy, always write "Jail Chungi, Dehradun Road"
+  (never bare street name alone), and keep every SEO title under 70 characters.
 
-1) id: 1 | slug: "orthopedics" | title: "Orthopedics"
-   - Linked doctor: doctorSlug: "dr-saamarthya-gupta"
-   - Has: keywords (11 items), description, hindiSummary, discount ("₹100 First Visit"),
-     images (2), tags (3), doctor sub-object (badge: "CHIEF SURGEON"), why (4 points),
-     steps (3 items), testimonials (3 items: Rajesh K., Sunita M., Amit S.), faqs (5).
-   - Missing: metaDescription.
-   - Problems (5):
-     * 01: knee-pain-arthritis ("Knee Pain & Arthritis")
-     * 02: ligament-tears ("Ligament Tears (ACL/PCL)")
-     * 03: sports-injury-arthritis-saharanpur ("Sports Injury")
-     * 04: chronic-back-pain ("Chronic Back Pain")
-     * 05: hip-shoulder-pain ("Hip & Shoulder Joint Pain")
-
-2) id: 2 | slug: "gynaecology" | title: "Gynaecology"
-   - Linked doctor: doctorSlug: "dr-javeria-fatimah"
-   - Has: keywords (11 items), description, metaDescription, hindiSummary,
-     discount ("₹100 First Visit"), images (2), tags (3), doctor sub-object
-     (badge: "GYNECOLOGY & OBSTETRICS"), why (4 points), steps (3 items), faqs (5).
-   - Missing: testimonials property (undefined).
-   - Problems (4):
-     * 01: high-risk-pregnancy ("High-Risk Pregnancy")
-     * 02: pcos-pcod ("PCOS / PCOD Management")
-     * 03: fibroids-ovarian-cysts ("Fibroids & Ovarian Cysts")
-     * 04: pregnancy-care ("Pregnancy Care")
-
-3) id: 3 | slug: "pediatrics" | title: "Pediatrics"
-   - Linked doctor: doctorSlug: "dr-surekha-meena"
-   - Has: keywords (8 items), description, metaDescription, hindiSummary,
-     discount ("₹100 OPD"), icon (Baby), images (1), tags (3), doctor sub-object
-     (badge: "HEAD OF PEDIATRICS"), why (4 points), steps (3 items),
-     testimonials: [], faqs (5).
-   - Problems (4):
-     * 01: vaccination-schedules ("Vaccination Schedules")
-     * 02: asthma-allergies ("Asthma & Allergies")
-     * 03: newborn-health ("Newborn Health")
-     * 04: growth-monitoring ("Growth Monitoring")
-
-4) id: 4 | slug: "general-physician" | title: "General Medicine"
-   - Linked doctor: doctorSlug: "dr-rajendran-pillai"
-   - Has: keywords (9 items), description, hindiSummary, discount ("₹100 OPD"),
-     icon (Stethoscope), images (2), tags (3), doctor sub-object
-     (badge: "INTERNAL MEDICINE"), why (4 points), steps (3 items),
-     testimonials: [], faqs (5).
-   - Missing: metaDescription.
-   - Problems (4):
-     * 01: diabetes-blood-pressure ("Diabetes & Blood Pressure")
-     * 02: fever-infections ("Fever & Infections")
-     * 03: routine-health-checkups ("Routine Health Checkups")
-     * 04: thyroid-cholesterol ("Thyroid & Cholesterol Management")
-
-5) id: 5 | slug: "general-surgery" | title: "General Surgery"
-   - Linked doctor: doctorSlug: "dr-ratnakar"
-   - Has: keywords (8 items), description, metaDescription, hindiSummary,
-     discount ("₹100 OPD"), icon (Activity), images (2), tags (3),
-     doctor sub-object (badge: "LEAD SURGEON"), why (4 points), steps (3 items),
-     testimonials: [], faqs (5).
-   - Problems (4):
-     * 01: hernia-gallstones ("Hernia & Gallstones")
-     * 02: piles-fissures ("Piles & Fissures")
-     * 03: appendicitis ("Appendicitis")
-     * 04: gallbladder-surgery ("Gallbladder Surgery")
-
-6) Commented-out service (lines 1763–1972):
-   - id: 6 | slug: "urology" | "Urology" (Dr. Puneet Singhal, M.Ch).
-
-B. data/doctors.ts (428 lines)
--------------------------------
-Interfaces: DoctorFaqItem, Doctor.
-6 doctors currently listed (all share email "saharanpurcharitablehospital@gmail.com"
-and consultationFee: "₹100"):
-
-1) id: "1" | Dr. Saamarthya Gupta (slug: "dr-saamarthya-gupta")
-   - Specialty: "Orthopedics / Joint Replacement"
-   - Qualification: "MBBS, MS, FIJR (Fellowship in Joint Replacement), Gold Medallist"
-   - Experience: "10+ years of surgical experience"
-   - opdTimings: { morning: "11:00 AM - 02:00 PM" } (evening missing in object!)
-   - registrationNumber: null
-   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (7).
-
-2) id: "2" | Dr. Rajendran Pillai (slug: "dr-rajendran-pillai")
-   - Specialty: "General Medicine"
-   - Qualification: "MBBS, MD (General Medicine)"
-   - Experience: "40+ years"
-   - doctorType: "Senior General Medicine (MD Medicine)"
-   - opdTimings: { morning: "11:00 AM - 02:00 PM" }
-   - registrationNumber: null
-   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (5).
-
-3) id: "3" | Dr. Ratnakar (slug: "dr-ratnakar")
-   - Specialty: "General Surgery"
-   - Qualification: "MBBS, MS (General Surgery)"
-   - Experience: "10 years +"
-   - opdTimings: { evening: "04:00 PM - 06:00 PM" }
-   - registrationNumber: null
-   - conditionsTreated (6), proceduresOffered (5 — line 200 is blank where Hernia Repair was likely deleted),
-     languagesSpoken: ["Hindi", "English"], faqs (5).
-
-4) id: "4" | Dr. Javeria Fatimah (slug: "dr-javeria-fatimah")
-   - Specialty: "Gynaecology & Obstetrics"
-   - Qualification: "MBBS, DGO (Gynaecology)"
-   - Experience: "8+ years"
-   - opdTimings: { morning: "11:00 AM - 06:00 PM" }
-   - registrationNumber: "75259"
-   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English", "Urdu"], faqs (6).
-
-5) id: "5" | Dr. Surekha Meena (slug: "dr-surekha-meena")
-   - Specialty: "Paediatrics"
-   - Qualification: "MBBS, DCH, DNB (Paediatrics)"
-   - Experience: "10 years +"
-   - opdTimings: { morning: "11:00 AM - 01:00 PM", evening: "6:00 PM - 7:00 PM " }
-   - registrationNumber: null
-   - conditionsTreated (6), proceduresOffered (6), languagesSpoken: ["Hindi", "English"], faqs (6).
-
-6) id: "6" | Dr. Himanshu Verma (slug: "dr-himanshu-verma")
-   - Specialty: "Orthopedics / Joint Replacement"
-   - Qualification: "MBBS, MS (Orthopaedics)"
-   - Experience: "5 years +"
-   - opdTimings: { evening: "05:00 PM - 07:00 PM" }
-   - doctorType: "Visiting Consultant"
-   - registrationNumber: null
-   - conditionsTreated (7), proceduresOffered (9), languagesSpoken: ["Hindi", "English"], faqs (5).
-
-C. data/procedure.ts (1,043 lines)
-----------------------------------
-Interfaces: ProcedureSection, ProcedureFaq, Procedure.
-Contains 26 procedures — ALL 26 (100%) are Orthopedic procedures:
- 1. above-elbow-full-plaster          (Above-elbow full plaster)
- 2. above-knee-full-plaster           (Above-knee full plaster)
- 3. diagnostic-arthroscopy            (Arthroscopy, diagnostic)
- 4. operative-arthroscopy             (Arthroscopy, operative)
- 5. joint-aspiration-injection        (Aspiration or intra-articular injection)
- 6. colles-wrist-fracture-cast        (Below-elbow plaster (Colles fracture))
- 7. below-knee-full-plaster           (Below-knee full plaster)
- 8. bone-grafting                     (Bone grafting)
- 9. closed-reduction-dislocation      (Closed reduction of dislocation)
-10. closed-fracture-reduction-pop     (Closed reduction of fracture with POP)
-11. laminectomy-disc-excision         (Laminectomy or disc excision)
-12. femoral-neck-multiple-pinning     (Multiple pinning, neck of femur)
-13. femoral-neck-nail-plate-fixation  (Nail plate fixation, neck of femur)
-14. finger-toe-fracture-fixation      (Open reduction and fixation, fingers or toes)
-15. long-bone-orif                    (Open reduction and fixation, long bones)
-16. partial-hip-replacement           (Partial hip replacement)
-17. removal-nails-wires-screws        (Removal of nails, wires and screws)
-18. removal-orthopedic-plates         (Removal of plates)
-19. skeletal-traction                 (Skeletal traction)
-20. skin-traction                     (Skin traction)
-21. knee-ankle-strapping              (Strapping of knee or ankle)
-22. tendon-repair-lengthening         (Tendon lengthening or suture)
-23. tension-band-wiring               (Tension band wiring)
-24. total-hip-replacement             (Total hip replacement)
-25. total-knee-replacement            (Total knee replacement)
-26. total-shoulder-replacement        (Total shoulder replacement)
-
-D. Frontend Components & Pages Depending on These 3 Files
----------------------------------------------------------
-- app/services/[slug]/page.tsx (uses servicesData, getServiceBySlug, getDoctorBySlug;
-  has hardcoded SERVICE_TITLES and openingHoursSpecification by service.slug)
-- app/services/[slug]/[category]/page.tsx (uses servicesData, getServiceBySlug, getDoctorBySlug;
-  has hardcoded condition title maps and builds a keywords meta array)
-- components/(services)/EevrySubService.tsx (uses ServiceItem & ProblemItem; renders why,
-  steps, testimonials, faqs, problem.symptoms, problem.content, doctor sub-object)
-- components/(notSure)/DoctorSpecialist.tsx, HospitalIntroduction.tsx, ProblemsWeTreat.tsx,
-  FrequesntlyAskedQuestion.tsx
-- components/(Homepage)/ServicesGrid.tsx, DoctorsSection.tsx
-- app/doctor/[slug]/page.tsx (uses doctorsData; has hardcoded DOCTOR_ROLES,
-  DOCTOR_META_DESCRIPTIONS, opdDays, priceRange)
-- components/(doctors)/DoctorDisclaimer.tsx (renders Dr. Saamarthya Gupta's profile
-  with ALL proceduresData cards at lines 228–264; uses hardcoded phone +91 98370 45239
-  and Gmail at lines 363–380, 446–451, 515)
-- app/procedure/[slug]/page.tsx (CRITICAL: hardcodes getDoctorBySlug("dr-saamarthya-gupta"),
-  "Orthopedic procedure", "Orthopedic consultation", /services/orthopedics, and
-  specialty: "Orthopedic" in JSON-LD for EVERY procedure!)
-- app/sitemap.ts, components/(booking)/AppointmentBookingClient.tsx,
-  components/(Navbar)/Navbar.tsx, MobileMenu.tsx, app/about-us/page.tsx, app/page.tsx,
-  data/footerData.tsx.
 
 ================================================================================
-2. WHAT INFORMATION MATCHES THE DOCX SOURCE OF TRUTH
+SECTION 1: STRATEGIC OVERVIEW — HOW TO OUTRANK HEXAHEALTH & AGGREGATORS
 ================================================================================
 
-1. Institution Identity & Address:
-   - Name: Saharanpur Charitable Hospital and Research Institute (SCHARI).
-   - Address: Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh,
-     Saharanpur, Uttar Pradesh 247001.
-   - Catchment area: Saharanpur city plus Deoband, Behat, Nakur, and Gangoh.
+1.1 What the HexaHealth Reference Page Does
+Reference: https://www.hexahealth.com/treatment/total-hip-replacement-cost-in-saharanpur
 
-2. Five Active Clinical Departments:
-   - Orthopaedics and Joint Replacement
-   - Gynaecology and Obstetrics
-   - Paediatrics
-   - General Medicine
-   - General and Laparoscopic Surgery
+Aggregator websites (HexaHealth, Practo, Credihealth, Qurovo) rank for city +
+cost queries using a programmatic template built around:
+- Broad regional cost brackets across three hospital tiers:
+    * Total Hip Replacement (observed city/Tier-2–3 market context):
+      - Smaller clinics / nursing homes : ~Rs. 80,000 – Rs. 1,20,000
+      - Multi-speciality hospitals      : ~Rs. 1,20,000 – Rs. 1,60,000
+      - Super-speciality hospitals      : ~Rs. 1,60,000 – Rs. 2,00,000+
+        (Some local hospital pages quote higher ranges, ~Rs. 1.5L – Rs. 3.5L,
+        depending on implant type and room category.)
+    * Total Knee Replacement (observed Saharanpur market context):
+      - Smaller clinics / nursing homes : ~Rs. 1,75,000 – Rs. 1,90,000
+      - Multi-speciality hospitals      : ~Rs. 1,90,000 – Rs. 2,50,000
+      - Super-speciality hospitals      : ~Rs. 3,00,000 – Rs. 4,50,000+
+        (Bilateral / both knees often quoted around ~Rs. 3.5L – Rs. 6.5L.)
+- Bullet lists of cost-influencing factors (implant, room, surgeon, diagnostics).
+- General overview of health insurance and government schemes.
+- Short FAQ block + call-center lead-generation CTA.
 
-3. Six Consultants, Degrees, Experience & Languages:
-   - Dr. Saamarthya Gupta — MBBS, MS, FIJR (Fellowship in Joint Replacement), 10 years, Hindi & English.
-   - Dr. Himanshu Verma — MBBS, MS (Orthopaedics), 5 years, Hindi & English.
-   - Dr. Javeria Fatimah — MBBS, DGO (Gynaecology), 8 years, Hindi, English, Urdu.
-   - Dr. Surekha Meena — MBBS, DCH, DNB (Paediatrics), 10 years, Hindi & English.
-   - Dr. Rajendran Pillai — MBBS, MD (General Medicine), 40+ years, Hindi & English.
-   - Dr. Ratnakar — MBBS, MS (General Surgery), 10 years, Hindi & English.
+1.2 Why Saharanpur Charitable Hospital Can Outrank Aggregators
+HexaHealth is a lead broker with NO physical hospital in Saharanpur. A real local
+hospital has massive E-E-A-T (Experience, Expertise, Authoritativeness,
+Trustworthiness) and local-pack advantages for BOTH SEO and GEO (Google AI
+Overviews, ChatGPT, Perplexity, Gemini):
 
-4. Base Fee Amounts:
-   - First OPD consultation fee: ₹100; follow-up fee amount: ₹50 (window unconfirmed in DOCX).
+1. Verifiable Local Entity: Real street address at Jail Chungi, Dehradun Road,
+   Opposite District Jail, Beribagh, Saharanpur 247001, with matching Google
+   Business Profile and coordinates (29.9651914, 77.5644512).
+2. Named Orthopaedic Consultants (Real Credentials + OPD Hours):
+   - Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR) — OPD 11:00–14:00 &
+     18:00–21:00 (confirm current timings before publishing)
+   - Dr. Himanshu Verma (MBBS, MS Orthopaedics) — OPD 17:00–19:00
+3. Concrete Price Anchors Aggregators Cannot Publish:
+   - First OPD consultation: Rs. 100 | Follow-up within 7 days: Rs. 50
+   - Ayushman Bharat PM-JAY empanelment (eligible cashless treatment)
+   - Free meals (3 meals a day) for every admitted patient
+   - Verified hospital package ranges once confirmed by administration
+4. First-Party Clinical Infrastructure: In-house operating theatres, ICU/HDU,
+   digital X-ray, pathology lab (most reports same day), physiotherapy support,
+   and 24-hour emergency care.
+5. Existing Domain Momentum: Google already surfaces schari.in in local results
+   for hip replacement in Saharanpur. Upgrading existing procedure pages turns
+   that baseline authority into cost-query rankings without starting from zero.
 
-5. Core OPD Timings (where present):
-   - Dr. Saamarthya Gupta morning: 11:00–14:00 (and 18:00–21:00 in FAQ/Hindi text).
-   - Dr. Himanshu Verma: 17:00–19:00.
-   - Dr. Javeria Fatimah: 11:00–18:00, daily.
-   - Dr. Surekha Meena: 11:00–13:00 and 18:00–19:00 (in opdTimings object).
-   - Dr. Rajendran Pillai: 11:00–14:00.
-   - Dr. Ratnakar: 16:00–18:00 (in opdTimings object).
-
-6. Core Departmental Scope & Infrastructure:
-   - Orthopaedics: knee/hip osteoarthritis, ACL/PCL ligament tears, fractures/trauma,
-     back pain/sciatica, shoulder/hip pain, joint stiffness; knee/hip replacement,
-     arthroscopy, fracture fixation; in-house X-ray and lab.
-   - Gynaecology: antenatal & high-risk pregnancy, PCOS/PCOD, menstrual irregularities,
-     uterine fibroids, ovarian cysts, adolescent health, normal/operative delivery,
-     postnatal care.
-   - Paediatrics: newborn care & jaundice, feeding difficulty/poor weight gain,
-     childhood asthma/wheezing, immunisation (national + IAP), growth monitoring.
-   - General Medicine: Type 2 diabetes, hypertension, thyroid & cholesterol,
-     dengue/typhoid/malaria, in-house pathology & digital ECG, 24-hour emergency.
-   - General Surgery: hernia, gallstones, appendicitis, piles/fissure/fistula,
-     open & laparoscopic surgery, 24-hour emergency, Ayushman Bharat PM-JAY coverage.
-
-7. Clinical Tone in data/procedure.ts:
-   - All 26 entries use measured, factual, non-promissory clinical explanations
-     with no patient testimonials or guaranteed outcome claims.
 
 ================================================================================
-3. WHAT INFORMATION DOES NOT MATCH (MISMATCHES, BUGS & UNSUPPORTED CLAIMS)
+SECTION 2: HOW TO DO HOSPITAL KEYWORD RESEARCH YOURSELF (7-STEP PLAYBOOK)
 ================================================================================
 
-1. Follow-Up Fee Validity Window Conflict (CRITICAL):
-   - Orthopedics (servicesData.ts lines 103, 546, 598; doctors.ts lines 56, 93)
-     and Gynaecology (servicesData.ts lines 641, 678, 869; doctors.ts lines 244, 286)
-     state "within one year".
-   - Pediatrics (servicesData.ts line 1158), General Medicine (servicesData.ts lines
-     1191, 1192, 1258, 1354, 1412, 1445; doctors.ts lines 122, 123, 154), and
-     General Surgery (servicesData.ts line 1747) state "within 7 days".
-   - DOCX Section 9 & "What I still need": "Follow-up ₹ 50 within [confirm the window]."
+Use this exact repeatable workflow for Hip Replacement, Knee Replacement, and
+every future surgery/treatment page (gallbladder, hernia, delivery, cataracts).
 
-2. Dr. Saamarthya Gupta Missing Evening OPD in doctors.ts (BUG):
-   - doctors.ts line 51: opdTimings: { morning: "11:00 AM - 02:00 PM" } omits evening.
-   - DOCX Sections 3 & 8 (and doctors.ts lines 56 & 93) specify 11:00–14:00 AND 18:00–21:00.
+STEP 1 — BUILD A SEED KEYWORD MATRIX
+Combine columns in a spreadsheet:
+  [Procedure] x [Money Modifier] x [Location] x [Payment/Scheme] x [Language]
 
-3. Dr. Ratnakar OPD Timing Mismatch in doctors.ts (BUG):
-   - doctors.ts line 227 (faqs[4]) states "between 04:00 PM and 07:00 PM".
-   - DOCX Sections 7 & 8 and doctors.ts line 179 specify 04:00 PM - 06:00 PM (16:00 to 18:00).
+  Column A (Procedure):
+    - total hip replacement, hip replacement surgery, hip joint replacement,
+      total hip arthroplasty, partial hip replacement / bipolar hemiarthroplasty
+    - total knee replacement, knee replacement surgery, knee joint replacement,
+      TKR surgery, bilateral knee replacement, both knee replacement
 
-4. Dr. Surekha Meena OPD Timing Mismatch in doctors.ts & Service Page Schema (BUG):
-   - doctors.ts line 353 (faqs[5]) states "between 10:00 AM and 01:00 PM".
-   - app/services/[slug]/page.tsx line 250 JSON-LD states opens: "10:00".
-   - DOCX Sections 5 & 8 and doctors.ts line 303 specify 11:00 AM - 01:00 PM and 6:00 PM - 7:00 PM.
+  Column B (Money / Commercial Modifiers):
+    - cost, price, charges, fees, package, expenses, estimate, rate
+    - affordable, low cost, budget, charitable hospital, reasonable cost
 
-5. NICU Claims in Paediatrics Not Supported by DOCX (MAJOR DISCREPANCY):
-   - servicesData.ts lines 899, 905, 906, 907, 1154, 1158, 1161–1163 advertise
-     "24/7 NICU", "Level 2 NICU stabilization", and "warmers, phototherapy units,
-     multipara monitors, and syringe pumps". (Also in HospitalIntroduction.tsx line 49,
-     ProblemsWeTreat.tsx line 178, about-us/page.tsx lines 208, 224.)
-   - DOCX does NOT mention NICU anywhere (not Home, About, or Paediatrics).
-     DOCX Section 5 Facilities says only: "Paediatric beds, laboratory, and emergency
-     cover at all hours."
+  Column C (Location Modifiers):
+    - in saharanpur, saharanpur, jail chungi saharanpur,
+      jail chungi dehradun road saharanpur, near me, uttar pradesh
 
-6. Gynaecology Procedures/Services Not Supported by DOCX:
-   - servicesData.ts lines 647, 762, 779, 836, 874 and doctors.ts lines 261–263 list:
-     "Gynecological Laparoscopic Procedures", "Cervical Cancer Screening (Pap Smears)",
-     and "Infertility Counseling & Evaluation".
-   - DOCX Section 4 lists only: "Antenatal check-ups and monitoring", "Normal and
-     operative delivery", "Ultrasound", "Postnatal review".
+  Column D (Scheme / Payment Modifiers):
+    - ayushman bharat, pm-jay, ayushman card, cashless, insurance, TPA,
+      free (ONLY when tied to eligible Ayushman Bharat PM-JAY care)
 
-7. Orthopedics Ayushman Bharat PM-JAY FAQ Contradicts DOCX:
-   - servicesData.ts line 608 says: "Please contact the hospital to confirm whether
-     PM-JAY or a particular insurance or cashless plan is accepted for your procedure."
-   - DOCX Section 3 explicitly confirms: "Joint replacement is covered under PM-JAY for
-     eligible patients. Bring your Ayushman card and a photo identity document."
+  Column E (Hindi / Hinglish Patient Terms):
+    - ghutne badalne ka kharcha saharanpur
+    - ghutne ka operation cost saharanpur
+    - ghutne ka operation kitna paisa lagta hai
+    - kulhe ka operation kharcha saharanpur
+    - kulhe badalne ka operation saharanpur
+    - hip replacement mein kitna kharcha aata hai
 
-8. General Surgery Unsupported Claims & Techniques:
-   - servicesData.ts line 1505 (hernia-gallstones): "Advanced single-incision
-     laparoscopic corrections" — DOCX states "open and laparoscopic", not single-incision.
-   - servicesData.ts lines 1569, 1598 (piles-fissures): mentions "banding, laser
-     treatment" — DOCX lists only "Proctology procedures".
-   - servicesData.ts line 1747: claims pre-surgical
-   -  rates"
-     (not in DOCX).
-   - servicesData.ts line 1755: claims "fixed, affordable cash packages with zero
-     hidden fees" (not in DOCX).
+STEP 2 — GOOGLE AUTOCOMPLETE MINING (FREE)
+Open Chrome in Incognito mode (so history doesn't skew suggestions) and set
+location context to Saharanpur. Type slowly and record every dropdown prompt:
+  - "total hip replacement cost in saharanpur " (note trailing space)
+  - "hip replacement in saharanpur a" ... "b" ... "c" ... through "z"
+  - "total knee replacement cost in saharanpur "
+  - "knee replacement in saharanpur "
+  - "ayushman bharat knee replacement "
+  - "ayushman bharat hip replacement "
+  - "ghutne badalne ka kharcha "
+  - "kulhe ka operation "
+Tip: Also test with "vs" ("knee replacement vs ...", "hip implant vs ...").
 
-9. Doctor-Specific Mismatches / Unsupported Additions (doctors.ts & servicesData.ts):
-   - Dr. Saamarthya Gupta: "Gold Medallist" (servicesData.ts lines 114, 544, 593;
-     doctors.ts lines 49, 55, 56, 81, 85) and "Joint Injections & PRP Therapy"
-     (doctors.ts line 74) are not in DOCX.
-   - Dr. Himanshu Verma: doctorType "Visiting Consultant" (doctors.ts line 369) and
-     "Pelvic & Acetabular Surgery", "Hand & Wrist Surgery", "Shoulder Replacement
-     Surgery", "Spine Surgery" (doctors.ts lines 372, 382–385, 392–396) are not in
-     DOCX (DOCX lists: trauma, joint replacement, arthroscopy, deformity correction).
-     Also proceduresOffered duplicates "Joint Replacement Surgery" at line 390.
-   - Dr. Ratnakar: "Soft Tissue Lipomas & Cysts" (line 196) and "Minor Surgical
-     Excisions & Biopsies" (line 203) are not in DOCX.
-   - Dr. Rajendran Pillai: doctorType "Senior General Medicine (MD Medicine)" (line 118)
-     is non-standard phrasing; "Comprehensive Annual Health Checks" and "Personalized
-     Diabetic Diet Guidance" (lines 139, 143) are not in DOCX.
+STEP 3 — PEOPLE ALSO ASK (PAA) & RELATED SEARCHES (FREE)
+Search each primary keyword on Google mobile/desktop:
+  - Click 3–4 questions in the "People Also Ask" box; Google expands 15–20 real
+    follow-up questions.
+  - Scroll to the bottom for "Related searches" / "People also search for".
+  - Copy every question verbatim into a sheet — these become your H2 headings
+    and FAQ items (with direct, factual 2–4 sentence answers).
 
-10. Official Email & Telephone Conflicts:
-    - Email: "saharanpurcharitablehospital@gmail.com" appears across all 6 doctors in
-      doctors.ts (lines 52, 120, 181, 241, 304, 370), DoctorDisclaimer.tsx (line 363),
-      footerData.tsx (line 13), app/page.tsx (line 84), app/about-us/page.tsx (line 88).
-      DOCX Section 11 explicitly directs: "Replace the Gmail address everywhere.
-      A hospital at this scale should not publish one."
-    - Phone numbers: "+91 89288 72030" (services/[slug]/page.tsx, doctor/[slug]/page.tsx,
-      footerData.tsx, app/page.tsx, about-us/page.tsx, WhatsApp CTA) conflicts with
-      "+91 98370 45239" (DoctorDisclaimer.tsx lines 376, 446, 515).
+STEP 4 — GOOGLE SEARCH CONSOLE (GSC) MINING (MOST ACCURATE FREE DATA)
+This shows exact searches Google ALREADY shows your site for:
+  1. Open Google Search Console -> Performance -> Search Results.
+  2. Set Date range to "Last 3 months" (or 6 months for more data).
+  3. Click "+ New" -> "Page" -> Filter URL containing:
+       - /procedure/total-hip-replacement
+       - /procedure/total-knee-replacement
+       - /services/orthopedics
+  4. Look at the "Queries" tab and sort by Impressions (high to low).
+  5. Export to CSV/Google Sheets. Look for:
+       - High impressions + Low CTR (<2%): Improve Title & Meta Description.
+       - Position 5–25: Add a dedicated H2/table/FAQ answering that exact phrase.
+       - Unexpected Hindi/Hinglish or implant terms: Include naturally in copy.
 
-11. Department Naming, Hinglish Copy, and Image Paths:
-    - Department titles in servicesData.ts ("Orthopedics", "Pediatrics", "General
-      Surgery") vs DOCX ("Orthopaedics and Joint Replacement", "Paediatrics",
-      "General and Laparoscopic Surgery").
-    - Hinglish descriptions in servicesData.ts lines 138 (knee-pain-arthritis) and
-      303 (sports-injury-arthritis-saharanpur) vs clean English across DOCX and other
-      problems.
-    - Doctor image mismatch: doctors.ts uses .png files while servicesData.ts uses
-      .jpeg files (including a space in "/doctors/Javeria_Fatimah_ gynecologist.jpeg").
+STEP 5 — COMPETITOR REVERSE-ENGINEERING
+Search your two primary keywords and open the top 5 ranking pages (e.g.,
+HexaHealth, Medigram, Saksham, Vardhman, Sushrut, Qurovo). Make a 4-column log:
+  [Competitor URL] | [Exact Title & H1] | [Every H2/Table Used] | [What's Missing]
+Look specifically for gaps you can beat honestly:
+  - Do they list exact OPD consultation fees (Rs. 100 / Rs. 50)? Usually NO.
+  - Do they mention free meals for admitted patients? Usually NO.
+  - Do they explain the real Ayushman Mitra pre-authorisation steps? Often vague.
+  - Do they name actual surgeons with degrees and OPD timings? Often missing.
+  - Do they include a Hindi summary for local families? Almost never.
 
-12. Other Site-Wide Mismatches Observed Outside the 3 Data Files:
-    - data/footerData.tsx line 11: landmark "Near I.P.S Home" (DOCX: "opposite District
-      Jail, Beribagh"); line 24: certifications: ["NABH"] (not in DOCX); lines 63–69:
-      googleRating: 4.9, googleReviews: 1500, patientsTreated: "2,000+", doctorsCount: "10+"
-      (not in DOCX; review/rating claims prohibited by AGENTS.md & NMC).
-    - app/about-us/page.tsx lines 134–165: omits Dr. Himanshu Verma from employee JSON-LD
-      and sets foundingDate: "2024" (DOCX asks for confirmed year of establishment).
+STEP 6 — CATCHMENT-AREA LOCAL MODIFIERS (NO DOORWAY PAGES)
+Identify nearby towns from which patients travel to Jail Chungi, Dehradun Road,
+Saharanpur:
+  Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Nanauta, Chhutmalpur,
+  and neighbouring Shamli / Muzaffarnagar / Roorkee borders.
+RULE: Do NOT create separate thin pages like /knee-replacement-cost-in-deoband.
+Instead, mention these catchment towns naturally in 1–2 honest sentences on
+each main page (under location/how-to-reach or "Patients We Serve").
 
-================================================================================
-4. WHAT INFORMATION IS MISSING
-================================================================================
+STEP 7 — TOOLS & TIER-2 FILTERING RULES
+Recommended free tools:
+  - Google Keyword Planner (set geographic target strictly to "Saharanpur,
+    Uttar Pradesh" — note: requires an Ads account, free to access).
+  - Google Search Console (your #1 source of truth).
+  - Google Trends (compare terms like "knee replacement" vs "ghutne ka
+    operation" in Uttar Pradesh).
+  - AlsoAsked / AnswerThePublic (free daily question trees).
+CRITICAL TIER-2 RULE:
+  In smaller cities like Saharanpur, Keyword Planner frequently reports "0–10"
+  or "10–100" monthly searches even for high-intent terms that bring real
+  surgical patients every month. NEVER delete a clear patient cost/Ayushman
+  keyword just because a tool shows low volume. Prioritise by INTENT & VALUE:
+    Priority 1: Surgery + Cost + Saharanpur / Ayushman Bharat / Package
+    Priority 2: Affordable / Low-cost / Charitable hospital / Implant types
+    Priority 3: Hindi / Hinglish + PAA questions + Comparison queries
 
-A. Missing from data/servicesData.ts
-------------------------------------
-- Orthopedics (id: 1):
-  * metaDescription property is missing.
-  * Second consultant Dr. Himanshu Verma (MBBS, MS Orthopaedics, OPD 17:00–19:00)
-    is completely absent from the Orthopedics service section.
-  * "Fractures and trauma" is missing as a problem item in problems[].
-  * Facilities list (operating theatres, inpatient beds, in-house digital X-ray &
-    lab, physiotherapy support) and walk-in OPD desk booking option are missing.
-  * 2 DOCX FAQs missing ("Do I need an appointment?", "Do you have an X-ray facility?").
-
-- Gynaecology (id: 2):
-  * Menstrual irregularities and Menopausal health ("Adolescent and menopausal
-    health" in DOCX) are missing from problems[].
-  * In-house Ultrasound service and mandatory PCPNDT Act registration / sex
-    determination disclaimer are missing.
-  * Department facilities (labour room, operating theatre, inpatient beds, ultrasound,
-    laboratory, paediatric support for the newborn) are missing.
-  * ALL 3 DOCX FAQs are missing.
-
-- Paediatrics (id: 3):
-  * "Fevers and infections" and "Diarrhoea and dehydration" are missing from problems[].
-  * "Inpatient paediatric care", day-7 newborn follow-up visit instruction, and
-    immunisation record card policy are missing.
-  * ALL 3 DOCX FAQs are missing.
-
-- General Medicine (id: 4):
-  * metaDescription property is missing.
-  * "Respiratory and chest infections" and "Health concerns in older adults" are
-    missing from problems[].
-  * Explicit mention of "same-day pathology reports" and 24-hour fever emergency
-    walk-in care are missing from FAQs/overview.
-  * 2 DOCX FAQs missing ("Are blood tests done at the hospital?", "Can I come for
-    a fever at night?").
-
-- General & Laparoscopic Surgery (id: 5):
-  * "Abdominal pain needing surgical assessment" and "Surgical emergencies and
-    trauma" coverage missing in problems[]/overview.
-  * Department facilities (operating theatres, inpatient beds, ICU, ultrasound,
-    laboratory, 24-hour emergency surgical assessment) are incomplete.
-  * 2 DOCX FAQs missing ("Are pre-surgery tests done here?", "What happens in a
-    surgical emergency at night?").
-
-B. Missing from data/doctors.ts
--------------------------------
-- Dr. Saamarthya Gupta: Missing opdTimings.evening ("06:00 PM - 09:00 PM");
-  missing registrationNumber.
-- Dr. Ratnakar: Missing "Hernia Repair (Open & Laparoscopic)" in proceduresOffered
-  (line 200 is an empty line!); missing follow-up fee ₹50 mention; missing
-  registrationNumber.
-- Dr. Javeria Fatimah: Missing "Menopausal Health" in conditionsTreated; missing
-  "Ultrasound" in proceduresOffered (if performed/listed under Gynaecology).
-- Dr. Surekha Meena: Missing follow-up fee ₹50 mention; missing registrationNumber.
-- Dr. Himanshu Verma: Missing follow-up fee ₹50 mention; missing registrationNumber.
-- Dr. Rajendran Pillai: Missing registrationNumber.
-- All 6 doctors: Missing hospital-domain official email.
-
-C. Missing from data/procedure.ts
----------------------------------
-- Partial knee replacement is missing (DOCX Section 3 explicitly lists "Total and
-  partial knee replacement"; procedure.ts only has total-knee-replacement).
-- ALL non-orthopedic procedures from the DOCX are missing:
-  * General & Laparoscopic Surgery: Laparoscopic gallbladder removal, Hernia repair
-    (open & laparoscopic), Appendectomy, Proctology procedures.
-  * Gynaecology & Obstetrics: Normal and operative delivery, Ultrasound (with
-    PCPNDT disclaimer).
-- Reference to Dr. Himanshu Verma alongside Dr. Saamarthya Gupta for shared
-  orthopedic procedures (replacement, arthroscopy, fracture fixation).
-- Complete, non-truncated metaDescription strings (all 26 end in "...").
-- Standard medical disclaimer (DOCX Section 14).
-
-D. General Hospital Information Missing Across the Site (DOCX Sections 1, 2, 9–14)
------------------------------------------------------------------------------------
-- Shivatmay Public Charitable Trust attribution (missing from About & Footer).
-- Free meals for every admitted patient (3 meals a day at no charge, regardless of
-  treatment or payment method; dietary requests via ward sister) — completely missing.
-- Dedicated Insurance & Cashless Treatment page (48-hr planned pre-auth, 24-hr
-  emergency notification, 4-step process, insurer-decided coverage caveat, insurer/
-  TPA logo strip, insurance desk contact — and NO published approval time).
-- Patient Information page/section (what to bring checklist, planned vs emergency
-  admission, same-day lab/imaging reports, free meals, visiting hours).
-- Emergency red-flag symptom list (6 emergency indicators from DOCX Section 11).
-- Facility capacities & operational constants (inpatient beds, ICU beds, HDU beds,
-  OT count, year of establishment, standard OPD hours, visiting hours, confirmed
-  phone numbers, hospital-domain email).
-- Standard condition-page disclaimer & PCPNDT Act disclaimer (DOCX Section 14).
 
 ================================================================================
-5. WHAT NEEDS TO BE ADDED
+SECTION 3: KEYWORD CLUSTERS & SEARCH INTENT (BOTH PAGES)
 ================================================================================
 
-1. data/servicesData.ts (preserving ServiceItem & ProblemItem interfaces):
-   - Add metaDescription to Orthopedics and General Medicine, and align all 5
-     metaDescription fields to DOCX Section 13 (<155 chars).
-   - Add missing DOCX department FAQs to all 5 services (see Section 8).
-   - Add department facilities, walk-in OPD booking guidance, and Ayushman Bharat
-     PM-JAY eligibility clarity in service descriptions/why/steps.
-   - Add missing condition entries if user chooses to keep full problem coverage:
-     * Orthopedics: "Fractures & Trauma"
-     * Gynaecology: "Menstrual Irregularities & Menopausal Health"
-     * Paediatrics: "Childhood Fevers & Diarrhoea" (or separate entries)
-     * General Medicine: "Respiratory & Chest Infections", "Older Adult Care"
-     * General Surgery: "Emergency & Acute Abdominal Surgery"
-   - Note Dr. Himanshu Verma in Orthopedics department overview/why/FAQs (since
-     ServiceItem.doctor is a single object for the department card, keep the primary
-     doctor object schema intact and list both consultants in department copy/FAQs).
+NOTE: Exact search volumes and keyword difficulty must be pulled from Google
+Keyword Planner / GSC for Saharanpur, UP. No estimated numbers are fabricated.
 
-2. data/doctors.ts (preserving Doctor interface):
-   - Add opdTimings.evening: "06:00 PM - 09:00 PM" to Dr. Saamarthya Gupta.
-   - Restore/add "Hernia Repair (Open & Laparoscopic)" to Dr. Ratnakar's
-     proceduresOffered (replacing the blank line at line 200).
-   - Add "Menopausal Health" to Dr. Javeria Fatimah's conditionsTreated.
-   - Add confirmed medical registrationNumber values for all 6 doctors.
-   - Add confirmed follow-up fee window (₹50 within [X]) consistently across all
-     6 doctors' bios/FAQs.
-   - Replace Gmail with confirmed hospital-domain email on all 6 entries.
+--------------------------------------------------------------------------------
+3.1 PAGE 1: TOTAL HIP REPLACEMENT SURGERY & COST IN SAHARANPUR
+--------------------------------------------------------------------------------
+Primary Target Keywords:
+  - total hip replacement cost in saharanpur
+  - total hip replacement surgery in saharanpur
 
-3. data/procedure.ts (preserving Procedure interface):
-   - Add "partial-knee-replacement" (Orthopaedics).
-   - Subject to user choosing Option B in Section 9/10: add General Surgery
-     procedures (laparoscopic gallbladder removal, open & laparoscopic hernia repair,
-     appendectomy, proctology procedures) and Gynaecology procedures/services
-     (normal & operative delivery, obstetric/gynaecological ultrasound with PCPNDT
-     disclaimer), plus update app/procedure/[slug]/page.tsx & DoctorDisclaimer.tsx.
+Money / Commercial Cost Cluster (target via H1, H2, pricing table):
+  - hip replacement surgery cost in saharanpur
+  - hip joint replacement price saharanpur
+  - hip replacement charges in saharanpur
+  - hip replacement package in saharanpur
+  - affordable hip replacement surgery saharanpur
+  - low cost hip replacement in saharanpur
+  - total hip arthroplasty cost saharanpur
+  - hip replacement hospital in saharanpur
 
-4. General Website Pages (Outside the 3 Data Files — Phase 2 if approved):
-   - Add Trust name + Free 3 Meals/Day policy + confirmed bed/OT/ICU/HDU counts +
-     all 6 doctors to About page and Homepage.
-   - Create /insurance page (or section) matching DOCX Section 10.
-   - Create /patient-information page (or integrate into /book-appointment) matching
-     DOCX Section 9.
-   - Add Emergency red-flag list & confirmed phones/email to Contact page.
-   - Add site-wide condition disclaimer and PCPNDT Act disclaimer (DOCX Section 14).
+Scheme / Insurance / Charitable Cluster:
+  - hip replacement under ayushman bharat saharanpur
+  - pm-jay hip replacement hospital saharanpur
+  - cashless hip replacement surgery saharanpur
+  - charitable hospital hip replacement saharanpur
+  - ayushman card se kulhe ka operation saharanpur
+
+Clinical / Implant / Procedure Modifiers:
+  - cemented vs uncemented hip replacement cost
+  - ceramic vs metal hip implant cost saharanpur
+  - bipolar hemiarthroplasty vs total hip replacement cost
+  - hip replacement for avascular necrosis (AVN) saharanpur
+  - hip fracture replacement surgery saharanpur
+
+Hindi / Hinglish Local Queries:
+  - kulhe ka operation kharcha saharanpur
+  - kulhe badalne ka operation saharanpur
+  - hip replacement mein kitna kharcha aata hai saharanpur
+
+Informational / PAA Questions (map to H2s & FAQs):
+  - What is included in a total hip replacement hospital package?
+  - Is total hip replacement covered under Ayushman Bharat PM-JAY?
+  - How much does the hip implant itself affect total cost?
+  - Which tests are required before hip replacement surgery?
+  - How many days of hospital stay are typically planned?
+  - Are inpatient meals and follow-up visits charged separately?
+
+--------------------------------------------------------------------------------
+3.2 PAGE 2: TOTAL KNEE REPLACEMENT SURGERY & COST IN SAHARANPUR
+--------------------------------------------------------------------------------
+Primary Target Keywords:
+  - total knee replacement cost in saharanpur
+  - total knee replacement surgery in saharanpur
+
+Money / Commercial Cost Cluster (target via H1, H2, pricing table):
+  - knee replacement surgery cost in saharanpur
+  - knee joint replacement price saharanpur
+  - knee replacement charges in saharanpur
+  - knee replacement package in saharanpur
+  - affordable knee replacement surgery saharanpur
+  - low cost knee replacement in saharanpur
+  - single knee replacement cost saharanpur (unilateral TKR)
+  - both knee replacement cost saharanpur (bilateral TKR)
+  - knee replacement hospital in saharanpur
+
+Scheme / Insurance / Charitable Cluster:
+  - knee replacement under ayushman bharat saharanpur
+  - pm-jay knee replacement hospital saharanpur
+  - ayushman card knee replacement saharanpur
+  - cashless knee replacement surgery saharanpur
+  - charitable hospital knee replacement saharanpur
+
+Clinical / Implant / Procedure Modifiers:
+  - unilateral vs bilateral knee replacement cost
+  - partial vs total knee replacement cost saharanpur
+  - knee implant types and cost (Indian vs imported, high-flex, titanium)
+  - osteoarthritis knee replacement surgery saharanpur
+
+Hindi / Hinglish Local Queries:
+  - ghutne badalne ka kharcha saharanpur
+  - ghutne ka operation cost saharanpur
+  - ghutne ke operation mein kitna paisa lagta hai saharanpur
+  - dono ghutne badalne ka kharcha saharanpur
+
+Informational / PAA Questions (map to H2s & FAQs):
+  - What is the difference in cost between one knee and both knees?
+  - Is knee replacement covered under Ayushman Bharat PM-JAY?
+  - What documents are needed at the Ayushman / TPA desk?
+  - What is typically included vs excluded in a knee replacement package?
+  - How do I know if I need partial vs total knee replacement?
+  - Are meals provided free during the hospital stay?
+
+--------------------------------------------------------------------------------
+3.3 4-LAYER SEARCH INTENT MAP (HOW ONE PAGE SERVES THE WHOLE JOURNEY)
+--------------------------------------------------------------------------------
+Layer 1 — Informational  : "What is THR/TKR, when is it advised vs physio?"
+Layer 2 — Commercial     : "What does it cost in Saharanpur? What affects the
+                           bill? Unilateral vs bilateral? Implant types?"
+Layer 3 — Trust / Local  : "Which hospital at Jail Chungi, Dehradun Road?
+                           Who is the MS/FIJR surgeon? Ayushman accepted?"
+Layer 4 — Transactional  : "Book Rs. 100 OPD evaluation / Visit Ayushman desk /
+                           Call +91 89288 72030 for an itemized estimate."
+
 
 ================================================================================
-6. WHAT NEEDS TO BE CORRECTED OR REMOVED
-   (INCLUDING MANDATORY AGENTS.md RESTRICTED CONTENT AUDIT)
+SECTION 4: AVOIDING DUPLICATE PAGES & CANNIBALIZATION (ONE PAGE, ALL MONEY TERMS)
+================================================================================
+
+4.1 NEVER Create Separate URLs for Synonym Cost Keywords
+DO NOT build separate pages like:
+  - /low-cost-knee-replacement-saharanpur         (BAD — cannibalizes)
+  - /affordable-knee-replacement-saharanpur       (BAD — thin duplicate)
+  - /knee-replacement-package-saharanpur          (BAD — splits backlinks)
+  - /knee-replacement-price-saharanpur            (BAD — confuses Google)
+  - /knee-replacement-cost-deoband                (BAD — doorway page)
+
+When multiple URLs chase the same intent, Google splits ranking signals across
+them and ranks NONE of them strongly. ONE comprehensive, authoritative page per
+procedure ranks for ALL money synonyms simultaneously.
+
+4.2 Keyword-to-Section Mapping (One Page Covers Every Money Keyword)
+  Keyword Variation               Where It Lives Naturally on the SAME Page
+  ------------------------------  ----------------------------------------------
+  total [hip/knee] replacement    Title, H1, URL/slug, Intro, MedicalProcedure
+    cost in saharanpur              schema
+  surgery / operation             H1, intro paragraph, procedure explanation H2
+  price / charges / expenses      Itemized Cost Components Table H2
+  package                         "What Is Included in the Surgery Package" H2
+  affordable / low cost /         Intro value box (Rs. 100 OPD, free meals,
+    charitable hospital             Ayushman PM-JAY, transparent billing)
+  Ayushman Bharat / PM-JAY /      Dedicated "Ayushman Bharat PM-JAY & Cashless
+    cashless / insurance            Insurance" H2 + FAQ
+  implant cost / cemented vs      "Implant & Procedure Options Comparison" H2
+    uncemented / bilateral          + comparison table
+  hospital in saharanpur /        Surgeons H2 + Location (Jail Chungi, Dehradun
+    Jail Chungi                     Road) + Hospital schema link
+  ghutne / kulhe ka kharcha       Hindi Summary section ("हिन्दी सारांश")
+
+4.3 CRITICAL CODEBASE DECISION FOR YOUR EXISTING NEXT.JS SITE
+Your site ALREADY has these two routes in data/procedure.ts:
+  1. /procedure/total-hip-replacement   (currently ~250 words, NO cost info)
+  2. /procedure/total-knee-replacement  (currently ~250 words, NO cost info;
+                                         NOTE: current title is 74 chars —
+                                         over the 70-char AGENTS.md limit!)
+
+Do NOT leave those thin AND create brand-new competing URLs. Choose ONE option:
+
+  OPTION A — RECOMMENDED (Zero Cannibalization, Keeps Existing Indexing):
+    Upgrade /procedure/total-hip-replacement and
+    /procedure/total-knee-replacement directly into your flagship Surgery + Cost
+    + Ayushman Bharat pages. Update their title, metaDescription, H1, H2
+    sections, pricing tables, Hindi summary, and FAQs.
+
+  OPTION B — IF YOU MUST HAVE "-cost-in-saharanpur" IN THE URL SLUG:
+    Create /procedure/total-hip-replacement-cost-in-saharanpur and
+    /procedure/total-knee-replacement-cost-in-saharanpur (or /treatment/...),
+    AND immediately add permanent 301 redirects in next.config.ts:
+      /procedure/total-hip-replacement  -> new THR cost URL (301)
+      /procedure/total-knee-replacement -> new TKR cost URL (301)
+    Update all internal links to point straight to the new URLs.
+    Never leave both old and new URLs live at the same time.
+
+4.4 Clear Page-Role Boundaries Across Your Website
+  /services/orthopedics                    -> Department hub (broad ortho terms)
+  /services/orthopedics/knee-pain-arthritis-> Condition guide (early symptoms)
+  /services/orthopedics/hip-shoulder-pain  -> Condition guide (early symptoms)
+  /procedure/total-hip-replacement         -> Flagship THR Surgery + Cost page
+  /procedure/total-knee-replacement        -> Flagship TKR Surgery + Cost page
+  /procedure/partial-knee-replacement      -> Distinct surgical option (cross-link
+                                              with TKR, explain who qualifies)
+  /doctor/dr-saamarthya-gupta              -> Surgeon E-E-A-T profile
+  /doctor/dr-himanshu-verma                -> Surgeon E-E-A-T profile
+  /insurance (future recommended page)     -> Full PM-JAY & TPA cashless hub
+
+
+================================================================================
+SECTION 5: EXACT PAGE STRUCTURE, METADATA & SCHEMA BLUEPRINT
 ================================================================================
 
 --------------------------------------------------------------------------------
-PART A: AGENTS.md RESTRICTED WEBSITE CONTENT REPORT
-        [DO NOT AUTO-CHANGE — REQUIRES EXPLICIT USER APPROVAL]
+5.1 PAGE 1: TOTAL HIP REPLACEMENT SURGERY & COST IN SAHARANPUR
 --------------------------------------------------------------------------------
-Per AGENTS.md ("Restricted Website Content — Do Not Change Automatically") and
-DOCX Compliance Note (NMC October 2026 guidelines), the following restricted
-content currently exists in the inspected files:
+Recommended URL   : /procedure/total-hip-replacement  (Option A)
+SEO <title>       : Total Hip Replacement Cost & Surgery in Saharanpur – ₹100 OPD
+                    (61 characters — strictly under 70!)
+Alternative title : Total Hip Replacement Surgery & Cost in Saharanpur (50 chars)
+Meta Description  : Total hip replacement surgery & cost guide at Saharanpur
+                    Charitable Hospital, Jail Chungi. Ayushman Bharat PM-JAY,
+                    ₹100 OPD & free meals for patients.
+                    (150 characters — under 155!)
+H1                : Total Hip Replacement Surgery and Cost in Saharanpur
 
-1. PATIENT TESTIMONIALS / REVIEWS:
-   - Where: data/servicesData.ts lines 569–588 (Orthopedics testimonials array:
-     "Rajesh K.", "Sunita M.", "Amit S." with 5-star ratings);
-     data/servicesData.ts lines 1150, 1437, 1739 (comments: "// add real patient reviews here").
-     (Also noted outside data/: data/footerData.tsx lines 63–69 googleRating: 4.9,
-     googleReviews: 1500; app/page.tsx PatientStories, PatientTestimonials, TreatmentResults.)
-   - Why restricted: AGENTS.md prohibits patient testimonials, ratings, or anonymous
-     patient quotes; NMC October 2026 guidelines prohibit testimonials.
-   - Suggested factual alternative: Set testimonials: [] in Orthopedics (preserves
-     ServiceItem schema; EevrySubService.tsx hides the section when empty) and
-     remove placeholder review comments.
-
-2. PROMOTIONAL TITLES / BADGES:
-   - Where:
-     * data/servicesData.ts lines 113, 119, 543, 593 ("Senior Consultant Surgeon &
-       Chief Surgeon", badge: "CHIEF SURGEON").
-     * data/servicesData.ts lines 916, 921, 1153, 1154 ("Chief Consultant Pediatrician",
-       badge: "HEAD OF PEDIATRICS", "lead child specialist").
-     * data/servicesData.ts lines 1491, 1496, 1742, 1743 ("Chief Laparoscopic & General
-       Surgeon", badge: "LEAD SURGEON", "lead laparoscopic and general surgeon").
-     * data/doctors.ts lines 118, 122 ("Senior General Medicine"), line 183 ("Expert
-       general surgeon"), line 306 ("Dedicated Paediatrician").
-     * (Also noted in UI components: DoctorDisclaimer.tsx line 73 fallback "Senior
-       Consultant Surgeon & Chief Surgeon"; DoctorSpecialist.tsx lines 38, 41, 58
-       "CHIEF SURGEON", "CHIEF CONSULTANT", "EXPERT CLINICAL LEADERSHIP".)
-   - Why restricted: AGENTS.md prohibits "LEAD SURGEON", "Chief Surgeon", or similar
-     self-promotional labels; DOCX Section 8 states "No adjectives, no philosophy
-     statements, no badges."
-   - Suggested factual alternative: Use plain specialty titles ("Orthopaedic Surgeon",
-     "Gynaecologist and Obstetrician", "Paediatrician", "Physician (General Medicine)",
-     "General and Laparoscopic Surgeon") and set doctor.badge to "" (empty string —
-     EevrySubService.tsx line 319 conditionally hides the badge when empty) or neutral
-     department name.
-
-3. SUPERLATIVE CLAIMS & PROMOTIONAL ADJECTIVES:
-   - Where:
-     * data/servicesData.ts line 1493: "10+ Years Surgical Excellence" (verbatim
-       banned phrase listed in AGENTS.md!).
-     * data/servicesData.ts line 91: "best orthopedic hospital in Saharanpur".
-     * data/servicesData.ts lines 85 ("Advanced Orthopedic Care"), 905 ("Comprehensive
-       child healthcare"), 1134 ("Gentle, expert care"), 1162 ("advanced Neonatal
-       Intensive Care Unit"), 1477 ("Advanced laparoscopic..."), 1494 ("Precision
-       surgery with minimal scars and rapid patient mobilization"), 1505 ("Advanced
-       single-incision laparoscopic corrections"), 1711 ("Safe, modern surgery with
-       a focus on faster recovery"), 1755 ("fixed, affordable cash packages with zero
-       hidden fees").
-     * data/servicesData.ts lines 114, 544, 593 & data/doctors.ts lines 49, 55, 56,
-       81, 85 ("Gold Medallist" — omitted from DOCX; confirm if factual credential
-       or should be removed to align with DOCX).
-     * (Also noted outside data/: app/page.tsx lines 23, 27, 30 "Best hospital in
-       Saharanpur" / "Top hospital in Saharanpur"; app/about-us/page.tsx line 208
-       "tertiary-level multi-specialty services... Gold Medallist".)
-   - Why restricted: AGENTS.md prohibits superlative/promotional claims like "10+ Years
-     Surgical Excellence"; NMC prohibits superlatives.
-   - Suggested factual alternative: Plain, verifiable statements from DOCX (e.g.,
-     "10 years of surgical experience", "Orthopaedics and Joint Replacement",
-     "Open and laparoscopic surgery").
-
-4. GUARANTEED OUTCOMES & RECOVERY TIMELINES:
-   - Where:
-     * data/servicesData.ts line 919: "ensuring every child grows up healthy, strong,
-       and resilient".
-     * data/servicesData.ts line 1751: "significantly reduced post-operative pain...
-       Most patients are discharged within 24 to 48 hours."
-     * data/doctors.ts line 223: "Patients experience significantly reduced
-       postoperative pain, minimal scarring, minimal blood loss, shorter hospital
-       stays, and a much faster return to regular work."
-   - Why restricted: AGENTS.md prohibits statements suggesting guaranteed medical
-     results or recovery timelines; DOCX compliance note prohibits outcome claims.
-   - Suggested factual alternative: State neutrally that laparoscopic surgery uses
-     small incisions and a camera, and that recovery time and hospital stay depend
-     on the procedure and individual clinical assessment.
-
-5. KEYWORD BLOCKS / KEYWORD-STUFFED ARRAYS:
-   - Where:
-     * data/servicesData.ts lines 86–98 (orthopedics), 127–135 (knee-pain), 213–218
-       (ligament-tears), 288–300 (sports-injury), 390–396 (chronic-back-pain),
-       467–473 (hip-shoulder-pain), 622–634 (gynaecology), 894–903 (pediatrics),
-       1179–1189 (general-physician), 1466–1475 (general-surgery).
-     * (Also noted outside data/: app/services/[slug]/[category]/page.tsx lines
-       110–121; app/page.tsx lines 20–31; app/about-us/page.tsx lines 13–22.)
-   - Why restricted: AGENTS.md states "Do not add keyword-stuffed blocks or sections";
-     DOCX Section 13 states "No keyword lists anywhere."
-   - Suggested factual alternative: Set keywords: [] on all ServiceItem and ProblemItem
-     entries (keywords is optional in both interfaces; pages render normally without
-     keyword meta arrays).
+11-Section Page Wireframe (H2 / H3):
+  1. Hero + At-a-Glance Summary Card
+     - Direct 2–3 sentence intro answering cost, hospital, location
+       (Jail Chungi, Dehradun Road, Saharanpur), OPD fee (Rs. 100), and free meals.
+     - 4 quick cards: First OPD Rs. 100 | Follow-up Rs. 50 (7 days) |
+       Ayushman Bharat PM-JAY Eligible | Free Meals (3x Daily for Inpatients).
+     - Buttons: "Book Rs. 100 OPD Evaluation" + "Call +91 89288 72030".
+  2. H2: How Much Does Total Hip Replacement Cost in Saharanpur?
+     - Direct citable answer paragraph (130–180 words) explaining how total cost
+       depends on implant, room category, surgical complexity, and payment route.
+     - Table: Hospital Package Estimate by Tier / Room Category
+       [CONFIRM WITH HOSPITAL ADMIN] + context note comparing typical Saharanpur
+       city ranges (~Rs. 80,000 – Rs. 2,00,000+ depending on facility/implant).
+  3. H2: Itemized Cost Breakdown — What Is Included vs Billed Separately
+     - Table covering: Pre-op diagnostics/X-ray/ECG, Surgeon & anaesthetist
+       fee, OT & consumables, Implant/prosthesis, Ward/room stay, Routine
+       medicines, Inpatient meals (Rs. 0 — Free), Post-op physiotherapy.
+  4. H2: Key Factors That Affect Total Hip Replacement Charges
+     - H3: Implant Type & Material (metal-on-poly, ceramic, dual mobility)
+     - H3: Procedure Type (Cemented vs Uncemented vs Hybrid vs Bipolar)
+     - H3: Room Category (General Ward vs Semi-Private vs Private)
+     - H3: Medical Fitness, Pre-existing Conditions & Trauma vs Arthritis
+  5. H2: Hip Replacement Options Comparison (Table)
+     - Cemented THR | Uncemented THR | Hybrid THR | Bipolar Hemiarthroplasty
+       (columns: Typical clinical use, Fixation method, Relative cost driver).
+  6. H2: Ayushman Bharat PM-JAY & Cashless Health Insurance
+     - Clear 4-step process: Bring PM-JAY/Insurance card + photo ID -> OPD
+       evaluation & X-ray -> Hospital submits pre-authorisation -> Insurer /
+       PM-JAY authority decides approval & covered amount.
+     - Note: Do NOT promise approval times or zero out-of-pocket charges for
+       upgrades outside scheme guidelines.
+  7. H2: Hospital Facilities & Free Meals for Admitted Patients
+     - Operating theatres, ICU/HDU, inpatient wards, in-house digital X-ray &
+       pathology lab (most reports same day), physiotherapy support, pharmacy,
+       24-hour casualty, and 3 free meals/day for every admitted patient.
+  8. H2: Who May Need Total Hip Replacement & Pre-Surgery Assessment
+     - Conditions (osteoarthritis, avascular necrosis, selected hip fractures,
+       rheumatoid arthritis), when non-surgical care is tried first, required
+       pre-op workup (X-ray, blood panel, ECG, physician fitness).
+  9. H2: Orthopaedic Surgeons & OPD Timings at Saharanpur Charitable Hospital
+     - Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR) + registration no.
+       [CONFIRM] + OPD hours + link to /doctor/dr-saamarthya-gupta
+     - Dr. Himanshu Verma (MBBS, MS Orthopaedics) + registration no. [CONFIRM]
+       + OPD hours + link to /doctor/dr-himanshu-verma
+ 10. H2: Recovery, Physiotherapy & Risks (Factual — No Guarantees)
+     - Individualised rehabilitation plan, mobilisation guidance, honest list of
+       possible risks (infection, blood clots, dislocation, leg-length
+       difference, implant loosening, nerve injury, persistent pain).
+ 11. H2: हिन्दी सारांश (Hindi Summary)
+     - 4–5 simple factual sentences mentioning कुलहे का ऑपरेशन / हिप रिप्लेसमेंट,
+       सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड), ₹100 OPD,
+       आयुष्मान भारत PM-JAY, और भर्ती मरीजों के लिए निःशुल्क भोजन।
+ 12. H2: Frequently Asked Questions (8–10 PAA-backed Q&As)
+     - Mirrors FAQPage schema 1:1.
+ 13. Final CTA Strip: Walk in to OPD, book at /book-appointment, or call
+     +91 89288 72030. Note catchment towns served (Deoband, Behat, Nakur,
+     Gangoh, Rampur Maniharan).
 
 --------------------------------------------------------------------------------
-PART B: NON-RESTRICTED FACTUAL CORRECTIONS & CLEANUPS (PENDING APPROVAL)
+5.2 PAGE 2: TOTAL KNEE REPLACEMENT SURGERY & COST IN SAHARANPUR
 --------------------------------------------------------------------------------
-- Fix Dr. Saamarthya Gupta opdTimings in doctors.ts to include evening
-  "06:00 PM - 09:00 PM".
-- Fix Dr. Ratnakar FAQ line 227 ("07:00 PM" -> "06:00 PM") and restore missing
-  "Hernia Repair (Open & Laparoscopic)" at doctors.ts line 200.
-- Fix Dr. Surekha Meena FAQ line 353 ("10:00 AM" -> "11:00 AM") and align
-  app/services/[slug]/page.tsx line 250 ("10:00" -> "11:00").
-- Standardize follow-up fee validity window across all files once confirmed by user.
-- Resolve/remove unconfirmed NICU, Gynaecology laparoscopy/Pap smear/infertility,
-  single-incision/laser proctology, PRP, and Dr. Himanshu Verma extra sub-specialties
-  pending user confirmation.
-- Replace Hinglish problem descriptions in servicesData.ts (lines 138, 303) with
-  clear English matching the rest of the site (while keeping hindiSummary/aboutHindi
-  if desired).
-- Replace truncated metaDescription strings ending in "..." across all 26 entries
-  in procedure.ts, and change "| Dr. Saamarthya Gupta" in procedure.ts titles to
-  "| SCHARI".
-- Replace Gmail address across doctors.ts (and other files) once official hospital
-  domain email is confirmed.
-- Reconcile phone number conflict (+91 89288 72030 vs +91 98370 45239).
-- Decide on commented-out Urology block in servicesData.ts (lines 1763–1972).
+Recommended URL   : /procedure/total-knee-replacement  (Option A)
+SEO <title>       : Total Knee Replacement Cost & Surgery in Saharanpur – ₹100 OPD
+                    (62 characters — strictly under 70!)
+Alternative title : Total Knee Replacement Surgery & Cost in Saharanpur (51 chars)
+Meta Description  : Total knee replacement surgery & cost guide at Saharanpur
+                    Charitable Hospital, Jail Chungi. Unilateral/bilateral,
+                    Ayushman PM-JAY, ₹100 OPD & free meals.
+                    (153 characters — under 155!)
+H1                : Total Knee Replacement Surgery and Cost in Saharanpur
+
+11-Section Page Wireframe (tailored to TKR):
+  Same high-converting structure as Section 5.1, with knee-specific upgrades:
+  - H2 Cost Table: Separate rows for Unilateral (One Knee) vs Bilateral (Both
+    Knees, staged or simultaneous) [CONFIRM WITH HOSPITAL ADMIN], plus public
+    Saharanpur market range context (~Rs. 1.75L–4.5L single / ~Rs. 3.5L–6.5L
+    both, clearly labeled as regional market context, not a hospital quote).
+  - H2 Comparison Table: Total Knee Replacement (TKR) vs Partial Knee
+    Replacement (PKR) vs Non-Surgical Care (physiotherapy, medicines, weight
+    management, injections). Link directly to /procedure/partial-knee-replacement.
+  - H2 Implant Materials & Factors: Standard Indian vs imported implants,
+    cobalt-chrome / titanium options, fixed vs mobile bearing, room category,
+    unilateral vs bilateral, pre-existing conditions (diabetes/BP management
+    with in-house General Medicine support).
+  - H2 Ayushman Bharat PM-JAY & Cashless TPA Process (same accurate wording).
+  - H2 Free Meals & In-House Facilities (3 free meals/day, X-ray, lab, physio).
+  - H2 Orthopaedic Surgeons & OPD Timings (Dr. Saamarthya Gupta & Dr. Himanshu
+    Verma).
+  - H2 Rehabilitation & Risks (no fixed timelines or outcome guarantees).
+  - H2 हिन्दी सारांश: घुटने बदलने का ऑपरेशन (टोटल नी रिप्लेसमेंट), एक व दोनों घुटनों
+    की जांच, जेल चुंगी देहरादून रोड, ₹100 OPD, आयुष्मान भारत PM-JAY, और भर्ती
+    मरीजों के लिए निःशुल्क भोजन।
+  - H2 Frequently Asked Questions (8–10 PAA-backed Q&As) + CTA strip.
+
+--------------------------------------------------------------------------------
+5.3 JSON-LD STRUCTURED DATA (SCHEMA.ORG) PLAN
+--------------------------------------------------------------------------------
+Reuse the existing @id entity graph so there are zero conflicting hospital
+definitions across pages:
+  1. MedicalWebPage:
+     - "@id": "{pageUrl}#webpage"
+     - "datePublished", "dateModified" (real edit dates only!)
+     - "lastReviewed": "YYYY-MM-DD"
+     - "reviewedBy": { "@type": "Physician", "@id": ".../doctor/dr-saamarthya-gupta#physician", "name": "Dr. Saamarthya Gupta" }
+     - "about": { "@id": "{pageUrl}#procedure" }
+     - "publisher": { "@id": "https://www.schari.in/#hospital" }
+  2. MedicalProcedure:
+     - "@id": "{pageUrl}#procedure"
+     - "name": "Total Hip Replacement" / "Total Knee Replacement"
+     - "alternateName": ["Total Hip Arthroplasty", ...] / ["TKR", "Total Knee Arthroplasty"]
+     - "procedureType": "SurgicalProcedure"
+     - "bodyLocation": "Hip joint" / "Knee joint"
+     - "preparation", "howPerformed", "followup"
+  3. FAQPage (valid for healthcare websites):
+     - Matches the visible on-page FAQ questions & answers word-for-word.
+  4. BreadcrumbList:
+     - Home -> Orthopaedics & Joint Replacement -> Total Hip/Knee Replacement
+
 
 ================================================================================
-7. WHICH INFORMATION BELONGS IN WHICH FILE AND SECTION
+SECTION 6: PRICING PRESENTATION, FACT-CHECK LIST & COMPLIANCE
 ================================================================================
 
-1. data/servicesData.ts (Department & Condition Education Intent)
-   - Belongs here:
-     * Department title, factual subtitle, concise description, metaDescription (<155 chars).
-     * Department-level conditions treated, department facilities (OT, beds, X-ray,
-       ultrasound, lab, physiotherapy, 24-hr emergency cover), walk-in OPD booking
-       guidance, and department-level FAQs (PM-JAY eligibility, diagnostic facilities,
-       emergency access, newborn paediatric check).
-     * Minimal, factual doctor reference object (name, plain specialty title,
-       qualification, factual experience, neutral summary, image, empty/neutral badge,
-       url to /doctor/[slug]) — NO long doctor bio or duplicate doctor FAQs.
-     * Condition educational articles (problems[]) following DOCX Section 12 4-part
-       structure (What it is / Common causes / When to see a doctor / How it is
-       assessed and treated + Disclaimer).
+6.1 How to Present Pricing Transparently (Trust = Higher Conversion)
+1. Above-the-Fold At-a-Glance Strip:
+   Show the 4 confirmed facts immediately so patients trust the page fast:
+     - First OPD Consultation   : Rs. 100
+     - Follow-up (within 7 days): Rs. 50
+     - Ayushman Bharat PM-JAY   : Eligible cashless care
+     - Inpatient Meals          : Free (3 meals/day for every admitted patient)
+     - Surgery Package Estimate : [CONFIRM WITH HOSPITAL ADMIN]
+2. Itemized Inclusions vs Exclusions Table:
+   Explicitly mark every line item as [Included] / [Depends on Package] /
+   [Billed Separately] so families do not fear hidden charges.
+3. Payment-Route Comparison Table (4 columns):
+   Self-Pay | Private Health Insurance (Cashless TPA) | Ayushman Bharat PM-JAY
+   (Show: Documents needed, Who decides approval, Upgrade/top-up rule, Meals.)
+4. Written Estimate Rule:
+   State clearly: "An exact, itemised written estimate is provided after an OPD
+   examination and X-ray review by the orthopaedic surgeon. Coverage, approval,
+   and payable amounts under insurance or PM-JAY are decided by the insurer or
+   scheme authority."
 
-2. data/doctors.ts (Consultant / Physician Profile Intent)
-   - Belongs here:
-     * Doctor name, specialty, plain doctorType, Qualification, factual Experience,
-       registrationNumber, languagesSpoken, consultationFee + follow-up policy,
-       exact opdTimings (morning/evening), official hospital email, address, videoUrl.
-     * Concise, factual doctor bio (about / aboutHindi) per DOCX Section 8.
-     * Doctor-specific conditionsTreated and proceduresOffered.
-     * Doctor-specific FAQs (who the doctor is, qualifications, exact OPD hours/days,
-       consultation fee, what reports to bring, how to book with this doctor).
-   - Does NOT belong here: Generic disease tutorials, hospital-wide facility lists,
-     or marketing claims.
+6.2 Pre-Publishing Hospital Admin Fact-Check List
+Confirm ALL of these before removing placeholders and publishing:
+  [ ] Verified self-pay package range for Total Hip Replacement (cemented /
+      uncemented) by room category (General Ward vs Private).
+  [ ] Verified self-pay package range for Total Knee Replacement — Unilateral
+      (1 knee) and Bilateral (both knees) — by room category.
+  [ ] Exact list of what IS included vs excluded (implant brand/tier, OT,
+      blood units, ICU if needed, pre-op tests, post-op physiotherapy, meds).
+  [ ] Current list of empanelled health insurers and TPAs.
+  [ ] Exact Ayushman Bharat PM-JAY desk phone number, hours, and location.
+  [ ] Medical registration numbers for Dr. Saamarthya Gupta & Dr. Himanshu Verma.
+  [ ] Confirmation of exact OPD hours for both orthopaedic surgeons.
+  [ ] Real, non-stock photographs of OT, inpatient ward, digital X-ray, and
+      physiotherapy area (do not use stock/copied images).
 
-3. data/procedure.ts (Specific Medical Procedure Intent)
-   - Belongs here:
-     * Procedure-specific patient guides: heading, originalName, shortDescription,
-       complete metaDescription (<155 chars), structured sections (when considered,
-       how performed, aftercare & warning signs, risks/limitations, medical
-       disclaimer), and procedure-specific FAQs.
-   - Does NOT belong here: Full doctor CVs, department overviews, or hospital-wide
-     FAQs.
+6.3 Non-Negotiable Compliance Checklist (NMC + AGENTS.md)
+  [x] No patient testimonials, ratings, or quotes on either page.
+  [x] No "Lead Surgeon", "Chief Surgeon", or promotional badges.
+  [x] No superlatives ("best", "#1", "top", "cheapest", "most affordable").
+  [x] No guaranteed outcomes, pain-free promises, fixed recovery/discharge
+      timelines, or fixed insurer approval times.
+  [x] No keyword-stuffed lists or hidden text.
+  [x] Use "Saharanpur Charitable Hospital" / "Charitable Hospital" in visible
+      patient-facing copy (not "SCHARI").
+  [x] Always write "Jail Chungi, Dehradun Road" (never bare road name alone).
+  [x] Every SEO title strictly under 70 characters; meta description <= 155 chars.
+  [x] Every medical disclaimer visible: general information, not medical advice.
 
-4. Other Website Sections (General / Institutional / Operational Info)
-   - Homepage (app/page.tsx & components/(Homepage)/*):
-     5 departments, facility counts, Free 3 Meals/Day policy, Ayushman Bharat &
-     insurer logo strip, 24-hr emergency phone, address, standard OPD hours.
-   - About Page (app/about-us/page.tsx & AboutHospital.tsx):
-     Shivatmay Public Charitable Trust, year of establishment, catchment towns
-     (Saharanpur, Deoband, Behat, Nakur, Gangoh), charitable fee model, full
-     facility inventory, Free Meals policy, all 6 doctors in JSON-LD.
-   - Insurance & Cashless Page (NEW recommended route /insurance, DOCX Section 10):
-     Empanelled insurers/TPAs, 48-hr planned vs 24-hr emergency pre-auth process,
-     4-step workflow, what to bring, policy coverage caveat, insurance desk contact
-     (NO published approval time).
-   - Patient Information (NEW route /patient-information or inside /book-appointment,
-     DOCX Section 9): Fees & follow-up window, PM-JAY, insurance summary, what to
-     bring checklist, planned vs emergency admission, same-day reports, free meals +
-     dietary note, visiting hours.
-   - Contact & Emergency Page (app/contact/page.tsx):
-     24-hr casualty instructions, 6 emergency warning signs, confirmed phone numbers,
-     hospital-domain email, address, OPD hours.
-   - Footer & Disclaimers (data/footerData.tsx, Footer.tsx, condition/procedure pages):
-     Trust attribution, corrected landmark ("opposite District Jail, Beribagh"),
-     general medical disclaimer on every condition/procedure page, PCPNDT Act
-     disclaimer on Gynaecology & ultrasound pages.
 
 ================================================================================
-8. WHAT NEEDS TO BE ADDED TO FAQs
+SECTION 7: CONTENT STRATEGY FOR BOTH SEO & GEO (AI SEARCH CITATIONS)
 ================================================================================
 
-A. data/servicesData.ts — Department FAQs
------------------------------------------
-1) Orthopaedics (currently 5 FAQs):
-   - ADD: "Do I need an appointment?" -> "No. You can register at the OPD desk
-     during consulting hours."
-   - ADD: "Do you have an X-ray facility?" -> "Yes. We offer in-house digital
-     X-ray, and most reports are issued the same day."
-   - UPDATE FAQ #4 (Ayushman Bharat): Change "Please contact the hospital to confirm"
-     to DOCX wording: "Joint replacement is covered under PM-JAY for eligible
-     patients. Bring your Ayushman card and a photo identity document."
-   - UPDATE FAQ #1 (Doctor): Include both Dr. Saamarthya Gupta and Dr. Himanshu
-     Verma without "Chief Surgeon" / "Gold Medallist" promotional framing.
-   - UPDATE FAQ #2 (Fee): Align follow-up window once confirmed.
+1. Write "Citable Passages" (130–180 words per key H2):
+   Google AI Overviews, ChatGPT, Perplexity, and Gemini prefer self-contained,
+   fact-dense answers written in plain language immediately beneath a question
+   H2. Example pattern:
+     H2: How Much Does Total Knee Replacement Cost in Saharanpur?
+     [First sentence gives the direct answer + hospital name + location + key
+      determinants + Rs. 100 OPD / Ayushman PM-JAY / free meals fact, followed
+      by a clean HTML <table>.]
+2. Use Real HTML Tables (Not Images of Tables):
+   Both Google and AI models parse <table><tr><th><td> reliably for featured
+   snippets and cost comparisons.
+3. Add Visible Authorship, Review Date & Credentials:
+   Display "Medically reviewed by Dr. Saamarthya Gupta (MBBS, MS Orthopaedics,
+   FIJR)" + real "Last updated" date at the top or bottom of each page.
+4. Keep a Crisp Hindi Summary ("हिन्दी सारांश"):
+   Captures regional Hindi/Hinglish and voice searches across Saharanpur.
+5. Core Web Vitals & Mobile Experience:
+   - Use next/image with proper `sizes`, width/height, and descriptive alt text
+     (e.g., alt="Digital X-ray room at Saharanpur Charitable Hospital,
+     Jail Chungi, Dehradun Road").
+   - Only mark the hero/above-fold image `priority`; lazy-load everything below.
+   - Ensure tables scroll horizontally cleanly on 360px mobile screens
+     (`overflow-x-auto`) with zero page-level horizontal overflow.
+   - Keep `MobileBottomBar` clearance so footer/CTAs stay clickable.
 
-2) Gynaecology & Obstetrics (currently 5 FAQs — MISSING ALL 3 DOCX FAQs):
-   - ADD: "Is ultrasound available at the hospital?" -> "Yes. Ultrasound is available
-     in-house. Our unit is registered under the PCPNDT Act, and the sex of the
-     foetus is never disclosed."
-   - ADD: "Is delivery covered under Ayushman Bharat?" -> "Delivery is covered under
-     PM-JAY for eligible patients. Please register during pregnancy so the paperwork
-     is ready."
-   - ADD: "Will a paediatrician see my baby?" -> "Yes. Our paediatrician reviews
-     every newborn before discharge."
-   - TRIM/MOVE: Consolidate redundant doctor-bio/language FAQs (#1, #5) into
-     doctors.ts so the department page focuses on department services and logistics.
-
-3) Paediatrics (currently 5 FAQs — MISSING ALL 3 DOCX FAQs):
-   - ADD: "Do you give the government immunisations?" -> "Yes. We provide the
-     vaccines in the national schedule, and the additional vaccines advised by the
-     Indian Academy of Paediatrics." (Confirm with user which are charged.)
-   - ADD: "My baby was born here. When should the first visit be?" -> "We ask you
-     to bring your baby back on day seven. The appointment is given at discharge."
-   - ADD: "Do you keep an immunisation record?" -> "Yes. We issue a card at the
-     first visit and record every dose given."
-   - REVIEW/UPDATE: Resolve NICU FAQ (#3) and follow-up window (#2) and remove
-     "lead/Chief" title (#1) pending user confirmation.
-
-4) General Medicine (currently 5 FAQs):
-   - ADD/ALIGN: "Are blood tests done at the hospital?" -> "Yes. Our pathology
-     laboratory is in-house, and we issue most reports the same day."
-   - ADD/ALIGN: "Can I come for a fever at night?" -> "Yes. Our emergency
-     department is open 24 hours, and no appointment is needed."
-   - KEEP/ALIGN: "Do you manage diabetes and blood pressure long term?" -> "Yes. We
-     provide regular review, monitoring, and follow-up for both."
-   - ALIGN: Follow-up window in fee FAQ (#2) once confirmed; move generic address FAQ
-     to Contact/Footer if redundant.
-
-5) General & Laparoscopic Surgery (currently 5 FAQs):
-   - ALIGN: "Is surgery covered under Ayushman Bharat?" -> "Most general surgical
-     procedures are covered under PM-JAY for eligible patients." (Remove unconfirmed
-     "fixed, affordable cash packages with zero hidden fees" claim.)
-   - ADD: "Are pre-surgery tests done here?" -> "Yes. Blood tests, ultrasound, and
-     X-ray are all available in-house."
-   - ADD: "What happens in a surgical emergency at night?" -> "Come directly to the
-     casualty department. Surgical assessment is available at any hour."
-   - UPDATE: Fix FAQ #1 ("lead/Chief"), FAQ #2 & follow-up
-     window), and FAQ #3 (24–48 hour discharge claim).
-
-B. data/doctors.ts — Doctor FAQs
---------------------------------
-- Fix Dr. Ratnakar FAQ #5 (line 227): "04:00 PM and 07:00 PM" -> "04:00 PM to 06:00 PM".
-- Fix Dr. Ratnakar FAQ #4 (line 223): Rewrite laparoscopic recovery FAQ without
-  guaranteed outcome/faster-return claims.
-- Fix Dr. Surekha Meena FAQ #6 (line 353): "10:00 AM and 01:00 PM" -> "11:00 AM to
-  01:00 PM and 06:00 PM to 07:00 PM".
-- Add ₹50 follow-up fee (with confirmed window) to Dr. Ratnakar, Dr. Surekha Meena,
-  and Dr. Himanshu Verma OPD fee FAQs.
-- Ensure Dr. Saamarthya Gupta FAQs reflect confirmed follow-up window and Gold
-  Medallist decision.
 
 ================================================================================
-9. WHAT NEEDS TO BE UPDATED IN procedure.ts (AND ITS FRONTEND DEPENDENCIES)
+SECTION 8: INTERNAL LINKING ARCHITECTURE (EXACT ROUTES IN THIS CODEBASE)
 ================================================================================
 
-1. Audit Summary of Current procedure.ts:
-   - Contains 26 procedures; 100% are Orthopedic.
-   - Tone is clinically responsible and already compliant with AGENTS.md (no
-     testimonials, no superlatives, no guaranteed outcomes).
+8.1 Incoming Links -> Joint Replacement Cost Pages (Use Varied Natural Anchors)
+  - /services/orthopedics
+      Add prominent procedure cards linking to:
+        -> /procedure/total-hip-replacement  ("Total hip replacement surgery and cost guide")
+        -> /procedure/total-knee-replacement ("Total knee replacement surgery and cost guide")
+  - /services/orthopedics/knee-pain-arthritis
+      Contextual paragraph link -> /procedure/total-knee-replacement
+        (anchor: "total knee replacement surgery and cost details")
+  - /services/orthopedics/hip-shoulder-pain
+      Contextual paragraph link -> /procedure/total-hip-replacement
+        (anchor: "total hip replacement surgery and cost guide")
+  - /procedure/partial-knee-replacement
+      Comparison section link <-> /procedure/total-knee-replacement
+        (anchor: "total knee replacement options and cost")
+  - /doctor/dr-saamarthya-gupta & /doctor/dr-himanshu-verma
+      "Procedures & Cost Guides" list -> both THR & TKR pages
+  - /blog/* (arthritis, knee pain, AVN, Ayushman Bharat articles)
+      One natural contextual link per relevant article -> matching cost page.
+  - /services/orthopedics + / (homepage Services card) -> keep hub accessible in
+    2 clicks from the homepage.
 
-2. Required Fixes to Existing 26 Entries:
-   - Fix truncated metaDescription on all 26 entries (currently cut off with "..."
-     mid-sentence; rewrite to complete <155-char descriptions).
-   - Remove "| Dr. Saamarthya Gupta" from all 26 title strings; replace with
-     "| SCHARI" to prevent SEO cannibalization with the doctor profile page.
-   - Update consultant mentions inside closing paragraphs so orthopedic procedures
-     acknowledge the Orthopaedics department / both Dr. Saamarthya Gupta and
-     Dr. Himanshu Verma where appropriate (rather than exclusively naming one doctor).
-   - Append or include the standard DOCX Section 14 medical disclaimer consistently.
+8.2 Outgoing Links <- Joint Replacement Cost Pages
+  - -> /book-appointment           (Book Rs. 100 OPD evaluation)
+  - -> /doctor/dr-saamarthya-gupta (Surgeon profile, qualifications, OPD hours)
+  - -> /doctor/dr-himanshu-verma   (Surgeon profile, qualifications, OPD hours)
+  - -> /services/orthopedics       (Full Orthopaedic department hub)
+  - -> /services/orthopedics/knee-pain-arthritis (from TKR page)
+  - -> /services/orthopedics/hip-shoulder-pain   (from THR page)
+  - -> /procedure/partial-knee-replacement       (from TKR page)
+  - -> THR <-> TKR cross-link ("Related Joint Replacement Cost Guide")
+  - -> /contact (Jail Chungi, Dehradun Road map & directions)
+  - -> /insurance (when published — cashless TPA & Ayushman Bharat hub)
 
-3. Missing Orthopedic Procedure:
-   - ADD: "partial-knee-replacement" (Partial Knee Replacement / Unicompartmental
-     Knee Replacement) — DOCX Section 3 explicitly lists "Total and partial knee
-     replacement".
-
-4. Orthopedic Entries Needing User Confirmation (Not Named in DOCX):
-   - "laminectomy-disc-excision" (page text itself notes neurosurgical/specialist
-     referral may be needed; DOCX mentions "Back pain and sciatica" under conditions
-     but does NOT list spine surgery under Orthopaedics procedures).
-   - "total-shoulder-replacement" (DOCX Orthopaedics lists only knee and hip
-     replacement).
-   - Confirm whether all remaining trauma/casting/traction/hardware-removal
-     procedures in the 26-item list are actively performed at SCHARI.
-
-5. Non-Orthopedic Procedures Missing from procedure.ts (From DOCX):
-   - General and Laparoscopic Surgery (DOCX Section 7):
-     1) Laparoscopic gallbladder removal (Cholecystectomy)
-     2) Hernia repair (Open and Laparoscopic)
-     3) Appendectomy
-     4) Proctology procedures (Piles, Fissure, Fistula)
-   - Gynaecology and Obstetrics (DOCX Section 4):
-     5) Normal and operative delivery (Cesarean section)
-     6) Ultrasound (Obstetric & Gynaecological — must include PCPNDT Act disclaimer)
-
-6. CRITICAL FRONTEND COUPLING WARNING (Must Decide Option A vs Option B):
-   - app/procedure/[slug]/page.tsx currently hardcodes:
-     * getDoctorBySlug("dr-saamarthya-gupta") (line 59)
-     * Breadcrumb "Dr. Saamarthya Gupta" (lines 101, 144)
-     * Eyebrow "Orthopedic procedure" (line 149)
-     * Sidebar "Orthopedic consultation" & "Explore Orthopedics Department" (lines 234, 274)
-     * JSON-LD specialty: "Orthopedic" (line 84)
-   - components/(doctors)/DoctorDisclaimer.tsx lines 228–264 renders ALL items in
-     proceduresData on Dr. Saamarthya Gupta's profile page!
-   - If non-orthopedic procedures are added to procedure.ts without updating those
-     two frontend files, a Gynaecology Delivery or Gallbladder Surgery page would
-     incorrectly show Dr. Saamarthya Gupta as the surgeon and link to Orthopedics!
-   - Implementation Options for User Decision:
-     * Option A (Strict 3-data-file scope first): Update the 26 existing entries +
-       add partial-knee-replacement in procedure.ts only; defer General Surgery &
-       Gynaecology procedures until frontend routing updates are approved.
-     * Option B (Recommended complete solution): Add General Surgery & Gynaecology
-       procedures to procedure.ts AND update app/procedure/[slug]/page.tsx and
-       DoctorDisclaimer.tsx using a slug-to-department/doctor mapping (preserving
-       the Procedure interface 100% unchanged, or adding only optional fields).
 
 ================================================================================
-10. INFORMATION NEEDING FURTHER CONFIRMATION FROM USER
+SECTION 9: KEEPING CONTENT FRESH, ACCURATE & MEASURING ROI
 ================================================================================
 
-Please confirm/approve the following items before implementation begins:
+9.1 Real-Change Freshness Cadence (Never Fake-Bump Dates)
+  - Quarterly (every 3 months):
+      Check Google Search Console queries for both URLs. Add 1–2 genuinely new
+      patient questions to the FAQ section whenever searchers ask something the
+      page does not yet answer clearly.
+  - Semi-Annually OR Immediately on Tariff / Scheme Change:
+      Re-verify self-pay package ranges, implant options, Ayushman Bharat PM-JAY
+      package coverage rules, ward tariffs, and the empanelled insurer/TPA list.
+      Update the visible "Last reviewed" date and JSON-LD `dateModified` ONLY
+      when real content changes.
+  - Annually:
+      Clinical accuracy review by Dr. Saamarthya Gupta (MBBS, MS, FIJR) and
+      verification of OPD timings, phone numbers, and facilities photos.
 
- 1. Follow-up Fee Validity Window:
-    Is the ₹50 follow-up fee valid for 7 days or 1 year (or different per department)?
- 2. NICU Facility Status:
-    Does SCHARI have a 24/7 Level-2 NICU (currently in servicesData.ts & about-us),
-    or should all NICU mentions be removed to match the DOCX?
- 3. Medical Registration Numbers:
-    Provide registration numbers for all 6 doctors (and confirm whether "75259"
-    for Dr. Javeria Fatimah is accurate).
- 4. Official Telephone Numbers:
-    Confirm the correct hospital reception, 24-hour emergency, and insurance desk
-    numbers, and clarify "+91 89288 72030" vs "+91 98370 45239".
- 5. Official Hospital Email:
-    Provide the official domain email (e.g., info@schari.in) to replace
-    "saharanpurcharitablehospital@gmail.com".
- 6. Hospital Operational & Facility Numbers (DOCX Placeholders):
-    - Total inpatient beds (general + private wards)
-    - ICU beds & HDU beds
-    - Number of operating theatres
-    - Year of establishment (currently "2024" in footerData.tsx & about-us/page.tsx)
-    - Standard OPD hours & Inpatient visiting hours
-    - Full list of empanelled insurers and TPAs (plus logos)
- 7. Paediatrics Vaccination Pricing:
-    Which IAP/additional vaccines are charged vs free national-schedule vaccines?
- 8. Unverified Clinical Services Not in DOCX:
-    - Gynaecology: Keep or remove "Gynecological Laparoscopic Procedures",
-      "Cervical Cancer Screening (Pap Smears)", "Infertility Counseling & Evaluation"?
-    - Orthopaedics: Keep or remove "Gold Medallist" (Dr. Saamarthya), "Joint
-      Injections & PRP Therapy", "Visiting Consultant" (Dr. Himanshu), and
-      Dr. Himanshu's Pelvic/Acetabular, Hand/Wrist, Shoulder Replacement, Spine?
-    - procedure.ts: Confirm "laminectomy-disc-excision", "total-shoulder-replacement",
-      and whether all 26 listed orthopedic procedures are performed at SCHARI.
-    - General Surgery: Keep or remove "single-incision laparoscopic", "banding /
-      laser treatment" for piles, "Soft Tissue Lipomas & Cysts", "Minor Surgical
-      Excisions & Biopsies"?
-    - Certifications: Is "NABH" in footerData.tsx line 24 accurate or remove?
- 9. Explicit Approval for AGENTS.md Restricted Content Changes (Section 6 Part A):
-    Approve clearing Orthopedics testimonials, replacing promotional badges/titles
-    (CHIEF SURGEON, HEAD OF PEDIATRICS, LEAD SURGEON, etc.), replacing "10+ Years
-    Surgical Excellence" & superlatives, removing 24–48 hr / outcome guarantees,
-    and clearing keyword-stuffed arrays.
-10. Condition Pages Strategy (21 current problems[] vs DOCX Section 12's 8 articles):
-    Keep all current URLs (to preserve SEO equity) and add missing DOCX conditions,
-    OR consolidate duplicate condition pages (e.g., hernia-gallstones vs
-    gallbladder-surgery) with redirects?
-11. procedure.ts Scope:
-    Choose Option A (Orthopedic-only for now) or Option B (Add General Surgery &
-    Gynaecology procedures + update app/procedure/[slug]/page.tsx & DoctorDisclaimer.tsx).
-12. Spelling & Hindi Copy:
-    Adopt DOCX British/Indian English spelling in display text ("Orthopaedics",
-    "Paediatrics", "Immunisation", "Diarrhoea") while keeping URL slugs unchanged?
-    Retain and update hindiSummary / aboutHindi to match confirmed English facts?
-13. Commented-out Urology Block (servicesData.ts lines 1763–1972):
-    Leave commented out or remove cleanly?
+9.2 KPIs to Track (First 90–180 Days After Launch)
+  - GSC Impressions & Avg Position for:
+      * "total hip replacement cost in saharanpur" / "hip replacement cost..."
+      * "total knee replacement cost in saharanpur" / "knee replacement cost..."
+      * "ayushman bharat knee/hip replacement saharanpur"
+  - GSC Click-Through Rate (CTR) on those pages (target steady lift after
+    richer titles, <155-char descriptions, and FAQPage schema go live).
+  - Conversion actions (use existing PhoneClickTracker + GTM):
+      * Phone clicks (+91 89288 72030) from these two URLs
+      * WhatsApp clicks from these two URLs
+      * /book-appointment submissions originating from these two URLs
+  - Qualitative check: Run your top 5 queries in Google AI Overviews / Gemini /
+    ChatGPT / Perplexity quarterly to verify whether Saharanpur Charitable
+    Hospital is cited accurately with the right address, Rs. 100 OPD, Ayushman
+    PM-JAY, and free meals facts.
 
 ================================================================================
-11. POTENTIAL SEO KEYWORD CANNIBALIZATION AUDIT
-================================================================================
-
-1. Service Pages vs Doctor Profile Pages:
-   - Issue: Orthopedics & Gynaecology service pages currently embed full doctor
-     qualification bios and identical "Who is the doctor / What are the OPD
-     timings" FAQs that duplicate /doctor/[slug].
-   - Fix: /services/[slug] targets department + treatments + hospital facilities +
-     PM-JAY; /doctor/[slug] targets consultant credentials, schedule, and booking.
-
-2. Condition Pages (/services/[slug]/[category]) vs Procedure Pages (/procedure/[slug]):
-   - Overlapping pairs found:
-     * /services/orthopedics/knee-pain-arthritis <-> /procedure/total-knee-replacement
-     * /services/orthopedics/hip-shoulder-pain <-> /procedure/total-hip-replacement,
-       partial-hip-replacement, total-shoulder-replacement
-     * /services/orthopedics/chronic-back-pain <-> /procedure/laminectomy-disc-excision
-     * /services/orthopedics/ligament-tears <-> /procedure/diagnostic-arthroscopy,
-       operative-arthroscopy
-   - Fix: Condition pages target symptoms, causes, when to see a doctor, and overall
-     non-surgical + surgical assessment (linked to the procedure page); Procedure
-     pages target surgical steps, indications, risks, and post-procedure care.
-
-3. Internal Duplicate Condition Pages Inside servicesData.ts:
-   - General Surgery: "hernia-gallstones" (id "01") and "gallbladder-surgery" (id "04")
-     BOTH target gallstones and laparoscopic cholecystectomy!
-     Fix: Separate "hernia-gallstones" into Hernia-focused content (or split into
-     Hernia Care vs Gallstones) and keep Gallbladder Surgery distinct, or consolidate
-     per DOCX Section 12.
-   - Orthopedics: "sports-injury-arthritis-saharanpur" (id "03") duplicates both
-     "knee-pain-arthritis" (id "01") and "ligament-tears" (id "02").
-     Fix: Focus each problem strictly on its distinct clinical scope (arthritis vs
-     acute ACL/PCL tear vs general sports sprains/overuse injuries).
-   - Gynaecology: "pregnancy-care" vs "high-risk-pregnancy" — keep "pregnancy-care"
-     focused on routine antenatal/delivery/postnatal care and "high-risk-pregnancy"
-     focused on hypertension, gestational diabetes, and closer monitoring.
-
-4. Procedure Pages vs Dr. Saamarthya Gupta's Profile:
-   - Issue: All 26 procedure.ts titles end with "| Dr. Saamarthya Gupta", causing
-     26 pages to compete with /doctor/dr-saamarthya-gupta for his name.
-   - Fix: Standardize procedure.ts title suffix to "| SCHARI" (note:
-     app/procedure/[slug]/page.tsx line 31 already strips "| Dr. Saamarthya Gupta"
-     at runtime, so cleaning the data aligns the source of truth).
-
-5. Keyword-Stuffed Arrays & Repeated Global FAQs:
-   - Issue: Repeating "SCHARI hospital Saharanpur", "best...", "near me", and
-     identical address/fee FAQs across 5 services, 21 problems, and 6 doctors dilutes
-     topical authority.
-   - Fix: Clear keywords[] arrays (per DOCX Section 13: "No keyword lists anywhere"),
-     apply DOCX Section 13 clean Title Tags and <155-char Meta Descriptions:
-     * Home: "Saharanpur Charitable Hospital and Research Institute"
-     * About: "About us | SCHARI Saharanpur"
-     * Orthopaedics: "Orthopaedics and Joint Replacement | SCHARI"
-     * Gynaecology: "Gynaecology and Obstetrics | SCHARI"
-     * Paediatrics: "Paediatrics | SCHARI Saharanpur"
-     * General Medicine: "General Medicine | SCHARI Saharanpur"
-     * Surgery: "General and Laparoscopic Surgery | SCHARI"
-     * Doctors: "Our doctors | SCHARI Saharanpur"
-     * Insurance: "Insurance and cashless treatment | SCHARI"
-     * Contact: "Contact and emergency | SCHARI Saharanpur"
-
-================================================================================
-12. FILE-BY-FILE IMPLEMENTATION CHECKLIST (WAIT FOR APPROVAL BEFORE EXECUTING)
-================================================================================
-
-PHASE 1: CORE DATA FILES (Strict Schema Preservation)
-
-[ ] 1. data/servicesData.ts
-    - Preserve ServiceItem, ProblemItem, ProblemContent, ProblemFaq interfaces and
-      all existing required properties and URL slugs.
-    - (After approval) Remove Orthopedics testimonials (set testimonials: []).
-    - (After approval) Remove promotional titles/badges, superlatives, outcome/
-      timeline guarantees, and clear keywords: [] across all 5 services & problems.
-    - Update department titles/subtitles/descriptions/metaDescriptions (<155 chars)
-      per DOCX Section 13.
-    - Fix follow-up fee validity window consistently across all 5 services.
-    - Resolve NICU, Gynaecology extra services, General Surgery extra claims, and
-      commented-out Urology block per user confirmation.
-    - Add Dr. Himanshu Verma mention, facilities, walk-in booking, and updated
-      PM-JAY FAQ to Orthopaedics; add all missing DOCX FAQs to all 5 departments.
-    - Replace Hinglish problem descriptions (lines 138, 303) with clean English.
-    - Add missing DOCX condition entries and refine overlapping condition copy to
-      eliminate cannibalization.
-    - Update hindiSummary blocks to reflect confirmed English facts.
-
-[ ] 2. data/doctors.ts
-    - Preserve Doctor and DoctorFaqItem interfaces and all required properties.
-    - Add evening OPD ("06:00 PM - 09:00 PM") to Dr. Saamarthya Gupta.
-    - Fix Dr. Ratnakar FAQ timing ("07:00 PM" -> "06:00 PM") and restore "Hernia
-      Repair (Open & Laparoscopic)" in proceduresOffered (line 200).
-    - Fix Dr. Surekha Meena FAQ timing ("10:00 AM" -> "11:00 AM").
-    - Update registrationNumber for all 6 doctors (once provided).
-    - Replace Gmail with confirmed official hospital email across all 6 entries.
-    - Update about / aboutHindi / conditionsTreated / proceduresOffered / FAQs to
-      match DOCX Section 8 (no promotional adjectives, verified procedures only,
-      consistent follow-up fee window, aligned image extensions).
-
-[ ] 3. data/procedure.ts
-    - Preserve Procedure, ProcedureSection, ProcedureFaq interfaces.
-    - Replace all 26 truncated metaDescription strings ending in "..." with full
-      <155-char descriptions.
-    - Update all 26 titles from "| Dr. Saamarthya Gupta" to "| SCHARI".
-    - Update closing orthopedic paragraphs to reference Orthopaedics / both
-      Dr. Saamarthya Gupta and Dr. Himanshu Verma where appropriate.
-    - Add "partial-knee-replacement".
-    - Add DOCX Section 14 medical disclaimer consistently.
-    - Review/update laminectomy-disc-excision and total-shoulder-replacement per
-      user confirmation.
-    - (If Option B approved) Add General Surgery (4) & Gynaecology (2, with PCPNDT
-      disclaimer) procedures.
-
-PHASE 2: FRONTEND & OTHER SITE SECTIONS (Only If Approved by User)
-
-[ ] 4. app/procedure/[slug]/page.tsx & components/(doctors)/DoctorDisclaimer.tsx
-    - Replace hardcoded "dr-saamarthya-gupta" / "Orthopedic" / "/services/orthopedics"
-      with a slug-to-department/doctor map (supports multi-specialty procedures
-      without breaking Procedure schema).
-    - Reconcile phone number (+91 89288 72030 vs +91 98370 45239) and replace Gmail.
-
-[ ] 5. app/services/[slug]/page.tsx & app/services/[slug]/[category]/page.tsx
-    - Fix Paediatrics openingHoursSpecification ("10:00" -> "11:00").
-    - Align SERVICE_TITLES & meta descriptions with DOCX Section 13.
-    - Remove keyword meta list builder and fix NICU/hardcoded text if changed.
-
-[ ] 6. components/(notSure)/DoctorSpecialist.tsx & HospitalIntroduction.tsx &
-       ProblemsWeTreat.tsx
-    - Remove hardcoded promotional fallback badges ("CHIEF SURGEON", "CHIEF
-      CONSULTANT") and unconfirmed NICU highlights if instructed.
-
-[ ] 7. app/page.tsx, app/about-us/page.tsx, data/footerData.tsx, & New/Contact Pages
-    - Add Shivatmay Public Charitable Trust, Free 3 Meals/Day policy, confirmed
-      bed/ICU/HDU/OT counts, year of establishment, and all 6 doctors in About
-      JSON-LD.
-    - Fix footer landmark ("opposite District Jail, Beribagh"), remove unverified
-      NABH/Google rating/review counts if approved, replace Gmail.
-    - Create /insurance (DOCX Section 10) and /patient-information (DOCX Section 9)
-      if requested, and update Contact page with 6 emergency red flags.
-
-PHASE 3: VERIFICATION (After Implementation)
-[ ] 8. Run `npx tsc --noEmit` to confirm zero TypeScript errors.
-[ ] 9. Run `npm run build` to verify all static routes (`/services/*`, `/doctor/*`,
-       `/procedure/*`) build cleanly with zero runtime or schema errors.
-
-================================================================================
-END OF PLAN — NO EXISTING PROJECT FILES HAVE BEEN MODIFIED
+END OF PLAN — Next step once approved: confirm [CONFIRM WITH HOSPITAL ADMIN]
+pricing/TPA facts, then upgrade data/procedure.ts + app/procedure/[slug]/page.tsx
+with structured pricing tables, Hindi summary, and FAQPage/MedicalProcedure schema.
 ================================================================================
