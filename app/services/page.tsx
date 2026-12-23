@@ -15,9 +15,9 @@ const BASE_URL = SITE_URL.replace(/\/+$/, "");
 const FALLBACK_IMAGE = "/hospital_assets/charitable_hospital_saharanpur.avif";
 
 export const metadata: Metadata = {
-  title: "Medical Departments & Services in Saharanpur",
+  title: "Hospital Departments & 24/7 Medical Services in Saharanpur",
   description:
-    "Explore clinical departments at Saharanpur Charitable Hospital (SCHARI): Orthopaedics, Gynaecology & Obstetrics, Paediatrics, General Medicine, and General Surgery. ₹100 first OPD visit.",
+    "5 clinical departments at Saharanpur Charitable Hospital: Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
   alternates: {
     canonical: `${BASE_URL}/services`,
   },

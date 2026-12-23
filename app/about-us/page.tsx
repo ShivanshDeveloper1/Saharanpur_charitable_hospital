@@ -7,9 +7,9 @@ const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 
 export const metadata: Metadata = {
-  title: 'About Us | Saharanpur Charitable Hospital & Research Institute',
+  title: 'About Saharanpur Charitable Hospital | Jail Chungi',
   description:
-    'Learn about the institutional mission, medical leadership, and ethical values of Saharanpur Charitable Hospital (SCHARI), Jail Chungi, Saharanpur. Founded by Dr. Saamarthya Gupta and Mrs. Nupur Gupta.',
+    'Run by Shivatmay Public Charitable Trust in Saharanpur. 24/7 emergency, ₹100 OPD, Ayushman Bharat PM-JAY & free meals for admitted patients.',
   keywords: [
     'About Saharanpur Charitable Hospital',
     'Saharanpur Charitable Hospital & Research Institute',
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     canonical: `${SITE}/about-us`,
   },
   openGraph: {
-    title: 'About Saharanpur Charitable Hospital & Research Institute | SCHARI',
+    title: 'About Saharanpur Charitable Hospital | Jail Chungi',
     description:
-      'Discover the institutional story, clinical leadership of Dr. Saamarthya Gupta & Mrs. Nupur Gupta, and ethical healthcare mission at Jail Chungi, Dehradun Road, Saharanpur.',
+      'Run by Shivatmay Public Charitable Trust in Saharanpur. 24/7 emergency, ₹100 OPD, Ayushman Bharat PM-JAY & free meals for admitted patients.',
     url: `${SITE}/about-us`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -36,15 +36,15 @@ export const metadata: Metadata = {
         url: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
         width: 1200,
         height: 630,
-        alt: 'Saharanpur Charitable Hospital and Research Institute Building at Jail Chungi Saharanpur',
+        alt: 'Saharanpur Charitable Hospital And Research Institute Building at Jail Chungi Saharanpur',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Saharanpur Charitable Hospital | Institutional Profile',
+    title: 'About Saharanpur Charitable Hospital | Jail Chungi',
     description:
-      'Ethical multi-specialty care, senior leadership, and charitable healthcare values at Jail Chungi, Dehradun Road, Saharanpur.',
+      'Run by Shivatmay Public Charitable Trust in Saharanpur. 24/7 emergency, ₹100 OPD, Ayushman Bharat PM-JAY & free meals for admitted patients.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };

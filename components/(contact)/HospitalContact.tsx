@@ -47,7 +47,7 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
 const DEPARTMENTS = [
   'Orthopedics & Joint Replacement',
   'Gynaecology ',
-  'Pediatrics & Neonatal Care',
+  'Pediatrics',
   'General Medicine',
   'General Surgery',
   'Emergency & Trauma Care',
@@ -105,7 +105,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the OPD consultation fee at Saharanpur Charitable Hospital?',
-    a: 'As a dedicated charitable healthcare institution, Saharanpur Charitable Hospital maintains an affordable, subsidized OPD consultation fee of just ₹100, ensuring high-quality multi-specialty medical care remains accessible to everyone in Saharanpur and surrounding districts.',
+    a: 'As a dedicated charitable healthcare institution, Saharanpur Charitable Hospital maintains an affordable,  OPD consultation fee of just ₹100, ensuring high-quality multi-specialty medical care remains accessible to everyone in Saharanpur and surrounding districts.',
   },
   {
     q: 'Which surrounding areas and tehsils does Saharanpur Charitable Hospital serve?',
@@ -183,7 +183,7 @@ export default function HospitalContact() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
-            Looking for a trusted hospital near you in Saharanpur? Contact Saharanpur Charitable Hospital & Research Institute for 24/7 emergency trauma care, multi-specialty doctor consultations, and affordable surgery at Jail Chungi, Dehradun Road, Saharanpur.
+            Looking for a trusted hospital near you in Saharanpur? Contact Saharanpur Charitable Hospital And Research Institute for 24/7 emergency trauma care, multi-specialty doctor consultations, and affordable surgery at Jail Chungi, Dehradun Road, Saharanpur.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
@@ -194,7 +194,7 @@ export default function HospitalContact() {
               🕒 24/7 Emergency & OPD Open
             </span>
             <span className="rounded-lg bg-white/10 px-3.5 py-1.5 font-medium text-white">
-              💳 Subsidized OPD Fee: ₹100
+              💳  OPD Fee: ₹100
             </span>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function HospitalContact() {
               <ul className="space-y-3 text-xs sm:text-sm text-text-muted">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
-                  <span><strong>Subsidized Healthcare:</strong> Subsidized OPD fee of only ₹100 for all doctor consultations.</span>
+                  <span><strong>Healthcare:</strong> OPD fee of only ₹100 for all doctor consultations.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />

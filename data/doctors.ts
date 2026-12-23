@@ -212,7 +212,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Ratnakar's OPD timings and consultation charges?",
-        answer: "Dr. Ratnakar is available for evening OPD consultations from 4:00 PM to 6:00 PM at Saharanpur Charitable Hospital on Dehradun Road. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit. Emergency surgical assessment is available 24 hours.",
+        answer: "Dr. Ratnakar is available for evening OPD consultations from 4:00 PM to 6:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit. Emergency surgical assessment is available 24 hours.",
       },
       {
         question: "What symptoms of appendicitis or gallstones require prompt surgical evaluation?",

@@ -321,7 +321,8 @@ D. Frontend Components & Pages Depending on These 3 Files
      laparoscopic corrections" — DOCX states "open and laparoscopic", not single-incision.
    - servicesData.ts lines 1569, 1598 (piles-fissures): mentions "banding, laser
      treatment" — DOCX lists only "Proctology procedures".
-   - servicesData.ts line 1747: claims pre-surgical tests are at "subsidized rates"
+   - servicesData.ts line 1747: claims pre-surgical
+   -  rates"
      (not in DOCX).
    - servicesData.ts line 1755: claims "fixed, affordable cash packages with zero
      hidden fees" (not in DOCX).
@@ -753,7 +754,7 @@ A. data/servicesData.ts — Department FAQs
      X-ray are all available in-house."
    - ADD: "What happens in a surgical emergency at night?" -> "Come directly to the
      casualty department. Surgical assessment is available at any hour."
-   - UPDATE: Fix FAQ #1 ("lead/Chief"), FAQ #2 ("subsidized rates" & follow-up
+   - UPDATE: Fix FAQ #1 ("lead/Chief"), FAQ #2 & follow-up
      window), and FAQ #3 (24–48 hour discharge claim).
 
 B. data/doctors.ts — Doctor FAQs

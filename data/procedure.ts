@@ -630,7 +630,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and possible complications",
         "paragraphs": [
           "Recovery includes pain control, wound care, physiotherapy, and protected weight-bearing as advised. Risks include infection, dislocation, implant loosening, leg-length difference, bleeding, blood clots, and persistent pain.",
-          "Dr. Saamarthya Gupta offers orthopedic and joint replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital, in Beribagh on Dehradun Road, provides access to orthopedic evaluation for patients across Saharanpur and nearby areas."
+          "Dr. Saamarthya Gupta offers orthopedic and joint replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital, at Jail Chungi, Dehradun Road, Beribagh, provides access to orthopedic evaluation for patients across Saharanpur and nearby areas."
         ]
       }
     ],

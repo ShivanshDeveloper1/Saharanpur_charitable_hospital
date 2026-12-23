@@ -17,65 +17,65 @@ interface PageProps {
 }
 
 const ORTHOPEDIC_CONDITION_TITLES: Record<string, string> = {
-  "knee-pain-arthritis": "Knee Pain & Osteoarthritis Care in Saharanpur | SCHARI",
-  "ligament-tears": "ACL/PCL Tears & Sports Injury Care in Saharanpur | SCHARI",
-  "fractures-trauma": "Fractures & Trauma Care in Saharanpur | SCHARI",
-  "chronic-back-pain": "Back Pain & Sciatica Care in Saharanpur | SCHARI",
-  "hip-shoulder-pain": "Hip & Shoulder Pain Care in Saharanpur | SCHARI",
+  "knee-pain-arthritis": "Knee Pain & Osteoarthritis Treatment in Saharanpur",
+  "ligament-tears": "ACL, PCL Tears & Sports Injury Treatment in Saharanpur",
+  "fractures-trauma": "Fracture & Orthopaedic Trauma Care in Saharanpur",
+  "chronic-back-pain": "Back Pain & Sciatica Treatment in Saharanpur",
+  "hip-shoulder-pain": "Hip & Shoulder Pain Treatment in Saharanpur",
 };
 
 const GENERAL_PHYSICIAN_CONDITION_TITLES: Record<string, string> = {
-  "diabetes-blood-pressure": "Diabetes & BP Care in Saharanpur | SCHARI",
-  "fever-infections": "Fever & Dengue Care in Saharanpur | SCHARI",
-  "routine-health-checkups": "Routine Health Checkup in Saharanpur | SCHARI",
-  "thyroid-cholesterol": "Thyroid & Cholesterol Care in Saharanpur | SCHARI",
-  "respiratory-older-adult-care": "Respiratory & Older Adult Care in Saharanpur | SCHARI",
+  "diabetes-blood-pressure": "Diabetes & Blood Pressure Care in Saharanpur",
+  "fever-infections": "Fever, Dengue & Typhoid Treatment in Saharanpur",
+  "routine-health-checkups": "Routine Health Checkup & Blood Tests in Saharanpur",
+  "thyroid-cholesterol": "Thyroid & Cholesterol Treatment in Saharanpur",
+  "respiratory-older-adult-care": "Respiratory & Older Adult Care in Saharanpur",
 };
 
 const GYNECOLOGY_CONDITION_TITLES: Record<string, string> = {
-  "high-risk-pregnancy": "Antenatal & High-Risk Pregnancy Care in Saharanpur | SCHARI",
-  "pcos-pcod": "PCOS & PCOD Care in Saharanpur | SCHARI",
-  "fibroids-ovarian-cysts": "Fibroids & Ovarian Cysts Care in Saharanpur | SCHARI",
-  "menstrual-menopausal-health": "Menstrual & Menopausal Health in Saharanpur | SCHARI",
+  "high-risk-pregnancy": "Antenatal & High-Risk Pregnancy Care in Saharanpur",
+  "pcos-pcod": "PCOS & PCOD Treatment in Saharanpur",
+  "fibroids-ovarian-cysts": "Uterine Fibroids & Ovarian Cysts Care in Saharanpur",
+  "menstrual-menopausal-health": "Menstrual & Menopausal Health Care in Saharanpur",
 };
 
 const PEDIATRICS_CONDITION_TITLES: Record<string, string> = {
-  "vaccination-schedules": "Child Immunisation in Saharanpur | SCHARI",
-  "asthma-allergies": "Child Asthma & Allergy Care in Saharanpur | SCHARI",
-  "newborn-health": "Newborn Baby Care in Saharanpur | SCHARI",
-  "growth-monitoring": "Child Growth Monitoring in Saharanpur | SCHARI",
-  "fevers-diarrhoea": "Childhood Fevers & Diarrhoea Care in Saharanpur | SCHARI",
+  "vaccination-schedules": "Child Immunisation & Vaccination in Saharanpur",
+  "asthma-allergies": "Childhood Asthma & Allergy Treatment in Saharanpur",
+  "newborn-health": "Newborn Baby Care & Jaundice Care in Saharanpur",
+  "growth-monitoring": "Child Growth & Development Monitoring in Saharanpur",
+  "fevers-diarrhoea": "Childhood Fevers & Diarrhoea Care in Saharanpur",
 };
 
 const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
-  "hernia-gallstones": "Hernia & Gallstone Surgery in Saharanpur | SCHARI",
-  "piles-fissures": "Piles & Fissure Care in Saharanpur | SCHARI",
-  "appendicitis": "Appendicitis Surgery in Saharanpur | SCHARI",
-  "surgical-emergencies-abdominal-pain": "Surgical Emergencies & Abdominal Pain in Saharanpur | SCHARI",
+  "hernia-gallstones": "Hernia & Gallstone Surgery in Saharanpur",
+  "piles-fissures": "Piles, Fissure & Fistula Treatment in Saharanpur",
+  "appendicitis": "Appendicitis & Laparoscopic Surgery in Saharanpur",
+  "surgical-emergencies-abdominal-pain": "Surgical Emergencies & Abdominal Pain in Saharanpur",
 };
 
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
   if (serviceSlug === "orthopedics") {
     return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
-      `${problemTitle} Treatment in Saharanpur | SCHARI`;
+      `${problemTitle} Treatment in Saharanpur`;
   }
   if (serviceSlug === "general-physician") {
     return GENERAL_PHYSICIAN_CONDITION_TITLES[problemSlug] ??
-      `${problemTitle} Care in Saharanpur | SCHARI`;
+      `${problemTitle} Care in Saharanpur`;
   }
   if (serviceSlug === "gynaecology") {
     return GYNECOLOGY_CONDITION_TITLES[problemSlug] ??
-      `${problemTitle} in Saharanpur | SCHARI`;
+      `${problemTitle} Care in Saharanpur`;
   }
   if (serviceSlug === "pediatrics") {
     return PEDIATRICS_CONDITION_TITLES[problemSlug] ??
-      `${problemTitle} in Saharanpur | SCHARI`;
+      `${problemTitle} Care in Saharanpur`;
   }
   if (serviceSlug === "general-surgery") {
     return GENERAL_SURGERY_CONDITION_TITLES[problemSlug] ??
-      `${problemTitle} in Saharanpur | SCHARI`;
+      `${problemTitle} Surgery in Saharanpur`;
   }
-  return `${problemTitle} Treatment in Saharanpur | SCHARI Hospital`;
+  return `${problemTitle} Treatment in Saharanpur`;
 }
 
 export async function generateStaticParams() {

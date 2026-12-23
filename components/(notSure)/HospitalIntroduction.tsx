@@ -40,7 +40,7 @@ export default function HospitalIntroduction({
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
                   src="/hospital_assets/charitable_hospital_saharanpur.avif"
-                  alt="Saharanpur Charitable Hospital and Research Institute building on Dehradun Road"
+                  alt="Saharanpur Charitable Hospital And Research Institute building at Jail Chungi, Dehradun Road"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"

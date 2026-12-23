@@ -4,18 +4,18 @@ export const SITE_URL = "https://www.schari.in";
 
 export const SITE = {
   name: "Saharanpur Charitable Hospital and Research Institute",
-  url: "https://www.yourdomain.com",
+  url: "https://www.schari.in",
   phone: "+918928872030", // used in tel: links
-  phoneDisplay: "+91 8928872030",
-  email: "info@yourdomain.com",
+  phoneDisplay: "+91 89288 72030",
+  email: "saharanpurcharitablehospital@gmail.com",
   address: {
-    street: "Your street address",
+    street: "Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh",
     locality: "Saharanpur",
     region: "Uttar Pradesh",
     postalCode: "247001",
     country: "IN",
   },
   // Right-click your hospital on Google Maps to copy the exact coordinates
-  geo: { lat: 29.964, lng: 77.546 },
-  social: [] as string[], // Facebook, Instagram, YouTube, Google Maps profile URLs
+  geo: { lat: 29.9651914, lng: 77.5644512 },
+  social: ["https://share.google/UxFLqflDo4IQGqR4S"] as string[], // Facebook, Instagram, YouTube, Google Maps profile URLs
 };

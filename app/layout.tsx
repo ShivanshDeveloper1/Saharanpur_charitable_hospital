@@ -23,13 +23,10 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  title: {
-    default: `${SITE.name} | Hospital in Saharanpur`,
-    template: `%s | ${SITE.name}`,
-  },
+  title: "Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur",
 
   description:
-    "Saharanpur Charitable Hospital (SCHARI) is a 24/7 multi-specialty hospital in Saharanpur providing expert care in Orthopedics, Gynaecology, Pediatrics, General Medicine & Surgery.",
+    "24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
 
   keywords: [
     "Saharanpur Charitable Hospital",
@@ -52,9 +49,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE.name,
-    title: `${SITE.name} | Hospital in Saharanpur`,
+    title: "Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur",
     description:
-      `${SITE.name} in Saharanpur. Emergency services are available 24/7. View hospital services, doctor profiles and contact information.`,
+      "24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
     images: [
       {
         url: "/og-image.jpg",
@@ -67,9 +64,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} | Hospital in Saharanpur`,
+    title: "Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur",
     description:
-      `${SITE.name} in Saharanpur. Emergency services are available 24/7. View hospital services, doctor profiles and contact information.`,
+      "24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
     images: ["/og-image.jpg"],
   },
 

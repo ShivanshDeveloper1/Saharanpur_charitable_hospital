@@ -8,9 +8,9 @@ const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 
 export const metadata: Metadata = {
-  title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
+  title: 'Book Doctor OPD Appointment Online in Saharanpur – ₹100 OPD',
   description:
-    'Book an OPD doctor appointment online in Saharanpur at SCHARI (Jail Chungi, Dehradun Road). Choose 2-hour OPD slots across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 first visit, ₹50 follow-up within 7 days.',
+    'Book an OPD slot online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road. 5 departments, ₹100 first visit, ₹50 follow-up within 7 days.',
   keywords: [
     'online doctor appointment booking Saharanpur',
     'hospital appointment booking in Saharanpur',
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: `${SITE}/book-appointment`,
   },
   openGraph: {
-    title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
+    title: 'Book Doctor OPD Appointment Online in Saharanpur – ₹100 OPD',
     description:
-      'Book an online OPD appointment at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 2-hour OPD slots across 5 medical departments. ₹100 First Visit, ₹50 Follow-Up within 7 Days.',
+      'Book an OPD slot online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road. 5 departments, ₹100 first visit, ₹50 follow-up within 7 days.',
     url: `${SITE}/book-appointment`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Doctor & Hospital Appointment Booking in Saharanpur | SCHARI',
+    title: 'Book Doctor OPD Appointment Online in Saharanpur – ₹100 OPD',
     description:
-      'Book a 2-hour OPD appointment slot online in Saharanpur across Orthopedics, General Medicine, Gynaecology, Pediatrics & General Surgery. ₹100 First Visit, ₹50 Follow-Up within 7 Days.',
+      'Book an OPD slot online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road. 5 departments, ₹100 first visit, ₹50 follow-up within 7 days.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };

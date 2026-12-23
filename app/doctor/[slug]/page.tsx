@@ -9,20 +9,20 @@ const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
   "dr-saamarthya-gupta": "Orthopaedic Surgeon",
-  "dr-rajendran-pillai": "Physician (General Medicine)",
+  "dr-rajendran-pillai": "General Physician",
   "dr-ratnakar": "General & Laparoscopic Surgeon",
   "dr-javeria-fatimah": "Gynaecologist & Obstetrician",
-  "dr-surekha-meena": "Paediatrician",
+  "dr-surekha-meena": "Paediatrician & Child Specialist",
   "dr-himanshu-verma": "Orthopaedic Surgeon",
 };
 
 const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
-  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS – Orthopaedics, FIJR) for joint replacement and fracture care in Saharanpur. OPD: 11 AM–2 PM.",
-  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD General Medicine) in Saharanpur with over 40 years experience. Morning OPD 11 AM–2 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
-  "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) in Saharanpur for gallbladder, hernia, appendicitis & proctology. OPD 4–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
-  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), gynaecologist & obstetrician in Saharanpur. Daily OPD 11 AM–6 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
-  "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) in Saharanpur for newborn care, immunisation & child health. OPD 11 AM–1 PM & 6–7 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
-  "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) in Saharanpur for trauma, joint replacement & arthroscopy. Evening OPD 5–7 PM; ₹100 first visit, ₹50 follow-up within 7 days.",
+  "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS, FIJR) at Saharanpur Charitable Hospital for knee, hip & fracture care. OPD 11 AM–2 PM, ₹100 first visit.",
+  "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD Medicine) at Saharanpur Charitable Hospital for diabetes, BP & fevers. Morning OPD 11 AM–2 PM, ₹100.",
+  "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) at Saharanpur Charitable Hospital for hernia, gallstones & piles. Evening OPD 4–6 PM, ₹100.",
+  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), Gynaecologist at Saharanpur Charitable Hospital for pregnancy, delivery & PCOS. Daily OPD 11–6, ₹100.",
+  "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB) at Saharanpur Charitable Hospital for newborn care, vaccination & child health. ₹100 first visit.",
+  "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) at Saharanpur Charitable Hospital for trauma & joint care. Evening OPD 5–7 PM, ₹100.",
 };
 
 interface Props {
@@ -46,12 +46,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cleanName = doctor.name.replace(/^Dr\.\s*/i, "");
   const title =
     doctor.slug === "dr-rajendran-pillai"
-      ? `Dr. ${cleanName} | Senior General Medicine Saharanpur`
+      ? `Dr. ${cleanName} | General Physician in Saharanpur`
       : doctor.slug === "dr-saamarthya-gupta"
-        ? `Dr. ${cleanName} | Orthopedic Surgeon Saharanpur`
+        ? `Dr. ${cleanName} | Orthopaedic Surgeon in Saharanpur`
         : doctor.slug === "dr-ratnakar"
           ? `Dr. ${cleanName} | General & Laparoscopic Surgeon Saharanpur`
-          : `Dr. ${cleanName} | ${DOCTOR_ROLES[doctor.slug] || doctor.specialty} in Saharanpur | SCHARI`;
+          : doctor.slug === "dr-javeria-fatimah"
+            ? `Dr. ${cleanName} | Gynaecologist in Saharanpur`
+            : doctor.slug === "dr-surekha-meena"
+              ? `Dr. ${cleanName} | Child Specialist in Saharanpur`
+              : `Dr. ${cleanName} | ${DOCTOR_ROLES[doctor.slug] || doctor.specialty} in Saharanpur`;
   const description =
     DOCTOR_META_DESCRIPTIONS[doctor.slug] ||
     `Consult ${doctor.name}, ${doctor.specialty} specialist in Saharanpur. View qualifications, clinical expertise, OPD availability, and appointment options.`;

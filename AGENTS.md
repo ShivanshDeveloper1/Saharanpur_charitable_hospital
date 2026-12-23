@@ -33,3 +33,6 @@ When inspecting or modifying relevant website files, watch for:
 
 
 **Color System:** Always follow the 4-color roles (Base, Secondary, Accent, and Text) defined in `globals.css`. Use existing CSS variables/Tailwind classes instead of hardcoding colors, and keep all colors consistent across the website.
+
+
+Dont use Subsidized word anywhere okay if anywhere you see that it is used tell me that okay

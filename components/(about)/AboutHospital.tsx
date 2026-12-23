@@ -39,7 +39,7 @@ const STATS = [
   },
   {
     value: '₹100',
-    label: 'Subsidized First OPD Fee',
+    label: 'First OPD Fee',
     detail: '₹50 follow-up within 7 days • Fixed transparent pricing',
   },
   {
@@ -168,7 +168,7 @@ const CORE_VALUES = [
     icon: ShieldCheck,
   },
   {
-    title: 'Fixed, Transparent & Subsidized Pricing',
+    title: 'Fixed, Transparent Pricing',
     description:
       'First-time OPD consultation is ₹100, and a follow-up visit within 7 days of the first visit is ₹50. For surgeries and inpatient care, we maintain transparent, fixed packages so families never face surprise billing.',
     icon: Award,
@@ -239,7 +239,7 @@ export default function AboutHospital() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-              Saharanpur Charitable Hospital &amp; Research Institute –{' '}
+              Saharanpur Charitable Hospital And Research Institute –{' '}
               <span className="text-[var(--color-medical-blue)]">
                 Care That Treats You Like Family
               </span>
@@ -814,7 +814,7 @@ export default function AboutHospital() {
 
               <div className="space-y-2 text-xs sm:text-sm text-text-muted border-y border-slate-100 py-4">
                 <p className="font-semibold text-text-dark">
-                  Saharanpur Charitable Hospital and Research Institute
+                  Saharanpur Charitable Hospital And Research Institute
                 </p>
                 <p>
                   Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh – 247001

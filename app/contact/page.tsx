@@ -8,9 +8,9 @@ const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 
 export const metadata: Metadata = {
-  title: 'Contact & Directions | Saharanpur Charitable Hospital',
+  title: 'Contact & 24/7 Emergency | Saharanpur Charitable Hospital',
   description:
-    'Contact Saharanpur Charitable Hospital & Research Institute at Jail Chungi, Dehradun Road, Opposite District Jail, Saharanpur. 24/7 emergency phone (+91 89288 72030), transit directions, Google Maps, and visiting hours.',
+    'Visit Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 24/7 emergency (+91 89288 72030), OPD timings, directions & map.',
   keywords: [
     'Contact Saharanpur Charitable Hospital',
     'Saharanpur Charitable Hospital address',
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     canonical: `${SITE}/contact`,
   },
   openGraph: {
-    title: 'Contact & Directions | Saharanpur Charitable Hospital',
+    title: 'Contact & 24/7 Emergency | Saharanpur Charitable Hospital',
     description:
-      'Hospital address, Google Maps driving directions, 24/7 emergency helpline (+91 89288 72030), and transit guidance at Jail Chungi, Dehradun Road, Saharanpur.',
+      'Visit Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 24/7 emergency (+91 89288 72030), OPD timings, directions & map.',
     url: `${SITE}/contact`,
     type: 'website',
     siteName: HOSPITAL_NAME,
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact & Directions | Saharanpur Charitable Hospital',
+    title: 'Contact & 24/7 Emergency | Saharanpur Charitable Hospital',
     description:
-      '24/7 emergency care, hospital address, and transit directions at Jail Chungi, Dehradun Road, Saharanpur. Call +91 89288 72030.',
+      'Visit Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. 24/7 emergency (+91 89288 72030), OPD timings, directions & map.',
     images: [`${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`],
   },
 };
@@ -204,7 +204,7 @@ export default function ContactPage() {
             name: 'What is the OPD consultation fee at Saharanpur Charitable Hospital?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'As a charitable healthcare institution, Saharanpur Charitable Hospital maintains an affordable, subsidized OPD consultation fee of just ₹100 for all doctor consultations.',
+              text: 'As a charitable healthcare institution, Saharanpur Charitable Hospital maintains an affordable,  OPD consultation fee of just ₹100 for all doctor consultations.',
             },
           },
           {

@@ -89,7 +89,7 @@ export const servicesData: ServiceItem[] = [
     introDetails:
       "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM). In-house digital X-ray, pathology lab, operating theatres, and physiotherapy support are available on site.",
     metaDescription:
-      "Knee and hip pain, arthritis, fractures, ligament injuries and back pain treated at SCHARI, Dehradun Road, Saharanpur. Morning and evening OPD, ₹100 first visit.",
+      "Knee & hip replacement, arthritis, fractures & ligament care at Saharanpur Charitable Hospital. ₹100 OPD, Ayushman Bharat & free meals for patients.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, आर्थराइटिस, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, लैब और फिजियोथेरेपी सहायता उपलब्ध है। डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00) परामर्श देते हैं। पहली OPD फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
@@ -114,7 +114,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Assessment and treatment options for knee pain, swelling, stiffness, and osteoarthritis in Saharanpur. Care depends on clinical examination, X-ray findings, and individual needs.",
     metaDescription:
-      "Knee pain and osteoarthritis treatment in Saharanpur at SCHARI, Dehradun Road. Digital X-ray, physiotherapy, and knee replacement consultation. ₹100 OPD.",
+      "Knee pain and osteoarthritis treatment in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. Digital X-ray, physiotherapy & knee replacement. ₹100 OPD.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) में घुटने के दर्द, सूजन, अकड़न और ऑस्टियोआर्थराइटिस की जांच व उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, फिजियोथेरेपी और आवश्यकता होने पर नी रिप्लेसमेंट परामर्श मिलता है। ऑर्थोपेडिक OPD सुबह 11:00–2:00 व शाम 5:00–7:00 बजे; पहली फीस ₹100।",
     relatedProcedureSlugs: [
@@ -201,7 +201,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Assessment and treatment options for ACL/PCL ligament tears, meniscus injuries, ankle sprains, and shoulder or joint sports injuries in Saharanpur.",
     metaDescription:
-      "ACL/PCL ligament tear, meniscus injury, and sports injury care in Saharanpur at SCHARI, Dehradun Road. Arthroscopy evaluation and rehabilitation. ₹100 OPD.",
+      "ACL/PCL ligament tear & sports injury care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. Arthroscopy evaluation and rehabilitation. ₹100 OPD.",
     hindiSummary:
       "खेल या चोट के कारण घुटने के लिगामेंट (ACL/PCL), मेनिस्कस टियर, टखने की मोच और कंधे की चोट का परामर्श सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। जांच के अनुसार दवा, फिजियोथेरेपी या आर्थ्रोस्कोपिक सर्जरी की सलाह दी जाती है। पहली OPD फीस ₹100 है।",
     relatedProcedureSlugs: [
@@ -277,7 +277,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Evaluation, plaster immobilisation, closed reduction, and surgical fracture fixation for bone injuries and orthopaedic trauma in Saharanpur.",
     metaDescription:
-      "Bone fracture and trauma care in Saharanpur at SCHARI, Dehradun Road. 24-hour emergency, in-house digital X-ray, plaster casting, and fracture fixation. ₹100 OPD.",
+      "Bone fracture & trauma care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. 24-hour emergency, digital X-ray, plaster & fracture fixation. ₹100 OPD.",
     hindiSummary:
       "गिरने या सड़क दुर्घटना से हड्डी टूटने (फ्रैक्चर), जोड़ खिसकने और ट्रॉमा के लिए सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी, इन-हाउस डिजिटल एक्स-रे, प्लास्टर और सर्जिकल फिक्सेशन की सुविधा उपलब्ध है।",
     relatedProcedureSlugs: [
@@ -339,7 +339,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Assessment and personalized treatment options for persistent back pain, disc problems, and spinal conditions.",
     metaDescription:
-      "Back pain, slipped disc, and sciatica evaluation in Saharanpur at SCHARI, Dehradun Road. Non-surgical physiotherapy and spine care consultations. ₹100 OPD.",
+      "Back pain, slipped disc & sciatica care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. Non-surgical physiotherapy and spine consultations. ₹100 OPD.",
     hindiSummary:
       "लंबे समय से कमर दर्द, स्लिप डिस्क, साइटिका (पैर में दर्द या झनझनाहट) और रीढ़ से जुड़ी समस्याओं की जांच सहारनपुर चैरिटेबल हॉस्पिटल के ऑर्थोपेडिक्स विभाग में उपलब्ध है। अधिकांश मामलों में दवा व फिजियोथेरेपी से उपचार किया जाता है। पहली OPD फीस ₹100 है।",
     relatedProcedureSlugs: ["laminectomy-disc-excision"],
@@ -415,7 +415,7 @@ export const servicesData: ServiceItem[] = [
     description:
       "Diagnosis and treatment options for persistent hip pain, shoulder pain, stiffness, and joint movement problems.",
     metaDescription:
-      "Hip pain, frozen shoulder, and joint stiffness care in Saharanpur at SCHARI, Dehradun Road. In-house X-ray, physiotherapy, and joint replacement advice. ₹100 OPD.",
+      "Hip pain, frozen shoulder & joint stiffness care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. X-ray, physiotherapy & joint advice. ₹100 OPD.",
     hindiSummary:
       "कूल्हे के दर्द, फ्रोजन शोल्डर, कंधा उठाने में कठिनाई और जोड़ों की अकड़न का परामर्श सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। जांच के बाद फिजियोथेरेपी, दवा, इंजेक्शन या आवश्यकता होने पर जॉइंट रिप्लेसमेंट के विकल्प समझाए जाते हैं। पहली OPD फीस ₹100 है।",
     relatedProcedureSlugs: [
@@ -549,7 +549,7 @@ export const servicesData: ServiceItem[] = [
     id: 2,
     slug: "gynaecology",
     title: "Gynaecology and Obstetrics",
-    seoTitle: "Gynaecologist in Saharanpur – Pregnancy & Women's Health | SCHARI",
+    seoTitle: "Gynaecologist in Saharanpur – Pregnancy, Delivery & PCOS Care",
     h1: "Gynaecology & Maternity Care in Saharanpur",
     subtitle: "Antenatal, Delivery & Women's Health",
     keywords: [],
@@ -560,7 +560,7 @@ export const servicesData: ServiceItem[] = [
     introDetails:
       "Dr. Javeria Fatimah (MBBS, DGO) consults daily from 11:00 AM to 6:00 PM. In-house ultrasound (PCPNDT Act registered), labour room, operating theatre, and newborn paediatric review before discharge are available on site.",
     metaDescription:
-      "Antenatal care, delivery, PCOS, fibroids and postnatal care with Dr. Javeria Fatimah (MBBS, DGO). Daily OPD 11 AM–6 PM, in-house ultrasound. ₹100 OPD, Saharanpur.",
+      "Antenatal care, delivery, PCOS & fibroids with Dr. Javeria Fatimah at Saharanpur Charitable Hospital. Daily OPD, ultrasound, ₹100 OPD & free patient meals.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के स्त्री रोग एवं प्रसूति विभाग में गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, प्रसव, इन-हाउस अल्ट्रासाउंड (PCPNDT एक्ट पंजीकृत), PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड और ओवेरियन सिस्ट का परामर्श उपलब्ध है। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
@@ -585,7 +585,7 @@ export const servicesData: ServiceItem[] = [
           "Antenatal check-ups, fetal monitoring, delivery planning, postnatal care, and closer clinical follow-up for high-risk pregnancies.",
         img: "https://plus.unsplash.com/premium_photo-1664453891724-e8d5c42a91e8?q=80&w=686&auto=format&fit=crop",
         metaDescription:
-          "Antenatal check-ups, high-risk pregnancy care, delivery and postnatal follow-up at SCHARI, Dehradun Road, Saharanpur. Daily OPD 11 AM–6 PM.",
+          "Antenatal check-ups, high-risk pregnancy care, delivery & postnatal care at SCHARI, Jail Chungi, Dehradun Road, Saharanpur. Daily OPD 11–6.",
         hindiSummary:
           "सहारनपुर चैरिटेबल हॉस्पिटल में नियमित गर्भावस्था जांच, हाई-रिस्क प्रेगनेंसी (BP, शुगर या पिछली जटिलता), इन-हाउस अल्ट्रासाउंड (PCPNDT एक्ट पंजीकृत), सामान्य व सीज़ेरियन प्रसव और प्रसवोत्तर देखभाल उपलब्ध है। डॉ. जवेरिया फ़ातिमा की OPD प्रतिदिन 11:00–6:00 बजे; पहली फीस ₹100।",
         relatedProcedureSlugs: [
@@ -677,7 +677,7 @@ export const servicesData: ServiceItem[] = [
           },
           {
             heading: "Preparing for Your Consultation",
-            body: "Note the dates of your last few menstrual cycles and bring previous lab reports, ultrasound scans, and a list of current medicines. Dr. Javeria Fatimah consults daily from 11:00 AM to 6:00 PM at SCHARI, Dehradun Road.",
+            body: "Note the dates of your last few menstrual cycles and bring previous lab reports, ultrasound scans, and a list of current medicines. Dr. Javeria Fatimah consults daily from 11:00 AM to 6:00 PM at SCHARI, Jail Chungi, Dehradun Road.",
           },
         ],
       },
@@ -862,7 +862,7 @@ export const servicesData: ServiceItem[] = [
     introDetails:
       "Dr. Surekha Meena (MBBS, DCH, DNB Paediatrics) consults Monday to Saturday from 11:00 AM–1:00 PM and 6:00 PM–7:00 PM. National and IAP schedule vaccines, immunisation record cards, inpatient beds, and 24/7 NICU support are available.",
     metaDescription:
-      "Newborn care, vaccination (national and IAP), fevers, asthma and growth checks with Dr. Surekha Meena. OPD 11–1 & 6–7 PM, ₹100 first visit, Dehradun Road.",
+      "Newborn care, vaccination, childhood fevers & asthma with Dr. Surekha Meena at Saharanpur Charitable Hospital. Morning & evening OPD, ₹100 first visit.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के शिशु रोग विभाग में नवजात शिशु देखभाल, 24×7 NICU, बच्चों का टीकाकरण (राष्ट्रीय एवं IAP शेड्यूल), अस्थमा व एलर्जी, बुखार, दस्त और ग्रोथ मॉनिटरिंग की सुविधा उपलब्ध है। OPD समय: सुबह 11:00–1:00 और शाम 6:00–7:00 बजे। पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
@@ -940,7 +940,7 @@ export const servicesData: ServiceItem[] = [
     description: "Evaluation and management of childhood asthma, wheezing, and allergies, including trigger assessment and inhaler or nebulisation guidance.",
     img: "/services/asthmaandallergies_sahranpur.webp",
     metaDescription:
-      "Childhood asthma and allergy care in Saharanpur: trigger assessment, inhaler and nebulization guidance at SCHARI pediatrics, Dehradun Road. ₹100 OPD.",
+      "Childhood asthma & allergy care in Saharanpur: trigger assessment, inhaler & nebulization guidance at SCHARI, Jail Chungi, Dehradun Road. ₹100 OPD.",
     hindiSummary:
       "बच्चों में बार-बार खांसी, सांस फूलना, सीटी जैसी आवाज (व्हीज़िंग) और एलर्जी के लिए सहारनपुर चैरिटेबल हॉस्पिटल में शिशु रोग परामर्श, ट्रिगर पहचान और इनहेलर/नेबुलाइजेशन मार्गदर्शन उपलब्ध है। OPD: सुबह 11:00–1:00 व शाम 6:00–7:00 बजे; पहली फीस ₹100।",
     faqs: [
@@ -1197,7 +1197,7 @@ steps: {
     introDetails:
       "Dr. Rajendran Pillai (MBBS, MD General Medicine) conducts morning OPD from 11:00 AM to 2:00 PM. In-house pathology laboratory with same-day reporting for most tests, digital ECG, X-ray, and 24-hour emergency support are available.",
     metaDescription:
-      "Diabetes, blood pressure, thyroid and fevers (dengue, typhoid) managed by Dr. Rajendran Pillai, MD. In-house lab, OPD 11 AM–2 PM, ₹100 first visit, Saharanpur.",
+      "Diabetes, BP, thyroid & fever care with Dr. Rajendran Pillai (MD) at Saharanpur Charitable Hospital. In-house lab, 24/7 emergency & ₹100 morning OPD.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल मेडिसिन विभाग में टाइप 2 डायबिटीज, हाई ब्लड प्रेशर, थायरॉयड, कोलेस्ट्रॉल, डेंगू, टाइफाइड, मलेरिया और श्वसन संक्रमण का परामर्श उपलब्ध है। इन-हाउस पैथोलॉजी लैब (अधिकांश रिपोर्ट उसी दिन), डिजिटल ECG, एक्स-रे और 24×7 इमरजेंसी सुविधा उपलब्ध है। OPD समय: सुबह 11:00–2:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50।",
     discount: "₹100 First Visit",
@@ -1221,7 +1221,7 @@ steps: {
     title: "Diabetes & Blood Pressure",
     description: "Diagnosis, regular blood sugar and BP monitoring, medication review, and diet guidance for adults with Type 2 diabetes or hypertension.",
     metaDescription:
-      "Type 2 diabetes and high blood pressure (hypertension) care in Saharanpur at SCHARI, Dehradun Road. In-house HbA1c, lab tests & ECG. Morning OPD ₹100.",
+      "Type 2 diabetes & high blood pressure care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. In-house HbA1c, lab tests & ECG. Morning OPD ₹100.",
     hindiSummary:
       "टाइप 2 डायबिटीज (शुगर) और हाई ब्लड प्रेशर की नियमित जांच, दवा समायोजन और आहार मार्गदर्शन सहारनपुर चैरिटेबल हॉस्पिटल में डॉ. राजेंद्रन पिल्लई (MD जनरल मेडिसिन) द्वारा सुबह 11:00–2:00 बजे उपलब्ध है। इन-हाउस HbA1c, शुगर व ECG सुविधा; पहली फीस ₹100।",
     img: "/services/dibaties_bloodPressure_sahranpurCharitableHospital.jpg",
@@ -1277,7 +1277,7 @@ steps: {
     title: "Fever & Infections",
     description: "Clinical evaluation and in-house blood testing for viral fevers, dengue, malaria, typhoid, and seasonal infections.",
     metaDescription:
-      "Dengue, typhoid, malaria, and viral fever treatment in Saharanpur at SCHARI, Dehradun Road. Same-day in-house pathology lab & 24-hour emergency. ₹100 OPD.",
+      "Dengue, typhoid, malaria & viral fever care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. Same-day pathology lab & 24-hour emergency. ₹100 OPD.",
     hindiSummary:
       "वायरल बुखार, डेंगू, टाइफाइड, मलेरिया और मौसमी संक्रमण के लिए सहारनपुर चैरिटेबल हॉस्पिटल में इन-हाउस पैथोलॉजी लैब (अधिकांश रिपोर्ट उसी दिन), जनरल मेडिसिन OPD (11:00–2:00) और 24×7 इमरजेंसी सुविधा उपलब्ध है। पहली OPD फीस ₹100।",
     img: "https://plus.unsplash.com/premium_photo-1661595297918-ddeafaaf5b8a?q=80&w=1000&auto=format&fit=crop",
@@ -1329,7 +1329,7 @@ steps: {
     description:
       "Health assessments and screening recommendations based on your age and risk factors.",
     metaDescription:
-      "Routine adult health checkups in Saharanpur at SCHARI, Dehradun Road. Physician review with in-house CBC, sugar, lipid, liver, kidney, thyroid & ECG tests. ₹100 OPD.",
+      "Routine adult health checkups in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. Physician review with CBC, sugar, lipid, thyroid & ECG. ₹100 OPD.",
     hindiSummary:
       "उम्र और स्वास्थ्य जोखिम के अनुसार नियमित हेल्थ चेकअप (CBC, शुगर, कोलेस्ट्रॉल, लिवर, किडनी, थायरॉयड और ECG) और फिजिशियन समीक्षा सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। सुबह की OPD 11:00–2:00 बजे; पहली फीस ₹100।",
     img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop",
@@ -1381,7 +1381,7 @@ steps: {
     description:
       "Clinical evaluation and ongoing monitoring of thyroid function and cholesterol levels.",
     metaDescription:
-      "Thyroid (TSH, T3, T4) and high cholesterol management in Saharanpur at SCHARI, Dehradun Road. In-house lab testing and morning physician OPD ₹100.",
+      "Thyroid (TSH, T3, T4) & cholesterol care in Saharanpur at SCHARI, Jail Chungi, Dehradun Road. In-house lab testing and morning physician OPD ₹100.",
     hindiSummary:
       "थायरॉयड (हाइपो/हाइपरथायरॉयडिज्म) और बढ़े हुए कोलेस्ट्रॉल के लिए इन-हाउस TSH व लिपिड प्रोफाइल जांच तथा नियमित दवा समीक्षा सहारनपुर चैरिटेबल हॉस्पिटल में सुबह 11:00–2:00 बजे उपलब्ध है। पहली OPD फीस ₹100।",
     img: "/services/Thyroid_and_Cholesterol_Management_sahranpur_charitable_hospital.webp",
@@ -1473,7 +1473,7 @@ steps: {
       },
       {
         heading: "What to Bring to Your OPD Visit",
-        body: "Bring all current medicine strips or prescriptions, earlier blood test and ECG reports, and a photo ID. Dr. Rajendran Pillai conducts morning OPD from 11:00 AM to 2:00 PM at SCHARI, Dehradun Road.",
+        body: "Bring all current medicine strips or prescriptions, earlier blood test and ECG reports, and a photo ID. Dr. Rajendran Pillai conducts morning OPD from 11:00 AM to 2:00 PM at SCHARI, Jail Chungi, Dehradun Road.",
       },
     ],
   },
@@ -1531,7 +1531,7 @@ steps: {
     id: 5,
     slug: "general-surgery",
     title: "General and Laparoscopic Surgery",
-    seoTitle: "Hernia, Gallstone & Piles Surgery in Saharanpur | SCHARI",
+    seoTitle: "General & Laparoscopic Surgery in Saharanpur – Hernia & Piles",
     h1: "General Surgery in Saharanpur",
     subtitle: "Open & Laparoscopic Surgical Care",
     keywords: [],
@@ -1542,7 +1542,7 @@ steps: {
     introDetails:
       "Dr. Ratnakar (MBBS, MS General Surgery) conducts evening OPD from 4:00 PM to 6:00 PM, with 24-hour casualty assessment for surgical emergencies. Operating theatres, inpatient beds, ICU, ultrasound, and in-house lab are available on site.",
     metaDescription:
-      "Open and laparoscopic surgery for hernia, gallstones, appendicitis, piles, fissure and fistula with Dr. Ratnakar, MS. Evening OPD 4–6 PM, ₹100, Saharanpur.",
+      "Open & laparoscopic surgery for hernia, gallstones & piles with Dr. Ratnakar (MS) at Saharanpur Charitable Hospital. ₹100 OPD & free meals for patients.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के जनरल एवं लेप्रोस्कोपिक सर्जरी विभाग में हर्निया, पित्त की पथरी (गॉलब्लैडर), अपेंडिक्स, बवासीर (पाइल्स), फिशर, फिस्टुला और 24×7 इमरजेंसी सर्जरी की सुविधा उपलब्ध है। ओपन और लेप्रोस्कोपिक दोनों पद्धतियों से सर्जरी की जाती है। OPD समय: शाम 4:00–6:00; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
@@ -1617,7 +1617,7 @@ steps: {
       },
       {
         heading: "Preparing for Your Surgical Consultation",
-        body: "Bring your ultrasound report, blood tests, and Ayushman Bharat PM-JAY or health insurance card if applicable. Dr. Ratnakar conducts evening surgical OPD from 4:00 PM to 6:00 PM at SCHARI, Dehradun Road.",
+        body: "Bring your ultrasound report, blood tests, and Ayushman Bharat PM-JAY or health insurance card if applicable. Dr. Ratnakar conducts evening surgical OPD from 4:00 PM to 6:00 PM at SCHARI, Jail Chungi, Dehradun Road.",
       },
     ],
   },
@@ -1685,7 +1685,7 @@ steps: {
     description:
       "Evaluation and surgical treatment planning for appendicitis, including laparoscopic approaches when appropriate.",
     img: "https://images.unsplash.com/photo-1619901399360-9c8a7d4e68ec?q=80&w=1170&auto=format&fit=crop",
-    metaDescription: "Appendicitis evaluation and appendix removal (laparoscopic or open) in Saharanpur at SCHARI, Dehradun Road, with 24/7 emergency. ₹100 surgical OPD.",
+    metaDescription: "Appendicitis evaluation & surgery (laparoscopic or open) in Saharanpur at SCHARI, Jail Chungi, Dehradun Road, with 24/7 emergency. ₹100 OPD.",
     hindiSummary:
       "पेट के निचले दाहिने हिस्से में तेज दर्द, बुखार और उल्टी अपेंडिसाइटिस के लक्षण हो सकते हैं। सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी जांच, इन-हाउस अल्ट्रासाउंड और ओपन व लेप्रोस्कोपिक अपेंडिक्स सर्जरी की सुविधा उपलब्ध है।",
     relatedProcedureSlugs: ["appendectomy"],
@@ -1742,7 +1742,7 @@ steps: {
       "24-hour surgical assessment for acute abdominal pain, obstructed hernias, abscesses, and surgical trauma.",
     img: "/services/general_surgery_saharanpurCharitable_hospital.jpg",
     metaDescription:
-      "24-hour surgical emergency assessment for acute abdominal pain and trauma at SCHARI, Dehradun Road, Saharanpur.",
+      "24-hour surgical emergency assessment for acute abdominal pain and trauma at SCHARI, Jail Chungi, Dehradun Road, Saharanpur.",
     hindiSummary:
       "अचानक तेज पेट दर्द, फंसा हुआ हर्निया, अपेंडिक्स, आंत की रुकावट या दुर्घटना की चोट के लिए सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) में 24 घंटे इमरजेंसी सर्जिकल जांच, ऑपरेशन थिएटर, ICU, अल्ट्रासाउंड और लैब उपलब्ध है।",
     relatedProcedureSlugs: [

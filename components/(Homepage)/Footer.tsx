@@ -207,64 +207,67 @@ export default function Footer() {
           viewport={{ once: true, margin: "-50px" }}
         >
           {/* Column 1: Hospital Details (Spans 4 columns on large screens) */}
-          <motion.div variants={itemVariants} className="lg:col-span-4 flex flex-col space-y-4">
-            {/* Hospital Logo */}
-            <div className="flex items-center space-x-3 mb-2">
-              <div className="relative w-12 h-12 bg-primary-dark rounded-full flex items-center justify-center text-white font-bold text-xl shadow-sm">
-               <Image
-  src="/saharanpur_charitable_logo.jpg"
-  alt="Saharanpur Charitable Hospital Logo"
-  width={48}
-  height={48}
-  className="w-12 h-12 object-contain rounded-full"
-/>
-              </div>
-              <div>
-                <span className="block text-2xl font-black tracking-wide text-primary-dark leading-none">
-                  Schari
-                </span>
-                <span className="block text-[10px] font-medium tracking-wider text-text-muted uppercase mt-0.5">
-                  The MULTI SPECIALITY HOSPITAL
-                </span>
-                <span className="block text-[9px] font-semibold text-accent-red tracking-widest uppercase">
-                  Where Care Meets Healing
-                </span>
-              </div>
-            </div>
+      <motion.div
+  variants={itemVariants}
+  className="lg:col-span-4 flex flex-col space-y-3"
+>
+  {/* Hospital Logo */}
+  <div className="flex items-center gap-3">
+    <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full bg-primary-dark shadow-sm">
+      <Image
+        src="/saharanpur_charitable_logo.jpg"
+        alt="Saharanpur Charitable Hospital Logo"
+        width={48}
+        height={48}
+        className="h-full w-full object-contain"
+      />
+    </div>
+    <div>
+      <span className="block text-xl sm:text-2xl font-black tracking-wide text-primary-dark leading-none">
+        Schari
+      </span>
+      <span className="block text-[9px] sm:text-[10px] font-medium tracking-wider text-text-muted uppercase mt-0.5">
+        The MULTI SPECIALITY HOSPITAL
+      </span>
+      <span className="block text-[8px] sm:text-[9px] font-semibold text-accent-red tracking-widest uppercase">
+        Where Care Meets Healing
+      </span>
+    </div>
+  </div>
 
-            {/* Hospital Info & Address */}
-            <div className="space-y-2 text-sm text-text-muted leading-relaxed">
-              <h3 className="font-bold text-text-dark text-base">
-                {hospitalInfo.name}
-              </h3>
-              <p className="max-w-sm">{hospitalInfo.address}</p>
-              <p className="text-xs text-slate-500 font-medium">
-                {hospitalInfo.landmark}
-              </p>
-            </div>
+  {/* Hospital Info & Address */}
+  <div className="space-y-1 text-sm text-text-muted leading-snug">
+    <h3 className="font-bold text-text-dark text-sm sm:text-base">
+      {hospitalInfo.name}
+    </h3>
+    <p className="w-full">{hospitalInfo.address}</p>
+    <p className="text-xs text-slate-500 font-medium">
+      {hospitalInfo.landmark}
+    </p>
+  </div>
 
-            {/* Contact Details */}
-            <div className="pt-2 space-y-1 text-sm">
-              <p className="text-text-muted">
-                <span className="font-bold text-text-dark">Phone:</span>{" "}
-                <a
-                  href={`tel:${hospitalInfo.phone}`}
-                  className="hover:text-accent-red transition-colors"
-                >
-                  {hospitalInfo.phone}
-                </a>
-              </p>
-              <p className="text-text-muted">
-                <span className="font-bold text-text-dark">Email:</span>{" "}
-                <a
-                  href={`mailto:${hospitalInfo.email}`}
-                  className="hover:text-accent-red transition-colors"
-                >
-                  {hospitalInfo.email}
-                </a>
-              </p>
-            </div>
-          </motion.div>
+  {/* Contact Details */}
+  <div className="space-y-1 text-sm">
+    <p className="text-text-muted">
+      <span className="font-bold text-text-dark">Phone:</span>{" "}
+      <a
+        href={`tel:${hospitalInfo.phone}`}
+        className="hover:text-accent-red transition-colors whitespace-nowrap"
+      >
+        {hospitalInfo.phone}
+      </a>
+    </p>
+    <p className="text-text-muted break-all sm:break-normal">
+      <span className="font-bold text-text-dark">Email:</span>{" "}
+      <a
+        href={`mailto:${hospitalInfo.email}`}
+        className="hover:text-accent-red transition-colors"
+      >
+        {hospitalInfo.email}
+      </a>
+    </p>
+  </div>
+</motion.div>
 
           {/* Column 2: Useful Links (Spans 2 columns) */}
           <motion.div variants={itemVariants} className="lg:col-span-2 space-y-4">
