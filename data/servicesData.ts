@@ -885,7 +885,7 @@ export const servicesData: ServiceItem[] = [
     title: "Immunisation Schedules",
     description:
       "National immunisation schedule and Indian Academy of Paediatrics (IAP) vaccines with individual immunisation record cards.",
-    img: "/services/vaccination_shedule.webp",
+    img: "/services/vaccination_shedule.png",
     metaDescription:
       "Child immunisation in Saharanpur: national schedule and IAP vaccines, catch-up doses and vaccination cards at SCHARI.",
     hindiSummary:
