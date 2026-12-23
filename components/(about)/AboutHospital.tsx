@@ -297,8 +297,8 @@ export default function AboutHospital() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-medical-blue)]">
-                  Opposite District Jail, Beribagh
-                </p>
+                  Jail Chungi, Dehradun Road, Saharanpur
+                </p>  
                 <p className="text-sm sm:text-base font-bold">
                   Saharanpur Charitable Hospital &amp; Research Institute (SCHARI)
                 </p>
