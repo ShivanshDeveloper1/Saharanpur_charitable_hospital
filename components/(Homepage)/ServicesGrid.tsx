@@ -34,8 +34,8 @@ export default function ServicesGrid() {
   }, []);
 
   return (
-    <section className="bg-background min-h-screen py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl  px-4 sm:px-6 lg:px-8">
+    <section className="bg-background py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
   
@@ -49,7 +49,7 @@ export default function ServicesGrid() {
       transition: { staggerChildren: 0.12 },
     },
   }}
-  className="mx-auto mb-14 max-w-2xl text-center"
+  className="mx-auto mb-10 max-w-2xl sm:mb-12 text-center"
 >
   <motion.span
     variants={{
@@ -69,7 +69,7 @@ export default function ServicesGrid() {
       visible: { opacity: 1, y: 0 },
     }}
     transition={{ duration: 0.45 }}
-    className="mb-5 text-3xl font-bold tracking-tight text-text-dark sm:text-4xl lg:text-5xl"
+    className="mb-5 text-3xl font-bold tracking-tight text-text-dark sm:text-4xl"
   >
     Our <span className="ml-2 text-accent-red">Services</span>
   </motion.h2>
@@ -80,7 +80,7 @@ export default function ServicesGrid() {
       visible: { opacity: 1, y: 0 },
     }}
     transition={{ duration: 0.4 }}
-    className="mx-auto max-w-xl text-base leading-7 text-text-muted sm:text-lg"
+    className="mx-auto max-w-xl text-sm leading-relaxed text-text-muted sm:text-base"
   >
     Five specialties, one trusted hospital — from routine
     checkups to critical emergency care.

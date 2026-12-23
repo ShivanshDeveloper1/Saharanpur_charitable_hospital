@@ -56,7 +56,7 @@ export const doctorsData: Doctor[] = [
     about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement). His clinical work includes assessing adult bone and joint conditions such as osteoarthritis, knee and hip pain, ligament injuries, fractures, trauma, and spine-related or sciatic back pain. Depending on the diagnosis, care may include total or partial knee replacement, hip replacement, arthroscopic joint surgery, fracture fixation, joint injections including PRP therapy, or post-surgical rehabilitation. Suitability for a procedure is determined through an individual clinical assessment. Morning OPD hours are 11:00 AM to 2:00 PM; the consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days.",
     aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS – Orthopaedics, FIJR – Fellowship in Joint Replacement) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं। वे वयस्कों में ऑस्टियोआर्थराइटिस, घुटने और कूल्हे के दर्द, लिगामेंट की चोट, फ्रैक्चर, ट्रॉमा और रीढ़ या साइटिका से जुड़ी समस्याओं का आकलन करते हैं। जांच के अनुसार उपचार में घुटने या कूल्हे का रिप्लेसमेंट, आर्थ्रोस्कोपिक जॉइंट सर्जरी, फ्रैक्चर फिक्सेशन, PRP सहित जॉइंट इंजेक्शन या सर्जरी के बाद पुनर्वास शामिल हो सकता है। किसी प्रक्रिया की उपयुक्तता व्यक्तिगत चिकित्सकीय जांच के बाद तय होती है। OPD सुबह 11:00 बजे से दोपहर 2:00 बजे तक है। पहली विजिट फीस ₹100 और 7 दिनों के भीतर फॉलो-अप फीस ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
-    registrationNumber: null,
+    registrationNumber: "UPMC-69937",
     departmentSlug: "orthopedics",
     departmentName: "Orthopaedics & Joint Replacement",
     conditionsTreated: [
@@ -125,7 +125,7 @@ export const doctorsData: Doctor[] = [
        videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126359/Pillai_nilae_1__use_thise_one_xopqsk.mp4",
     
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
-    registrationNumber: null,
+    registrationNumber: "UPMC-125038",
     departmentSlug: "general-physician",
     departmentName: "General Medicine & Internal Care",
     conditionsTreated: [
@@ -185,7 +185,7 @@ export const doctorsData: Doctor[] = [
     aboutHindi: "डॉ. रत्नाकर (MBBS, MS – जनरल सर्जरी) सहारनपुर चैरिटेबल हॉस्पिटल में जनरल एवं लेप्रोस्कोपिक सर्जन हैं और उन्हें 10 वर्षों का सर्जिकल अनुभव है। वे पित्त की पथरी (गॉलब्लैडर), हर्निया, अपेंडिक्स, बवासीर (पाइल्स), फिशर और फिस्टुला का परामर्श व सर्जरी करते हैं। OPD समय: शाम 4:00 से 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
       videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796627065/ratnakar_saharanpur_charitable_hospital_v5icps.mp4",
-    registrationNumber: null,
+    registrationNumber: "UPMC-64799",
     departmentSlug: "general-surgery",
     departmentName: "General & Laparoscopic Surgery",
     conditionsTreated: [
@@ -244,7 +244,7 @@ export const doctorsData: Doctor[] = [
     about: "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8 years of clinical experience. Her clinical work covers antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual irregularities, uterine fibroids, ovarian cysts, adolescent and menopausal health, and postnatal care. She speaks Hindi, English, and Urdu and consults at Saharanpur Charitable Hospital daily from 11:00 AM to 6:00 PM.",
     aboutHindi: "डॉ. जवेरिया फ़ातिमा (MBBS, DGO – स्त्री रोग) सहारनपुर चैरिटेबल हॉस्पिटल में स्त्री रोग एवं प्रसूति विशेषज्ञ हैं और उन्हें 8 वर्षों का क्लिनिकल अनुभव है। वे गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड, ओवेरियन सिस्ट और प्रसवोत्तर देखभाल में परामर्श देती हैं। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50। वे हिंदी, अंग्रेज़ी और उर्दू बोलती हैं।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
-    registrationNumber: "75259",
+    registrationNumber: "UPMC-75259",
     departmentSlug: "gynaecology",
     videoUrl:'https://res.cloudinary.com/dwyiwzh2b/video/upload/v1797230218/madam-last_jweoz8.mp4',
     departmentName: "Gynaecology & Obstetrics",
@@ -309,7 +309,7 @@ export const doctorsData: Doctor[] = [
     about: "Dr. Surekha Meena (MBBS, DCH, DNB – Paediatrics) is a paediatrician with 10 years of experience at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. Her clinical work covers newborn care, infant feeding, childhood illness, immunisation (national and IAP schedules), and growth and developmental monitoring. OPD hours are 11:00 AM to 1:00 PM and 6:00 PM to 7:00 PM; consultation is ₹100 for a first visit, with a ₹50 follow-up fee valid only within 7 days of the first visit.",
     aboutHindi: "डॉ. सुरेखा मीणा (MBBS, DCH, DNB – शिशु रोग) सहारनपुर चैरिटेबल हॉस्पिटल में शिशु रोग विशेषज्ञ हैं और उन्हें 10 वर्षों का अनुभव है। वे नवजात शिशु देखभाल, बच्चों का टीकाकरण, ग्रोथ व विकास की निगरानी, बुखार, अस्थमा, दस्त और पोषण संबंधी समस्याओं में परामर्श देती हैं। OPD समय: सुबह 11:00 से दोपहर 1:00 और शाम 6:00 से 7:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
-    registrationNumber: null,
+    registrationNumber: "UPMC-86354",
     departmentSlug: "pediatrics",
     departmentName: "Paediatrics & Child Care",
     videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1795853340/real_introducation_surekha_meena_paedratics_sahran_zrmuki.mp4",

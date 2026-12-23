@@ -59,7 +59,7 @@ const handleSubmit = async (e) => {
   }
 };
   return (
-    <section className="bg-background py-16 px-4 sm:px-6 lg:px-8 font-sans" id='Book_appointment'>
+    <section className="bg-background py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 font-sans" id='Book_appointment'>
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           

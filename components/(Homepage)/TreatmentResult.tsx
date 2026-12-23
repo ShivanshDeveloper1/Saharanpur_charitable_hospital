@@ -28,7 +28,7 @@ const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
   return (
     <div 
       ref={containerRef}
-      className="relative w-full h-[420px] rounded-2xl overflow-hidden select-none cursor-ew-resize shadow-md"
+      className="relative w-full h-72 sm:h-96 lg:h-[420px] rounded-2xl overflow-hidden select-none cursor-ew-resize shadow-md"
       onMouseMove={(e) => isDragging && handleSliderMove(e)}
       onTouchMove={(e) => handleSliderMove(e)}
       onMouseUp={() => setIsDragging(false)}
@@ -72,21 +72,21 @@ const BeforeAfterSlider = ({ beforeImage, afterImage }) => {
 
 const TreatmentResults = () => {
   return (
-    <main className="min-h-screen bg-[var(--color-bg-light)] py-8 px-4 flex flex-col items-center justify-center">
+    <section className="bg-[var(--color-bg-light)] py-12 sm:py-16 lg:py-20"><div className="mx-auto flex max-w-7xl flex-col items-center px-4 sm:px-6 lg:px-8">
       
       {/* Section Header */}
-      <div className="text-center max-w-xl mb-12 space-y-2">
+      <div className="text-center max-w-xl mb-10 sm:mb-12 space-y-2">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] flex items-center justify-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-text-muted)]"></span>
           TREATMENT RESULTS
         </p>
-        <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--color-primary-dark)] tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-primary-dark)] tracking-tight">
           Explore Hospital Facilities<br />Patient Care
         </h2>
       </div>
 
       {/* Before & After Comparison Cards Grid */}
-      <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 ">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
         <BeforeAfterSlider 
           beforeImage="/hospital_assets/scha_interior.jpg" 
           afterImage="/hospital_assets/charitable_hospital_saharanpur.avif" 
@@ -96,7 +96,7 @@ const TreatmentResults = () => {
           afterImage="/testimonials/Rajendran_Pillai_patient_testimonial.JPG" 
         />
       </div>
-    </main>
+    </div></section>
   )
 }
 

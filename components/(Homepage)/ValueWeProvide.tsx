@@ -59,7 +59,7 @@ const rightValues = [
 
 const ValueWeProvide = () => {
   return (
-    <main className="min-h-screen flex flex-col justify-center py-12 px-4 bg-bg-light">
+    <section className="bg-bg-light py-12 sm:py-16 lg:py-20"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       {/* Header Section */}
   
 <motion.div
@@ -74,7 +74,7 @@ const ValueWeProvide = () => {
       },
     },
   }}
-  className="mx-auto mb-12 max-w-xl space-y-3 text-center"
+  className="mx-auto mb-10 max-w-xl space-y-3 sm:mb-12 text-center"
 >
   {/* Label */}
   <motion.p
@@ -99,7 +99,7 @@ const ValueWeProvide = () => {
       visible: { opacity: 1, y: 0, filter: "blur(0px)" },
     }}
     transition={{ duration: 0.75, ease: "easeOut" }}
-    className="text-3xl font-bold tracking-tight text-text-dark md:text-4xl"
+    className="text-3xl font-bold tracking-tight text-text-dark sm:text-4xl"
   >
     Values That Guide Every Patient Experience
   </motion.h2>
@@ -111,14 +111,14 @@ const ValueWeProvide = () => {
       visible: { opacity: 1, y: 0, filter: "blur(0px)" },
     }}
     transition={{ duration: 0.65, ease: "easeOut" }}
-    className="text-sm leading-relaxed text-text-muted md:text-base"
+    className="text-sm leading-relaxed text-text-muted sm:text-base"
   >
     Compassion, expertise, and integrity shape every treatment, helping
     patients feel confident, supported, and cared for.
   </motion.p>
 </motion.div>
       {/* Main Grid Container */}
-      <div className="max-w-7xl mx-auto w-full bg-surface rounded-3xl border border-text-muted/10 shadow-sm grid grid-cols-1 lg:grid-cols-3 overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-text-muted/10">
+      <div className="w-full bg-surface rounded-3xl border border-text-muted/10 shadow-sm grid grid-cols-1 lg:grid-cols-3 overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-text-muted/10">
         {/* Left Column - 3 Cards */}
         <div className="flex flex-col divide-y divide-text-muted/10">
           {leftValues.map((item, index) => {
@@ -185,7 +185,7 @@ const ValueWeProvide = () => {
           })}
         </div>
       </div>
-    </main>
+    </div></section>
   );
 };
 

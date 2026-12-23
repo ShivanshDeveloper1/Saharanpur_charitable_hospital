@@ -19,3 +19,17 @@ When inspecting or modifying relevant website files, watch for:
 5. Do not scan unrelated files or the entire project just to check these rules.
 
 **Google Reviews:** Independently published reviews may remain on Google Business Profile. Do not copy, embed, or republish patient reviews for hospital promotion. Never disclose or confirm patient identity, treatment, or medical details in public replies.
+
+
+
+
+## Content and SEO Rules
+
+- Keep every SEO title tag under 70 characters. Make it unique, descriptive, and relevant to the page content.
+- Whenever you find a title tag exceeding 70 characters, STOP, report its file path and current title, and suggest a shorter SEO-friendly alternative. Wait for my approval before changing it.
+- Use "Charitable Hospital" instead of "SCHARI" in website content, wherever applicable, except in the existing layout or brand elements.
+- Do not make these changes automatically. Always ask for approval first.
+
+
+
+**Color System:** Always follow the 4-color roles (Base, Secondary, Accent, and Text) defined in `globals.css`. Use existing CSS variables/Tailwind classes instead of hardcoding colors, and keep all colors consistent across the website.
