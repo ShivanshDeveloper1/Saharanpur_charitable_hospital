@@ -177,9 +177,9 @@ const DEPARTMENT_STORIES: DepartmentStory[] = [
     ],
   },
   {
-    id: 'pediatrics',
+    id: 'Paediatrics',
     departmentName: 'Paediatrics & Neonatal Intensive Care (NICU)',
-    departmentSlug: '/services/pediatrics',
+    departmentSlug: '/services/Paediatrics',
     badge: 'Dedicated NICU & Child Care',
     icon: Baby,
     story:

@@ -849,7 +849,7 @@ export const servicesData: ServiceItem[] = [
 
   {
     id: 3,
-    slug: "pediatrics",
+    slug: "Paediatrics",
     title: "Paediatrics",
     seoTitle: "Child Specialist in Saharanpur – Newborn Care & Vaccination",
     h1: "Paediatrics & Child Care in Saharanpur",
@@ -996,7 +996,7 @@ export const servicesData: ServiceItem[] = [
       "Health assessments, feeding guidance, and monitoring during early infancy.",
     img: "/services/newBornBabie_sahranpurCharitableHospital.png",
     metaDescription:
-      "Newborn baby care in Saharanpur: feeding and weight checks, newborn jaundice assessment and parent guidance at SCHARI pediatrics. ₹100 OPD.",
+      "Newborn baby care in Saharanpur: feeding and weight checks, newborn jaundice assessment and parent guidance at SCHARI Paediatrics. ₹100 OPD.",
     hindiSummary:
       "नवजात शिशु की जांच, पीलिया (जॉन्डिस), स्तनपान व वजन बढ़ोतरी की निगरानी और 24×7 NICU सहायता सहारनपुर चैरिटेबल हॉस्पिटल में उपलब्ध है। यहाँ जन्मे हर नवजात की छुट्टी से पहले शिशु रोग विशेषज्ञ द्वारा जांच की जाती है। पहली OPD फीस ₹100।",
     faqs: [
@@ -1048,7 +1048,7 @@ export const servicesData: ServiceItem[] = [
       "Regular assessment of height, weight, and developmental milestones.",
     img: "/services/growthAndMontitoring.jpg",
     metaDescription:
-      "Child growth and milestone monitoring in Saharanpur: height, weight and development checks with nutrition guidance at SCHARI pediatrics. ₹100 OPD.",
+      "Child growth and milestone monitoring in Saharanpur: height, weight and development checks with nutrition guidance at SCHARI Paediatrics. ₹100 OPD.",
     hindiSummary:
       "बच्चे की लंबाई, वजन, पोषण और उम्र के अनुसार विकास (बैठना, चलना, बोलना) की नियमित जांच सहारनपुर चैरिटेबल हॉस्पिटल के शिशु रोग विभाग में उपलब्ध है। डॉ. सुरेखा मीणा OPD: 11:00–1:00 व 6:00–7:00 बजे; पहली फीस ₹100।",
     faqs: [

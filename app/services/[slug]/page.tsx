@@ -61,7 +61,7 @@ function getOpeningHoursForService(slug: string) {
           closes: "18:00",
         },
       ];
-    case "pediatrics":
+    case "Paediatrics":
       return [
         {
           "@type": "OpeningHoursSpecification",

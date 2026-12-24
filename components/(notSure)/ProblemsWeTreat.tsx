@@ -155,7 +155,7 @@ export default function ProblemsWeTreat({
                   Newborn review before discharge and neonatal support are
                   coordinated with our{" "}
                   <Link
-                    href="/services/pediatrics"
+                    href="/services/Paediatrics"
                     className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2"
                   >
                     Paediatrics &amp; 24/7 NICU Unit
@@ -163,7 +163,7 @@ export default function ProblemsWeTreat({
                   .
                 </>
               )}
-              {serviceSlug === "pediatrics" && (
+              {serviceSlug === "Paediatrics" && (
                 <>
                   Antenatal care and newborn follow-up after delivery are
                   coordinated with our{" "}

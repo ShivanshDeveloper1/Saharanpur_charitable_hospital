@@ -39,7 +39,7 @@ const GYNECOLOGY_CONDITION_TITLES: Record<string, string> = {
   "menstrual-menopausal-health": "Menstrual & Menopausal Health Care in Saharanpur",
 };
 
-const PEDIATRICS_CONDITION_TITLES: Record<string, string> = {
+const Paediatrics_CONDITION_TITLES: Record<string, string> = {
   "vaccination-schedules": "Child Immunisation & Vaccination in Saharanpur",
   "asthma-allergies": "Childhood Asthma & Allergy Treatment in Saharanpur",
   "newborn-health": "Newborn Baby Care & Jaundice Care in Saharanpur",
@@ -67,8 +67,8 @@ function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitl
     return GYNECOLOGY_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Care in Saharanpur`;
   }
-  if (serviceSlug === "pediatrics") {
-    return PEDIATRICS_CONDITION_TITLES[problemSlug] ??
+  if (serviceSlug === "Paediatrics") {
+    return Paediatrics_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Care in Saharanpur`;
   }
   if (serviceSlug === "general-surgery") {

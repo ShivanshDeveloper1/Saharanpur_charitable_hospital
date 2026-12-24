@@ -181,7 +181,7 @@ const SPECIALTY_FILTERS = [
   { id: 'orthopedics', label: 'Orthopedics', sub: 'Bone & Joint', slug: 'orthopedics' },
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
   { id: 'gynaecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynaecology' },
-  { id: 'pediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'pediatrics' },
+  { id: 'Paediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'Paediatrics' },
   { id: 'general-surgery', label: 'General Surgery', sub: 'Stone & Piles', slug: 'general-surgery' },
 ];
 
@@ -1293,8 +1293,8 @@ export default function AppointmentBookingClient() {
                   Gynaecology
                 </Link>
                 ,{' '}
-                <Link href="/services/pediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
-                  Pediatrics
+                <Link href="/services/Paediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  Paediatrics
                 </Link>
                 ,{' '}
                 <Link href="/services/general-physician" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">

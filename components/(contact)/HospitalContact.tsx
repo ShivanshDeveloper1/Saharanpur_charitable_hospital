@@ -47,7 +47,7 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
 const DEPARTMENTS = [
   'Orthopedics & Joint Replacement',
   'Gynaecology ',
-  'Pediatrics',
+  'Paediatrics',
   'General Medicine',
   'General Surgery',
   'Emergency & Trauma Care',
@@ -69,9 +69,9 @@ const SPECIALTY_LINKS = [
     badge: 'Maternity Care',
   },
   {
-    title: 'Pediatrics & Child Care',
+    title: 'Paediatrics & Child Care',
     description: 'Comprehensive infant care, IAP vaccination schedules, and newborn health.',
-    href: '/services/pediatrics',
+    href: '/services/Paediatrics',
     icon: Baby,
     badge: 'Child Specialist',
   },

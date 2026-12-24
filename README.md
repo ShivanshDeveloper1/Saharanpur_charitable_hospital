@@ -35,7 +35,7 @@ The hospital provides healthcare services across multiple specialties, including
 
 - Orthopedics
 - Gynecology
-- Pediatrics
+- Paediatrics
 - General Surgery
 - General Medicine
 

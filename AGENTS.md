@@ -37,7 +37,7 @@ When inspecting or modifying relevant website files, watch for:
 
 Dont use Subsidized word anywhere okay if anywhere you see that it is used tell me that okay. 
 
-please use british english everywhere okay dont use american english
+please use british english everywhere okay dont use american english like dont use Paediatrics use the Paediatrics okay do thise 
 
 ## Confirmed Hospital Availability and OPD Hours
 

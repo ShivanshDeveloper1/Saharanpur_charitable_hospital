@@ -125,8 +125,8 @@ export default function Home() {
           },
           {
             '@type': 'MedicalSpecialty',
-            name: 'Pediatrics & Child Care',
-            url: `${SITE}/services/pediatrics`,
+            name: 'Paediatrics & Child Care',
+            url: `${SITE}/services/Paediatrics`,
           },
           {
             '@type': 'MedicalSpecialty',

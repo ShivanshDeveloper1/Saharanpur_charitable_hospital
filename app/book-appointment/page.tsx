@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'book doctor appointment online Saharanpur',
     'OPD appointment booking Saharanpur Uttar Pradesh',
     'online OPD slot booking Saharanpur Charitable Hospital',
-    'orthopedic gynaecology pediatrics appointment Saharanpur',
+    'orthopedic gynaecology Paediatrics appointment Saharanpur',
     'general physician surgery OPD booking Saharanpur',
     'SCHARI hospital appointment Saharanpur',
     'doctor appointment',

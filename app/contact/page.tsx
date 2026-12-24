@@ -132,8 +132,8 @@ export default function ContactPage() {
           },
           {
             '@type': 'MedicalSpecialty',
-            name: 'Pediatrics & Child Care',
-            url: `${SITE}/services/pediatrics`,
+            name: 'Paediatrics & Child Care',
+            url: `${SITE}/services/Paediatrics`,
           },
           {
             '@type': 'MedicalSpecialty',

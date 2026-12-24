@@ -26,7 +26,7 @@ const HOSPITAL = {
 const DEPARTMENTS = [
   { value: 'cardiology', label: 'Cardiology' },
   { value: 'neurology', label: 'Neurology' },
-  { value: 'pediatrics', label: 'Pediatrics' },
+  { value: 'Paediatrics', label: 'Paediatrics' },
   { value: 'general', label: 'General Consultation' },
 ]
 

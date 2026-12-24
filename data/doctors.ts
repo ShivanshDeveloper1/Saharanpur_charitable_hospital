@@ -310,7 +310,7 @@ export const doctorsData: Doctor[] = [
     aboutHindi: "डॉ. सुरेखा मीणा (MBBS, DCH, DNB – शिशु रोग) सहारनपुर चैरिटेबल हॉस्पिटल में शिशु रोग विशेषज्ञ हैं और उन्हें 10 वर्षों का अनुभव है। वे नवजात शिशु देखभाल, बच्चों का टीकाकरण, ग्रोथ व विकास की निगरानी, बुखार, अस्थमा, दस्त और पोषण संबंधी समस्याओं में परामर्श देती हैं। OPD समय: सुबह 11:00 से दोपहर 1:00 और शाम 6:00 से 7:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "UPMC-86354",
-    departmentSlug: "pediatrics",
+    departmentSlug: "Paediatrics",
     departmentName: "Paediatrics & Child Care",
     videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1795853340/real_introducation_surekha_meena_paedratics_sahran_zrmuki.mp4",
     conditionsTreated: [

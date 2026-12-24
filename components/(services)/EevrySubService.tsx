@@ -34,7 +34,7 @@ function getPreferredTimesForService(slug: string): string[] {
       return ["11:00 AM", "12:30 PM", "05:00 PM", "06:00 PM"];
     case "gynaecology":
       return ["11:00 AM", "02:00 PM", "05:00 PM"];
-    case "pediatrics":
+    case "Paediatrics":
       return ["11:00 AM", "12:00 PM", "06:00 PM"];
     case "general-physician":
       return ["11:00 AM", "12:30 PM", "01:30 PM"];
@@ -51,7 +51,7 @@ function getOpdNoteForService(slug: string): string {
       return "Morning OPD: 11 AM–2 PM with one doctor · Evening OPD: 5 PM–7 PM with a different doctor (Mon–Sat).";
     case "gynaecology":
       return "OPD: 11 AM–6 PM (Mon–Sat). The hospital will confirm your slot.";
-    case "pediatrics":
+    case "Paediatrics":
       return "Paediatrics OPD (Surekha ma'am): 11 AM–1 PM and 6 PM–7 PM (Mon–Sat).";
     case "general-physician":
       return "Morning OPD only: 11 AM–2 PM (Mon–Sat).";
