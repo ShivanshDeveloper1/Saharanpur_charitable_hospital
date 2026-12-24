@@ -4,7 +4,6 @@ import type { Metadata } from 'next'
 import BlogSection, { BlogPostCardItem } from '@/components/(Blog)/BlogSection'
 import { connectDB } from '@/lib/db'
 import BlogPost from '@/models/Blog'
-import { BLOG_POSTS } from '@/data/BlogData'
 import { SITE } from '@/lib/site'
 import { getSafeImageUrl } from '@/lib/image-utils'
 
@@ -58,23 +57,10 @@ async function getPublishedBlogs(): Promise<BlogPostCardItem[]> {
       }))
     }
   } catch (error) {
-    console.error('[Blog Listing] MongoDB fetch failed, falling back to static dataset:', error)
+    console.error('[Blog Listing] MongoDB fetch failed:', error)
   }
 
-  // Fallback if database is initially empty
-  return BLOG_POSTS.map((p) => ({
-    id: p.id,
-    title: p.title,
-    slug: p.slug,
-    category: p.category,
-    excerpt: p.excerpt,
-    image: getSafeImageUrl(p.image),
-    author: p.author,
-    readTime: p.readTime,
-    date: p.date,
-    publishedAt: p.publishedAt ? new Date(p.publishedAt).toISOString() : undefined,
-    pageType: 'article',
-  }))
+  return []
 }
 
 export default async function BlogPage() {

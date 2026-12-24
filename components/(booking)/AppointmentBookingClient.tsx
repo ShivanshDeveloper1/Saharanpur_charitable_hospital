@@ -1322,6 +1322,46 @@ export default function AppointmentBookingClient() {
           </div>
         </section>
 
+        {/* 4B. BEFORE YOUR VISIT — WHAT TO BRING & ADMISSION */}
+        <section
+          aria-labelledby="before-visit-heading"
+          className="rounded-2xl border border-medical-line/20 bg-surface p-6 sm:p-8 shadow-xs"
+        >
+          <h2
+            id="before-visit-heading"
+            className="text-base sm:text-lg font-extrabold text-primary-dark"
+          >
+            Before Your Visit: What to Bring &amp; Admission
+          </h2>
+          <div className="mt-4 grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-primary-dark">
+                What to bring to your OPD appointment
+              </h3>
+              <ul className="mt-2 space-y-1.5 text-xs sm:text-sm text-text-muted list-disc pl-5">
+                <li>A photo identity document</li>
+                <li>Previous prescriptions and diagnostic reports</li>
+                <li>The medicines you are taking now</li>
+                <li>Your Ayushman Bharat card or health insurance policy card</li>
+              </ul>
+            </div>
+            <div className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed">
+              <h3 className="text-xs sm:text-sm font-bold text-primary-dark">
+                Admission &amp; Inpatient Support
+              </h3>
+              <p>
+                Planned admissions are arranged through the OPD. Emergency
+                admission is available 24/7 through the casualty department.
+              </p>
+              <p>
+                Every admitted patient receives three meals a day, at no charge.
+                Tell the admission desk beforehand if you plan to use Ayushman
+                Bharat PM-JAY or cashless health insurance.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* 5. COMPACT PATIENT & AI CITATION FAQ ACCORDION */}
         <section aria-labelledby="faq-heading" className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-2.5 mb-4">

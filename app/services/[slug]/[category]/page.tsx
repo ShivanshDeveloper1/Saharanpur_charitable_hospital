@@ -10,7 +10,7 @@ import SpecialtyPage, {
 import { SITE_URL } from '@/lib/site';
 
 const BASE_URL = SITE_URL.replace(/\/+$/, "");
-const GBP_URL = "https://share.google/GcdPnas8o8GYJB6Xt";
+const GBP_URL = "https://share.google/UxFLqflDo4IQGqR4S";
 
 interface PageProps {
   params: Promise<{ slug: string; category: string }>;

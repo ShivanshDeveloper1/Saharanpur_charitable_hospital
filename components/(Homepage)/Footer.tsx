@@ -240,6 +240,9 @@ export default function Footer() {
     <h3 className="font-bold text-text-dark text-sm sm:text-base">
       {hospitalInfo.name}
     </h3>
+    <p className="text-xs font-medium text-primary-dark">
+      Run by Shivatmay Public Charitable Trust
+    </p>
     <p className="w-full">{hospitalInfo.address}</p>
     <p className="text-xs text-slate-500 font-medium">
       {hospitalInfo.landmark}
@@ -355,8 +358,9 @@ export default function Footer() {
          
 
         {/* Bottom Copyright Bar */}
-        <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-200/60 text-center text-xs text-text-muted">
-          <p>© {new Date().getFullYear()} Saharanpur Charitable Hospital. All Rights Reserved.</p>
+        <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-200/60 text-center text-xs text-text-muted space-y-1">
+          <p>Run by Shivatmay Public Charitable Trust</p>
+          <p>© {new Date().getFullYear()} Saharanpur Charitable Hospital and Research Institute. All Rights Reserved.</p>
         </div>
 
       </div>

@@ -115,7 +115,7 @@ const DEPARTMENT_STORIES: DepartmentStory[] = [
     highlights: [
       'Long-Term Diabetes, BP & Thyroid Management',
       'Acute Fever, Dengue, Typhoid & Respiratory Care',
-      'Preventive Health Checkups & Older Adult Care',
+      'Preventive Health Check-ups & Older Adult Care',
     ],
     doctors: [
       {
@@ -505,12 +505,14 @@ export default function AboutHospital() {
                 or newborn specialist care.
               </p>
               <p>
-                Travelling hours away during a medical emergency adds physical
-                strain, higher costs, and delays in treatment.{' '}
                 <strong className="text-text-dark">
-                  Saharanpur Charitable Hospital &amp; Research Institute (SCHARI)
+                  Shivatmay Public Charitable Trust
                 </strong>{' '}
-                was established in 2024 at{' '}
+                runs{' '}
+                <strong className="text-text-dark">
+                  Saharanpur Charitable Hospital and Research Institute (SCHARI)
+                </strong>
+                , established in 2024 at{' '}
                 <strong className="text-text-dark">
                   Jail Chungi, Dehradun Road
                 </strong>{' '}
@@ -643,6 +645,66 @@ export default function AboutHospital() {
                 </motion.article>
               );
             })}
+          </div>
+
+          {/* Cashless Pre-Authorisation & Admission Process */}
+          <div className="mt-8 rounded-2xl border border-medical-line/20 bg-surface p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-medical-line/15 bg-background p-4 sm:p-5">
+                <h3 className="text-sm sm:text-base font-bold text-primary-dark">
+                  Planned Cashless Admission
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-text-muted leading-relaxed">
+                  Tell the admission desk at least 48 hours before you are
+                  admitted. We raise the pre-authorisation with your insurer so
+                  the approval is in place when you arrive.
+                </p>
+              </div>
+              <div className="rounded-xl border border-medical-line/15 bg-background p-4 sm:p-5">
+                <h3 className="text-sm sm:text-base font-bold text-primary-dark">
+                  Emergency Cashless Admission
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-text-muted leading-relaxed">
+                  We begin treatment immediately and raise the pre-authorisation
+                  alongside it. Please inform the insurance desk within 24
+                  hours.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-primary-dark mb-3">
+                How Cashless Pre-Authorisation Works
+              </h3>
+              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm text-text-muted">
+                <li className="rounded-xl border border-medical-line/15 bg-background p-3.5">
+                  <span className="font-bold text-accent-red">1. </span>
+                  Tell the admission desk that you hold a health insurance
+                  policy or Ayushman card.
+                </li>
+                <li className="rounded-xl border border-medical-line/15 bg-background p-3.5">
+                  <span className="font-bold text-accent-red">2. </span>
+                  We send the pre-authorisation request to your insurer or TPA.
+                </li>
+                <li className="rounded-xl border border-medical-line/15 bg-background p-3.5">
+                  <span className="font-bold text-accent-red">3. </span>
+                  Your insurer decides what is covered and approves an amount.
+                </li>
+                <li className="rounded-xl border border-medical-line/15 bg-background p-3.5">
+                  <span className="font-bold text-accent-red">4. </span>
+                  You pay only the part your policy does not cover.
+                </li>
+              </ol>
+              <p className="mt-4 text-xs sm:text-sm text-text-muted leading-relaxed">
+                <strong className="text-primary-dark">
+                  What your policy may not cover:
+                </strong>{' '}
+                Coverage is decided by your insurer, not by the hospital. Items
+                outside your policy, and any amount above the approved limit,
+                are payable by you. Our insurance desk will explain what is
+                likely to be payable before treatment begins.
+              </p>
+            </div>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">

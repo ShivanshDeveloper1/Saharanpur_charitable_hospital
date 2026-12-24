@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connectDB } from '@/lib/db'
 import BlogPost, { IBlogPost } from '@/models/Blog'
-import { BLOG_POSTS } from '@/data/BlogData'
 import { SITE } from '@/lib/site'
 import BlogContentRenderer from '@/components/(Blog)/BlogContentRenderer'
 import RelatedStories from '@/components/(Blog)/RelatedStories'
@@ -43,40 +42,6 @@ async function getPostBySlug(slug: string) {
     }
   } catch (err) {
     console.error('[BlogPost Page] MongoDB fetch by slug failed:', err)
-  }
-
-  // Fallback to static data
-  const staticPost = BLOG_POSTS.find((p) => p.slug === slug)
-  if (staticPost) {
-    return {
-      _id: String(staticPost.id),
-      title: staticPost.title,
-      slug: staticPost.slug,
-      excerpt: staticPost.excerpt,
-      description: staticPost.excerpt,
-      image: staticPost.image,
-      imageAlt: staticPost.title,
-      category: staticPost.category,
-      categorySlug: staticPost.category.toLowerCase(),
-      author: staticPost.author,
-      verifiedBy: staticPost.verifiedBy,
-      readTime: staticPost.readTime,
-      date: new Date(staticPost.date),
-      content: staticPost.content,
-      contentHtml: '',
-      seoTitle: staticPost.title,
-      metaDescription: staticPost.excerpt,
-      primaryKeyword: '',
-      secondaryKeywords: [],
-      internalLinks: [],
-      canonicalUrl: '',
-      pageType: 'article' as const,
-      pillarSlug: '',
-      relatedSlugs: staticPost.relatedSlugs || [],
-      tags: staticPost.tags || [],
-      isPublished: true,
-      publishedAt: staticPost.publishedAt,
-    } as IBlogPost
   }
 
   return null
@@ -229,16 +194,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       }))
     }
   } catch {
-    // fallback
-    latestPosts = BLOG_POSTS.filter((p) => p.slug !== slug)
-      .slice(0, 6)
-      .map((p) => ({
-        id: p.id,
-        title: p.title,
-        slug: p.slug,
-        image: getSafeImageUrl(p.image),
-        date: p.date,
-      }))
+    latestPosts = []
   }
 
   // Fetch recommended stories for bottom section
@@ -271,7 +227,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       }))
     }
   } catch {
-    relatedStories = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3)
+    relatedStories = []
   }
 
   // JSON-LD Structured Data (MedicalWebPage + BlogPosting)

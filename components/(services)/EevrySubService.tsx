@@ -696,6 +696,23 @@ export default function SpecialtyPage({
             </div>
           </div>
         </div>
+
+        {/* Standard Medical Disclaimer & Statutory PCPNDT Notice */}
+        <div className="mt-10 space-y-3 border-t border-medical-line/15 pt-6 text-xs text-text-muted leading-relaxed">
+          {service.slug === "gynaecology" && (
+            <p className="rounded-xl border border-medical-line/20 bg-medical-blue/35 px-4 py-3 font-medium text-primary-dark">
+              <strong>PCPNDT Act Notice:</strong> Our ultrasound unit is
+              registered under the PCPNDT Act. Determination of the sex of a
+              foetus is a criminal offence and is never carried out here.
+            </p>
+          )}
+          <p>
+            <strong className="text-text-dark">Medical Disclaimer:</strong> The
+            information on this page is general and is not medical advice. It is
+            not a substitute for consultation, diagnosis or treatment by a
+            qualified doctor. Please speak to a doctor about your own condition.
+          </p>
+        </div>
       </div>
     </div>
   );

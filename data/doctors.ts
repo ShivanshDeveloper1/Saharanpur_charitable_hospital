@@ -99,7 +99,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "Is Saharanpur Charitable Hospital empanelled under Ayushman Bharat?",
-        answer: " Yes Saharanpur Charitable Hospital and Research Institute is empanelled under Ayushman Bharat. Coverage for a specific treatment depends on scheme eligibility and applicable rules; contact the hospital to confirm before proceeding.",
+        answer: "Yes, Saharanpur Charitable Hospital and Research Institute is empanelled under Ayushman Bharat. Coverage for a specific treatment depends on scheme eligibility and applicable rules; contact the hospital to confirm before proceeding.",
       },
       {
         question: "How can I book an appointment with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital?",
@@ -141,7 +141,7 @@ export const doctorsData: Doctor[] = [
       "Chronic Disease Management",
       "Preventive Medical Screening",
       "ECG & Diagnostic Lab Analysis",
-      "Personalized Diabetic Diet Guidance",
+      "Personalised Diabetic Diet Guidance",
       "Senior Citizen Preventive Care",
     ],
     languagesSpoken: ["Hindi", "English"],
@@ -159,12 +159,12 @@ export const doctorsData: Doctor[] = [
         answer: "Dr. Pillai evaluates and manages Type 2 diabetes, high blood pressure (hypertension), persistent fevers (dengue, malaria, typhoid), seasonal viral infections, respiratory and chest infections, thyroid and cholesterol imbalances, and senior citizen health concerns.",
       },
       {
-        question: "Does Dr. Pillai review routine health checkup and lab reports?",
+        question: "Does Dr. Pillai review routine health check-up and lab reports?",
         answer: "Yes. Dr. Pillai reviews complete blood counts (CBC), HbA1c, lipid profiles, liver and kidney panels, thyroid tests, and ECG reports to guide ongoing care and lifestyle adjustments.",
       },
       {
         question: "How can patients from Saharanpur and nearby tehsils consult Dr. Pillai?",
-        answer: "Patients from Saharanpur, Deoband, Behat, Nakur, and Gangoh can book an appointment online or walk in at the SCHARI OPD registration desk between 11:00 AM and 2:00 PM at Jail Chungi, Dehradun Road.",
+        answer: "Patients from Saharanpur, Deoband, Behat, Nakur, and Gangoh can book an appointment online or walk in at the Saharanpur Charitable Hospital OPD registration desk between 11:00 AM and 2:00 PM (Monday to Saturday) at Jail Chungi, Dehradun Road.",
       },
     ],
   },
@@ -241,8 +241,8 @@ export const doctorsData: Doctor[] = [
     opdTimings: { morning: "11:00 AM - 06:00 PM" },
     email: "saharanpurcharitablehospital@gmail.com",
     location: "Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8 years of clinical experience. Her clinical work covers antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual irregularities, uterine fibroids, ovarian cysts, adolescent and menopausal health, and postnatal care. She speaks Hindi, English, and Urdu and consults at Saharanpur Charitable Hospital daily from 11:00 AM to 6:00 PM.",
-    aboutHindi: "डॉ. जवेरिया फ़ातिमा (MBBS, DGO – स्त्री रोग) सहारनपुर चैरिटेबल हॉस्पिटल में स्त्री रोग एवं प्रसूति विशेषज्ञ हैं और उन्हें 8 वर्षों का क्लिनिकल अनुभव है। वे गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड, ओवेरियन सिस्ट और प्रसवोत्तर देखभाल में परामर्श देती हैं। OPD प्रतिदिन सुबह 11:00 से शाम 6:00 बजे तक; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50। वे हिंदी, अंग्रेज़ी और उर्दू बोलती हैं।",
+    about: "Dr. Javeria Fatimah holds an MBBS and DGO in Gynaecology and has 8 years of clinical experience. Her clinical work covers antenatal and high-risk pregnancy care, PCOS/PCOD, menstrual irregularities, uterine fibroids, ovarian cysts, adolescent and menopausal health, and postnatal care. She speaks Hindi, English, and Urdu and consults at Saharanpur Charitable Hospital Monday to Saturday from 11:00 AM to 6:00 PM (OPDs are closed on Sunday; 24/7 emergency care is available).",
+    aboutHindi: "डॉ. जवेरिया फ़ातिमा (MBBS, DGO – स्त्री रोग) सहारनपुर चैरिटेबल हॉस्पिटल में स्त्री रोग एवं प्रसूति विशेषज्ञ हैं और उन्हें 8 वर्षों का क्लिनिकल अनुभव है। वे गर्भावस्था देखभाल, हाई-रिस्क प्रेगनेंसी, PCOS/PCOD, अनियमित पीरियड्स, फाइब्रॉइड, ओवेरियन सिस्ट और प्रसवोत्तर देखभाल में परामर्श देती हैं। OPD सोमवार से शनिवार सुबह 11:00 से शाम 6:00 बजे तक (रविवार को OPD बंद, 24×7 इमरजेंसी उपलब्ध); पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50। वे हिंदी, अंग्रेज़ी और उर्दू बोलती हैं।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "UPMC-75259",
     departmentSlug: "gynaecology",
@@ -257,7 +257,7 @@ export const doctorsData: Doctor[] = [
       "Adolescent & Menopausal Health",
     ],
     proceduresOffered: [
-      "Antenatal Care & Fetal Monitoring",
+      "Antenatal Care & Foetal Monitoring",
       "Normal Delivery & Caesarean Section (C-Section)",
       "Obstetric & Gynaecological Ultrasound",
       "Gynaecological Laparoscopic Procedures",
@@ -285,7 +285,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Javeria Fatimah's OPD hours and consultation fees?",
-        answer: "Dr. Javeria Fatimah's OPD is open daily from 11:00 AM to 6:00 PM. The first consultation is ₹100, and a follow-up visit is ₹50 only if the patient returns within 7 days of the first visit.",
+        answer: "Dr. Javeria Fatimah's OPD is open Monday to Saturday from 11:00 AM to 6:00 PM (closed on Sunday; 24/7 emergency care is available). The first consultation is ₹100, and a follow-up visit is ₹50 only if the patient returns within 7 days of the first visit.",
       },
       {
         question: "How can I book an appointment with Dr. Javeria Fatimah at Saharanpur Charitable Hospital?",
@@ -348,7 +348,7 @@ export const doctorsData: Doctor[] = [
         answer: "Dr. Surekha Meena conducts OPD consultations from 11:00 AM to 1:00 PM and 6:00 PM to 7:00 PM at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road, Saharanpur. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
       },
       {
-        question: "When should my newborn be brought for the first follow-up after delivery at SCHARI?",
+        question: "When should my newborn be brought for the first follow-up after delivery at Saharanpur Charitable Hospital?",
         answer: "Newborns delivered at the hospital are reviewed by our paediatrician before discharge, and parents are asked to bring the baby back on day seven. The follow-up appointment is given at discharge.",
       },
       {

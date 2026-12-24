@@ -311,7 +311,7 @@ export default function HospitalContact() {
                 Book a Consultation at Saharanpur Charitable Hospital
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                Whether you need to consult Dr. Saamarthya Gupta for joint replacement surgery, an expert gynecologist, a pediatrician for your newborn, or emergency surgical evaluation, our team is ready to assist you.
+                Whether you need to consult Dr. Saamarthya Gupta for joint replacement surgery, an expert gynecologist, a paediatrician for your newborn, or emergency surgical evaluation, our team is ready to assist you.
               </p>
             </div>
 
@@ -708,6 +708,77 @@ export default function HospitalContact() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6B. EMERGENCY WARNING SIGNS & WHAT TO BRING */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* When to Come to Emergency */}
+          <div className="rounded-2xl border border-accent-red/25 bg-surface p-6 sm:p-8 shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent-red/20 bg-accent-red/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-red">
+              24-Hour Casualty · No Appointment Needed
+            </span>
+            <h2 className="mt-3 text-xl sm:text-2xl font-bold text-primary-dark">
+              When to Come to the Emergency Department
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-text-muted leading-relaxed">
+              Come directly to the casualty department at Jail Chungi, Dehradun
+              Road at any hour for urgent medical or surgical symptoms:
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-text-dark">
+              {[
+                'Chest pain or breathlessness',
+                'Severe or sudden abdominal pain',
+                'An injury, fall or road accident',
+                'High fever that is not settling',
+                'A child who is drowsy, not feeding, or breathing fast',
+                'Heavy bleeding in pregnancy',
+              ].map((sign) => (
+                <li key={sign} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-red" />
+                  <span>{sign}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Admission & What to Bring */}
+          <div className="rounded-2xl border border-medical-line/20 bg-surface p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-medical-line/20 bg-medical-blue/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-dark">
+                Patient Information
+              </span>
+              <h2 className="mt-3 text-xl sm:text-2xl font-bold text-primary-dark">
+                What to Bring &amp; Hospital Admission
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-text-muted leading-relaxed">
+                Planned admissions are arranged through the OPD. Emergency
+                admission is available at any hour through the casualty
+                department.
+              </p>
+              <h3 className="mt-4 text-sm font-bold text-primary-dark">
+                Please bring with you:
+              </h3>
+              <ul className="mt-2.5 space-y-2 text-sm text-text-dark">
+                {[
+                  'A photo identity document',
+                  'Previous prescriptions and medical reports',
+                  'The medicines you are taking now',
+                  'Your Ayushman card or health insurance policy card (if applicable)',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-dark" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="rounded-xl bg-medical-blue/40 border border-medical-line/15 p-3.5 text-xs sm:text-sm text-primary-dark">
+              Every admitted patient receives three meals a day, at no charge.
+              Please tell the ward sister if a particular diet has been advised.
+            </p>
           </div>
         </div>
       </section>
