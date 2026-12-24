@@ -48,15 +48,15 @@ function getPreferredTimesForService(slug: string): string[] {
 function getOpdNoteForService(slug: string): string {
   switch (slug) {
     case "orthopedics":
-      return "Morning OPD: 11 AM–2 PM · Evening OPD: 5 PM–7 PM.";
+      return "Morning OPD: 11 AM–2 PM with one doctor · Evening OPD: 5 PM–7 PM with a different doctor (Mon–Sat).";
     case "gynaecology":
-      return "Daily OPD: 11 AM–6 PM. The hospital will confirm your slot.";
+      return "OPD: 11 AM–6 PM (Mon–Sat). The hospital will confirm your slot.";
     case "pediatrics":
-      return "OPD: 11 AM–1 PM & 6 PM–7 PM (Mon–Sat).";
+      return "Paediatrics OPD (Surekha ma'am): 11 AM–1 PM and 6 PM–7 PM (Mon–Sat).";
     case "general-physician":
-      return "Morning OPD: 11 AM–2 PM (Mon–Sat).";
+      return "Morning OPD only: 11 AM–2 PM (Mon–Sat).";
     case "general-surgery":
-      return "Evening OPD: 4 PM–6 PM (Mon–Sat) · 24/7 Emergency.";
+      return "General Surgery OPD: 4 PM–6 PM (Mon–Sat). Surgical and emergency services are available 24/7.";
     default:
       return "The hospital desk will confirm your requested time.";
   }

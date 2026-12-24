@@ -35,4 +35,27 @@ When inspecting or modifying relevant website files, watch for:
 **Color System:** Always follow the 4-color roles (Base, Secondary, Accent, and Text) defined in `globals.css`. Use existing CSS variables/Tailwind classes instead of hardcoding colors, and keep all colors consistent across the website.
 
 
-Dont use Subsidized word anywhere okay if anywhere you see that it is used tell me that okay
+Dont use Subsidized word anywhere okay if anywhere you see that it is used tell me that okay. 
+
+please use british english everywhere okay dont use american english
+
+## Confirmed Hospital Availability and OPD Hours
+
+Treat these timings as the user's confirmed operational information. Keep 24/7 hospital, emergency and surgical availability separate from OPD consulting hours. All OPDs are Monday to Saturday and closed on Sunday. If another file gives different hours, report the exact location and ask before correcting it.
+
+- Hospital, emergency and surgical services are available 24/7.
+- Orthopaedics OPD: 11:00–14:00 and 17:00–19:00; different doctors cover the two sessions.
+- Gynaecology OPD: 11:00–18:00.
+- Paediatrics OPD with Surekha ma'am: 11:00–13:00 and 18:00–19:00.
+- General Medicine / General Physician OPD: 11:00–14:00, morning only.
+- General Surgery OPD with Ratnakar: 16:00–18:00.
+
+
+truth infomration just i am giving you 
+1. Laboratory and imaging
+Pathology, X-ray, ECG, and ultrasound are available in-house. Most reports are issued the same day.
+2. Every admitted patient receives three meals a day, at no charge. This applies to all our patients, regardless of what they are being treated for or how they are paying.
+
+
+
+if you something related to thise see that thise matches okay just okay if

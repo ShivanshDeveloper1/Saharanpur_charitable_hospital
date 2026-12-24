@@ -32,7 +32,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     authorPhotos: 0,
     rating: 5,
     date: "2026-12-18",
-    text: "Mera nam Parveen h mujhe suger ki problem thi fir dr rajendran pillai sir ko dikhaya to unki medi se bhut hi aram h sugar bhi cantrol label pr h ab me sir ka or all staff ka thanks krta hu bhut suport krte h sab",
+    text: "Mera nam Parveen h mujhe suger ki problem thi fir dr rajendran pillai sir ko dikhaya to unki medi se bhut hi aram h sugar bhi cantrol label pr h ab me sir ka or all staff ka thanks krta hu bhut suport krte h sab..",
   },
   {
     id: "jyoti-rani",

@@ -14,6 +14,38 @@ const AVATAR_COLORS = [
   "#C2185B", "#455A64", "#F4511E", "#00897B", "#8D6E63",
 ];
 
+
+function GoogleGIcon({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-label="Google"
+      role="img"
+      className={className}
+    >
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.26 5.38l4.02-3.1z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"
+      />
+    </svg>
+  );
+}
+
+
+
+
 function avatarColor(name: string) {
   let hash = 0;
   for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
@@ -21,17 +53,6 @@ function avatarColor(name: string) {
 }
 
 /* ---------- Icons (Google Material style) ---------- */
-function GoogleG({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-    </svg>
-  );
-}
-
 function StarIcon({ filled = true, className = "" }: { filled?: boolean; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill={filled ? "#fbbc04" : "#dadce0"}>
@@ -69,12 +90,12 @@ function EditIcon({ className = "" }: { className?: string }) {
 /* ---------- Review card ---------- */
 function ReviewCard({ review }: { review: GoogleReview }) {
   const meta = [
-    `${review.authorReviews} ${review.authorReviews === 1 ? "review" : "reviews"}`,
-    `${review.authorPhotos} ${review.authorPhotos === 1 ? "photo" : "photos"}`,
-  ].join(" • ");
+    review.authorReviews > 0 && `${review.authorReviews} ${review.authorReviews === 1 ? "review" : "reviews"}`,
+    review.authorPhotos > 0 && `${review.authorPhotos} ${review.authorPhotos === 1 ? "photo" : "photos"}`,
+  ].filter(Boolean).join(" • ");
 
   return (
-    <li className="mb-4 break-inside-avoid">
+    <li className="w-[85%] shrink-0 snap-start break-words sm:mb-4 sm:w-auto sm:break-inside-avoid">
       <article className="rounded-lg border border-[#dadce0] bg-white p-4 transition-shadow hover:shadow-[0_1px_3px_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)]">
         {/* Reviewer */}
         <div className="flex items-start gap-3">
@@ -95,7 +116,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
               {review.author}
               <OpenInNew className="h-3.5 w-3.5 text-[#5f6368]" />
             </a>
-            <p className="text-xs text-[#70757a]">{meta}</p>
+            {meta && <p className="text-xs text-[#70757a]">{meta}</p>}
           </div>
         </div>
 
@@ -124,10 +145,11 @@ export default function GoogleReviews() {
       className="bg-white py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header – Google Business Profile style */}
-        <div className="mb-8 flex flex-col gap-5 rounded-lg border border-[#dadce0] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+        {/* Header */}
+        <div className="mb-8 flex flex-col gap-5 rounded-lg border border-[#dadce0] bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
-            <GoogleG className="h-10 w-10 shrink-0" />
+            {/* Official logo file, saved as public/google-g.svg */}
+            <GoogleGIcon className="h-10 w-10 shrink-0"/>
             <div>
               <h2 id="google-reviews-heading" className="text-[22px] font-normal leading-7 text-[#202124]">
                 Google reviews
@@ -147,12 +169,12 @@ export default function GoogleReviews() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#dadce0] bg-white px-4 py-2 text-sm font-medium text-[#1a73e8] transition hover:bg-[#f6fafe] hover:border-[#d2e3fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/40"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#dadce0] bg-white px-4 py-2 text-sm font-medium text-[#1a73e8] transition hover:bg-[#f6fafe] hover:border-[#d2e3fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/40"
             >
               <EditIcon className="h-[18px] w-[18px]" />
               Write a review
@@ -161,7 +183,7 @@ export default function GoogleReviews() {
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1a73e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1765cc] hover:shadow-[0_1px_2px_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/40"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1a73e8] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1765cc] hover:shadow-[0_1px_2px_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/40"
             >
               See all reviews on Google
               <OpenInNew className="h-4 w-4" />
@@ -169,8 +191,8 @@ export default function GoogleReviews() {
           </div>
         </div>
 
-        {/* Reviews – masonry columns like Google's review list */}
-        <ul className="list-none columns-1 gap-4 md:columns-2 lg:columns-3">
+        {/* Reviews: swipe on phones, columns on larger screens */}
+        <ul className="-mx-4 flex list-none snap-x snap-mandatory scroll-px-4 items-start gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:block sm:columns-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:columns-3">
           {GOOGLE_REVIEWS.map((review) => (
             <ReviewCard key={review.id} review={review} />
           ))}

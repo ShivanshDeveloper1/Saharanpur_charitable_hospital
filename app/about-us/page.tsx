@@ -122,7 +122,7 @@ export default function AboutPage() {
           {
             '@type': 'Person',
             name: 'Dr. Saamarthya Gupta',
-            jobTitle: 'Founder & Chief Orthopedic Surgeon',
+            jobTitle: 'Founder & Orthopaedic Surgeon',
             url: `${SITE}/doctor/dr-saamarthya-gupta`,
           },
           {
@@ -137,6 +137,12 @@ export default function AboutPage() {
             name: 'Dr. Saamarthya Gupta',
             medicalSpecialty: 'https://schema.org/Orthopedic',
             url: `${SITE}/doctor/dr-saamarthya-gupta`,
+          },
+          {
+            '@type': 'Physician',
+            name: 'Dr. Himanshu Verma',
+            medicalSpecialty: 'https://schema.org/Orthopedic',
+            url: `${SITE}/doctor/dr-himanshu-verma`,
           },
           {
             '@type': 'Physician',
@@ -202,10 +208,10 @@ export default function AboutPage() {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Why should families in Saharanpur choose Saharanpur Charitable Hospital instead of traveling to Dehradun or AIIMS?',
+            name: 'Why do families in Saharanpur choose Saharanpur Charitable Hospital for multi-speciality care?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Saharanpur Charitable Hospital & Research Institute provides tertiary-level multi-specialty services right at Jail Chungi, Dehradun Road—led by a Gold Medallist orthopedic surgeon, a physician with 40+ years of experience, and 24/7 ICU/NICU support—saving families travel stress, critical emergency time, and heavy out-of-town expenses.',
+              text: 'Saharanpur Charitable Hospital and Research Institute provides five clinical departments, operating theatres, 24/7 ICU and NICU care, and in-house diagnostics at Jail Chungi, Dehradun Road. Families can consult experienced specialists locally without out-of-town travel stress.',
             },
           },
           {
@@ -213,23 +219,39 @@ export default function AboutPage() {
             name: 'What are the OPD consultation fees at Saharanpur Charitable Hospital?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'To keep specialist healthcare accessible to every household in Saharanpur, our first-time OPD consultation fee is ₹100, and a follow-up OPD consultation is ₹50 only if the patient returns within 7 days of the first visit.',
+              text: 'First-time OPD consultation is ₹100, and a follow-up OPD consultation is ₹50 if the patient returns within 7 days of the first visit.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Does the hospital provide 24/7 emergency, ICU, and ambulance services?',
+            name: 'Is cashless treatment available under Ayushman Bharat PM-JAY and health insurance?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Our emergency casualty unit, Intensive Care Unit (ICU), Neonatal ICU (NICU), trauma operation theater, in-house diagnostic lab, pharmacy, and ambulance services operate 24 hours a day, 7 days a week.',
+              text: 'Yes. We are empanelled under Ayushman Bharat PM-JAY for eligible beneficiaries (bring your Ayushman card and a photo identity document) and with major health insurance companies and third-party administrators for cashless treatment, subject to your policy terms. Please inform the admission desk before admission.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Which payment modes and health insurance options are accepted?',
+            name: 'Are meals provided for admitted patients?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'We maintain fixed, transparent pricing and cater to cash patients, private cashless mediclaim insurance holders, and Ayushman Bharat (PM-JAY) beneficiaries.',
+              text: 'Yes. Every admitted patient receives three meals a day, at no charge. This applies to all our patients, regardless of what they are being treated for or how they are paying. Please tell the ward sister if a particular diet has been advised.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Are pathology, X-ray, ECG, and ultrasound available in-house?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Pathology, X-ray, ECG, and ultrasound are available in-house. Most reports are issued the same day.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does the hospital provide 24/7 emergency, ICU, and surgical services?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Hospital, emergency, ICU, NICU, surgical, and ambulance services operate 24 hours a day, 7 days a week. OPD consultations run Monday to Saturday and are closed on Sunday.',
             },
           },
         ],

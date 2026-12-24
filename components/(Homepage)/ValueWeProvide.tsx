@@ -153,7 +153,7 @@ const ValueWeProvide = () => {
               alt="Medical facility and equipment"
               fill
               sizes="(max-width: 1023px) calc(100vw - 5rem), (max-width: 1312px) calc(33.333vw - 59px), 379px"
-              className="object-cover hover:scale-105 transition-transform duration-500"
+              className="object-cover hover:scale-105 transition-transform duration-500 object-top"
               priority
             />
           </div>
