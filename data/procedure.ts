@@ -983,6 +983,12 @@ export const proceduresData: Procedure[] =
           "Pain control, mobilisation, physiotherapy, and wound monitoring begin after surgery. Risks include infection, blood clots, stiffness, bleeding, implant loosening or wear, nerve injury, and continued pain. Improvement depends on overall health and adherence to rehabilitation.",
           "Dr. Saamarthya Gupta has a Fellowship in Joint Replacement and specialises in knee and hip surgery. Patients can consult him at Saharanpur Charitable Hospital and Research Institute for an orthopaedic assessment of knee arthritis and treatment options in Saharanpur."
         ]
+      },
+      {
+        "title": "Starting Price for Total Knee Replacement in Saharanpur Charitable Hospital",
+        "paragraphs": [
+          "The starting price for total knee replacement at Saharanpur Charitable Hospital is ₹1 lakh. The final cost varies with clinical needs, the treatment plan, and the equipment or implant selected, including Indian-made or imported options."
+        ]
       }
     ],
     "faqs": [

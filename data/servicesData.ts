@@ -179,9 +179,9 @@ export const servicesData: ServiceItem[] = [
           "Knee replacement may be considered when advanced joint damage causes persistent pain and limits walking, sleep, or everyday activities despite appropriate non-surgical treatment. An orthopaedic specialist can assess whether it is suitable for you.",
       },
       {
-        question: "What is the cost of knee replacement surgery in Saharanpur?",
+        question: "What is the starting price for total knee replacement in Saharanpur?",
         answer:
-          "The cost depends on the type of procedure, implants, hospital stay, investigations, and individual medical needs. Contact Charitable Hospital directly for current pricing and an estimate based on your evaluation.",
+          "The starting price for total knee replacement at Charitable Hospital is ₹1 lakh. The final cost varies with clinical needs, the treatment plan, and the equipment or implant selected, including Indian-made or imported options.",
       },
       {
         question: "Can I consult an orthopaedic doctor if knee pain has lasted for years?",
