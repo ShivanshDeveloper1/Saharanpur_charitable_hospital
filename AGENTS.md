@@ -18,6 +18,12 @@ When inspecting or modifying relevant website files, watch for:
 4. Never automatically modify restricted content.
 5. Do not scan unrelated files or the entire project just to check these rules.
 
+
+
+see here also see the Canonical URL and suggest me okay where needed and why okay tell me dont implement yourself where neede tell me thise okay
+
+
+
 **Google Reviews:** Independently published reviews may remain on Google Business Profile. Do not copy, embed, or republish patient reviews for hospital promotion. Never disclose or confirm patient identity, treatment, or medical details in public replies.
 
 
@@ -56,6 +62,7 @@ truth infomration just i am giving you
 Pathology, X-ray, ECG, and ultrasound are available in-house. Most reports are issued the same day.
 2. Every admitted patient receives three meals a day, at no charge. This applies to all our patients, regardless of what they are being treated for or how they are paying.
 
-
-
 if you something related to thise see that thise matches okay just okay if
+
+
+
