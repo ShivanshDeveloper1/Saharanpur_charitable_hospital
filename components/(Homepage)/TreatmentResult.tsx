@@ -76,11 +76,11 @@ const TreatmentResults = () => {
       
       {/* Section Header */}
       <div className="text-center max-w-xl mb-10 sm:mb-12 space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-muted)] flex items-center justify-center gap-1.5">
+        <p className="type-label text-[var(--color-text-muted)] flex items-center justify-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-text-muted)]"></span>
           TREATMENT RESULTS
         </p>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--color-primary-dark)] tracking-tight">
+        <h2 className="type-h2 text-[var(--color-primary-dark)]">
           Explore Hospital Facilities<br />Patient Care
         </h2>
       </div>

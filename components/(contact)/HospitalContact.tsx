@@ -89,7 +89,7 @@ const SPECIALTY_LINKS = [
 const FAQ_ITEMS = [
   {
     q: 'Where is Saharanpur Charitable Hospital located and what is the nearest landmark?',
-    a: 'Saharanpur Charitable Hospital and Research Institute is conveniently located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). The hospital is directly opposite the District Jail boundary and just off the Jail Chungi roundabout.',
+    a: 'Saharanpur Charitable Hospital And Research Institute is conveniently located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). The hospital is directly opposite the District Jail boundary and just off the Jail Chungi roundabout.',
   },
   {
     q: 'Is the hospital open 24 hours for emergency admissions and OPD consultations?',
@@ -164,7 +164,7 @@ export default function HospitalContact() {
       <section className="relative min-h-[380px] w-full overflow-hidden bg-primary-dark py-16 sm:py-20">
         <Image
           src="/hospital_assets/Saharanpur_Charitable_Hospital_Entrance.png"
-          alt="Saharanpur Charitable Hospital and Research Institute Building at Jail Chungi Dehradun Road Saharanpur"
+          alt="Saharanpur Charitable Hospital And Research Institute Building at Jail Chungi Dehradun Road Saharanpur"
           fill
           priority
           sizes="100vw"
@@ -608,7 +608,7 @@ export default function HospitalContact() {
             <div>
               <h3 className="text-base font-bold text-text-dark">Live Location & GPS Navigation</h3>
               <p className="text-xs text-text-muted">
-                Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Saharanpur
+                Saharanpur Charitable Hospital And Research Institute, Jail Chungi, Dehradun Road, Saharanpur
               </p>
             </div>
             <a

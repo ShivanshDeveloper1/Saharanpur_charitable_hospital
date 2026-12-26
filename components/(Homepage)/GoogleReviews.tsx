@@ -111,7 +111,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
               href={review.authorUrl}
               target="_blank"
               rel="nofollow noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#202124] hover:underline"
+              className="type-small inline-flex items-center gap-1 font-medium text-[#202124] hover:underline"
             >
               {review.author}
               <OpenInNew className="h-3.5 w-3.5 text-[#5f6368]" />
@@ -129,7 +129,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 
         {/* Review text */}
         <div className="mt-2">
-          <ExpandableText text={review.text} className="text-sm leading-5 text-[#3c4043]" />
+          <ExpandableText text={review.text} className="type-small text-[#3c4043]" />
         </div>
       </article>
     </li>
@@ -141,7 +141,6 @@ export default function GoogleReviews() {
   return (
     <section
       aria-labelledby="google-reviews-heading"
-      style={{ fontFamily: "Roboto, Arial, sans-serif" }}
       className="bg-white py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -151,16 +150,16 @@ export default function GoogleReviews() {
             {/* Official logo file, saved as public/google-g.svg */}
             <GoogleGIcon className="h-10 w-10 shrink-0"/>
             <div>
-              <h2 id="google-reviews-heading" className="text-[22px] font-normal leading-7 text-[#202124]">
+              <h2 id="google-reviews-heading" className="type-h2 text-[#202124]">
                 Google reviews
               </h2>
-              <p className="text-sm text-[#5f6368]">{BUSINESS_NAME}</p>
+              <p className="type-small text-[#5f6368]">{BUSINESS_NAME}</p>
               {GOOGLE_RATING !== null && (
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="text-sm font-medium text-[#202124]">{GOOGLE_RATING.toFixed(1)}</span>
+                  <span className="type-small font-medium tabular-nums text-[#202124]">{GOOGLE_RATING.toFixed(1)}</span>
                   <Stars rating={GOOGLE_RATING} />
                   {GOOGLE_REVIEW_COUNT !== null && (
-                    <span className="text-sm text-[#70757a]">
+                    <span className="type-small tabular-nums text-[#70757a]">
                       ({GOOGLE_REVIEW_COUNT.toLocaleString("en-IN")})
                     </span>
                   )}

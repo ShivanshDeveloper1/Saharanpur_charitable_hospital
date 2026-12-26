@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import HospitalContact from '@/components/(contact)/HospitalContact';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
-const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital And Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: `${SITE}/hospital_assets/charitable_hospital_saharanpur.avif`,
         width: 1200,
         height: 630,
-        alt: 'Saharanpur Charitable Hospital and Research Institute Building',
+        alt: 'Saharanpur Charitable Hospital And Research Institute Building',
       },
     ],
   },
@@ -60,7 +60,7 @@ export default function ContactPage() {
         url: `${SITE}/contact`,
         name: 'Contact Saharanpur Charitable Hospital',
         description:
-          'Contact, address, Google Maps driving directions, and 24/7 appointment booking for Saharanpur Charitable Hospital and Research Institute.',
+          'Contact, address, Google Maps driving directions, and 24/7 appointment booking for Saharanpur Charitable Hospital And Research Institute.',
         isPartOf: {
           '@type': 'WebSite',
           '@id': `${SITE}/#website`,
@@ -172,7 +172,7 @@ export default function ContactPage() {
             name: 'Where is Saharanpur Charitable Hospital located and what is the nearest landmark?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Saharanpur Charitable Hospital and Research Institute is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). The hospital is directly opposite the District Jail boundary and just off the Jail Chungi roundabout.',
+              text: 'Saharanpur Charitable Hospital And Research Institute is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). The hospital is directly opposite the District Jail boundary and just off the Jail Chungi roundabout.',
             },
           },
           {

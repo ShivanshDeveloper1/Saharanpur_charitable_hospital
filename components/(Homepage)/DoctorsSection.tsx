@@ -27,13 +27,13 @@ export default function DoctorsSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
+          <h2 className="type-h2 mb-2">
             Meet Our Experts
           </h2>
 
           <div className="w-12 h-1 bg-accent-red mx-auto rounded-full mb-4" />
 
-          <p className="text-sm sm:text-base text-text-light/70 max-w-xl mx-auto">
+          <p className="type-body text-text-light/70 max-w-xl mx-auto">
             Expert Doctors.
             <span className="font-bold text-text-light"> Advanced Care.</span>{" "}
             Saharanpur&apos;s Trusted Healthcare Destination.
@@ -76,18 +76,18 @@ export default function DoctorsSection() {
               <div className="p-5 flex flex-1 flex-col">
                 {/* Name: always reserves 2 lines */}
                 <Link href={`/doctor/${doctor.slug}`} className="group/name">
-                  <h3 className="text-lg font-bold text-primary-dark leading-snug  line-clamp-2 group-hover/name:text-accent-red transition-colors">
+                  <h3 className="type-h3 text-primary-dark line-clamp-2 group-hover/name:text-accent-red transition-colors">
                     {doctor.name}
                   </h3>
                 </Link>
 
                 {/* Specialty: always reserves 2 lines */}
-                <p className="text-xs text-text-muted font-normal leading-relaxed min-h-[2.5rem] line-clamp-2 ">
+                <p className="type-small text-text-muted min-h-[2.5rem] line-clamp-2">
                   {doctor.specialty}
                 </p>
 
                 {/* Experience / Qualification: fixed block height */}
-                <div className="flex flex-col gap-2 mt-3 text-sm min-h-[4.5rem]">
+                <div className="type-small flex flex-col gap-2 mt-3 min-h-[4.5rem]">
                   <p className="flex justify-between items-start gap-3">
                     <span className="text-text-muted shrink-0">Experience:</span>
                     <span className="font-bold text-text-dark text-right line-clamp-1">

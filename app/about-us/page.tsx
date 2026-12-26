@@ -3,7 +3,7 @@ import AboutHospital from '@/components/(about)/AboutHospital';
 import { SITE_URL } from '@/lib/site';
 
 const SITE = SITE_URL.replace(/\/+$/, '');
-const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital And Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export default function AboutPage() {
         url: `${SITE}/about-us`,
         name: 'About Saharanpur Charitable Hospital & Research Institute',
         description:
-          'Institutional story, mission, leadership, specialist doctors, and multi-specialty healthcare services of Saharanpur Charitable Hospital and Research Institute.',
+          'Institutional story, mission, leadership, specialist doctors, and multi-specialty healthcare services of Saharanpur Charitable Hospital And Research Institute.',
         isPartOf: {
           '@type': 'WebSite',
           '@id': `${SITE}/#website`,
@@ -211,7 +211,7 @@ export default function AboutPage() {
             name: 'Why do families in Saharanpur choose Saharanpur Charitable Hospital for multi-speciality care?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Saharanpur Charitable Hospital and Research Institute provides five clinical departments, operating theatres, 24/7 ICU and NICU care, and in-house diagnostics at Jail Chungi, Dehradun Road. Families can consult experienced specialists locally without out-of-town travel stress.',
+              text: 'Saharanpur Charitable Hospital And Research Institute provides five clinical departments, operating theatres, 24/7 ICU and NICU care, and in-house diagnostics at Jail Chungi, Dehradun Road. Families can consult experienced specialists locally without out-of-town travel stress.',
             },
           },
           {

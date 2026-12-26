@@ -83,17 +83,17 @@ export default function BookingSection() {
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mx-auto mb-10 sm:mb-12 max-w-2xl text-center">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent-red/20 bg-accent-red/5 px-4 py-1.5 text-xs sm:text-sm font-semibold text-accent-red">
+          <span className="type-label mb-3 inline-flex items-center gap-2 rounded-full border border-accent-red/20 bg-accent-red/5 px-4 py-1.5 text-accent-red">
             <span className="h-2 w-2 rounded-full bg-accent-red" />
             Appointments &amp; Enquiries
           </span>
           <h2
             id="book-appointment-heading"
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-primary-dark"
+            className="type-h2 text-primary-dark"
           >
             Book Your OPD Visit or Reach Us
           </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-text-muted">
+          <p className="type-body mt-3 text-text-muted">
             Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road — ₹100
             first OPD visit and ₹50 follow-up within 7 days. Hospital, emergency
             and surgical services operate 24/7.
@@ -109,7 +109,7 @@ export default function BookingSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <a
                     href="tel:+918928872030"
-                    className="inline-flex items-center gap-2.5 text-xl sm:text-2xl font-bold text-primary-dark hover:text-accent-red transition-colors"
+                    className="type-h3 inline-flex items-center gap-2.5 font-bold tabular-nums text-primary-dark hover:text-accent-red transition-colors"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-red/10 text-accent-red">
                       <Phone className="h-5 w-5" aria-hidden="true" />
@@ -125,7 +125,7 @@ export default function BookingSection() {
                   </Link>
                 </div>
 
-                <p className="mt-3 flex items-start gap-2 text-sm text-text-muted">
+                <p className="type-small mt-3 flex items-start gap-2 text-text-muted">
                   <MapPin
                     className="mt-0.5 h-4 w-4 shrink-0 text-accent-red"
                     aria-hidden="true"
@@ -139,7 +139,7 @@ export default function BookingSection() {
 
               {/* Hospital & OPD Hours */}
               <div className="mt-6">
-                <h3 className="mb-3 flex items-center gap-2 text-lg font-bold text-primary-dark">
+                <h3 className="type-h3 mb-3 flex items-center gap-2 text-primary-dark">
                   <Clock
                     className="h-5 w-5 shrink-0 text-accent-red"
                     aria-hidden="true"
@@ -149,16 +149,16 @@ export default function BookingSection() {
 
                 {/* 24/7 Emergency Banner (Separate from OPD Hours) */}
                 <div className="mb-5 rounded-xl bg-primary-dark p-4 text-text-light">
-                  <p className="text-sm sm:text-base font-semibold">
+                  <p className="type-body font-semibold">
                     Hospital, emergency and surgical services — 24/7
                   </p>
-                  <p className="mt-1 text-xs sm:text-sm text-text-light/80">
+                  <p className="type-small mt-1 text-text-light/80">
                     Open 24 hours a day, every day, including Sundays.
                   </p>
                 </div>
 
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-sm sm:text-base font-semibold text-text-dark">
+                  <h4 className="type-body font-semibold text-text-dark">
                     Outpatient Department (OPD)
                   </h4>
                   <span className="rounded-full bg-medical-blue/60 px-3 py-0.5 text-xs font-medium text-primary-dark">
@@ -166,7 +166,7 @@ export default function BookingSection() {
                   </span>
                 </div>
 
-                <dl className="divide-y divide-medical-line/15 text-sm">
+                <dl className="type-small divide-y divide-medical-line/15 tabular-nums">
                   <div className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <dt className="shrink-0">
                       <Link
@@ -309,14 +309,14 @@ export default function BookingSection() {
           <div className="lg:col-span-6 min-w-0 bg-surface rounded-2xl p-5 sm:p-8 shadow-sm border border-medical-line/15 flex flex-col justify-between">
             <div>
               <div className="mb-6 pb-5 border-b border-medical-line/15">
-                <h3 className="flex items-center gap-2 text-xl sm:text-2xl font-bold text-primary-dark">
+                <h3 className="type-h3 flex items-center gap-2 text-primary-dark">
                   <Calendar
                     className="h-5 w-5 shrink-0 text-accent-red"
                     aria-hidden="true"
                   />
                   <span>Request an OPD Appointment</span>
                 </h3>
-                <p className="mt-1.5 text-sm text-text-muted">
+                <p className="type-small mt-1.5 text-text-muted">
                   Share your details below and our reception desk will call you
                   to confirm your OPD visit.
                 </p>
@@ -337,10 +337,10 @@ export default function BookingSection() {
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-dark text-text-light">
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </div>
-                  <h4 className="text-xl font-bold text-primary-dark">
+                  <h4 className="type-h3 text-primary-dark">
                     Appointment Requested
                   </h4>
-                  <p className="mx-auto max-w-sm text-sm text-text-muted">
+                  <p className="type-small mx-auto max-w-sm text-text-muted">
                     Thank you for booking with Saharanpur Charitable Hospital.
                     Our reception team will contact you shortly to confirm your
                     OPD slot.
@@ -464,7 +464,7 @@ export default function BookingSection() {
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       )}
                     </button>
-                    <p className="text-xs text-text-muted">
+                    <p className="type-small text-text-muted">
                       For urgent care, call{" "}
                       <a
                         href="tel:+918928872030"

@@ -11,7 +11,7 @@ import {
 } from "@/data/procedure";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
-const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
+const HOSPITAL = "Saharanpur Charitable Hospital And Research Institute";
 
 interface Props {
   params: Promise<{ slug: string }>;

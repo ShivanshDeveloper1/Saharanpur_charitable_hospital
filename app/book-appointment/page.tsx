@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import AppointmentBookingClient from '@/components/(booking)/AppointmentBookingClient';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
-const HOSPITAL_NAME = 'Saharanpur Charitable Hospital and Research Institute';
+const HOSPITAL_NAME = 'Saharanpur Charitable Hospital And Research Institute';
 const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
 const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
@@ -61,7 +61,7 @@ export default function BookAppointmentPage() {
         url: `${SITE}/book-appointment`,
         name: 'Book Doctor Appointment Online in Saharanpur – Saharanpur Charitable Hospital',
         description:
-          'Official online OPD appointment booking portal for Saharanpur Charitable Hospital and Research Institute, Jail Chungi, Dehradun Road, Saharanpur.',
+          'Official online OPD appointment booking portal for Saharanpur Charitable Hospital And Research Institute, Jail Chungi, Dehradun Road, Saharanpur.',
         isPartOf: {
           '@type': 'WebSite',
           '@id': `${SITE}/#website`,

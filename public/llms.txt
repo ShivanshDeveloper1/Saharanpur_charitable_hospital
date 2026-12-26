@@ -1,10 +1,10 @@
-# Saharanpur Charitable Hospital and Research Institute (SCHARI)
+# Saharanpur Charitable Hospital And Research Institute (SCHARI)
 
 > Multi-speciality charitable hospital at Jail Chungi, Dehradun Road, Saharanpur, Uttar Pradesh, India (run by Shivatmay Public Charitable Trust), providing ₹100 OPD consultations (₹50 follow-up only within 7 days of the first visit), 24-hour emergency care, in-house diagnostics, cashless Ayushman Bharat PM-JAY & health insurance treatment, and three free meals a day for every admitted patient.
 
 ## Hospital Information
 
-- **Official Name:** Saharanpur Charitable Hospital and Research Institute (SCHARI)
+- **Official Name:** Saharanpur Charitable Hospital And Research Institute (SCHARI)
 - **Governing Trust:** Shivatmay Public Charitable Trust
 - **Address:** Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh 247001, India
 - **Phone & 24-Hour Helpline:** +91 89288 72030

@@ -64,5 +64,12 @@ Pathology, X-ray, ECG, and ultrasound are available in-house. Most reports are i
 
 if you something related to thise see that thise matches okay just okay if
 
+## Typography & Responsiveness
+
+- Use **Montserrat** for headings, **Inter** for body text, and **Noto Sans Devanagari** as the unified Hindi fallback (Hindi text uses `line-height: 1.8` and minimum `1rem` size).
+- Always use the reusable semantic `.type-*` classes defined in `globals.css` (fluid `clamp()` headings in `rem + vw`, readable `rem` body/small text) and use Tailwind for layout and spacing.
+- Always check responsiveness across mobile, tablet, and desktop; reuse existing `globals.css` classes and never modify `globals.css` for a single page (only use a local override for a genuinely extraordinary case).
+- Whenever you inspect or edit a file and spot a typography, responsiveness, or `globals.css` mismatch, report it first and wait for approval before changing it.
+
 
 

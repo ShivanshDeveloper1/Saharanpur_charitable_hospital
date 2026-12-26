@@ -5,7 +5,7 @@ export interface FooterLink {
 
 export const footerData = {
   hospitalInfo: {
-    name: "Saharanpur Charitable Hospital and Research Institute",
+    name: "Saharanpur Charitable Hospital And Research Institute",
      shortName: "SCHARI",
     address: "Jail Chungi, Dehradun Road, opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh 247001",
     phone: "+91-8928872030",

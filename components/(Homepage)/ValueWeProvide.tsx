@@ -83,7 +83,7 @@ const ValueWeProvide = () => {
       visible: { opacity: 1, y: 0, filter: "blur(0px)" },
     }}
     transition={{ duration: 0.6, ease: "easeOut" }}
-    className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-text-muted"
+    className="type-label flex items-center justify-center gap-2 text-text-muted"
   >
     <span className="relative flex h-2.5 w-2.5">
       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-red/50 opacity-75" />
@@ -99,7 +99,7 @@ const ValueWeProvide = () => {
       visible: { opacity: 1, y: 0, filter: "blur(0px)" },
     }}
     transition={{ duration: 0.75, ease: "easeOut" }}
-    className="text-3xl font-bold tracking-tight text-text-dark sm:text-4xl"
+    className="type-h2 text-text-dark"
   >
     Values That Guide Every Patient Experience
   </motion.h2>
@@ -111,7 +111,7 @@ const ValueWeProvide = () => {
       visible: { opacity: 1, y: 0, filter: "blur(0px)" },
     }}
     transition={{ duration: 0.65, ease: "easeOut" }}
-    className="text-sm leading-relaxed text-text-muted sm:text-base"
+    className="type-body text-text-muted"
   >
     Compassion, expertise, and integrity shape every treatment, helping
     patients feel confident, supported, and cared for.
@@ -133,11 +133,11 @@ const ValueWeProvide = () => {
                   <Icon className="w-5 h-5 stroke-[2.2]" />
                 </div>
 
-                <h3 className="text-lg font-bold text-text-dark">
+                <h3 className="type-h3 text-text-dark">
                   {item.title}
                 </h3>
 
-                <p className="text-text-muted text-sm leading-relaxed">
+                <p className="type-small text-text-muted">
                   {item.description}
                 </p>
               </div>
@@ -173,11 +173,11 @@ const ValueWeProvide = () => {
                   <Icon className="w-5 h-5 stroke-[2.2]" />
                 </div>
 
-                <h3 className="text-lg font-bold text-text-dark">
+                <h3 className="type-h3 text-text-dark">
                   {item.title}
                 </h3>
 
-                <p className="text-text-muted text-sm leading-relaxed">
+                <p className="type-small text-text-muted">
                   {item.description}
                 </p>
               </div>

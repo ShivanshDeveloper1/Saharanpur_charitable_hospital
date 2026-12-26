@@ -171,7 +171,7 @@ const DEPARTMENT_STORIES: DepartmentStory[] = [
         role: 'Consultant Gynaecologist & Obstetrician',
         qualification: 'MBBS, DGO (Gynaecology)',
         experience: '8 Years Experience',
-        image: '/doctors/Javeria_Fatimah_ Gynaecologist.jpeg',
+        image: '/doctors/Javeria_Fatima_Gynaecologis.png',
         profileUrl: '/doctor/dr-javeria-fatimah',
       },
     ],
@@ -247,7 +247,7 @@ const PATIENT_SUPPORT_CARDS = [
 const ABOUT_FAQS = [
   {
     q: 'Why do families in Saharanpur choose Saharanpur Charitable Hospital for multi-speciality care?',
-    a: 'Saharanpur Charitable Hospital and Research Institute provides five clinical departments, operating theatres, 24/7 ICU and NICU care, and in-house diagnostics at Jail Chungi, Dehradun Road. Families can consult experienced specialists locally without out-of-town travel stress.',
+    a: 'Saharanpur Charitable Hospital And Research Institute provides five clinical departments, operating theatres, 24/7 ICU and NICU care, and in-house diagnostics at Jail Chungi, Dehradun Road. Families can consult experienced specialists locally without out-of-town travel stress.',
   },
   {
     q: 'What are the OPD consultation fees at Saharanpur Charitable Hospital?',
@@ -293,7 +293,7 @@ export default function AboutHospital() {
       <section className="relative bg-primary-dark text-text-light pt-14 pb-16 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <Image
           src="/hospital_assets/charitable_hospital_saharanpur.avif"
-          alt="Saharanpur Charitable Hospital and Research Institute Exterior at Jail Chungi, Dehradun Road"
+          alt="Saharanpur Charitable Hospital And Research Institute Exterior at Jail Chungi, Dehradun Road"
           fill
           priority
           sizes="100vw"
@@ -314,7 +314,7 @@ export default function AboutHospital() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-text-light">
-              Saharanpur Charitable Hospital and Research Institute –{' '}
+              Saharanpur Charitable Hospital And Research Institute –{' '}
               <span className="text-medical-blue">
                 Care That Treats You Like Family
               </span>
@@ -510,7 +510,7 @@ export default function AboutHospital() {
                 </strong>{' '}
                 runs{' '}
                 <strong className="text-text-dark">
-                  Saharanpur Charitable Hospital and Research Institute (SCHARI)
+                  Saharanpur Charitable Hospital And Research Institute (SCHARI)
                 </strong>
                 , established in 2024 at{' '}
                 <strong className="text-text-dark">
@@ -800,7 +800,7 @@ export default function AboutHospital() {
           >
             <div className="relative h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-2xl border-2 border-medical-line/15 shadow-xs">
               <Image
-                src="/hospital_assets/nupur_mam.png"
+                src="/hospital_assets/nupur-gupta-coo-saharanpur-charitable-hospital-saharanpur.jpeg"
                 alt="Mrs. Nupur Gupta – Chief Operating Officer (COO) at Saharanpur Charitable Hospital"
                 fill
                 sizes="144px"
@@ -1088,7 +1088,7 @@ export default function AboutHospital() {
 
               <div className="space-y-2 text-xs sm:text-sm text-text-muted border-y border-medical-line/15 py-4">
                 <p className="font-semibold text-text-dark">
-                  Saharanpur Charitable Hospital and Research Institute
+                  Saharanpur Charitable Hospital And Research Institute
                 </p>
                 <p>
                   Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh,

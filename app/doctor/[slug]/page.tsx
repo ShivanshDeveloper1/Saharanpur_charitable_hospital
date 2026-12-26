@@ -5,7 +5,7 @@ import DoctorProfileClient from "@/components/(doctors)/DoctorDisclaimer";
 import DoctorFaq from "@/components/(doctors)/DoctorFaq";
 import { SITE_URL } from "@/lib/site";
 
-const HOSPITAL = "Saharanpur Charitable Hospital and Research Institute";
+const HOSPITAL = "Saharanpur Charitable Hospital And Research Institute";
 
 const DOCTOR_ROLES: Record<string, string> = {
   "dr-saamarthya-gupta": "Orthopaedic Surgeon",

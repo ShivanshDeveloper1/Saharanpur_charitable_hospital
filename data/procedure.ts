@@ -45,7 +45,7 @@ export const proceduresData: Procedure[] =
         "title": "Aftercare and warning signs",
         "paragraphs": [
           "The fingers should remain mobile unless otherwise instructed, and the cast should be kept dry and undamaged. Swelling, increasing pain, numbness, tingling, blue or pale fingers, reduced finger movement, fever, bad odour, or a cast that becomes loose or too tight require prompt reassessment.",
-          "Dr. Saamarthya Gupta, Orthopaedic Specialist, and the orthopaedic team at Saharanpur Charitable Hospital and Research Institute assess arm injuries and provide follow-up care in Saharanpur. Casting alone does not confirm that the fracture is healed; repeat examination and imaging are needed before the cast is removed."
+          "Dr. Saamarthya Gupta, Orthopaedic Specialist, and the orthopaedic team at Saharanpur Charitable Hospital And Research Institute assess arm injuries and provide follow-up care in Saharanpur. Casting alone does not confirm that the fracture is healed; repeat examination and imaging are needed before the cast is removed."
         ]
       }
     ],
@@ -84,7 +84,7 @@ export const proceduresData: Procedure[] =
         "title": "What patients should monitor",
         "paragraphs": [
           "Keep the cast dry and support the limb to reduce swelling. Return for urgent review if there is severe or worsening pain, marked swelling, colour changes, numbness, warmth, fever, drainage, a foul odour, or pressure over a bony area. Skin irritation around the edges should not be ignored.",
-          "Saharanpur Charitable Hospital and Research Institute provides orthopaedic assessment and follow-up in Saharanpur. A planned appointment helps confirm that the fracture remains aligned and that the cast still fits safely."
+          "Saharanpur Charitable Hospital And Research Institute provides orthopaedic assessment and follow-up in Saharanpur. A planned appointment helps confirm that the fracture remains aligned and that the cast still fits safely."
         ]
       }
     ],
@@ -123,7 +123,7 @@ export const proceduresData: Procedure[] =
         "title": "Aftercare",
         "paragraphs": [
           "The small wounds are covered with dressings. Temporary swelling or soreness can occur; activity restrictions depend on the joint and findings. The care team may advise rest, elevation, medication, physiotherapy, or further treatment based on what is seen.",
-          "Dr. Saamarthya Gupta's orthopaedic practice includes arthroscopic joint surgery. At Saharanpur Charitable Hospital and Research Institute, diagnostic arthroscopy can be discussed as part of a complete assessment rather than as a routine test for every joint pain."
+          "Dr. Saamarthya Gupta's orthopaedic practice includes arthroscopic joint surgery. At Saharanpur Charitable Hospital And Research Institute, diagnostic arthroscopy can be discussed as part of a complete assessment rather than as a routine test for every joint pain."
         ]
       }
     ],
@@ -162,7 +162,7 @@ export const proceduresData: Procedure[] =
         "title": "Risks and considerations",
         "paragraphs": [
           "As with surgery, risks can include infection, bleeding, stiffness, nerve irritation, blood clots, instrument complications, and recurrence or incomplete improvement. The orthopaedic team should explain the benefits and alternatives for the individual diagnosis.",
-          "At Saharanpur Charitable Hospital and Research Institute, patients can consult Dr. Saamarthya Gupta, an orthopaedic and joint replacement specialist, for evaluation of joint problems that may benefit from arthroscopic assessment or treatment."
+          "At Saharanpur Charitable Hospital And Research Institute, patients can consult Dr. Saamarthya Gupta, an orthopaedic and joint replacement specialist, for evaluation of joint problems that may benefit from arthroscopic assessment or treatment."
         ]
       }
     ],
@@ -201,7 +201,7 @@ export const proceduresData: Procedure[] =
         "title": "Important considerations",
         "paragraphs": [
           "Joint injection is not appropriate in every condition. Infection around or inside the joint, allergies, bleeding disorders, certain medicines, and repeated steroid injections require specific review. Temporary soreness or swelling can occur. Increasing pain, redness, fever, or drainage after the procedure needs prompt medical attention.",
-          "Dr. Saamarthya Gupta offers orthopaedic evaluation and joint care at Saharanpur Charitable Hospital and Research Institute. The decision to aspirate or inject is based on the diagnosis and clinical condition, not on pain alone."
+          "Dr. Saamarthya Gupta offers orthopaedic evaluation and joint care at Saharanpur Charitable Hospital And Research Institute. The decision to aspirate or inject is based on the diagnosis and clinical condition, not on pain alone."
         ]
       }
     ],
@@ -240,7 +240,7 @@ export const proceduresData: Procedure[] =
         "title": "Warning signs",
         "paragraphs": [
           "Seek prompt care for severe or worsening pain, numbness, tingling, cold or discolored fingers, a tight cast, increasing swelling, fever, drainage, or pressure sores. The cast may need to be split, replaced, or adjusted.",
-          "Patients with wrist fractures in Saharanpur can be assessed by Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. Follow-up X-rays and clinical checks are essential because fracture alignment and cast fit can change during healing."
+          "Patients with wrist fractures in Saharanpur can be assessed by Dr. Saamarthya Gupta at Saharanpur Charitable Hospital And Research Institute. Follow-up X-rays and clinical checks are essential because fracture alignment and cast fit can change during healing."
         ]
       }
     ],
@@ -279,7 +279,7 @@ export const proceduresData: Procedure[] =
         "title": "When to seek help",
         "paragraphs": [
           "New or worsening pain, numbness, pale or blue toes, excessive swelling, skin irritation, fever, odour, drainage, or a wet or cracked cast needs immediate attention. Repeat examinations and imaging confirm whether healing and alignment are progressing.",
-          "Dr. Saamarthya Gupta provides orthopaedic assessment and trauma care at Saharanpur Charitable Hospital and Research Institute. The hospital location is Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur."
+          "Dr. Saamarthya Gupta provides orthopaedic assessment and trauma care at Saharanpur Charitable Hospital And Research Institute. The hospital location is Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur."
         ]
       }
     ],
@@ -318,7 +318,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "The limb may need protection from load and movement for a period. Graft healing, fracture union, and the need for follow-up are checked with clinical examination and imaging. Risks include infection, graft failure, pain at a graft-donor site, bleeding, nerve injury, and continued nonunion.",
-          "Patients in Saharanpur can discuss fracture or bone-healing problems with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. The option of grafting depends on the individual bone injury and not every unhealed fracture needs this procedure."
+          "Patients in Saharanpur can discuss fracture or bone-healing problems with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital And Research Institute. The option of grafting depends on the individual bone injury and not every unhealed fracture needs this procedure."
         ]
       }
     ],
@@ -357,7 +357,7 @@ export const proceduresData: Procedure[] =
         "title": "Risks and limitations",
         "paragraphs": [
           "Attempting to reduce a joint outside a controlled setting can worsen fractures or damage nerves and blood vessels. Risks of the procedure include recurrent dislocation, stiffness, nerve injury, and damage within the joint. Emergency care is needed if circulation or sensation is affected.",
-          "At Saharanpur Charitable Hospital and Research Institute, dislocations require prompt orthopaedic evaluation. Dr. Saamarthya Gupta, a specialist in orthopaedics and joint replacement, may assess the injury and determine whether closed reduction or further treatment is needed."
+          "At Saharanpur Charitable Hospital And Research Institute, dislocations require prompt orthopaedic evaluation. Dr. Saamarthya Gupta, a specialist in orthopaedics and joint replacement, may assess the injury and determine whether closed reduction or further treatment is needed."
         ]
       }
     ],
@@ -396,7 +396,7 @@ export const proceduresData: Procedure[] =
         "title": "Follow-up and risks",
         "paragraphs": [
           "The fracture may shift, fail to heal, heal in a poor position, or develop stiffness and swelling. Cast complications include pressure sores, skin irritation, tightness, or circulation problems. Repeat visits allow the team to detect these issues early.",
-          "Patients seeking fracture care in Saharanpur can consult Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. Open surgery may be considered if closed reduction is not possible or the fracture is unstable."
+          "Patients seeking fracture care in Saharanpur can consult Dr. Saamarthya Gupta at Saharanpur Charitable Hospital And Research Institute. Open surgery may be considered if closed reduction is not possible or the fracture is unstable."
         ]
       }
     ],
@@ -435,7 +435,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and complications",
         "paragraphs": [
           "Recovery depends on the patient's condition and the extent of surgery. Temporary wound pain and restricted activity are possible. Physiotherapy and activity guidance may help. Risks include bleeding, infection, nerve injury, dural leak, recurrence, persistent symptoms, and spinal instability.",
-          "At Saharanpur Charitable Hospital and Research Institute, spine symptoms should be evaluated by the appropriate orthopaedic or neurosurgical service. Dr. Saamarthya Gupta is an orthopaedic specialist, and referral or a specialist-led plan may be required for the exact procedure."
+          "At Saharanpur Charitable Hospital And Research Institute, spine symptoms should be evaluated by the appropriate orthopaedic or neurosurgical service. Dr. Saamarthya Gupta is an orthopaedic specialist, and referral or a specialist-led plan may be required for the exact procedure."
         ]
       }
     ],
@@ -474,7 +474,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and follow-up",
         "paragraphs": [
           "Weight-bearing and rehabilitation are prescribed according to stability and surgical findings. Risks include implant failure, loss of alignment, nonunion, infection, or avascular necrosis of the femoral head. Hip replacement may be needed if fixation fails or the blood supply is compromised.",
-          "Patients with hip fractures in Saharanpur can receive orthopaedic assessment and trauma care at Saharanpur Charitable Hospital and Research Institute. Dr. Saamarthya Gupta specialises in orthopaedics and joint replacement and evaluates the most appropriate fixation or replacement option."
+          "Patients with hip fractures in Saharanpur can receive orthopaedic assessment and trauma care at Saharanpur Charitable Hospital And Research Institute. Dr. Saamarthya Gupta specialises in orthopaedics and joint replacement and evaluates the most appropriate fixation or replacement option."
         ]
       }
     ],
@@ -513,7 +513,7 @@ export const proceduresData: Procedure[] =
         "title": "Risks and outcomes",
         "paragraphs": [
           "Possible complications include bleeding, infection, implant cut-out or loosening, loss of reduction, nonunion, metal irritation, and avascular necrosis. Persistent pain or a change in walking should be reviewed rather than managed with rest alone.",
-          "Saharanpur Charitable Hospital and Research Institute provides orthopaedic fracture evaluation and follow-up in Saharanpur. Dr. Saamarthya Gupta can assess whether fixation or hip replacement is more appropriate for the patient's specific fracture."
+          "Saharanpur Charitable Hospital And Research Institute provides orthopaedic fracture evaluation and follow-up in Saharanpur. Dr. Saamarthya Gupta can assess whether fixation or hip replacement is more appropriate for the patient's specific fracture."
         ]
       }
     ],
@@ -552,7 +552,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Swelling and stiffness are common. Movement of adjacent joints may be guided by the treating team. Risks include infection, nerve injury, stiffness, loss of alignment, implant prominence, and incomplete union.",
-          "Dr. Saamarthya Gupta may assess traumatic hand or foot injuries at Saharanpur Charitable Hospital and Research Institute. Procedure planning is based on the fracture and joint involvement rather than the simple presence of a small fracture."
+          "Dr. Saamarthya Gupta may assess traumatic hand or foot injuries at Saharanpur Charitable Hospital And Research Institute. Procedure planning is based on the fracture and joint involvement rather than the simple presence of a small fracture."
         ]
       }
     ],
@@ -591,7 +591,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Weight-bearing, wound care, pain control, and physiotherapy are individualised. Healing can take time and may be slower with infection, diabetes, smoking, poor nutrition, or severe injury. Risks include infection, bleeding, nerve or blood-vessel injury, implant failure, stiffness, nonunion, and compartment syndrome.",
-          "Saharanpur Charitable Hospital and Research Institute provides orthopaedic evaluation for complex trauma. Dr. Saamarthya Gupta specialises in orthopaedics and fracture care, while the exact implant and operation depend on the fracture pattern and overall patient condition."
+          "Saharanpur Charitable Hospital And Research Institute provides orthopaedic evaluation for complex trauma. Dr. Saamarthya Gupta specialises in orthopaedics and fracture care, while the exact implant and operation depend on the fracture pattern and overall patient condition."
         ]
       }
     ],
@@ -630,7 +630,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and possible complications",
         "paragraphs": [
           "Recovery includes pain control, wound care, physiotherapy, and protected weight-bearing as advised. Risks include infection, dislocation, implant loosening, leg-length difference, bleeding, blood clots, and persistent pain.",
-          "Dr. Saamarthya Gupta offers orthopaedic and joint replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital, at Jail Chungi, Dehradun Road, Beribagh, provides access to orthopaedic evaluation for patients across Saharanpur and nearby areas."
+          "Dr. Saamarthya Gupta offers orthopaedic and joint replacement assessment at Saharanpur Charitable Hospital And Research Institute. The hospital, at Jail Chungi, Dehradun Road, Beribagh, provides access to orthopaedic evaluation for patients across Saharanpur and nearby areas."
         ]
       }
     ],
@@ -669,7 +669,7 @@ export const proceduresData: Procedure[] =
         "title": "Risks and aftercare",
         "paragraphs": [
           "All surgical removal carries infection, bleeding, nerve or blood-vessel injury, refracture, and wound-healing risks. A healed fracture can still require protection during recovery. The metal may remain in the body without symptoms and is not always removed.",
-          "Patients can discuss implant removal with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital and Research Institute. The decision should follow imaging and a review of the original fracture treatment."
+          "Patients can discuss implant removal with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital And Research Institute. The decision should follow imaging and a review of the original fracture treatment."
         ]
       }
     ],
@@ -708,7 +708,7 @@ export const proceduresData: Procedure[] =
         "title": "Potential complications",
         "paragraphs": [
           "The operation can cause infection, bleeding, nerve injury, refracture, hardware breakage, residual pain, or recurrence of symptoms. It should be undertaken with informed consent and a clear purpose.",
-          "Orthopaedic consultation is available at Saharanpur Charitable Hospital and Research Institute, led by specialists including Dr. Saamarthya Gupta. The decision to remove a plate depends on the bone, the implant, symptoms, and imaging."
+          "Orthopaedic consultation is available at Saharanpur Charitable Hospital And Research Institute, led by specialists including Dr. Saamarthya Gupta. The decision to remove a plate depends on the bone, the implant, symptoms, and imaging."
         ]
       }
     ],
@@ -747,7 +747,7 @@ export const proceduresData: Procedure[] =
         "title": "Risks and monitoring",
         "paragraphs": [
           "The pin site can become infected or sore. Traction can affect skin, nerves, joints, circulation, or the position of the fracture. Regular nursing checks and X-rays help keep the treatment safe.",
-          "Saharanpur Charitable Hospital and Research Institute has trauma care and orthopaedic services for patients who need fracture stabilization. The decision to use skeletal traction is made after assessment and is reviewed if the injury changes or surgery becomes possible."
+          "Saharanpur Charitable Hospital And Research Institute has trauma care and orthopaedic services for patients who need fracture stabilization. The decision to use skeletal traction is made after assessment and is reviewed if the injury changes or surgery becomes possible."
         ]
       }
     ],
@@ -786,7 +786,7 @@ export const proceduresData: Procedure[] =
         "title": "Limitations",
         "paragraphs": [
           "Skin traction cannot provide the same force as skeletal traction and may be unsuitable for fragile skin or certain fractures. It may cause blisters or pressure injury. It is a temporary measure unless otherwise confirmed by the surgeon.",
-          "At Saharanpur Charitable Hospital and Research Institute, patients with hip or femur injuries receive orthopaedic assessment before a traction method is chosen."
+          "At Saharanpur Charitable Hospital And Research Institute, patients with hip or femur injuries receive orthopaedic assessment before a traction method is chosen."
         ]
       }
     ],
@@ -825,7 +825,7 @@ export const proceduresData: Procedure[] =
         "title": "Aftercare",
         "paragraphs": [
           "The skin should be checked for itching, blistering, or pressure marks. Ice, elevation, activity modification, and rehabilitation may be included in the plan, but they do not replace examination when severe swelling or inability to bear weight is present.",
-          "Dr. Saamarthya Gupta and the orthopaedic team at Saharanpur Charitable Hospital and Research Institute can evaluate knee or ankle injuries in Saharanpur and distinguish a simple sprain from a fracture or more significant ligament injury."
+          "Dr. Saamarthya Gupta and the orthopaedic team at Saharanpur Charitable Hospital And Research Institute can evaluate knee or ankle injuries in Saharanpur and distinguish a simple sprain from a fracture or more significant ligament injury."
         ]
       }
     ],
@@ -864,7 +864,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "A splint or cast is commonly used to keep the tendon safe during healing. Physiotherapy may guide motion once protection is no longer needed. Risks include wound infection, tendon re-rupture, stiffness, loss of motion or strength, scar pain, and nerve injury.",
-          "Orthopaedic assessment for tendon injury is available at Saharanpur Charitable Hospital and Research Institute. Dr. Saamarthya Gupta evaluates musculoskeletal problems and refers or coordinates care according to the tendon and extent of injury."
+          "Orthopaedic assessment for tendon injury is available at Saharanpur Charitable Hospital And Research Institute. Dr. Saamarthya Gupta evaluates musculoskeletal problems and refers or coordinates care according to the tendon and extent of injury."
         ]
       }
     ],
@@ -903,7 +903,7 @@ export const proceduresData: Procedure[] =
         "title": "Aftercare and risks",
         "paragraphs": [
           "Protected movement or a splint may be prescribed. Wire prominence, skin irritation, infection, nerve injury, loss of fixation, stiffness, and implant migration are possible complications. Repeated or sharp pain may indicate hardware problems and should be reviewed.",
-          "Dr. Saamarthya Gupta provides orthopaedic trauma assessment at Saharanpur Charitable Hospital and Research Institute. The final treatment depends on fracture displacement and the ability to straighten the joint."
+          "Dr. Saamarthya Gupta provides orthopaedic trauma assessment at Saharanpur Charitable Hospital And Research Institute. The final treatment depends on fracture displacement and the ability to straighten the joint."
         ]
       }
     ],
@@ -942,7 +942,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Walking and physiotherapy are started according to the surgical plan. Possible complications include infection, blood clots, dislocation, leg-length difference, bleeding, implant loosening, nerve injury, or persistent pain. Preparation and follow-up help reduce, but cannot remove, these risks.",
-          "Dr. Saamarthya Gupta, with an MS in Orthopaedics and Fellowship in Joint Replacement, offers orthopaedic and hip replacement assessment at Saharanpur Charitable Hospital and Research Institute. The hospital is at Jail Chungi, Dehradun Road, opposite the District Jail in Saharanpur."
+          "Dr. Saamarthya Gupta, with an MS in Orthopaedics and Fellowship in Joint Replacement, offers orthopaedic and hip replacement assessment at Saharanpur Charitable Hospital And Research Institute. The hospital is at Jail Chungi, Dehradun Road, opposite the District Jail in Saharanpur."
         ]
       }
     ],
@@ -981,7 +981,7 @@ export const proceduresData: Procedure[] =
         "title": "Rehabilitation and risks",
         "paragraphs": [
           "Pain control, mobilisation, physiotherapy, and wound monitoring begin after surgery. Risks include infection, blood clots, stiffness, bleeding, implant loosening or wear, nerve injury, and continued pain. Improvement depends on overall health and adherence to rehabilitation.",
-          "Dr. Saamarthya Gupta has a Fellowship in Joint Replacement and specialises in knee and hip surgery. Patients can consult him at Saharanpur Charitable Hospital and Research Institute for an orthopaedic assessment of knee arthritis and treatment options in Saharanpur."
+          "Dr. Saamarthya Gupta has a Fellowship in Joint Replacement and specialises in knee and hip surgery. Patients can consult him at Saharanpur Charitable Hospital And Research Institute for an orthopaedic assessment of knee arthritis and treatment options in Saharanpur."
         ]
       },
       {
@@ -1026,7 +1026,7 @@ export const proceduresData: Procedure[] =
         "title": "After surgery",
         "paragraphs": [
           "Slings protect the shoulder while the wound heals and while tissues recover. Physiotherapy must progress gradually to restore movement and strength. Risks include infection, stiffness, dislocation or instability, nerve or blood-vessel injury, implant loosening, and incomplete pain relief.",
-          "Saharanpur Charitable Hospital and Research Institute offers orthopaedic evaluation in Saharanpur. Dr. Saamarthya Gupta is an orthopaedic and joint replacement specialist; the need for shoulder replacement and the implant type should be confirmed by clinical and imaging assessment."
+          "Saharanpur Charitable Hospital And Research Institute offers orthopaedic evaluation in Saharanpur. Dr. Saamarthya Gupta is an orthopaedic and joint replacement specialist; the need for shoulder replacement and the implant type should be confirmed by clinical and imaging assessment."
         ]
       }
     ],
@@ -1065,7 +1065,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Rehabilitation includes pain management, guided walking, and physiotherapy. Risks include infection, blood clots, stiffness, persistent pain, implant loosening or wear, and progression of arthritis in other compartments of the knee over time.",
-          "Orthopaedic evaluation for knee arthritis and joint replacement is available at Saharanpur Charitable Hospital and Research Institute with Dr. Saamarthya Gupta and Dr. Himanshu Verma. Eligible patients may avail Ayushman Bharat PM-JAY coverage."
+          "Orthopaedic evaluation for knee arthritis and joint replacement is available at Saharanpur Charitable Hospital And Research Institute with Dr. Saamarthya Gupta and Dr. Himanshu Verma. Eligible patients may avail Ayushman Bharat PM-JAY coverage."
         ]
       }
     ],
@@ -1104,7 +1104,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Post-operative care includes pain control, wound monitoring, and gradual return to normal diet and daily activities as advised by the surgeon. Potential risks include bleeding, infection, bile leak, bile duct injury, blood clots, or conversion to open surgery.",
-          "Patients in Saharanpur can consult Dr. Ratnakar (MBBS, MS General Surgery) at Saharanpur Charitable Hospital and Research Institute. In-house ultrasound, blood tests, and X-ray are available prior to surgery, and most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
+          "Patients in Saharanpur can consult Dr. Ratnakar (MBBS, MS General Surgery) at Saharanpur Charitable Hospital And Research Institute. In-house ultrasound, blood tests, and X-ray are available prior to surgery, and most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
         ]
       }
     ],
@@ -1143,7 +1143,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Patients are advised on wound care, gradual activity progression, and avoiding heavy lifting during healing. Possible risks include wound infection, fluid collection (seroma), bruising, chronic groin or incision pain, mesh-related complications, and hernia recurrence.",
-          "Dr. Ratnakar evaluates planned and emergency hernias at Saharanpur Charitable Hospital and Research Institute. Most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
+          "Dr. Ratnakar evaluates planned and emergency hernias at Saharanpur Charitable Hospital And Research Institute. Most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
         ]
       }
     ],
@@ -1182,7 +1182,7 @@ export const proceduresData: Procedure[] =
         "title": "Aftercare and risks",
         "paragraphs": [
           "Post-operative care includes antibiotics when indicated, pain management, wound care, and gradual return to normal diet and movement. Risks include wound infection, intra-abdominal abscess, bleeding, bowel irritation, and anaesthesia-related risks.",
-          "24-hour emergency surgical assessment is available through the casualty department at Saharanpur Charitable Hospital and Research Institute, with planned surgical OPD conducted by Dr. Ratnakar."
+          "24-hour emergency surgical assessment is available through the casualty department at Saharanpur Charitable Hospital And Research Institute, with planned surgical OPD conducted by Dr. Ratnakar."
         ]
       }
     ],
@@ -1221,7 +1221,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Aftercare typically includes sitz baths, high-fibre diet, stool softeners, wound hygiene, and follow-up visits. Potential risks include temporary discomfort during bowel movements, bleeding, infection, delayed healing, or recurrence.",
-          "Patients can consult Dr. Ratnakar (MBBS, MS General Surgery) during evening OPD (4:00 PM to 6:00 PM) at Saharanpur Charitable Hospital and Research Institute."
+          "Patients can consult Dr. Ratnakar (MBBS, MS General Surgery) during evening OPD (4:00 PM to 6:00 PM) at Saharanpur Charitable Hospital And Research Institute."
         ]
       }
     ],
@@ -1260,7 +1260,7 @@ export const proceduresData: Procedure[] =
         "title": "Postnatal recovery and Ayushman Bharat PM-JAY",
         "paragraphs": [
           "Postnatal care includes maternal recovery monitoring, wound care after operative delivery, and breastfeeding/lactation guidance. Delivery is covered under Ayushman Bharat PM-JAY for eligible patients—please register during pregnancy so paperwork is ready.",
-          "Dr. Javeria Fatimah (MBBS, DGO) conducts Gynaecology OPD Monday to Saturday from 11:00 AM to 6:00 PM (24/7 emergency available) at Saharanpur Charitable Hospital and Research Institute."
+          "Dr. Javeria Fatimah (MBBS, DGO) conducts Gynaecology OPD Monday to Saturday from 11:00 AM to 6:00 PM (24/7 emergency available) at Saharanpur Charitable Hospital And Research Institute."
         ]
       }
     ],
@@ -1299,7 +1299,7 @@ export const proceduresData: Procedure[] =
         "title": "PCPNDT Act Compliance",
         "paragraphs": [
           "Our ultrasound unit is registered under the PCPNDT Act. Determination of the sex of a foetus is a criminal offence and is never carried out or disclosed here.",
-          "Ultrasound is integrated with Gynaecology and Obstetrics OPD (Monday to Saturday, 11:00 AM to 6:00 PM; 24/7 emergency available) with Dr. Javeria Fatimah at Saharanpur Charitable Hospital and Research Institute."
+          "Ultrasound is integrated with Gynaecology and Obstetrics OPD (Monday to Saturday, 11:00 AM to 6:00 PM; 24/7 emergency available) with Dr. Javeria Fatimah at Saharanpur Charitable Hospital And Research Institute."
         ]
       }
     ],

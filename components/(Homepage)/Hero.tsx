@@ -112,9 +112,9 @@ export default function Hero() {
       {/* Text (static, so it is great for SEO and loads instantly) */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8">
         <div className="max-w-4xl text-text-light">
-          <h1 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-md sm:text-5xl lg:text-7xl">
+          <h1 className="type-display drop-shadow-md">
             Multi-Speciality Hospital in Saharanpur
-            <span className="mt-4 block text-xl font-medium leading-snug tracking-normal text-white/85 sm:text-2xl lg:text-3xl">
+            <span className="type-lead mt-4 block font-medium text-white/85">
              Providing advanced medical care, 24/7 emergency services, and expert medical specialists.
             </span>
           </h1>
@@ -125,7 +125,7 @@ export default function Hero() {
               <p
                 key={s.message}
                 aria-hidden={i !== index}
-                className={`max-w-xl text-base text-slate-200 transition-all duration-700 [grid-area:1/1] motion-reduce:transition-none sm:text-lg ${
+                className={`type-body max-w-xl text-slate-200 transition-all duration-700 [grid-area:1/1] motion-reduce:transition-none ${
                   i === index ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
                 }`}
               >

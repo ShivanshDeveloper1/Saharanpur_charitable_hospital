@@ -193,7 +193,7 @@ export default async function ServicePage({
         isPartOf: {
           "@type": "WebSite",
           "@id": `${BASE_URL}/#website`,
-          name: "Saharanpur Charitable Hospital and Research Institute",
+          name: "Saharanpur Charitable Hospital And Research Institute",
           url: BASE_URL,
         },
         about: {

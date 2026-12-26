@@ -11,7 +11,7 @@ const localBusinessSchema={
 
     "@context": "https://schema.org",
   "@type": ["MedicalOrganization", "Hospital", "LocalBusiness"],
-  "name": "Saharanpur Charitable Hospital and Research Institute",
+  "name": "Saharanpur Charitable Hospital And Research Institute",
   "alternateName": "SCHARI",
   "description": "Multispeciality hospital in Saharanpur offering Orthopaedics, Gynaecology, Paediatrics, General Medicine, and more. Best hospital in Saharanpur for comprehensive healthcare.",
   "url": "https://www.schari.in", // Your actual domain
@@ -360,7 +360,7 @@ export default function Footer() {
         {/* Bottom Copyright Bar */}
         <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-200/60 text-center text-xs text-text-muted space-y-1">
           <p>Run by Shivatmay Public Charitable Trust</p>
-          <p>© {new Date().getFullYear()} Saharanpur Charitable Hospital and Research Institute. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Saharanpur Charitable Hospital And Research Institute. All Rights Reserved.</p>
         </div>
 
       </div>

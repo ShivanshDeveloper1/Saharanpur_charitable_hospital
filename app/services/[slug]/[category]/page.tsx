@@ -195,7 +195,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
         isPartOf: {
           "@type": "WebSite",
           "@id": `${BASE_URL}/#website`,
-          name: "Saharanpur Charitable Hospital and Research Institute",
+          name: "Saharanpur Charitable Hospital And Research Institute",
           url: BASE_URL,
         },
         about: {
@@ -213,7 +213,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
           provider: {
             "@type": ["Hospital", "MedicalClinic"],
             "@id": `${BASE_URL}/#hospital`,
-            name: "Saharanpur Charitable Hospital and Research Institute",
+            name: "Saharanpur Charitable Hospital And Research Institute",
             telephone: "+918928872030",
             priceRange: "₹50 - ₹100",
             hasMap: GBP_URL,

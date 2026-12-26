@@ -57,7 +57,7 @@ export default function ServicesGrid() {
       visible: { opacity: 1, y: 0 },
     }}
     transition={{ duration: 0.4 }}
-    className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent-red/20 bg-accent-red/5 px-4 py-2 text-sm font-semibold text-accent-red"
+    className="type-label mb-4 inline-flex items-center gap-2 rounded-full border border-accent-red/20 bg-accent-red/5 px-4 py-2 text-accent-red"
   >
     <span className="h-2 w-2 rounded-full bg-accent-red" />
     Comprehensive Healthcare
@@ -69,7 +69,7 @@ export default function ServicesGrid() {
       visible: { opacity: 1, y: 0 },
     }}
     transition={{ duration: 0.45 }}
-    className="mb-5 text-3xl font-bold tracking-tight text-text-dark sm:text-4xl"
+    className="type-h2 mb-5 text-text-dark"
   >
     Our <span className="ml-2 text-accent-red">Services</span>
   </motion.h2>
@@ -80,7 +80,7 @@ export default function ServicesGrid() {
       visible: { opacity: 1, y: 0 },
     }}
     transition={{ duration: 0.4 }}
-    className="mx-auto max-w-xl text-sm leading-relaxed text-text-muted sm:text-base"
+    className="type-body mx-auto max-w-xl text-text-muted"
   >
     Five specialties, one trusted hospital — from routine
     checkups to critical emergency care.
@@ -171,12 +171,12 @@ export default function ServicesGrid() {
                       </div>
                     )}
 
-                    <h3 className="text-xl font-bold leading-snug text-text-dark transition-colors duration-300 group-hover:text-accent-red">
+                    <h3 className="type-h3 text-text-dark transition-colors duration-300 group-hover:text-accent-red">
                       {service.title}
                     </h3>
                   </div>
 
-                  <p className="mb-5 text-sm leading-7 text-text-muted">
+                  <p className="type-body mb-5 text-text-muted">
                     {service.description}
                   </p>
 
