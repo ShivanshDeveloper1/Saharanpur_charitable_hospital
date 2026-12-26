@@ -13,6 +13,8 @@ export interface Doctor {
   consultationFee?: string;
   doctorType?: string;
   videoUrl?: string;
+  videoPoster?: string;
+  videoUploadDate?: string;
   slug: string;
   opdTimings?: {
     morning?: string;
@@ -298,7 +300,7 @@ export const doctorsData: Doctor[] = [
     name: "Dr. Surekha Meena",
     slug: "dr-surekha-meena",
     specialty: "Paediatrics",
-    image: "/doctors/surekha_meena_paediatrics.png",
+    image: "/doctors/surekha_meena_paediatrics.jpeg",
     Experience: "10 years",
     Qualification: "MBBS, DCH, DNB (Paediatrics)",
     consultationFee: "₹100",

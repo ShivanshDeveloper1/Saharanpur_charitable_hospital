@@ -502,7 +502,7 @@ export default function DoctorProfileClient({
                 <div className="mx-auto w-full max-w-[320px] sm:max-w-[360px] rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-black">
                   <video
                     src={doctor.videoUrl}
-                    poster={doctor.videoPoster}
+                    poster={doctor.videoPoster || doctor.image}
                     controls
                     playsInline
                     preload="metadata"

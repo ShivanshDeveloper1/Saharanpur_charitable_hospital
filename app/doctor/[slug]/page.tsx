@@ -209,6 +209,22 @@ export default async function DoctorProfilePage({ params }: Props) {
           ...(doctor.conditionsTreated || []),
           ...(doctor.proceduresOffered || []),
         ],
+        ...(doctor.videoUrl
+          ? {
+              subjectOf: {
+                "@type": "VideoObject",
+                name: `Introduction to ${doctor.name} | ${doctor.specialty}`,
+                description: `Short clinical introduction video by ${doctor.name} (${doctor.specialty}) at ${HOSPITAL}, Saharanpur.`,
+                thumbnailUrl: doctor.videoPoster
+                  ? doctor.videoPoster.startsWith("http")
+                    ? doctor.videoPoster
+                    : `${SITE_URL}${doctor.videoPoster.startsWith("/") ? "" : "/"}${doctor.videoPoster}`
+                  : ogImage,
+                uploadDate: doctor.videoUploadDate || "2026-01-01",
+                contentUrl: doctor.videoUrl,
+              },
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
