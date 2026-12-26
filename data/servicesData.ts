@@ -76,7 +76,7 @@ export type Service = ServiceItem;
 export const servicesData: ServiceItem[] = [
 {
     id: 1,
-    slug: "orthopedics",
+    slug: "Orthopaedics",
     title: "Orthopaedics and Joint Replacement",
     seoTitle: "Orthopaedic Hospital in Saharanpur – Knee, Hip & Fracture Care",
     h1: "Orthopaedic Hospital in Saharanpur",

@@ -33,7 +33,7 @@ The website is designed to improve the hospital's digital presence and make esse
 
 The hospital provides healthcare services across multiple specialties, including:
 
-- Orthopedics
+- Orthopaedics
 - Gynecology
 - Paediatrics
 - General Surgery

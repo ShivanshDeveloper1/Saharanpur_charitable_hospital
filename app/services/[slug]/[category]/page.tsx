@@ -55,7 +55,7 @@ const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
 };
 
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
-  if (serviceSlug === "orthopedics") {
+  if (serviceSlug === "Orthopaedics") {
     return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Treatment in Saharanpur`;
   }
@@ -104,7 +104,7 @@ export async function generateMetadata({
   const description =
     problem.metaDescription ||
     problem.description ||
-    (service.slug === "orthopedics"
+    (service.slug === "Orthopaedics"
       ? `Information about ${problem.title.toLowerCase()} and orthopedic assessment at Saharanpur Charitable Hospital.`
       : `Consultation and care for ${problem.title} at Saharanpur Charitable Hospital, Saharanpur. ₹100 OPD.`);
 

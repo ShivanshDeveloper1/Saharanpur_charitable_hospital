@@ -37,7 +37,7 @@ const ALL_DAYS = [...MON_TO_SAT, "Sunday"];
 
 function getOpeningHoursForService(slug: string) {
   switch (slug) {
-    case "orthopedics":
+    case "Orthopaedics":
       return [
         {
           "@type": "OpeningHoursSpecification",

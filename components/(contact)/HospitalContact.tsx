@@ -45,7 +45,7 @@ function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 const DEPARTMENTS = [
-  'Orthopedics & Joint Replacement',
+  'Orthopaedics & Joint Replacement',
   'Gynaecology ',
   'Paediatrics',
   'General Medicine',
@@ -55,9 +55,9 @@ const DEPARTMENTS = [
 
 const SPECIALTY_LINKS = [
   {
-    title: 'Orthopedics & Joint Replacement',
+    title: 'Orthopaedics & Joint Replacement',
     description: 'Expert knee replacement, arthroscopy, fracture fixation, and joint pain care.',
-    href: '/services/orthopedics',
+    href: '/services/Orthopaedics',
     icon: Stethoscope,
     badge: 'Gold Medallist Surgeon',
   },
@@ -311,7 +311,7 @@ export default function HospitalContact() {
                 Book a Consultation at Saharanpur Charitable Hospital
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                Whether you need to consult Dr. Saamarthya Gupta for joint replacement surgery, an expert gynecologist, a paediatrician for your newborn, or emergency surgical evaluation, our team is ready to assist you.
+                Whether you need to consult Dr. Saamarthya Gupta for joint replacement surgery, an expert Gynaecologist, a paediatrician for your newborn, or emergency surgical evaluation, our team is ready to assist you.
               </p>
             </div>
 

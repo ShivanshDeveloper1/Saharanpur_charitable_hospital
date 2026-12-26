@@ -80,7 +80,7 @@ export default function DoctorProfileClient({
               </h1>
               <p className="text-blue-200 text-base sm:text-lg mt-1 font-medium">
                 {isJaveriaFatimah
-                  ? "Gynecologist & Obstetrician in Saharanpur"
+                  ? "Gynaecologist & Obstetrician in Saharanpur"
                   : `${doctor.specialty} in Saharanpur`}
               </p>
 

@@ -30,7 +30,7 @@ const FALLBACK_HERO = "/hospital_assets/charitable_hospital_saharanpur.avif";
 
 function getPreferredTimesForService(slug: string): string[] {
   switch (slug) {
-    case "orthopedics":
+    case "Orthopaedics":
       return ["11:00 AM", "12:30 PM", "05:00 PM", "06:00 PM"];
     case "gynaecology":
       return ["11:00 AM", "02:00 PM", "05:00 PM"];
@@ -47,7 +47,7 @@ function getPreferredTimesForService(slug: string): string[] {
 
 function getOpdNoteForService(slug: string): string {
   switch (slug) {
-    case "orthopedics":
+    case "Orthopaedics":
       return "Morning OPD: 11 AM–2 PM with one doctor · Evening OPD: 5 PM–7 PM with a different doctor (Mon–Sat).";
     case "gynaecology":
       return "OPD: 11 AM–6 PM (Mon–Sat). The hospital will confirm your slot.";

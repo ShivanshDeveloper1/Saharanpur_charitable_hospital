@@ -25,7 +25,7 @@ Your output JSON must strictly match this MongoDB `BlogPost` model (`/models/Blo
   excerpt: string;            // Required. 2-3 sentence summary (max 500 chars).
   description?: string;       // Optional alias for excerpt.
   content: string;            // Required. HTML string containing article body (H2, H3, tables, lists).
-  category: string;           // Required. Clinical specialty (e.g. "Orthopedics", "Cardiology").
+  category: string;           // Required. Clinical specialty (e.g. "Orthopaedics", "Cardiology").
   categorySlug?: string;       // Auto-generated lowercase slug of category.
   image?: string;             // Featured image URL (Cloudinary, Unsplash, or base64 data URI).
   imageAlt?: string;          // Descriptive alt text for SEO & accessibility.
@@ -115,7 +115,7 @@ Use `<img src="IMAGE_URL" alt="Descriptive alt text" />`. Remote URLs or base64 
   "title": "5 Warning Signs You Need to See an Orthopedic Doctor in Saharanpur",
   "slug": "signs-to-see-orthopedic-doctor-saharanpur",
   "excerpt": "Wondering if lingering joint pain or morning stiffness requires specialist attention? Learn the 5 warning signs that indicate it is time to visit an orthopedic doctor.",
-  "category": "Orthopedics",
+  "category": "Orthopaedics",
   "pageType": "cluster",
   "pillarSlug": "signs-you-need-to-see-orthopedic-doctor-saharanpur",
   "image": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528",
@@ -124,7 +124,7 @@ Use `<img src="IMAGE_URL" alt="Descriptive alt text" />`. Remote URLs or base64 
   "verifiedBy": "Medical Review Board",
   "readTime": "6 min read",
   "tags": [
-    "orthopedics",
+    "Orthopaedics",
     "joint pain",
     "knee health",
     "saharanpur"

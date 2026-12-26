@@ -72,9 +72,9 @@ interface DepartmentStory {
 
 const DEPARTMENT_STORIES: DepartmentStory[] = [
   {
-    id: 'orthopedics',
+    id: 'Orthopaedics',
     departmentName: 'Orthopaedics, Joint Replacement & Trauma Care',
-    departmentSlug: '/services/orthopedics',
+    departmentSlug: '/services/Orthopaedics',
     badge: 'Joint Replacement & Trauma',
     icon: Stethoscope,
     story:
@@ -171,7 +171,7 @@ const DEPARTMENT_STORIES: DepartmentStory[] = [
         role: 'Consultant Gynaecologist & Obstetrician',
         qualification: 'MBBS, DGO (Gynaecology)',
         experience: '8 Years Experience',
-        image: '/doctors/Javeria_Fatimah_ gynecologist.jpeg',
+        image: '/doctors/Javeria_Fatimah_ Gynaecologist.jpeg',
         profileUrl: '/doctor/dr-javeria-fatimah',
       },
     ],

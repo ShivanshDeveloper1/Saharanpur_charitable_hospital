@@ -57,7 +57,7 @@ export const doctorsData: Doctor[] = [
     aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS – Orthopaedics, FIJR – Fellowship in Joint Replacement) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं। वे वयस्कों में ऑस्टियोआर्थराइटिस, घुटने और कूल्हे के दर्द, लिगामेंट की चोट, फ्रैक्चर, ट्रॉमा और रीढ़ या साइटिका से जुड़ी समस्याओं का आकलन करते हैं। जांच के अनुसार उपचार में घुटने या कूल्हे का रिप्लेसमेंट, आर्थ्रोस्कोपिक जॉइंट सर्जरी, फ्रैक्चर फिक्सेशन, PRP सहित जॉइंट इंजेक्शन या सर्जरी के बाद पुनर्वास शामिल हो सकता है। किसी प्रक्रिया की उपयुक्तता व्यक्तिगत चिकित्सकीय जांच के बाद तय होती है। OPD सुबह 11:00 बजे से दोपहर 2:00 बजे तक है। पहली विजिट फीस ₹100 और 7 दिनों के भीतर फॉलो-अप फीस ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "UPMC-69937",
-    departmentSlug: "orthopedics",
+    departmentSlug: "Orthopaedics",
     departmentName: "Orthopaedics & Joint Replacement",
     conditionsTreated: [
       "Osteoarthritis",
@@ -376,7 +376,7 @@ export const doctorsData: Doctor[] = [
   aboutHindi: "डॉ. हिमांशु वर्मा (MBBS, MS ऑर्थोपेडिक्स) सहारनपुर चैरिटेबल हॉस्पिटल में विजिटिंग कंसल्टेंट हैं, जिन्हें ट्रॉमा केयर, जॉइंट रिप्लेसमेंट, आर्थ्रोस्कोपी और डिफॉर्मिटी करेक्शन में 5 वर्षों का अनुभव है। शाम की OPD: 5:00 PM से 7:00 PM; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
   socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
   registrationNumber: null,
-  departmentSlug: "orthopedics",
+  departmentSlug: "Orthopaedics",
   departmentName: "Orthopaedics & Joint Replacement",
   conditionsTreated: [
     "Bone Fractures & Complex Trauma",

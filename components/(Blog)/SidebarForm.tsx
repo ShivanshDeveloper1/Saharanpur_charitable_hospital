@@ -74,7 +74,7 @@ export default function SidebarForm() {
               <option value="General Consultation">General Consultation</option>
               <option value="Cardiology">Cardiology Specialist</option>
               <option value="Neurology">Neurology Specialist</option>
-              <option value="Orthopedics">Orthopedics & Joint Care</option>
+              <option value="Orthopaedics">Orthopaedics & Joint Care</option>
               <option value="Diagnostics">Diagnostic Testing</option>
             </select>
           </div>

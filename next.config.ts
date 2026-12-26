@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/services/orthopedics/sports-injury-arthritis-saharanpur",
-        destination: "/services/orthopedics/ligament-tears",
+        source: "/services/Orthopaedics/sports-injury-arthritis-saharanpur",
+        destination: "/services/Orthopaedics/ligament-tears",
         permanent: true,
       },
       {

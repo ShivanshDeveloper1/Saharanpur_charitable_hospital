@@ -178,7 +178,7 @@ export default function BookAppointmentPage() {
             name: 'Which hospital departments can I book an online OPD appointment for in Saharanpur?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'You can book online OPD appointments at Saharanpur Charitable Hospital across five departments: Orthopedics & Joint Replacement, General Medicine, Gynaecology & Obstetrics, Paediatrics, and General & Laparoscopic Surgery.',
+              text: 'You can book online OPD appointments at Saharanpur Charitable Hospital across five departments: Orthopaedics & Joint Replacement, General Medicine, Gynaecology & Obstetrics, Paediatrics, and General & Laparoscopic Surgery.',
             },
           },
           {

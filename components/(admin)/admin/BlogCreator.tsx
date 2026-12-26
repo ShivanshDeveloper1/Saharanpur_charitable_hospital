@@ -368,7 +368,7 @@ export default function BlogCreator() {
                     value={draft.category}
                     onChange={(event) => updateField('category', event.target.value)}
                     className={inputClass(Boolean(fieldErrors.category))}
-                    placeholder="e.g. Orthopedics, Cardiology, Paediatrics"
+                    placeholder="e.g. Orthopaedics, Cardiology, Paediatrics"
                   />
                   {fieldErrors.category && (
                     <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.category}</p>
@@ -386,7 +386,7 @@ export default function BlogCreator() {
                     value={draft.category}
                     onChange={(event) => updateField('category', event.target.value)}
                     className={inputClass(Boolean(fieldErrors.category))}
-                    placeholder="e.g. Orthopedics"
+                    placeholder="e.g. Orthopaedics"
                   />
                   {fieldErrors.category && (
                     <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.category}</p>

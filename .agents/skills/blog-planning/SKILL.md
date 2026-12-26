@@ -48,7 +48,7 @@ IMPORTANT BLOG GENERATION RULES:
 7. If validation fails, automatically correct the content before submitting the final result.
 8. Return only a blog that passes all validation requirements.
 
-Matching: For each topic, find the main condition and specialty, then match the relevant doctor(s) and service(s) by specialty, conditions, procedures, slugs, and keywords (e.g. knee pain → Orthopedics, child fever → Paediatrics). The user does not need to name a doctor. If nothing genuinely matches, leave the doctor or service out.
+Matching: For each topic, find the main condition and specialty, then match the relevant doctor(s) and service(s) by specialty, conditions, procedures, slugs, and keywords (e.g. knee pain → Orthopaedics, child fever → Paediatrics). The user does not need to name a doctor. If nothing genuinely matches, leave the doctor or service out.
 
 Doctor CTA: When a relevant doctor exists, add one natural CTA, ideally right after explaining when professional evaluation is needed. Include only verified details: name, specialty, qualifications, experience, relevant expertise, and a link to the real profile. Never invent or embellish details, attribute unsupported treatments, or promise results.
 

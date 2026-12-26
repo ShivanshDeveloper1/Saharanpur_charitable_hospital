@@ -137,7 +137,7 @@ export default function ProblemsWeTreat({
           <div className="mt-10 rounded-2xl border border-medical-line/20 bg-medical-blue/35 px-5 py-4 sm:px-6 sm:py-5 flex items-start sm:items-center gap-3 text-sm text-text-muted">
             <span className="mt-1.5 sm:mt-0 h-2 w-2 rounded-full bg-accent-red shrink-0" />
             <span>
-              {serviceSlug === "orthopedics" && (
+              {serviceSlug === "Orthopaedics" && (
                 <>
                   Pre-surgical diabetes and blood pressure checks are
                   coordinated with our{" "}
@@ -193,7 +193,7 @@ export default function ProblemsWeTreat({
                 <>
                   Bone fractures and orthopaedic trauma are coordinated with our{" "}
                   <Link
-                    href="/services/orthopedics"
+                    href="/services/Orthopaedics"
                     className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2"
                   >
                     Orthopaedics Department

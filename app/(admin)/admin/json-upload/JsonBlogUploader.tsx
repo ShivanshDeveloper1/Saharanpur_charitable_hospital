@@ -21,13 +21,13 @@ const SAMPLE_BLOG_JSON = {
   title: "Comprehensive Joint Health and Arthritis Management Guide",
   slug: "comprehensive-joint-health-arthritis-guide",
   excerpt: "A practical clinical overview on identifying early arthritis warning signs, daily joint-friendly habits, and specialist treatments in Western UP.",
-  category: "Orthopedics",
+  category: "Orthopaedics",
   pageType: "article",
   author: "Dr. Orthopedic Clinical Team",
   readTime: "6 min read",
   image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528",
   imageAlt: "Orthopedic specialist evaluating knee joint scan",
-  tags: ["orthopedics", "joint pain", "arthritis", "saharanpur"],
+  tags: ["Orthopaedics", "joint pain", "arthritis", "saharanpur"],
   seoTitle: "Joint Health & Arthritis Care Guide | Saharanpur Hospital",
   metaDescription: "Learn key symptoms of arthritis, joint preservation exercises, and medical treatments available at Saharanpur Hospital.",
   primaryKeyword: "joint health arthritis saharanpur",
@@ -337,7 +337,7 @@ export default function JsonBlogUploader() {
                 runValidation(e.target.value)
               }}
               rows={16}
-              placeholder={`{\n  "title": "Article Title",\n  "slug": "article-slug",\n  "excerpt": "Short summary...",\n  "category": "Orthopedics",\n  "pageType": "article",\n  "content": "<h2>Overview</h2><p>Article body...</p>"\n}`}
+              placeholder={`{\n  "title": "Article Title",\n  "slug": "article-slug",\n  "excerpt": "Short summary...",\n  "category": "Orthopaedics",\n  "pageType": "article",\n  "content": "<h2>Overview</h2><p>Article body...</p>"\n}`}
               className="w-full rounded-xl border border-slate-200 bg-slate-900 p-4 font-mono text-xs text-sky-100 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
               spellCheck={false}
             />

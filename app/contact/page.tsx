@@ -122,8 +122,8 @@ export default function ContactPage() {
         department: [
           {
             '@type': 'MedicalSpecialty',
-            name: 'Orthopedics & Joint Replacement',
-            url: `${SITE}/services/orthopedics`,
+            name: 'Orthopaedics & Joint Replacement',
+            url: `${SITE}/services/Orthopaedics`,
           },
           {
             '@type': 'MedicalSpecialty',

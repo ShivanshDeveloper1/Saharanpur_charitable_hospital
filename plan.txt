@@ -138,7 +138,7 @@ This shows exact searches Google ALREADY shows your site for:
   3. Click "+ New" -> "Page" -> Filter URL containing:
        - /procedure/total-hip-replacement
        - /procedure/total-knee-replacement
-       - /services/orthopedics
+       - /services/Orthopaedics
   4. Look at the "Queries" tab and sort by Impressions (high to low).
   5. Export to CSV/Google Sheets. Look for:
        - High impressions + Low CTR (<2%): Improve Title & Meta Description.
@@ -350,9 +350,9 @@ Do NOT leave those thin AND create brand-new competing URLs. Choose ONE option:
     Never leave both old and new URLs live at the same time.
 
 4.4 Clear Page-Role Boundaries Across Your Website
-  /services/orthopedics                    -> Department hub (broad ortho terms)
-  /services/orthopedics/knee-pain-arthritis-> Condition guide (early symptoms)
-  /services/orthopedics/hip-shoulder-pain  -> Condition guide (early symptoms)
+  /services/Orthopaedics                    -> Department hub (broad ortho terms)
+  /services/Orthopaedics/knee-pain-arthritis-> Condition guide (early symptoms)
+  /services/Orthopaedics/hip-shoulder-pain  -> Condition guide (early symptoms)
   /procedure/total-hip-replacement         -> Flagship THR Surgery + Cost page
   /procedure/total-knee-replacement        -> Flagship TKR Surgery + Cost page
   /procedure/partial-knee-replacement      -> Distinct surgical option (cross-link
@@ -586,14 +586,14 @@ SECTION 8: INTERNAL LINKING ARCHITECTURE (EXACT ROUTES IN THIS CODEBASE)
 ================================================================================
 
 8.1 Incoming Links -> Joint Replacement Cost Pages (Use Varied Natural Anchors)
-  - /services/orthopedics
+  - /services/Orthopaedics
       Add prominent procedure cards linking to:
         -> /procedure/total-hip-replacement  ("Total hip replacement surgery and cost guide")
         -> /procedure/total-knee-replacement ("Total knee replacement surgery and cost guide")
-  - /services/orthopedics/knee-pain-arthritis
+  - /services/Orthopaedics/knee-pain-arthritis
       Contextual paragraph link -> /procedure/total-knee-replacement
         (anchor: "total knee replacement surgery and cost details")
-  - /services/orthopedics/hip-shoulder-pain
+  - /services/Orthopaedics/hip-shoulder-pain
       Contextual paragraph link -> /procedure/total-hip-replacement
         (anchor: "total hip replacement surgery and cost guide")
   - /procedure/partial-knee-replacement
@@ -603,16 +603,16 @@ SECTION 8: INTERNAL LINKING ARCHITECTURE (EXACT ROUTES IN THIS CODEBASE)
       "Procedures & Cost Guides" list -> both THR & TKR pages
   - /blog/* (arthritis, knee pain, AVN, Ayushman Bharat articles)
       One natural contextual link per relevant article -> matching cost page.
-  - /services/orthopedics + / (homepage Services card) -> keep hub accessible in
+  - /services/Orthopaedics + / (homepage Services card) -> keep hub accessible in
     2 clicks from the homepage.
 
 8.2 Outgoing Links <- Joint Replacement Cost Pages
   - -> /book-appointment           (Book Rs. 100 OPD evaluation)
   - -> /doctor/dr-saamarthya-gupta (Surgeon profile, qualifications, OPD hours)
   - -> /doctor/dr-himanshu-verma   (Surgeon profile, qualifications, OPD hours)
-  - -> /services/orthopedics       (Full Orthopaedic department hub)
-  - -> /services/orthopedics/knee-pain-arthritis (from TKR page)
-  - -> /services/orthopedics/hip-shoulder-pain   (from THR page)
+  - -> /services/Orthopaedics       (Full Orthopaedic department hub)
+  - -> /services/Orthopaedics/knee-pain-arthritis (from TKR page)
+  - -> /services/Orthopaedics/hip-shoulder-pain   (from THR page)
   - -> /procedure/partial-knee-replacement       (from TKR page)
   - -> THR <-> TKR cross-link ("Related Joint Replacement Cost Guide")
   - -> /contact (Jail Chungi, Dehradun Road map & directions)

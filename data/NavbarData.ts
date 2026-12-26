@@ -11,8 +11,8 @@ export const navData: NavItem[] = [
   href: "/services",
   children: [
     {
-      label: "Orthopedics",
-      href: "/services/orthopedics",
+      label: "Orthopaedics",
+      href: "/services/Orthopaedics",
     },
     {
       label: "Gynaecology",

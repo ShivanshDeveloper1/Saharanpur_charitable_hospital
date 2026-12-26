@@ -178,7 +178,7 @@ function generateUpcomingDates(daysCount = 7): DateOption[] {
 
 const SPECIALTY_FILTERS = [
   { id: 'all', label: 'All Specialists', sub: `${doctorsData.length} Doctors`, slug: 'all' },
-  { id: 'orthopedics', label: 'Orthopedics', sub: 'Bone & Joint', slug: 'orthopedics' },
+  { id: 'Orthopaedics', label: 'Orthopaedics', sub: 'Bone & Joint', slug: 'Orthopaedics' },
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
   { id: 'gynaecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynaecology' },
   { id: 'Paediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'Paediatrics' },
@@ -194,7 +194,7 @@ const BOOKING_FAQS = [
   {
     question: 'Which hospital departments can I book an online OPD appointment for in Saharanpur?',
     answer:
-      'You can book online OPD appointments at Saharanpur Charitable Hospital across five departments: Orthopedics & Joint Replacement, General Medicine, Gynaecology & Obstetrics, Paediatrics, and General & Laparoscopic Surgery.',
+      'You can book online OPD appointments at Saharanpur Charitable Hospital across five departments: Orthopaedics & Joint Replacement, General Medicine, Gynaecology & Obstetrics, Paediatrics, and General & Laparoscopic Surgery.',
   },
   {
     question: 'What are the doctor consultation fees at Saharanpur Charitable Hospital?',
@@ -434,7 +434,7 @@ export default function AppointmentBookingClient() {
                 Book Doctor Appointment Online in Saharanpur
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Online OPD appointment booking with senior specialists at Saharanpur Charitable Hospital across Orthopedics, General Medicine, Gynaecology, Paediatrics, and General Surgery. Select your doctor, choose a convenient 2-hour OPD slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
+                Online OPD appointment booking with senior specialists at Saharanpur Charitable Hospital across Orthopaedics, General Medicine, Gynaecology, Paediatrics, and General Surgery. Select your doctor, choose a convenient 2-hour OPD slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
               </p>
             </div>
 
@@ -1285,8 +1285,8 @@ export default function AppointmentBookingClient() {
               </div>
               <p className="text-xs text-text-muted leading-relaxed">
                 Direct OPD consultations with experienced specialists across{' '}
-                <Link href="/services/orthopedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
-                  Orthopedics &amp; Joint Replacement
+                <Link href="/services/Orthopaedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                  Orthopaedics &amp; Joint Replacement
                 </Link>
                 ,{' '}
                 <Link href="/services/gynaecology" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
