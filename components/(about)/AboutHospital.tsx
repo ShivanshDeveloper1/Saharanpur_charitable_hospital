@@ -72,9 +72,9 @@ interface DepartmentStory {
 
 const DEPARTMENT_STORIES: DepartmentStory[] = [
   {
-    id: 'Orthopaedics',
+    id: 'orthopaedics',
     departmentName: 'Orthopaedics, Joint Replacement & Trauma Care',
-    departmentSlug: '/services/Orthopaedics',
+    departmentSlug: '/services/orthopaedics',
     badge: 'Joint Replacement & Trauma',
     icon: Stethoscope,
     story:
@@ -177,9 +177,9 @@ const DEPARTMENT_STORIES: DepartmentStory[] = [
     ],
   },
   {
-    id: 'Paediatrics',
+    id: 'paediatrics',
     departmentName: 'Paediatrics & Neonatal Intensive Care (NICU)',
-    departmentSlug: '/services/Paediatrics',
+    departmentSlug: '/services/paediatrics',
     badge: 'Dedicated NICU & Child Care',
     icon: Baby,
     story:

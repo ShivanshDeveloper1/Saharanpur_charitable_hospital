@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { servicesData, getServiceBySlug } from '@/data/servicesData';
 import { getDoctorBySlug, type Doctor } from '@/data/doctors';
 import { proceduresData } from '@/data/procedure';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import SpecialtyPage, {
   type RelatedProcedureLink,
 } from '@/components/(services)/EevrySubService';
@@ -55,7 +55,7 @@ const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
 };
 
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
-  if (serviceSlug === "Orthopaedics") {
+  if (serviceSlug === "orthopaedics") {
     return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Treatment in Saharanpur`;
   }
@@ -67,7 +67,7 @@ function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitl
     return GYNECOLOGY_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Care in Saharanpur`;
   }
-  if (serviceSlug === "Paediatrics") {
+  if (serviceSlug === "paediatrics") {
     return Paediatrics_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Care in Saharanpur`;
   }
@@ -104,7 +104,7 @@ export async function generateMetadata({
   const description =
     problem.metaDescription ||
     problem.description ||
-    (service.slug === "Orthopaedics"
+    (service.slug === "orthopaedics"
       ? `Information about ${problem.title.toLowerCase()} and orthopedic assessment at Saharanpur Charitable Hospital.`
       : `Consultation and care for ${problem.title} at Saharanpur Charitable Hospital, Saharanpur. ₹100 OPD.`);
 
@@ -145,6 +145,15 @@ export async function generateMetadata({
 
 export default async function ServiceCategoryPage({ params }: PageProps) {
   const { slug, category } = await params;
+
+  if (slug !== slug.toLowerCase() || category !== category.toLowerCase()) {
+    const lowerSlug = slug.toLowerCase();
+    const lowerCategory = category.toLowerCase();
+    const lowerService = getServiceBySlug(lowerSlug);
+    if (lowerService?.problems.some((p) => p.slug === lowerCategory)) {
+      permanentRedirect(`/services/${lowerSlug}/${lowerCategory}`);
+    }
+  }
 
   // Find the matching service
   const service = getServiceBySlug(slug) || servicesData.find((s) => s.slug === slug);

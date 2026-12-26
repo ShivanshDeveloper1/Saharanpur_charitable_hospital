@@ -1358,7 +1358,7 @@ export function getProcedureDepartment(slug: string): ProcedureDepartmentMeta {
     };
   }
   return {
-    departmentSlug: "Orthopaedics",
+    departmentSlug: "orthopaedics",
     departmentName: "Orthopaedics and Joint Replacement",
     specialtySchema: "Orthopaedic",
     label: "Orthopaedic procedure",

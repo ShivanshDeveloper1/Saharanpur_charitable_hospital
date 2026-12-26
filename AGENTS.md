@@ -71,5 +71,11 @@ if you something related to thise see that thise matches okay just okay if
 - Always check responsiveness across mobile, tablet, and desktop; reuse existing `globals.css` classes and never modify `globals.css` for a single page (only use a local override for a genuinely extraordinary case).
 - Whenever you inspect or edit a file and spot a typography, responsiveness, or `globals.css` mismatch, report it first and wait for approval before changing it.
 
+## URL Slugs & Redirects
+
+- All service and route slugs must be lowercase British English (e.g. `/services/orthopaedics`, `/services/paediatrics`, `/services/gynaecology`).
+- Never add same-spelling case-only redirects (like `Orthopaedics` → `orthopaedics`) in `next.config.ts` — Next.js `redirects()` is case-insensitive and will cause an infinite redirect loop; handle uppercase-to-lowercase via `permanentRedirect()` in the route page instead.
+- Whenever you inspect or edit a file and spot an uppercase or American English URL/slug (e.g. `Orthopaedics`, `orthopedics`, `Paediatrics`, `pediatrics`), report it first and ask before changing it.
+
 
 

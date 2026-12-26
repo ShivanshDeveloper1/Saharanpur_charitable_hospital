@@ -116,7 +116,7 @@ export default function Home() {
           {
             '@type': 'MedicalSpecialty',
             name: 'Orthopaedics & Joint Replacement',
-            url: `${SITE}/services/Orthopaedics`,
+            url: `${SITE}/services/orthopaedics`,
           },
           {
             '@type': 'MedicalSpecialty',
@@ -126,7 +126,7 @@ export default function Home() {
           {
             '@type': 'MedicalSpecialty',
             name: 'Paediatrics & Child Care',
-            url: `${SITE}/services/Paediatrics`,
+            url: `${SITE}/services/paediatrics`,
           },
           {
             '@type': 'MedicalSpecialty',

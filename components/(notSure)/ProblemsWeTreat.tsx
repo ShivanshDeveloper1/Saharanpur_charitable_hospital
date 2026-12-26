@@ -137,7 +137,7 @@ export default function ProblemsWeTreat({
           <div className="mt-10 rounded-2xl border border-medical-line/20 bg-medical-blue/35 px-5 py-4 sm:px-6 sm:py-5 flex items-start sm:items-center gap-3 text-sm text-text-muted">
             <span className="mt-1.5 sm:mt-0 h-2 w-2 rounded-full bg-accent-red shrink-0" />
             <span>
-              {serviceSlug === "Orthopaedics" && (
+              {serviceSlug === "orthopaedics" && (
                 <>
                   Pre-surgical diabetes and blood pressure checks are
                   coordinated with our{" "}
@@ -155,7 +155,7 @@ export default function ProblemsWeTreat({
                   Newborn review before discharge and neonatal support are
                   coordinated with our{" "}
                   <Link
-                    href="/services/Paediatrics"
+                    href="/services/paediatrics"
                     className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2"
                   >
                     Paediatrics &amp; 24/7 NICU Unit
@@ -163,7 +163,7 @@ export default function ProblemsWeTreat({
                   .
                 </>
               )}
-              {serviceSlug === "Paediatrics" && (
+              {serviceSlug === "paediatrics" && (
                 <>
                   Antenatal care and newborn follow-up after delivery are
                   coordinated with our{" "}
@@ -193,7 +193,7 @@ export default function ProblemsWeTreat({
                 <>
                   Bone fractures and orthopaedic trauma are coordinated with our{" "}
                   <Link
-                    href="/services/Orthopaedics"
+                    href="/services/orthopaedics"
                     className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2"
                   >
                     Orthopaedics Department

@@ -32,9 +32,9 @@ export const footerData = {
     { name: "Jobs", href: "/jobs" }, // NEW
   ],
   ourServices: [
-    { name: "Orthopaedics", href: "/services/Orthopaedics" },
+    { name: "Orthopaedics", href: "/services/orthopaedics" },
     { name: "Gynaecology", href: "/services/gynaecology" },
-    { name: "Paediatrics", href: "/services/Paediatrics" },
+    { name: "Paediatrics", href: "/services/paediatrics" },
     { name: "General Medicine", href: "/services/general-physician" },
     { name: "General Surgery", href: "/services/general-surgery" },
     

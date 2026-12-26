@@ -1,5 +1,31 @@
 import type { NextConfig } from "next";
 
+const SERVICE_SLUG_REDIRECTS: Record<string, string> = {
+  // American English -> lowercase British English.
+  // Next.js redirects() matches case-insensitively, so "orthopedics" covers both
+  // /services/orthopedics and /services/Orthopedics (same for "pediatrics").
+  // Never put same-spelling case-only redirects (e.g. Orthopaedics -> orthopaedics)
+  // here or it will cause an infinite redirect loop; uppercase-to-lowercase is
+  // handled safely via permanentRedirect() in app/services/[slug].
+  orthopedics: "orthopaedics",
+  pediatrics: "paediatrics",
+};
+
+const serviceSlugRedirectRules = Object.entries(SERVICE_SLUG_REDIRECTS).flatMap(
+  ([fromSlug, toSlug]) => [
+    {
+      source: `/services/${fromSlug}`,
+      destination: `/services/${toSlug}`,
+      statusCode: 301,
+    },
+    {
+      source: `/services/${fromSlug}/:path*`,
+      destination: `/services/${toSlug}/:path*`,
+      statusCode: 301,
+    },
+  ]
+);
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
@@ -13,10 +39,16 @@ const nextConfig: NextConfig = {
         destination: "/services/gynaecology",
         permanent: true,
       },
+      // Specific child-page renames (placed before wildcard rules to avoid multi-hop chains)
       {
-        source: "/services/Orthopaedics/sports-injury-arthritis-saharanpur",
-        destination: "/services/Orthopaedics/ligament-tears",
-        permanent: true,
+        source: "/services/orthopaedics/sports-injury-arthritis-saharanpur",
+        destination: "/services/orthopaedics/ligament-tears",
+        statusCode: 301,
+      },
+      {
+        source: "/services/orthopedics/sports-injury-arthritis-saharanpur",
+        destination: "/services/orthopaedics/ligament-tears",
+        statusCode: 301,
       },
       {
         source: "/services/gynaecology/pregnancy-care",
@@ -28,6 +60,8 @@ const nextConfig: NextConfig = {
         destination: "/services/general-surgery/hernia-gallstones",
         permanent: true,
       },
+      // Scalable map-based redirects for service roots and all nested child pages
+      ...serviceSlugRedirectRules,
     ];
   },
   images: {

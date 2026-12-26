@@ -170,7 +170,7 @@ export default function BookingSection() {
                   <div className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <dt className="shrink-0">
                       <Link
-                        href="/services/Orthopaedics"
+                        href="/services/orthopaedics"
                         className="font-semibold text-primary-dark underline decoration-accent-red/40 underline-offset-2 hover:text-accent-red transition-colors"
                       >
                         Orthopaedics OPD
@@ -203,7 +203,7 @@ export default function BookingSection() {
                   <div className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <dt className="shrink-0">
                       <Link
-                        href="/services/Paediatrics"
+                        href="/services/paediatrics"
                         className="font-semibold text-primary-dark underline decoration-accent-red/40 underline-offset-2 hover:text-accent-red transition-colors"
                       >
                         Paediatrics OPD

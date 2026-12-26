@@ -57,7 +57,7 @@ const SPECIALTY_LINKS = [
   {
     title: 'Orthopaedics & Joint Replacement',
     description: 'Expert knee replacement, arthroscopy, fracture fixation, and joint pain care.',
-    href: '/services/Orthopaedics',
+    href: '/services/orthopaedics',
     icon: Stethoscope,
     badge: 'Gold Medallist Surgeon',
   },
@@ -71,7 +71,7 @@ const SPECIALTY_LINKS = [
   {
     title: 'Paediatrics & Child Care',
     description: 'Comprehensive infant care, IAP vaccination schedules, and newborn health.',
-    href: '/services/Paediatrics',
+    href: '/services/paediatrics',
     icon: Baby,
     badge: 'Child Specialist',
   },

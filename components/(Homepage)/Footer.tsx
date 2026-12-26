@@ -56,7 +56,7 @@ const localBusinessSchema={
       "@type": "MedicalService",
       "name": "Orthopaedics",
       "description": "Comprehensive orthopedic care including joint replacement, trauma, and sports injuries",
-      "url": "https://saharanpurhospital.com/services/Orthopaedics"
+      "url": "https://saharanpurhospital.com/services/orthopaedics"
     },
     // ... repeat for all 5 services
   ],

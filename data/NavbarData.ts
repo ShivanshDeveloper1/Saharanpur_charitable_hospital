@@ -12,7 +12,7 @@ export const navData: NavItem[] = [
   children: [
     {
       label: "Orthopaedics",
-      href: "/services/Orthopaedics",
+      href: "/services/orthopaedics",
     },
     {
       label: "Gynaecology",
@@ -20,7 +20,7 @@ export const navData: NavItem[] = [
     },
     {
       label: "Paediatrics",
-      href: "/services/Paediatrics",
+      href: "/services/paediatrics",
     },
     {
       label: "General Medicine",

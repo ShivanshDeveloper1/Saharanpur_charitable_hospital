@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { servicesData, getServiceBySlug } from "@/data/servicesData";
 import { getDoctorBySlug, type Doctor } from "@/data/doctors";
@@ -37,7 +37,7 @@ const ALL_DAYS = [...MON_TO_SAT, "Sunday"];
 
 function getOpeningHoursForService(slug: string) {
   switch (slug) {
-    case "Orthopaedics":
+    case "orthopaedics":
       return [
         {
           "@type": "OpeningHoursSpecification",
@@ -61,7 +61,7 @@ function getOpeningHoursForService(slug: string) {
           closes: "18:00",
         },
       ];
-    case "Paediatrics":
+    case "paediatrics":
       return [
         {
           "@type": "OpeningHoursSpecification",
@@ -111,6 +111,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug !== slug.toLowerCase()) {
+    const lowerSlug = slug.toLowerCase();
+    if (getServiceBySlug(lowerSlug)) {
+      permanentRedirect(`/services/${lowerSlug}`);
+    }
+  }
   const service = getServiceBySlug(slug);
 
   if (!service) {
@@ -162,6 +168,12 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug !== slug.toLowerCase()) {
+    const lowerSlug = slug.toLowerCase();
+    if (getServiceBySlug(lowerSlug)) {
+      permanentRedirect(`/services/${lowerSlug}`);
+    }
+  }
   const service = getServiceBySlug(slug);
 
   if (!service) notFound();

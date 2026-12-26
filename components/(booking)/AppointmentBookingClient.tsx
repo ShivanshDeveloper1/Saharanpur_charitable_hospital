@@ -178,10 +178,10 @@ function generateUpcomingDates(daysCount = 7): DateOption[] {
 
 const SPECIALTY_FILTERS = [
   { id: 'all', label: 'All Specialists', sub: `${doctorsData.length} Doctors`, slug: 'all' },
-  { id: 'Orthopaedics', label: 'Orthopaedics', sub: 'Bone & Joint', slug: 'Orthopaedics' },
+  { id: 'orthopaedics', label: 'Orthopaedics', sub: 'Bone & Joint', slug: 'orthopaedics' },
   { id: 'general-physician', label: 'General Medicine', sub: 'Fever, BP & Sugar', slug: 'general-physician' },
   { id: 'gynaecology', label: 'Gynaecology', sub: 'Pregnancy & Women', slug: 'gynaecology' },
-  { id: 'Paediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'Paediatrics' },
+  { id: 'paediatrics', label: 'Paediatrics', sub: 'Child & Newborn', slug: 'paediatrics' },
   { id: 'general-surgery', label: 'General Surgery', sub: 'Stone & Piles', slug: 'general-surgery' },
 ];
 
@@ -1285,7 +1285,7 @@ export default function AppointmentBookingClient() {
               </div>
               <p className="text-xs text-text-muted leading-relaxed">
                 Direct OPD consultations with experienced specialists across{' '}
-                <Link href="/services/Orthopaedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                <Link href="/services/orthopaedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
                   Orthopaedics &amp; Joint Replacement
                 </Link>
                 ,{' '}
@@ -1293,7 +1293,7 @@ export default function AppointmentBookingClient() {
                   Gynaecology
                 </Link>
                 ,{' '}
-                <Link href="/services/Paediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
+                <Link href="/services/paediatrics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
                   Paediatrics
                 </Link>
                 ,{' '}
