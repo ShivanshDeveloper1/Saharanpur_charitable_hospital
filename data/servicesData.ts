@@ -91,7 +91,7 @@ export const servicesData: ServiceItem[] = [
     doctorSlug: "dr-saamarthya-gupta",
     doctorSlugs: ["dr-saamarthya-gupta", "dr-himanshu-verma"],
     description:
-      "Consult an orthopaedic doctor in Saharanpur for adult bone, joint, and spine conditions — including knee and hip replacement surgery, osteoarthritis, ACL/PCL ligament injuries, fractures, plaster casts, and back pain. Orthopaedics OPD runs Monday to Saturday (closed Sunday), supported by 24/7 hospital, emergency, and surgical services.",
+      "Consult an orthopaedic doctor in Saharanpur for adult bone, joint, and spine conditions — including knee and hip replacement surgery, osteoarthritis, ACL/PCL ligament injuries, fractures, plaster casts, and back pain.",
     introDetails:
       "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM), Monday to Saturday. Pathology, digital X-ray, ECG, and ultrasound are available in-house, with most reports issued the same day, alongside operating theatres, inpatient beds, physiotherapy support, and three meals a day at no charge for every admitted patient. Located on Dehradun Road, the hospital serves patients from Saharanpur, Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, and Roorkee.",
     metaDescription:
