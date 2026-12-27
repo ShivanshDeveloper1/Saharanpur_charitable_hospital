@@ -272,11 +272,7 @@ export default function SpecialtyPage({
                   </span>
                   <p
                     lang="hi"
-                    style={{
-                      fontFamily:
-                        "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif",
-                    }}
-                    className="text-sm sm:text-[15px] text-text-dark leading-relaxed"
+                    className="type-body-hi text-text-dark"
                   >
                     {problem.hindiSummary}
                   </p>
@@ -346,7 +342,7 @@ export default function SpecialtyPage({
                 <section className="space-y-4">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-primary-dark">
-                      Related Procedures at SCHARI
+                      Related Procedures at Charitable Hospital
                     </h2>
                     <p className="text-sm text-text-muted mt-1">
                       Explore procedure guides relevant to {problem.title.toLowerCase()}.
@@ -530,7 +526,7 @@ export default function SpecialtyPage({
                           <div className="relative w-24 h-28 rounded-xl overflow-hidden bg-primary-dark shrink-0">
                             <Image
                               src={doc.image}
-                              alt={`${doc.name}, ${doc.doctorType || doc.specialty} at SCHARI`}
+                              alt={`${doc.name}, ${doc.doctorType || doc.specialty} at Saharanpur Charitable Hospital`}
                               fill
                               sizes="96px"
                               className="object-cover object-top"
@@ -608,7 +604,7 @@ export default function SpecialtyPage({
                 Book an Appointment
               </h2>
               <p className="text-sm text-text-muted mb-6">
-                Request a consultation for {problem.title} at SCHARI,
+                Request a consultation for {problem.title} at Charitable Hospital,
                 Saharanpur.
               </p>
 

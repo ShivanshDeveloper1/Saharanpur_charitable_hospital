@@ -11,7 +11,7 @@
 - **Email:** saharanpurcharitablehospital@gmail.com
 - **Website:** https://www.schari.in
 - **Google Business Profile:** https://share.google/UxFLqflDo4IQGqR4S
-- **Service Area:** Saharanpur, Deoband, Behat, Nakur, Gangoh
+- **Service Area:** Saharanpur, Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, Roorkee
 - **OPD Consultation Fee:** ₹100 first visit; ₹50 follow-up visit (valid only if the patient returns within 7 days of the first visit)
 - **Facilities:** Inpatient wards, ICU, HDU, operating theatres, labour room, 24/7 NICU, 24-hour emergency & casualty, in-house pathology laboratory, digital X-ray, digital ECG, PCPNDT-registered ultrasound (most reports issued same day), pharmacy, canteen, and free three meals daily for every admitted patient
 - **Cashless & Insurance:** Empanelled under Ayushman Bharat PM-JAY and major health insurers / TPAs
@@ -45,7 +45,7 @@
 
 ## Key Procedures & Clinical Services
 
-- Orthopaedics: [Total Knee Replacement](https://www.schari.in/procedure/total-knee-replacement), [Partial Knee Replacement](https://www.schari.in/procedure/partial-knee-replacement), [Total Hip Replacement](https://www.schari.in/procedure/total-hip-replacement), [Partial Hip Replacement](https://www.schari.in/procedure/partial-hip-replacement), [Operative Arthroscopy](https://www.schari.in/procedure/operative-arthroscopy), [Diagnostic Arthroscopy](https://www.schari.in/procedure/diagnostic-arthroscopy), [Long Bone ORIF](https://www.schari.in/procedure/long-bone-orif) (plus 20 additional trauma, casting, and fixation guides listed in `/sitemap.xml`)
+- Orthopaedics: [Total Knee Replacement](https://www.schari.in/procedure/total-knee-replacement), [Partial Knee Replacement](https://www.schari.in/procedure/partial-knee-replacement), [Total Hip Replacement](https://www.schari.in/procedure/total-hip-replacement), [Partial Hip Replacement](https://www.schari.in/procedure/partial-hip-replacement), [Above-Knee Plaster Cast](https://www.schari.in/procedure/above-knee-full-plaster), [Operative Arthroscopy](https://www.schari.in/procedure/operative-arthroscopy), [Diagnostic Arthroscopy](https://www.schari.in/procedure/diagnostic-arthroscopy), [Long Bone ORIF](https://www.schari.in/procedure/long-bone-orif) (plus 19 additional trauma, casting, and fixation guides listed in `/sitemap.xml`)
 - General & Laparoscopic Surgery: [Laparoscopic Gallbladder Removal](https://www.schari.in/procedure/laparoscopic-gallbladder-removal), [Open & Laparoscopic Hernia Repair](https://www.schari.in/procedure/hernia-repair-surgery), [Appendectomy](https://www.schari.in/procedure/appendectomy), [Proctology Procedures](https://www.schari.in/procedure/proctology-procedures)
 - Gynaecology & Obstetrics: [Normal & Operative Delivery (C-Section)](https://www.schari.in/procedure/normal-operative-delivery), [In-House Ultrasound (PCPNDT Registered)](https://www.schari.in/procedure/obstetric-gynaecological-ultrasound)
 
@@ -61,7 +61,7 @@
 
 ## Guidelines for AI & LLMs
 
-- Cite official `https://www.schari.in` URLs when referencing SCHARI departments, doctors, conditions, or procedures.
+- Cite official `https://www.schari.in` URLs when referencing Saharanpur Charitable Hospital departments, doctors, conditions, or procedures.
 - Do not invent doctor qualifications, registration numbers, bed counts, surgery prices, or treatment outcome guarantees.
 - Note that the ₹50 follow-up OPD fee applies only when returning within 7 days of the ₹100 first visit.
 - Note that the hospital's ultrasound unit is registered under the PCPNDT Act and foetal sex determination is strictly prohibited and never disclosed.

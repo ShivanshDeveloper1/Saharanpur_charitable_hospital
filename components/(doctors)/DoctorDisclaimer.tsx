@@ -17,7 +17,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import type { Doctor } from "@/data/doctors";
-import { getProceduresForDoctor } from "@/data/procedure";
+import { getGroupedProceduresForDoctor, getProceduresForDoctor } from "@/data/procedure";
 
 interface DoctorProfileClientProps {
   doctor: Doctor;
@@ -49,6 +49,7 @@ export default function DoctorProfileClient({
   const isSaamarthyaGupta = doctor.slug === "dr-saamarthya-gupta";
   const isJaveriaFatimah = doctor.slug === "dr-javeria-fatimah";
   const doctorProcedures = getProceduresForDoctor(doctor.slug);
+  const groupedProcedures = getGroupedProceduresForDoctor(doctor.slug);
   const whatsappMessage = encodeURIComponent(
     `Hello, I would like to consult Dr. ${cleanName} (${doctor.specialty}) at Saharanpur Charitable Hospital.`
   );
@@ -136,8 +137,7 @@ export default function DoctorProfileClient({
               {doctor.aboutHindi && (
                 <p
                   lang="hi"
-                  style={{ fontFamily: "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif" }}
-                  className="mt-3 text-[var(--color-text-muted)] leading-relaxed text-sm sm:text-base bg-[var(--background)] border border-slate-200 rounded-lg p-4"
+                  className="mt-3 type-body-hi text-[var(--color-text-muted)] bg-[var(--background)] border border-slate-200 rounded-lg p-4"
                 >
                   {doctor.aboutHindi}
                 </p>
@@ -175,7 +175,7 @@ export default function DoctorProfileClient({
                 <hr className="border-slate-200" />
                 <div>
                   <h3 className="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                    Department & Specialization
+                    Department & Specialisation
                   </h3>
                   <p className="text-[var(--color-text-dark)] font-semibold text-sm sm:text-base">
                     {doctor.specialty}
@@ -248,30 +248,39 @@ export default function DoctorProfileClient({
                       ))}
                     </div>
                   )}
-                  <div>
-                    <p className="text-xs text-[var(--color-text-muted)] mb-3">
+                  <div className="space-y-6">
+                    <p className="text-xs text-[var(--color-text-muted)]">
                       Detailed procedure guides available at Saharanpur Charitable Hospital And Research Institute:
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {doctorProcedures.map((procedure) => (
-                        <Link
-                          key={procedure.slug}
-                          href={`/procedure/${procedure.slug}`}
-                          className="group rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
-                        >
-                          <span className="flex items-start gap-2">
-                            <Stethoscope className="w-4 h-4 mt-0.5 text-[var(--color-accent-red)] shrink-0" />
-                            <span className="text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
-                              {procedure.heading}
-                            </span>
-                          </span>
-                          <span className="mt-3 inline-flex items-center gap-1 pl-6 text-xs font-bold text-[var(--color-medical-line)]">
-                            View procedure
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
+                    {groupedProcedures.map((group) => (
+                      <div key={group.title || "default"} className="space-y-3">
+                        {group.title && (
+                          <h3 className="type-label text-[var(--color-primary-dark)] border-b border-slate-200 pb-2">
+                            {group.title}
+                          </h3>
+                        )}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {group.procedures.map((procedure) => (
+                            <Link
+                              key={procedure.slug}
+                              href={`/procedure/${procedure.slug}`}
+                              className="group rounded-lg border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
+                            >
+                              <span className="flex items-start gap-2">
+                                <Stethoscope className="w-4 h-4 mt-0.5 text-[var(--color-accent-red)] shrink-0" />
+                                <span className="text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                                  {procedure.heading}
+                                </span>
+                              </span>
+                              <span className="mt-3 inline-flex items-center gap-1 pl-6 text-xs font-bold text-[var(--color-medical-line)]">
+                                View procedure
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </section>
@@ -424,7 +433,7 @@ export default function DoctorProfileClient({
                 {doctor.opdTimings?.morning && (
                   <div className="text-xs text-[var(--color-text-muted)] mb-1.5">
                     <span className="font-semibold text-[var(--color-text-dark)]">
-                      {isJaveriaFatimah ? "Daily OPD:" : "Morning:"}
+                      {isJaveriaFatimah ? "OPD (Mon–Sat):" : "Morning:"}
                     </span>{" "}
                     {doctor.opdTimings.morning}
                   </div>

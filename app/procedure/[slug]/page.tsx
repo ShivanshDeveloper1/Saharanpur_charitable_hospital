@@ -5,13 +5,16 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Phone } from "lucide-react";
 import { getDoctorBySlug, type Doctor } from "@/data/doctors";
 import {
+  getParentConditionForProcedure,
   getProcedureBySlug,
   getProcedureDepartment,
   getProceduresByDepartment,
+  getRelatedProceduresForSlug,
   proceduresData,
 } from "@/data/procedure";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
+const SITE = SITE_URL.replace(/\/+$/, "");
 const HOSPITAL = "Saharanpur Charitable Hospital And Research Institute";
 const INLINE_LINK_CLASS =
   "font-semibold text-[var(--color-medical-line)] underline decoration-[var(--color-medical-line)]/60 underline-offset-2 transition-colors hover:text-[var(--color-primary-dark)] hover:decoration-[var(--color-primary-dark)]";
@@ -125,11 +128,8 @@ export default async function ProcedurePage({ params }: Props) {
       : procedure.sections.length - 1;
   const pageUrl = `${SITE}/procedure/${procedure.slug}`;
   const deptProcedures = getProceduresByDepartment(dept.departmentSlug);
-  const index = deptProcedures.findIndex((item) => item.slug === procedure.slug);
-  const previousProcedure =
-    deptProcedures[(index - 1 + deptProcedures.length) % deptProcedures.length] || procedure;
-  const nextProcedure =
-    deptProcedures[(index + 1) % deptProcedures.length] || procedure;
+  const relatedProcedures = getRelatedProceduresForSlug(procedure.slug);
+  const parentCondition = getParentConditionForProcedure(procedure.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -149,6 +149,12 @@ export default async function ProcedurePage({ params }: Props) {
         about: {
           "@type": "MedicalProcedure",
           name: procedure.originalName,
+          provider: {
+            "@type": "Hospital",
+            "@id": `${SITE}/#hospital`,
+            name: HOSPITAL,
+            url: SITE,
+          },
         },
         specialty: dept.specialtySchema,
         medicalAudience: {
@@ -375,32 +381,71 @@ export default async function ProcedurePage({ params }: Props) {
               The information on this page is general and is not medical advice. It is not a substitute for consultation, diagnosis or treatment by a qualified doctor. Please speak to a doctor about your own condition.
             </section>
 
-            {deptProcedures.length > 1 && (
-            <nav aria-label="Related procedures" className="mt-10 grid gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2">
-              <Link
-                href={`/procedure/${previousProcedure.slug}`}
-                className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[var(--color-medical-line)]"
+            {parentCondition && (
+              <section
+                aria-labelledby="related-condition-heading"
+                className="mt-10 rounded-2xl border border-[var(--color-medical-line)]/20 bg-[var(--color-medical-blue)]/30 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-                  <ArrowLeft className="h-4 w-4" />
-                  Previous procedure
-                </span>
-                <span className="mt-2 block text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
-                  {previousProcedure.heading}
-                </span>
-              </Link>
-              <Link
-                href={`/procedure/${nextProcedure.slug}`}
-                className="group rounded-xl border border-slate-200 bg-white p-4 text-right transition hover:border-[var(--color-medical-line)]"
-              >
-                <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-                  Next procedure
+                <div className="space-y-1">
+                  <p className="type-label text-[var(--color-medical-line)]">
+                    Related Condition Guide
+                  </p>
+                  <h2
+                    id="related-condition-heading"
+                    className="type-h3 text-[var(--color-primary-dark)]"
+                  >
+                    {parentCondition.label}
+                  </h2>
+                  <p className="type-small text-[var(--color-text-muted)]">
+                    Review symptoms, diagnostic assessment, and non-surgical options.
+                  </p>
+                </div>
+                <Link
+                  href={`/services/${dept.departmentSlug}/${parentCondition.slug}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-primary-dark)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[var(--color-primary-darker)] shrink-0"
+                >
+                  <span>Explore Condition</span>
                   <ArrowRight className="h-4 w-4" />
-                </span>
-                <span className="mt-2 block text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
-                  {nextProcedure.heading}
-                </span>
-              </Link>
+                </Link>
+              </section>
+            )}
+
+            {relatedProcedures.length > 0 && deptProcedures.length > 1 && (
+            <nav aria-label="Related procedures" className="mt-10 border-t border-slate-200 pt-8 space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="type-h3 text-[var(--color-primary-dark)]">
+                  Related {dept.departmentName} Procedures
+                </h2>
+                <Link
+                  href={`/services/${dept.departmentSlug}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-medical-line)] hover:text-[var(--color-accent-red)] shrink-0"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>All Department Info</span>
+                </Link>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedProcedures.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/procedure/${related.slug}`}
+                    className="group flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-[var(--color-surface)] p-4 transition hover:border-[var(--color-medical-line)] hover:shadow-sm"
+                  >
+                    <div className="space-y-1.5">
+                      <span className="block text-sm font-bold text-[var(--color-text-dark)] group-hover:text-[var(--color-medical-line)]">
+                        {related.heading}
+                      </span>
+                      <span className="block type-small text-[var(--color-text-muted)] line-clamp-2">
+                        {related.shortDescription}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent-red)]">
+                      <span>Read guide</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </nav>
             )}
           </div>

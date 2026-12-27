@@ -20,7 +20,7 @@ const DOCTOR_META_DESCRIPTIONS: Record<string, string> = {
   "dr-saamarthya-gupta": "Consult Dr. Saamarthya Gupta (MBBS, MS, FIJR) at Saharanpur Charitable Hospital for knee, hip & fracture care. OPD 11 AM–2 PM, ₹100 first visit.",
   "dr-rajendran-pillai": "Consult Dr. Rajendran Pillai (MBBS, MD Medicine) at Saharanpur Charitable Hospital for diabetes, BP & fevers. Morning OPD 11 AM–2 PM, ₹100.",
   "dr-ratnakar": "Consult Dr. Ratnakar (MBBS, MS General Surgery) at Saharanpur Charitable Hospital for hernia, gallstones & piles. Evening OPD 4–6 PM, ₹100.",
-  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), Gynaecologist at Saharanpur Charitable Hospital for pregnancy, delivery & PCOS. Daily OPD 11–6, ₹100.",
+  "dr-javeria-fatimah": "Consult Dr. Javeria Fatimah (MBBS, DGO), Gynaecologist at Saharanpur Charitable Hospital for pregnancy, delivery & PCOS. Mon–Sat OPD 11–6, ₹100.",
   "dr-surekha-meena": "Consult Dr. Surekha Meena (MBBS, DCH, DNB) at Saharanpur Charitable Hospital for newborn care, vaccination & child health. ₹100 first visit.",
   "dr-himanshu-verma": "Consult Dr. Himanshu Verma (MBBS, MS Orthopaedics) at Saharanpur Charitable Hospital for trauma & joint care. Evening OPD 5–7 PM, ₹100.",
 };
@@ -125,12 +125,7 @@ export default async function DoctorProfilePage({ params }: Props) {
     ? doctor.image
     : `${SITE_URL}${doctor.image.startsWith("/") ? "" : "/"}${doctor.image}`;
 
-  const opdDays =
-    doctor.slug === "dr-javeria-fatimah"
-      ? [...WEEKDAYS, "Sunday"]
-      : doctor.slug !== "dr-saamarthya-gupta"
-        ? WEEKDAYS
-        : undefined;
+  const opdDays = WEEKDAYS;
 
   const openingHours: Record<string, string | string[]>[] = [];
   if (doctor.opdTimings?.morning) {
@@ -203,7 +198,16 @@ export default async function DoctorProfilePage({ params }: Props) {
             addressCountry: "IN",
           },
         },
-        areaServed: ["Saharanpur"],
+        areaServed: [
+          "Saharanpur",
+          "Deoband",
+          "Behat",
+          "Nakur",
+          "Gangoh",
+          "Rampur Maniharan",
+          "Chhutmalpur",
+          "Roorkee",
+        ],
         ...(openingHours.length > 0 ? { openingHoursSpecification: openingHours } : {}),
         knowsAbout: [
           ...(doctor.conditionsTreated || []),

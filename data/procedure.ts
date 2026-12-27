@@ -40,6 +40,9 @@ export interface Procedure {
   originalName: string;
   title: string;
   metaDescription: string;
+  relatedProcedureSlugs?: string[];
+  parentConditionSlug?: string;
+  parentConditionLabel?: string;
   sections: ProcedureSection[];
   recoveryGuide?: ProcedureRecoveryGuide;
   faqs: ProcedureFaq[];
@@ -50,7 +53,7 @@ export const proceduresData: Procedure[] =
   {
     "slug": "above-elbow-full-plaster",
     "heading": "Above-elbow Full Plaster for Arm Fractures in Saharanpur",
-    "shortDescription": "An above-elbow plaster cast stabilizes the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement at the elbow, it helps keep the bone or injured tissues in a healing position.",
+    "shortDescription": "An above-elbow plaster cast stabilises the upper arm, elbow, forearm, and wrist after a fracture or suitable soft-tissue injury. By limiting movement at the elbow, it helps keep the bone or injured tissues in a healing position.",
     "originalName": "Above-elbow full plaster",
     "title": "Above-elbow Full Plaster for Arm Fractures in Saharanpur",
     "metaDescription": "Above-elbow full plaster cast for arm and elbow fractures at Charitable Hospital, Saharanpur. Learn when it is advised, cast care, and warning signs.",
@@ -64,7 +67,7 @@ export const proceduresData: Procedure[] =
       {
         "title": "How the cast is applied",
         "paragraphs": [
-          "The skin and limb are checked before padding and plaster are shaped around the upper arm and hand. The cast is molded carefully, not pulled tightly, so blood flow and sensation remain normal. If swelling may increase, the treating team may monitor the limb or use a split-cast approach."
+          "The skin and limb are checked before padding and plaster are shaped around the upper arm and hand. The cast is moulded carefully, not pulled tightly, so blood flow and sensation remain normal. If swelling may increase, the treating team may monitor the limb or use a split-cast approach."
         ]
       },
       {
@@ -91,13 +94,20 @@ export const proceduresData: Procedure[] =
     "heading": "Above-knee Plaster Cast for Leg and Knee Injuries",
     "shortDescription": "An above-knee full plaster cast keeps the knee, lower leg, and ankle from moving. It is used when a fracture or severe injury needs control of the leg above and below the affected area.",
     "originalName": "Above-knee full plaster",
-    "title": "Above-knee Plaster Cast for Leg and Knee Injuries in Saharanpur",
+    "title": "Above-Knee Plaster Cast for Leg Fractures in Saharanpur",
     "metaDescription": "Above-knee plaster cast for knee and leg fractures at Charitable Hospital, Saharanpur. Indications, weight-bearing guidance, and follow-up care.",
+    "relatedProcedureSlugs": [
+      "below-knee-full-plaster",
+      "closed-fracture-reduction-pop",
+      "long-bone-orif"
+    ],
+    "parentConditionSlug": "fractures-trauma",
+    "parentConditionLabel": "Fractures & Trauma",
     "sections": [
       {
         "title": "When it may be used",
         "paragraphs": [
-          "The cast may be considered for selected fractures or injuries of the knee or upper/lower leg. It may also be used after closed reduction to maintain alignment. The decision depends on X-ray findings and the stability of the limb."
+          "The cast may be considered for selected fractures or injuries of the knee or upper/lower leg. It may also be used after closed reduction to maintain alignment. Unlike a below-knee cast, which leaves the knee free, an above-knee plaster cast immobilises the knee joint as well as the lower leg and ankle. The decision depends on X-ray findings and the stability of the limb."
         ]
       },
       {
@@ -110,7 +120,7 @@ export const proceduresData: Procedure[] =
         "title": "What patients should monitor",
         "paragraphs": [
           "Keep the cast dry and support the limb to reduce swelling. Return for urgent review if there is severe or worsening pain, marked swelling, colour changes, numbness, warmth, fever, drainage, a foul odour, or pressure over a bony area. Skin irritation around the edges should not be ignored.",
-          "Saharanpur Charitable Hospital And Research Institute provides orthopaedic assessment and follow-up in Saharanpur. A planned appointment helps confirm that the fracture remains aligned and that the cast still fits safely."
+          "Saharanpur Charitable Hospital And Research Institute provides orthopaedic assessment and follow-up in Saharanpur, with in-house digital X-ray (most reports issued the same day) and 24/7 emergency fracture evaluation. Planned Orthopaedics OPD runs Monday to Saturday with Dr. Saamarthya Gupta (11:00 AM–2:00 PM) and Dr. Himanshu Verma (5:00 PM–7:00 PM); the first-visit fee is ₹100 (₹50 follow-up within 7 days)."
         ]
       }
     ],
@@ -122,6 +132,14 @@ export const proceduresData: Procedure[] =
       {
         "question": "How long must the cast remain?",
         "answer": "The duration varies with age, bone, fracture stability, and healing progress. It is removed only after clinical and imaging review."
+      },
+      {
+        "question": "What is the difference between an above-knee and below-knee plaster cast?",
+        "answer": "An above-knee plaster cast extends from the upper thigh to the foot to hold the knee, lower leg, and ankle still, while a below-knee cast stops below the knee so the knee can bend. The fracture location and stability determine which cast is suitable."
+      },
+      {
+        "question": "Are digital X-rays and urgent cast reviews available at Saharanpur Charitable Hospital?",
+        "answer": "Yes. Digital X-ray is available in-house with most reports issued the same day, and urgent trauma or cast reassessment is available through the 24/7 emergency department."
       }
     ]
   },
@@ -220,7 +238,7 @@ export const proceduresData: Procedure[] =
       {
         "title": "How the procedure is performed",
         "paragraphs": [
-          "The skin is cleaned and, if needed, local anesthetic is used. A needle is placed into the joint under standard sterile technique. Ultrasound or landmark guidance may be used depending on the joint. The area is observed for a short period afterward."
+          "The skin is cleaned and, if needed, local anaesthetic is used. A needle is placed into the joint under standard sterile technique. Ultrasound or landmark guidance may be used depending on the joint. The area is observed for a short period afterward."
         ]
       },
       {
@@ -245,7 +263,7 @@ export const proceduresData: Procedure[] =
   {
     "slug": "colles-wrist-fracture-cast",
     "heading": "Colles Wrist Fracture Cast and Forearm Immobilisation",
-    "shortDescription": "A below-elbow plaster, often used after a Colles fracture, stabilizes the wrist and forearm while leaving the elbow free. It is applied after the broken wrist is checked and aligned.",
+    "shortDescription": "A below-elbow plaster, often used after a Colles fracture, stabilises the wrist and forearm while leaving the elbow free. It is applied after the broken wrist is checked and aligned.",
     "originalName": "Below-elbow plaster (Colles fracture)",
     "title": "Colles Wrist Fracture Cast and Forearm Immobilisation in Saharanpur",
     "metaDescription": "Below-elbow plaster cast for Colles wrist fractures at Charitable Hospital, Saharanpur. Cast care, finger mobility, warning signs, and X-ray follow-up.",
@@ -265,7 +283,7 @@ export const proceduresData: Procedure[] =
       {
         "title": "Warning signs",
         "paragraphs": [
-          "Seek prompt care for severe or worsening pain, numbness, tingling, cold or discolored fingers, a tight cast, increasing swelling, fever, drainage, or pressure sores. The cast may need to be split, replaced, or adjusted.",
+          "Seek prompt care for severe or worsening pain, numbness, tingling, cold or discoloured fingers, a tight cast, increasing swelling, fever, drainage, or pressure sores. The cast may need to be split, replaced, or adjusted.",
           "Patients with wrist fractures in Saharanpur can be assessed by Dr. Saamarthya Gupta at Saharanpur Charitable Hospital And Research Institute. Follow-up X-rays and clinical checks are essential because fracture alignment and cast fit can change during healing."
         ]
       }
@@ -415,7 +433,7 @@ export const proceduresData: Procedure[] =
       {
         "title": "What the procedure involves",
         "paragraphs": [
-          "Pain control or anaesthesia may be used while traction or manual pressure guides the bone segments into position. A cast is molded around the limb, and a follow-up X-ray confirms alignment. The cast and limb must be checked regularly because swelling or healing can change the fit."
+          "Pain control or anaesthesia may be used while traction or manual pressure guides the bone segments into position. A cast is moulded around the limb, and a follow-up X-ray confirms alignment. The cast and limb must be checked regularly because swelling or healing can change the fit."
         ]
       },
       {
@@ -518,7 +536,7 @@ export const proceduresData: Procedure[] =
   {
     "slug": "femoral-neck-nail-plate-fixation",
     "heading": "Nail and Plate Fixation for Femoral Neck Fractures",
-    "shortDescription": "Nail-plate fixation stabilizes a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant maintains alignment while the bone heals.",
+    "shortDescription": "Nail-plate fixation stabilises a fracture at the neck of the femur using a nail or screw in the femoral head connected to a side plate. The implant maintains alignment while the bone heals.",
     "originalName": "Nail plate fixation, neck of femur",
     "title": "Nail and Plate Fixation for Femoral Neck Fractures in Saharanpur",
     "metaDescription": "Nail and plate fixation for femoral neck fractures at Charitable Hospital, Saharanpur. Implant selection, surgical overview, rehabilitation, and risks.",
@@ -637,8 +655,15 @@ export const proceduresData: Procedure[] =
     "heading": "Partial Hip Replacement for Femoral Neck Fracture",
     "shortDescription": "A partial hip replacement replaces the femoral head, or ball, while leaving the patient's natural hip socket in place. It is used most often for selected fractures of the femoral neck, especially when the socket cartilage is healthy.",
     "originalName": "Partial hip replacement",
-    "title": "Partial Hip Replacement for Femoral Neck Fracture in Saharanpur",
+    "title": "Partial Hip Replacement Surgery for Hip Fracture – Saharanpur",
     "metaDescription": "Partial hip replacement (hemiarthroplasty) for femoral neck fractures at Charitable Hospital, Saharanpur. Indications, operation, recovery, and risks.",
+    "relatedProcedureSlugs": [
+      "total-hip-replacement",
+      "femoral-neck-nail-plate-fixation",
+      "femoral-neck-multiple-pinning"
+    ],
+    "parentConditionSlug": "hip-shoulder-pain",
+    "parentConditionLabel": "Hip & Shoulder Joint Pain",
     "sections": [
       {
         "title": "Why partial replacement may be chosen",
@@ -656,7 +681,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and possible complications",
         "paragraphs": [
           "Recovery includes pain control, wound care, physiotherapy, and protected weight-bearing as advised. Risks include infection, dislocation, implant loosening, leg-length difference, bleeding, blood clots, and persistent pain.",
-          "Dr. Saamarthya Gupta offers orthopaedic and joint replacement assessment at Saharanpur Charitable Hospital And Research Institute. The hospital, at Jail Chungi, Dehradun Road, Beribagh, provides access to orthopaedic evaluation for patients across Saharanpur and nearby areas."
+          "Orthopaedic and joint replacement assessment is available at Saharanpur Charitable Hospital And Research Institute with Dr. Saamarthya Gupta (morning OPD 11:00 AM–2:00 PM) and Dr. Himanshu Verma (evening OPD 5:00 PM–7:00 PM), Monday to Saturday (closed Sunday). Emergency fracture evaluation and surgical services are available 24/7, with in-house digital X-ray and pathology (most reports issued the same day). Eligible patients may avail Ayushman Bharat PM-JAY coverage, and every admitted patient receives three meals a day at no charge."
         ]
       }
     ],
@@ -711,7 +736,7 @@ export const proceduresData: Procedure[] =
     ]
   },
   {
-    "slug": "removal-orthopedic-plates",
+    "slug": "removal-orthopaedic-plates",
     "heading": "Plate Removal After Fracture Healing",
     "shortDescription": "Plate removal takes out a metal plate and its screws after a bone fracture has healed or when the hardware is causing a problem. The operation is selective rather than routine.",
     "originalName": "Removal of plates",
@@ -908,7 +933,7 @@ export const proceduresData: Procedure[] =
   {
     "slug": "tension-band-wiring",
     "heading": "Tension Band Wiring for Patella and Olecranon Fractures",
-    "shortDescription": "Tension band wiring stabilizes fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert the pull into compression across the fracture.",
+    "shortDescription": "Tension band wiring stabilises fractures that are pulled apart by a tendon or ligament, commonly in the kneecap or the tip of the elbow. Wires convert the pull into compression across the fracture.",
     "originalName": "Tension band wiring",
     "title": "Tension Band Wiring for Patella and Olecranon Fractures in Saharanpur",
     "metaDescription": "Tension band wiring for displaced patella and olecranon fractures at Charitable Hospital, Saharanpur. How it works, aftercare, and potential risks.",
@@ -946,29 +971,36 @@ export const proceduresData: Procedure[] =
   },
   {
     "slug": "total-hip-replacement",
-    "heading": "Total Hip Replacement in Saharanpur",
-    "shortDescription": "Total hip replacement resurfaces or replaces the femoral head and the acetabular socket with artificial parts. It is considered for advanced arthritis or selected fractures when pain and stiffness limit walking despite appropriate conservative or fracture treatment.",
+    "heading": "Total Hip Replacement Surgery in Saharanpur",
+    "shortDescription": "Total hip replacement surgery resurfaces or replaces the femoral head (ball) and the acetabular socket with artificial parts. It is considered for advanced hip osteoarthritis, avascular necrosis (AVN), or selected fractures when pain and stiffness limit walking despite appropriate conservative or fracture treatment.",
     "originalName": "Total hip replacement",
-    "title": "Total Hip Replacement in Saharanpur",
-    "metaDescription": "Total hip replacement for advanced hip arthritis or selected fractures at Charitable Hospital, Saharanpur. Suitability, procedure, recovery, and risks.",
+    "title": "Hip Replacement Surgery in Saharanpur – Total Hip Replacement",
+    "metaDescription": "Total hip replacement surgery at Saharanpur Charitable Hospital for hip arthritis, AVN & selected fractures. In-house X-ray, PM-JAY & OPD details.",
+    "relatedProcedureSlugs": [
+      "partial-hip-replacement",
+      "femoral-neck-nail-plate-fixation",
+      "femoral-neck-multiple-pinning"
+    ],
+    "parentConditionSlug": "hip-shoulder-pain",
+    "parentConditionLabel": "Hip & Shoulder Joint Pain",
     "sections": [
       {
         "title": "Who may benefit",
         "paragraphs": [
-          "Candidates usually have significant hip damage, limited motion, and symptoms affecting daily life. The orthopaedic team considers age, bone quality, hip anatomy, medical fitness, and previous treatments before recommending surgery."
+          "Candidates usually have significant hip damage from osteoarthritis, avascular necrosis (AVN) of the femoral head, inflammatory arthritis, or selected fractures, with limited motion and symptoms affecting daily life. The orthopaedic team considers age, bone quality, hip anatomy, medical fitness, and previous treatments before recommending surgery. Total hip replacement replaces both the ball and socket, whereas partial hip replacement replaces only the ball when the socket cartilage is healthy."
         ]
       },
       {
         "title": "How the procedure is performed",
         "paragraphs": [
-          "The damaged cartilage and bone are prepared. An acetabular cup and femoral stem or head are placed to restore joint movement. The hospital and surgeon plan the implant, anaesthesia, wound care, and rehabilitation for the individual patient."
+          "The damaged cartilage and bone are prepared. An acetabular cup and femoral stem or head are placed to restore joint movement. Pathology, digital X-ray, ECG, and ultrasound are available in-house (most reports issued the same day), and pre-surgical diabetes and blood pressure checks are coordinated with General Medicine. The hospital and surgeon plan the implant, anaesthesia, wound care, and rehabilitation for the individual patient."
         ]
       },
       {
-        "title": "Recovery and risks",
+        "title": "Recovery, risks and hospital details",
         "paragraphs": [
           "Walking and physiotherapy are started according to the surgical plan. Possible complications include infection, blood clots, dislocation, leg-length difference, bleeding, implant loosening, nerve injury, or persistent pain. Preparation and follow-up help reduce, but cannot remove, these risks.",
-          "Dr. Saamarthya Gupta, with an MS in Orthopaedics and Fellowship in Joint Replacement, offers orthopaedic and hip replacement assessment at Saharanpur Charitable Hospital And Research Institute. The hospital is at Jail Chungi, Dehradun Road, opposite the District Jail in Saharanpur."
+          "Both Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR; morning OPD 11:00 AM–2:00 PM) and Dr. Himanshu Verma (MBBS, MS Orthopaedics; evening OPD 5:00 PM–7:00 PM) consult Monday to Saturday (closed Sunday) at Saharanpur Charitable Hospital And Research Institute, Jail Chungi, Dehradun Road, opposite District Jail, Beribagh, Saharanpur. Joint replacement is covered under Ayushman Bharat PM-JAY for eligible patients, and every admitted patient receives three meals a day at no charge."
         ]
       }
     ],
@@ -980,40 +1012,59 @@ export const proceduresData: Procedure[] =
       {
         "question": "How long is recovery?",
         "answer": "Walking support and return to routine activities progress at different rates. The surgical team provides an individualised timeline rather than a fixed promise."
+      },
+      {
+        "question": "When is hip replacement surgery evaluated for avascular necrosis (AVN) or arthritis?",
+        "answer": "Evaluation may be considered when hip osteoarthritis, avascular necrosis (AVN), or joint damage causes ongoing groin or hip pain, stiffness, and walking limitation despite non-surgical care. Clinical examination and X-ray findings determine suitability."
+      },
+      {
+        "question": "What is the difference between total hip replacement and partial hip replacement?",
+        "answer": "Total hip replacement replaces both the femoral head (ball) and the acetabular socket. Partial hip replacement (hemiarthroplasty) replaces only the ball and is mainly considered for selected femoral neck fractures when the socket is healthy."
+      },
+      {
+        "question": "Is hip replacement covered under Ayushman Bharat PM-JAY, and what are the OPD details?",
+        "answer": "Joint replacement is covered under Ayushman Bharat PM-JAY for eligible patients, subject to scheme rules. Orthopaedics OPD runs Monday to Saturday (closed Sunday), ₹100 first visit and ₹50 follow-up within 7 days; emergency and surgical services are available 24/7."
       }
     ]
   },
   {
     "slug": "total-knee-replacement",
-    "heading": "Total Knee Replacement for Advanced Knee Arthritis",
+    "heading": "Total Knee Replacement Surgery in Saharanpur",
     "shortDescription": "A total knee replacement resurfaces the worn ends of the thigh bone and shin bone and is completed with a metal-and-polyethylene joint surface. It is considered when knee arthritis causes significant pain or disability after conservative care has not provided enough relief.",
     "originalName": "Total knee replacement",
-    "title": "Total Knee Replacement for Advanced Knee Arthritis in Saharanpur",
-    "metaDescription": "Total knee replacement for advanced knee osteoarthritis at Charitable Hospital, Saharanpur. Assessment, surgical plan, rehabilitation, and PM-JAY support.",
+    "title": "Knee Replacement Surgery in Saharanpur – Assessment & Cost",
+    "metaDescription": "Total knee replacement surgery at Saharanpur Charitable Hospital. Assessment, starting cost ₹1 lakh, PM-JAY eligibility & in-house diagnostics.",
+    "relatedProcedureSlugs": [
+      "partial-knee-replacement",
+      "joint-aspiration-injection",
+      "diagnostic-arthroscopy"
+    ],
+    "parentConditionSlug": "knee-pain-arthritis",
+    "parentConditionLabel": "Knee Pain & Osteoarthritis",
     "sections": [
       {
         "title": "When surgery may be discussed",
         "paragraphs": [
-          "Persistent walking pain, night pain, stiffness, deformity, and inability to perform routine activities may prompt evaluation. X-rays and examination confirm the degree of cartilage loss and whether the joint is suitable for replacement."
+          "Persistent walking pain, night pain, stiffness, deformity, and inability to perform routine activities may prompt evaluation. X-rays and examination confirm the degree of cartilage loss and whether total or partial knee replacement is suitable."
         ]
       },
       {
         "title": "The surgical plan",
         "paragraphs": [
-          "The damaged joint surfaces are removed and measured implants are placed. Ligament balance and alignment are checked. The procedure is tailored to anatomy and bone condition; it is not one identical operation for every patient."
+          "The damaged joint surfaces are removed and measured implants are placed. Ligament balance and alignment are checked. Pathology, digital X-ray, ECG, and ultrasound are available in-house (most reports issued the same day), and pre-surgical diabetes and blood pressure checks are coordinated with General Medicine. The procedure is tailored to anatomy and bone condition; it is not one identical operation for every patient."
         ]
       },
       {
         "title": "Rehabilitation and risks",
         "paragraphs": [
           "Pain control, mobilisation, physiotherapy, and wound monitoring begin after surgery. Risks include infection, blood clots, stiffness, bleeding, implant loosening or wear, nerve injury, and continued pain. Improvement depends on overall health and adherence to rehabilitation.",
-          "Dr. Saamarthya Gupta has a Fellowship in Joint Replacement and specialises in knee and hip surgery. Patients can consult him at Saharanpur Charitable Hospital And Research Institute for an orthopaedic assessment of knee arthritis and treatment options in Saharanpur."
+          "Orthopaedic assessment for knee replacement is available Monday to Saturday (closed Sunday) with Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR; morning OPD 11:00 AM–2:00 PM) and Dr. Himanshu Verma (MBBS, MS Orthopaedics; evening OPD 5:00 PM–7:00 PM) at Saharanpur Charitable Hospital And Research Institute. Hospital, emergency, and surgical services are available 24/7, and every admitted patient receives three meals a day at no charge."
         ]
       },
       {
         "title": "Starting Price for Total Knee Replacement in Saharanpur Charitable Hospital",
         "paragraphs": [
-          "The starting price for total knee replacement at Saharanpur Charitable Hospital is ₹1 lakh. The final cost varies with clinical needs, the treatment plan, and the equipment or implant selected, including Indian-made or imported options."
+          "The starting price for total knee replacement at Saharanpur Charitable Hospital is ₹1 lakh. The final cost varies with clinical needs, the treatment plan, and the equipment or implant selected, including Indian-made or imported options. Joint replacement is also covered under Ayushman Bharat PM-JAY for eligible patients."
         ]
       }
     ],
@@ -1025,13 +1076,25 @@ export const proceduresData: Procedure[] =
       {
         "question": "Is a new knee expected to feel completely normal?",
         "answer": "The goal is pain relief and better movement, not perfection. The treated knee may feel different from the natural joint."
+      },
+      {
+        "question": "What is the difference between total knee replacement and partial knee replacement?",
+        "answer": "Total knee replacement resurfaces all compartments of the knee joint, while partial knee replacement resurfaces only one worn compartment when the main ligaments are intact. Examination and weight-bearing X-rays determine suitability."
+      },
+      {
+        "question": "Is total knee replacement covered under Ayushman Bharat PM-JAY?",
+        "answer": "Joint replacement is covered under Ayushman Bharat PM-JAY for eligible patients, subject to scheme eligibility and applicable rules. Bring your Ayushman card and a photo identity document during consultation."
+      },
+      {
+        "question": "What is the starting cost of total knee replacement and the OPD consultation fee?",
+        "answer": "The starting price for total knee replacement at Saharanpur Charitable Hospital is ₹1 lakh, with final cost depending on clinical needs and implant selection (Indian-made or imported). Orthopaedics OPD fee is ₹100 first visit and ₹50 follow-up within 7 days (Monday to Saturday; closed Sunday)."
       }
     ]
   },
   {
     "slug": "total-shoulder-replacement",
     "heading": "Shoulder Replacement for Severe Shoulder Arthritis",
-    "shortDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder arthritis or selected severe joint conditions when pain and movement remain limited despite nonsurgical care.",
+    "shortDescription": "Total shoulder replacement replaces the damaged ball and socket surfaces with artificial components. It may be considered for advanced shoulder arthritis or selected severe joint conditions when pain and movement remain limited despite non-surgical care.",
     "originalName": "Total shoulder replacement",
     "title": "Shoulder Replacement for Severe Shoulder Arthritis in Saharanpur",
     "metaDescription": "Total shoulder replacement for severe shoulder arthritis at Charitable Hospital, Saharanpur. Assessment, implant options, sling care, and physiotherapy.",
@@ -1072,8 +1135,15 @@ export const proceduresData: Procedure[] =
     "heading": "Partial Knee Replacement for Single-Compartment Knee Arthritis",
     "shortDescription": "Partial (unicompartmental) knee replacement resurfaces only the damaged compartment of the knee while preserving healthy cartilage, bone, and ligaments in the rest of the joint.",
     "originalName": "Partial knee replacement",
-    "title": "Partial Knee Replacement in Saharanpur",
+    "title": "Partial Knee Replacement Surgery in Saharanpur – Care & Guide",
     "metaDescription": "Partial knee replacement for single-compartment knee osteoarthritis at Charitable Hospital, Saharanpur. Suitability, surgical overview, physiotherapy, and risks.",
+    "relatedProcedureSlugs": [
+      "total-knee-replacement",
+      "joint-aspiration-injection",
+      "diagnostic-arthroscopy"
+    ],
+    "parentConditionSlug": "knee-pain-arthritis",
+    "parentConditionLabel": "Knee Pain & Osteoarthritis",
     "sections": [
       {
         "title": "When partial knee replacement may be considered",
@@ -1091,7 +1161,7 @@ export const proceduresData: Procedure[] =
         "title": "Recovery and risks",
         "paragraphs": [
           "Rehabilitation includes pain management, guided walking, and physiotherapy. Risks include infection, blood clots, stiffness, persistent pain, implant loosening or wear, and progression of arthritis in other compartments of the knee over time.",
-          "Orthopaedic evaluation for knee arthritis and joint replacement is available at Saharanpur Charitable Hospital And Research Institute with Dr. Saamarthya Gupta and Dr. Himanshu Verma. Eligible patients may avail Ayushman Bharat PM-JAY coverage."
+          "Orthopaedic evaluation for knee arthritis and joint replacement is available Monday to Saturday (closed Sunday) at Saharanpur Charitable Hospital And Research Institute with Dr. Saamarthya Gupta (11:00 AM–2:00 PM) and Dr. Himanshu Verma (5:00 PM–7:00 PM). Pathology, digital X-ray, ECG, and ultrasound are available in-house (most reports issued the same day). Eligible patients may avail Ayushman Bharat PM-JAY coverage, and every admitted patient receives three meals a day at no charge."
         ]
       }
     ],
@@ -1470,6 +1540,168 @@ export function getProceduresForDoctor(doctorSlug: string): Procedure[] {
   return proceduresData.filter((procedure) =>
     getProcedureDepartment(procedure.slug).doctorSlugs.includes(doctorSlug)
   );
+}
+
+const ORTHOPAEDIC_CLUSTERS: Array<{
+  id: string;
+  title: string;
+  parentConditionSlug: string;
+  parentConditionLabel: string;
+  slugs: string[];
+}> = [
+  {
+    id: "joint-replacement",
+    title: "Joint Replacement Procedures",
+    parentConditionSlug: "knee-pain-arthritis",
+    parentConditionLabel: "Knee Pain & Osteoarthritis",
+    slugs: [
+      "total-knee-replacement",
+      "partial-knee-replacement",
+      "total-hip-replacement",
+      "partial-hip-replacement",
+      "total-shoulder-replacement",
+    ],
+  },
+  {
+    id: "arthroscopy-soft-tissue",
+    title: "Arthroscopy, Injections & Soft Tissue",
+    parentConditionSlug: "ligament-tears",
+    parentConditionLabel: "Ligament Tears (ACL/PCL) & Sports Injuries",
+    slugs: [
+      "operative-arthroscopy",
+      "diagnostic-arthroscopy",
+      "joint-aspiration-injection",
+      "knee-ankle-strapping",
+      "tendon-repair-lengthening",
+    ],
+  },
+  {
+    id: "fractures-plaster",
+    title: "Fractures, Fixation, Traction & Plaster Casts",
+    parentConditionSlug: "fractures-trauma",
+    parentConditionLabel: "Fractures & Trauma",
+    slugs: [
+      "above-knee-full-plaster",
+      "below-knee-full-plaster",
+      "above-elbow-full-plaster",
+      "colles-wrist-fracture-cast",
+      "closed-fracture-reduction-pop",
+      "closed-reduction-dislocation",
+      "long-bone-orif",
+      "femoral-neck-nail-plate-fixation",
+      "femoral-neck-multiple-pinning",
+      "finger-toe-fracture-fixation",
+      "tension-band-wiring",
+      "bone-grafting",
+      "skeletal-traction",
+      "skin-traction",
+    ],
+  },
+  {
+    id: "spine-hardware",
+    title: "Spine & Implant Removal",
+    parentConditionSlug: "chronic-back-pain",
+    parentConditionLabel: "Back Pain & Sciatica",
+    slugs: [
+      "laminectomy-disc-excision",
+      "removal-nails-wires-screws",
+      "removal-orthopaedic-plates",
+    ],
+  },
+];
+
+export function getGroupedProceduresForDoctor(
+  doctorSlug: string
+): Array<{ title: string; procedures: Procedure[] }> {
+  const doctorProcedures = getProceduresForDoctor(doctorSlug);
+  if (!doctorProcedures.length) return [];
+
+  if (doctorSlug !== "dr-saamarthya-gupta" && doctorSlug !== "dr-himanshu-verma") {
+    return [{ title: "", procedures: doctorProcedures }];
+  }
+
+  const orderedClusterIds =
+    doctorSlug === "dr-himanshu-verma"
+      ? ["fractures-plaster", "joint-replacement", "arthroscopy-soft-tissue", "spine-hardware"]
+      : ["joint-replacement", "arthroscopy-soft-tissue", "fractures-plaster", "spine-hardware"];
+
+  const bySlug = new Map(doctorProcedures.map((proc) => [proc.slug, proc]));
+  const used = new Set<string>();
+  const groups: Array<{ title: string; procedures: Procedure[] }> = [];
+
+  for (const clusterId of orderedClusterIds) {
+    const cluster = ORTHOPAEDIC_CLUSTERS.find((item) => item.id === clusterId);
+    if (!cluster) continue;
+    const procedures = cluster.slugs
+      .map((slug) => bySlug.get(slug))
+      .filter((proc): proc is Procedure => Boolean(proc));
+    if (procedures.length) {
+      procedures.forEach((proc) => used.add(proc.slug));
+      groups.push({ title: cluster.title, procedures });
+    }
+  }
+
+  const remaining = doctorProcedures.filter((proc) => !used.has(proc.slug));
+  if (remaining.length) {
+    groups.push({ title: "Other Orthopaedic Procedures", procedures: remaining });
+  }
+
+  return groups;
+}
+
+export function getRelatedProceduresForSlug(slug: string): Procedure[] {
+  const procedure = getProcedureBySlug(slug);
+  if (!procedure) return [];
+
+  if (procedure.relatedProcedureSlugs?.length) {
+    return procedure.relatedProcedureSlugs
+      .map((relatedSlug) => getProcedureBySlug(relatedSlug))
+      .filter((item): item is Procedure => Boolean(item));
+  }
+
+  const dept = getProcedureDepartment(slug);
+  if (dept.departmentSlug === "orthopaedics") {
+    const cluster = ORTHOPAEDIC_CLUSTERS.find((item) => item.slugs.includes(slug));
+    if (cluster) {
+      return cluster.slugs
+        .filter((itemSlug) => itemSlug !== slug)
+        .map((itemSlug) => getProcedureBySlug(itemSlug))
+        .filter((item): item is Procedure => Boolean(item))
+        .slice(0, 3);
+    }
+  }
+
+  return getProceduresByDepartment(dept.departmentSlug)
+    .filter((item) => item.slug !== slug)
+    .slice(0, 3);
+}
+
+export function getParentConditionForProcedure(
+  slug: string
+): { slug: string; label: string } | null {
+  const procedure = getProcedureBySlug(slug);
+  if (!procedure) return null;
+
+  if (procedure.parentConditionSlug && procedure.parentConditionLabel) {
+    return {
+      slug: procedure.parentConditionSlug,
+      label: procedure.parentConditionLabel,
+    };
+  }
+
+  if (slug === "total-shoulder-replacement") {
+    return { slug: "hip-shoulder-pain", label: "Hip & Shoulder Joint Pain" };
+  }
+  if (slug === "femoral-neck-nail-plate-fixation" || slug === "femoral-neck-multiple-pinning") {
+    return { slug: "hip-shoulder-pain", label: "Hip & Shoulder Joint Pain" };
+  }
+
+  const cluster = ORTHOPAEDIC_CLUSTERS.find((item) => item.slugs.includes(slug));
+  if (!cluster) return null;
+  return {
+    slug: cluster.parentConditionSlug,
+    label: cluster.parentConditionLabel,
+  };
 }
 
 export function getProcedureBySlug(slug: string): Procedure | undefined {

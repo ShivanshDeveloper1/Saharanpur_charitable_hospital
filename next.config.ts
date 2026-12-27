@@ -60,6 +60,11 @@ const nextConfig: NextConfig = {
         destination: "/services/general-surgery/hernia-gallstones",
         permanent: true,
       },
+      {
+        source: "/procedure/removal-orthopedic-plates",
+        destination: "/procedure/removal-orthopaedic-plates",
+        statusCode: 301,
+      },
       // Scalable map-based redirects for service roots and all nested child pages
       ...serviceSlugRedirectRules,
     ];

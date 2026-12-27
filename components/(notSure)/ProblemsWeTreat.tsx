@@ -51,7 +51,7 @@ export default function ProblemsWeTreat({
           <div className="lg:col-span-4">
             <p className="text-sm sm:text-base leading-relaxed text-text-muted">
               Select a condition to review symptoms, diagnostic steps, and
-              treatment options at SCHARI, Saharanpur.
+              treatment options at Saharanpur Charitable Hospital.
             </p>
           </div>
         </Reveal>

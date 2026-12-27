@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { servicesData, getServiceBySlug } from "@/data/servicesData";
 import { getDoctorBySlug, type Doctor } from "@/data/doctors";
+import { getProcedureBySlug, type Procedure } from "@/data/procedure";
 import HospitalIntroduction from "@/components/(notSure)/HospitalIntroduction";
 import DoctorSpecialist from "@/components/(notSure)/DoctorSpecialist";
 import ProblemsWeTreat from "@/components/(notSure)/ProblemsWeTreat";
@@ -24,6 +25,15 @@ const DOT_GRID = (color: string) => ({
   backgroundSize: "20px 20px",
 });
 
+const FEATURED_ORTHOPAEDIC_PROCEDURE_SLUGS = [
+  "total-knee-replacement",
+  "partial-knee-replacement",
+  "total-hip-replacement",
+  "partial-hip-replacement",
+  "above-knee-full-plaster",
+  "operative-arthroscopy",
+];
+
 const MON_TO_SAT = [
   "Monday",
   "Tuesday",
@@ -32,8 +42,6 @@ const MON_TO_SAT = [
   "Friday",
   "Saturday",
 ];
-
-const ALL_DAYS = [...MON_TO_SAT, "Sunday"];
 
 function getOpeningHoursForService(slug: string) {
   switch (slug) {
@@ -56,7 +64,7 @@ function getOpeningHoursForService(slug: string) {
       return [
         {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ALL_DAYS,
+          dayOfWeek: MON_TO_SAT,
           opens: "11:00",
           closes: "18:00",
         },
@@ -183,6 +191,13 @@ export default async function ServicePage({
     .filter((d): d is Doctor => Boolean(d));
 
   const otherServices = servicesData.filter((s) => s.slug !== service.slug);
+
+  const featuredProcedures: Procedure[] =
+    service.slug === "orthopaedics"
+      ? FEATURED_ORTHOPAEDIC_PROCEDURE_SLUGS.map((procSlug) =>
+          getProcedureBySlug(procSlug)
+        ).filter((p): p is Procedure => Boolean(p))
+      : [];
 
   const pageUrl = `${BASE_URL}/services/${service.slug}`;
   const pageTitle = service.seoTitle;
@@ -456,6 +471,134 @@ export default async function ServicePage({
           serviceSlug={service.slug}
         />
 
+        {/* FEATURED PROCEDURES (ORTHOPAEDICS) */}
+        {featuredProcedures.length > 0 && (
+          <section
+            aria-labelledby="featured-procedures-heading"
+            className="bg-surface text-foreground border-b border-medical-line/15"
+          >
+            <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-20">
+              <Reveal className="mb-8">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <span className="h-[2px] w-6 bg-accent-red" />
+                  <span className="type-label text-accent-red">
+                    Procedure Guides
+                  </span>
+                </div>
+                <h2
+                  id="featured-procedures-heading"
+                  className="type-h2 text-primary-dark"
+                >
+                  Joint Replacement &amp; Key Orthopaedic Procedures
+                </h2>
+                <p className="type-body text-text-muted mt-2 max-w-[65ch]">
+                  Explore factual procedure guides for knee replacement, hip
+                  replacement, plaster immobilisation, and arthroscopy at
+                  Saharanpur Charitable Hospital.
+                </p>
+              </Reveal>
+
+              <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {featuredProcedures.map((proc) => (
+                  <StaggerItem key={proc.slug} className="flex">
+                    <Link
+                      href={`/procedure/${proc.slug}`}
+                      className="group flex w-full flex-col justify-between gap-4 rounded-2xl border border-medical-line/20 bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-dark/40 hover:shadow-md"
+                    >
+                      <div className="space-y-2">
+                        <h3 className="type-h3 text-primary-dark transition-colors group-hover:text-accent-red">
+                          {proc.heading}
+                        </h3>
+                        <p className="type-small text-text-muted line-clamp-2">
+                          {proc.shortDescription}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-red">
+                        <span>Read Procedure Guide</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </StaggerGrid>
+            </div>
+          </section>
+        )}
+
+        {/* FACILITIES & VISIT PLANNING (FROM SERVICE DATA) */}
+        {(service.why || service.steps) && (
+          <section
+            aria-labelledby="department-facilities-heading"
+            className="bg-background text-foreground border-b border-medical-line/15"
+          >
+            <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-20 space-y-12">
+              {service.why && (
+                <div>
+                  <Reveal className="mb-8">
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <span className="h-[2px] w-6 bg-accent-red" />
+                      <span className="type-label text-accent-red">
+                        Hospital Support
+                      </span>
+                    </div>
+                    <h2
+                      id="department-facilities-heading"
+                      className="type-h2 text-primary-dark"
+                    >
+                      {service.why.title}
+                    </h2>
+                    <p className="type-body text-text-muted mt-1.5 max-w-[65ch]">
+                      {service.why.subtitle}
+                    </p>
+                  </Reveal>
+
+                  <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {service.why.points.map((point, idx) => (
+                      <StaggerItem key={point} className="flex">
+                        <div className="flex w-full flex-col gap-2 rounded-2xl border border-medical-line/20 bg-surface p-5 shadow-sm">
+                          <span className="type-label text-accent-red">
+                            0{idx + 1}
+                          </span>
+                          <p className="type-small text-text-dark">{point}</p>
+                        </div>
+                      </StaggerItem>
+                    ))}
+                  </StaggerGrid>
+                </div>
+              )}
+
+              {service.steps && (
+                <div className="pt-8 border-t border-medical-line/15">
+                  <Reveal className="mb-6">
+                    <h3 className="type-h2 text-primary-dark">
+                      {service.steps.title}
+                    </h3>
+                  </Reveal>
+                  <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {service.steps.items.map((step, idx) => (
+                      <StaggerItem key={step.title} className="flex">
+                        <div className="flex w-full gap-4 rounded-2xl border border-medical-line/20 bg-surface p-5 shadow-sm">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-dark text-sm font-bold text-white">
+                            {idx + 1}
+                          </div>
+                          <div className="space-y-1">
+                            <h4 className="type-h3 text-primary-dark">
+                              {step.title}
+                            </h4>
+                            <p className="type-small text-text-muted">
+                              {step.description}
+                            </p>
+                          </div>
+                        </div>
+                      </StaggerItem>
+                    ))}
+                  </StaggerGrid>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* PEER DEPARTMENTS STRIP */}
         <section
           aria-labelledby="other-departments-heading"
@@ -473,7 +616,7 @@ export default async function ServicePage({
                 id="other-departments-heading"
                 className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
               >
-                Explore Other Specialties at SCHARI
+                Explore Other Specialties at Charitable Hospital
               </h2>
             </Reveal>
 

@@ -16,7 +16,7 @@ interface PageProps {
   params: Promise<{ slug: string; category: string }>;
 }
 
-const ORTHOPEDIC_CONDITION_TITLES: Record<string, string> = {
+const ORTHOPAEDIC_CONDITION_TITLES: Record<string, string> = {
   "knee-pain-arthritis": "Knee Pain & Osteoarthritis Treatment in Saharanpur",
   "ligament-tears": "ACL, PCL Tears & Sports Injury Treatment in Saharanpur",
   "fractures-trauma": "Fracture & Orthopaedic Trauma Care in Saharanpur",
@@ -56,7 +56,7 @@ const GENERAL_SURGERY_CONDITION_TITLES: Record<string, string> = {
 
 function getConditionTitle(serviceSlug: string, problemSlug: string, problemTitle: string) {
   if (serviceSlug === "orthopaedics") {
-    return ORTHOPEDIC_CONDITION_TITLES[problemSlug] ??
+    return ORTHOPAEDIC_CONDITION_TITLES[problemSlug] ??
       `${problemTitle} Treatment in Saharanpur`;
   }
   if (serviceSlug === "general-physician") {
@@ -92,11 +92,20 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug, category } = await params;
 
+  if (slug !== slug.toLowerCase() || category !== category.toLowerCase()) {
+    const lowerSlug = slug.toLowerCase();
+    const lowerCategory = category.toLowerCase();
+    const lowerService = getServiceBySlug(lowerSlug);
+    if (lowerService?.problems.some((p) => p.slug === lowerCategory)) {
+      permanentRedirect(`/services/${lowerSlug}/${lowerCategory}`);
+    }
+  }
+
   const service = getServiceBySlug(slug) || servicesData.find((s) => s.slug === slug);
   const problem = service?.problems.find((p) => p.slug === category);
 
   if (!service || !problem) {
-    return { title: "Page Not Found | SCHARI Hospital" };
+    return { title: "Page Not Found | Saharanpur Charitable Hospital" };
   }
 
   const url = `${BASE_URL}/services/${service.slug}/${problem.slug}`;
@@ -105,7 +114,7 @@ export async function generateMetadata({
     problem.metaDescription ||
     problem.description ||
     (service.slug === "orthopaedics"
-      ? `Information about ${problem.title.toLowerCase()} and orthopedic assessment at Saharanpur Charitable Hospital.`
+      ? `Information about ${problem.title.toLowerCase()} and orthopaedic assessment at Saharanpur Charitable Hospital.`
       : `Consultation and care for ${problem.title} at Saharanpur Charitable Hospital, Saharanpur. ₹100 OPD.`);
 
   const rawImage = problem.img || service.images?.[0] || "/hospital_assets/charitable_hospital_saharanpur.avif";

@@ -55,8 +55,8 @@ export const doctorsData: Doctor[] = [
     email: "saharanpurcharitablehospital@gmail.com",
         videoUrl: "https://res.cloudinary.com/dwyiwzh2b/video/upload/v1796126320/saamarthya_upload_czrvde.mp4",
     location: "Saharanpur Charitable Hospital And Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement). His clinical work includes assessing adult bone and joint conditions such as osteoarthritis, knee and hip pain, ligament injuries, fractures, trauma, and spine-related or sciatic back pain. Depending on the diagnosis, care may include total or partial knee replacement, hip replacement, arthroscopic joint surgery, fracture fixation, joint injections including PRP therapy, or post-surgical rehabilitation. Suitability for a procedure is determined through an individual clinical assessment. Morning OPD hours are 11:00 AM to 2:00 PM; the consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days.",
-    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS – Orthopaedics, FIJR – Fellowship in Joint Replacement) सहारनपुर चैरिटेबल हॉस्पिटल में ऑर्थोपेडिक सर्जन हैं। वे वयस्कों में ऑस्टियोआर्थराइटिस, घुटने और कूल्हे के दर्द, लिगामेंट की चोट, फ्रैक्चर, ट्रॉमा और रीढ़ या साइटिका से जुड़ी समस्याओं का आकलन करते हैं। जांच के अनुसार उपचार में घुटने या कूल्हे का रिप्लेसमेंट, आर्थ्रोस्कोपिक जॉइंट सर्जरी, फ्रैक्चर फिक्सेशन, PRP सहित जॉइंट इंजेक्शन या सर्जरी के बाद पुनर्वास शामिल हो सकता है। किसी प्रक्रिया की उपयुक्तता व्यक्तिगत चिकित्सकीय जांच के बाद तय होती है। OPD सुबह 11:00 बजे से दोपहर 2:00 बजे तक है। पहली विजिट फीस ₹100 और 7 दिनों के भीतर फॉलो-अप फीस ₹50 है।",
+    about: "Dr. Saamarthya Gupta is an orthopaedic surgeon with MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement). His clinical work includes assessing adult bone and joint conditions such as osteoarthritis, knee and hip pain, ligament injuries, fractures, trauma, and spine-related or sciatic back pain. Depending on the diagnosis, care may include total or partial knee replacement, hip replacement, arthroscopic joint surgery, fracture fixation, joint injections including PRP therapy, or post-surgical rehabilitation. Suitability for a procedure is determined through an individual clinical assessment. Morning OPD hours are Monday to Saturday, 11:00 AM to 2:00 PM (closed Sunday); the consultation fee is ₹100 for a first visit and ₹50 for a follow-up within 7 days.",
+    aboutHindi: "डॉ. सामर्थ्य गुप्ता (MBBS, MS – Orthopaedics, FIJR – Fellowship in Joint Replacement) सहारनपुर चैरिटेबल हॉस्पिटल में हड्डी एवं जोड़ रोग विशेषज्ञ (ऑर्थोपेडिक सर्जन) हैं। वे वयस्कों में ऑस्टियोआर्थराइटिस, घुटने और कूल्हे के दर्द, लिगामेंट की चोट, फ्रैक्चर, ट्रॉमा और रीढ़ या साइटिका से जुड़ी समस्याओं का आकलन करते हैं। जांच के अनुसार उपचार में घुटने और कूल्हे का रिप्लेसमेंट, आर्थ्रोस्कोपिक जॉइंट सर्जरी, फ्रैक्चर फिक्सेशन, PRP सहित जॉइंट इंजेक्शन या सर्जरी के बाद पुनर्वास शामिल हो सकता है। किसी प्रक्रिया की उपयुक्तता व्यक्तिगत चिकित्सकीय जांच के बाद तय होती है। OPD सोमवार से शनिवार (रविवार बंद) सुबह 11:00 बजे से दोपहर 2:00 बजे तक है। पहली विजिट फीस ₹100 और 7 दिनों के भीतर फॉलो-अप फीस ₹50 है।",
     socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
     registrationNumber: "UPMC-69937",
     departmentSlug: "orthopaedics",
@@ -93,7 +93,7 @@ export const doctorsData: Doctor[] = [
       },
       {
         question: "What are Dr. Saamarthya Gupta's OPD timings and consultation fee in Saharanpur?",
-        answer: "Dr. Saamarthya Gupta attends morning OPD from 11:00 AM to 2:00 PM (there is no evening OPD). The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit. Walk-in registration is available at the OPD desk during morning consulting hours.",
+        answer: "Dr. Saamarthya Gupta attends morning OPD Monday to Saturday from 11:00 AM to 2:00 PM (closed Sunday; no evening OPD). Hospital, emergency, and surgical services remain available 24/7. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
       },
       {
         question: "What medical reports should I bring for my consultation with Dr. Saamarthya Gupta?",
@@ -106,6 +106,10 @@ export const doctorsData: Doctor[] = [
       {
         question: "How can I book an appointment with Dr. Saamarthya Gupta at Saharanpur Charitable Hospital?",
         answer: "You can walk in to the OPD desk during consulting hours, call +91 89288 72030, or request an appointment online. The hospital is at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur.",
+      },
+      {
+        question: "How can I verify Dr. Saamarthya Gupta's credentials and check independent patient feedback?",
+        answer: "Dr. Saamarthya Gupta holds MBBS, MS (Orthopaedics), and FIJR (Fellowship in Joint Replacement) with Uttar Pradesh Medical Council registration number UPMC-69937. Patients who wish to read independently published hospital feedback can view Saharanpur Charitable Hospital's Google Business Profile; this website does not republish or embed patient reviews.",
       },
     ],
   },
@@ -374,8 +378,8 @@ export const doctorsData: Doctor[] = [
   doctorType: "Visiting Consultant",
   email: "saharanpurcharitablehospital@gmail.com",
   location: "Saharanpur Charitable Hospital And Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh, India - 247001",
-  about: "Dr. Himanshu Verma (MBBS, MS – Orthopaedics) is an orthopaedic surgeon with 5 years of experience. His clinical work includes trauma care, joint replacement, arthroscopy, deformity correction, and pelvic and acetabular surgery. He conducts evening OPD from 5:00 PM to 7:00 PM at Saharanpur Charitable Hospital; consultation is ₹100 for a first visit, with a ₹50 follow-up fee valid only within 7 days of the first visit.",
-  aboutHindi: "डॉ. हिमांशु वर्मा (MBBS, MS ऑर्थोपेडिक्स) सहारनपुर चैरिटेबल हॉस्पिटल में विजिटिंग कंसल्टेंट हैं, जिन्हें ट्रॉमा केयर, जॉइंट रिप्लेसमेंट, आर्थ्रोस्कोपी और डिफॉर्मिटी करेक्शन में 5 वर्षों का अनुभव है। शाम की OPD: 5:00 PM से 7:00 PM; पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
+  about: "Dr. Himanshu Verma (MBBS, MS – Orthopaedics) is an orthopaedic surgeon with 5 years of experience. His clinical work includes trauma care, complex fractures, joint replacement, arthroscopy, deformity correction, hand, wrist, and shoulder surgery, and pelvic and acetabular surgery. He conducts evening OPD Monday to Saturday from 5:00 PM to 7:00 PM (closed Sunday) at Saharanpur Charitable Hospital; consultation is ₹100 for a first visit, with a ₹50 follow-up fee valid only within 7 days of the first visit.",
+  aboutHindi: "डॉ. हिमांशु वर्मा (MBBS, MS ऑर्थोपेडिक्स) सहारनपुर चैरिटेबल हॉस्पिटल में हड्डी एवं जोड़ रोग विशेषज्ञ (विजिटिंग कंसल्टेंट) हैं। उन्हें ट्रॉमा, फ्रैक्चर, पेल्विक एवं एसिटाबुलर सर्जरी, डिफॉर्मिटी करेक्शन, आर्थ्रोस्कोपी और जॉइंट रिप्लेसमेंट में 5 वर्षों का अनुभव है। शाम की OPD: सोमवार से शनिवार शाम 5:00 से 7:00 बजे तक (रविवार बंद); पहली फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
   socials: { twitter: "", facebook: "", instagram: "", linkedin: "" },
   registrationNumber: null,
   departmentSlug: "orthopaedics",
@@ -411,7 +415,7 @@ export const doctorsData: Doctor[] = [
     },
     {
       question: "What are Dr. Himanshu Verma's OPD timings and consultation fees?",
-      answer: "Dr. Himanshu Verma is available for evening OPD consultations from 5:00 PM to 7:00 PM at Saharanpur Charitable Hospital. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
+      answer: "Dr. Himanshu Verma is available for evening OPD consultations Monday to Saturday from 5:00 PM to 7:00 PM (closed Sunday) at Saharanpur Charitable Hospital. Hospital, emergency, and surgical services remain available 24/7. The consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if returning within 7 days of the first visit.",
     },
     {
       question: "What orthopaedic conditions does Dr. Himanshu Verma treat?",

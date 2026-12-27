@@ -70,7 +70,7 @@ export default function HospitalIntroduction({
               id="department-overview-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight"
             >
-              {serviceTitle} at SCHARI
+              {serviceTitle} at Saharanpur Charitable Hospital
             </h2>
 
             {introDetails && (
@@ -86,11 +86,7 @@ export default function HospitalIntroduction({
                 </span>
                 <p
                   lang="hi"
-                  style={{
-                    fontFamily:
-                      "'Noto Sans Devanagari', system-ui, -apple-system, sans-serif",
-                  }}
-                  className="text-sm text-white/90 leading-relaxed"
+                  className="type-body-hi text-white/90"
                 >
                   {hindiSummary}
                 </p>

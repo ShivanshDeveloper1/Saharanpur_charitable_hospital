@@ -91,13 +91,13 @@ export const servicesData: ServiceItem[] = [
     doctorSlug: "dr-saamarthya-gupta",
     doctorSlugs: ["dr-saamarthya-gupta", "dr-himanshu-verma"],
     description:
-      "Our orthopaedic department treats bone, joint, and spine conditions in adults — from fractures and ligament injuries to arthritis, knee and hip replacement.",
+      "Consult an orthopaedic doctor in Saharanpur for adult bone, joint, and spine conditions — including knee and hip replacement surgery, osteoarthritis, ACL/PCL ligament injuries, fractures, plaster casts, and back pain. Orthopaedics OPD runs Monday to Saturday (closed Sunday), supported by 24/7 hospital, emergency, and surgical services.",
     introDetails:
-      "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM). In-house digital X-ray, pathology lab, operating theatres, and physiotherapy support are available on site.",
+      "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM), Monday to Saturday. Pathology, digital X-ray, ECG, and ultrasound are available in-house, with most reports issued the same day, alongside operating theatres, inpatient beds, physiotherapy support, and three meals a day at no charge for every admitted patient. Located on Dehradun Road, the hospital serves patients from Saharanpur, Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, and Roorkee.",
     metaDescription:
       "Knee & hip replacement, arthritis, fractures & ligament care at Saharanpur Charitable Hospital. ₹100 OPD, Ayushman Bharat & free meals for patients.",
     hindiSummary:
-      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के ऑर्थोपेडिक्स विभाग में घुटने व कूल्हे के दर्द, आर्थराइटिस, लिगामेंट चोट (ACL/PCL), फ्रैक्चर, स्पोर्ट्स इंजरी और कमर दर्द का उपचार उपलब्ध है। इन-हाउस डिजिटल एक्स-रे, लैब और फिजियोथेरेपी सहायता उपलब्ध है। डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00) परामर्श देते हैं। पहली OPD फीस ₹100 है और पहली विजिट के 7 दिनों के भीतर फॉलो-अप ₹50 है।",
+      "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के हड्डी एवं जोड़ रोग (ऑर्थोपेडिक्स) विभाग में हड्डी के डॉक्टर उपलब्ध हैं। यहाँ घुटने व कूल्हे के दर्द, घुटने व कूल्हे का रिप्लेसमेंट, ऑस्टियोआर्थराइटिस, लिगामेंट चोट (ACL/PCL), हड्डी टूटने (फ्रैक्चर), प्लास्टर, स्पोर्ट्स इंजरी और कमर दर्द का परामर्श व उपचार उपलब्ध है। इन-हाउस पैथोलॉजी, डिजिटल एक्स-रे, ECG और अल्ट्रासाउंड की सुविधा है और अधिकांश रिपोर्ट उसी दिन मिल जाती हैं। OPD सोमवार से शनिवार (रविवार बंद): डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00); इमरजेंसी व सर्जिकल सेवाएँ 24×7 उपलब्ध हैं। पहली OPD फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
     highlights: [
       { label: "First Visit OPD", value: "₹100" },
@@ -157,6 +157,12 @@ export const servicesData: ServiceItem[] = [
       {
         heading: "Knee Pain and Arthritis Treatment Options",
         body: "Treatment may include activity modification, prescribed medication, physiotherapy, appropriate exercises, or selected injections when clinically suitable. For advanced knee arthritis that continues to cause significant pain and restrict daily activities despite appropriate non-surgical treatment, knee replacement surgery may be considered. Surgery is not necessary for every patient, and the decision should follow an individual orthopaedic evaluation.",
+        inlineLinks: [
+          {
+            text: "knee replacement surgery",
+            href: "/procedure/total-knee-replacement",
+          },
+        ],
       },
       {
         heading: "When Should You Consult a Knee Pain Specialist?",
@@ -240,6 +246,12 @@ export const servicesData: ServiceItem[] = [
       {
         heading: "Treatment Options & Arthroscopic Reconstruction",
         body: "Treatment depends on the injury, stability, and your activity goals. Many sports injuries and partial tears improve with physiotherapy, strengthening exercises, activity modification, and prescribed medication or bracing. Selected patients with significant instability or combined injuries may be considered for arthroscopic keyhole surgery or ligament reconstruction, followed by structured rehabilitation.",
+        inlineLinks: [
+          {
+            text: "arthroscopic keyhole surgery",
+            href: "/procedure/operative-arthroscopy",
+          },
+        ],
       },
       {
         heading: "Recovery and Returning to Sport",
@@ -285,11 +297,13 @@ export const servicesData: ServiceItem[] = [
     metaDescription:
       "Bone fracture & trauma care in Saharanpur at Charitable Hospital, Jail Chungi, Dehradun Road. 24-hour emergency, digital X-ray, plaster & fracture fixation. ₹100 OPD.",
     hindiSummary:
-      "गिरने या सड़क दुर्घटना से हड्डी टूटने (फ्रैक्चर), जोड़ खिसकने और ट्रॉमा के लिए सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी, इन-हाउस डिजिटल एक्स-रे, प्लास्टर और सर्जिकल फिक्सेशन की सुविधा उपलब्ध है।",
+      "गिरने या सड़क दुर्घटना से हड्डी टूटने (फ्रैक्चर), जोड़ खिसकने और ट्रॉमा के लिए सहारनपुर चैरिटेबल हॉस्पिटल में 24×7 इमरजेंसी, इन-हाउस डिजिटल एक्स-रे, प्लास्टर (ऊपर व नीचे के घुटने का प्लास्टर सहित) और सर्जिकल फिक्सेशन की सुविधा उपलब्ध है।",
     relatedProcedureSlugs: [
       "long-bone-orif",
       "closed-fracture-reduction-pop",
       "closed-reduction-dislocation",
+      "above-knee-full-plaster",
+      "below-knee-full-plaster",
       "colles-wrist-fracture-cast",
     ],
     img: "/services/orthopedic_service_saharanpur_charitable_hospital.jpg",
@@ -441,7 +455,7 @@ export const servicesData: ServiceItem[] = [
     content: [
       {
         heading: "What Causes Hip and Shoulder Joint Pain?",
-        body: "Hip and shoulder pain can affect walking, lifting, dressing, sleeping, and other daily activities. Hip pain may be associated with osteoarthritis, tendon problems, or other joint conditions. Shoulder pain may arise from rotator cuff problems, frozen shoulder, bursitis, or repetitive strain. An accurate diagnosis helps determine the most suitable treatment.",
+        body: "Hip and shoulder pain can affect walking, lifting, dressing, sleeping, and other daily activities. Hip pain may be associated with osteoarthritis, avascular necrosis (AVN), tendon problems, or other joint conditions. Shoulder pain may arise from rotator cuff problems, frozen shoulder, bursitis, or repetitive strain. An accurate diagnosis helps determine the most suitable treatment.",
       },
       {
         heading: "Symptoms That May Indicate a Joint Problem",
@@ -458,6 +472,16 @@ export const servicesData: ServiceItem[] = [
       {
         heading: "When Are Arthroscopy or Joint Replacement Considered?",
         body: "Arthroscopy may be suitable for certain joint conditions, depending on the structure affected and the expected benefit. Joint replacement may be considered when advanced arthritis causes substantial pain and functional limitations despite appropriate non-surgical treatment. Your orthopaedic specialist can explain the potential benefits, risks, alternatives, and recovery requirements for your specific condition.",
+        inlineLinks: [
+          {
+            text: "Arthroscopy",
+            href: "/procedure/operative-arthroscopy",
+          },
+          {
+            text: "Joint replacement",
+            href: "/procedure/total-hip-replacement",
+          },
+        ],
       },
       {
         heading: "When Should You Consult a Hip or Shoulder Specialist?",
@@ -531,9 +555,9 @@ export const servicesData: ServiceItem[] = [
           "No. You can register at the OPD desk during consulting hours, call +91 89288 72030, or request a slot online.",
       },
       {
-        question: "Is knee replacement covered under Ayushman Bharat?",
+        question: "Are knee and hip replacement covered under Ayushman Bharat PM-JAY?",
         answer:
-          "Joint replacement is covered under PM-JAY for eligible patients. Bring your Ayushman card and a photo identity document.",
+          "Joint replacement (including knee and hip replacement) is covered under Ayushman Bharat PM-JAY for eligible patients, subject to scheme eligibility and applicable rules. Bring your Ayushman card and a photo identity document during consultation.",
       },
       {
         question: "Do you have an X-ray facility?",
@@ -543,12 +567,17 @@ export const servicesData: ServiceItem[] = [
       {
         question: "Who are the orthopaedic consultants and what are their OPD hours?",
         answer:
-          "Dr. Saamarthya Gupta (MBBS, MS, FIJR) attends morning OPD from 11:00 AM to 2:00 PM (no evening OPD). Dr. Himanshu Verma (MBBS, MS Orthopaedics) attends evening OPD from 5:00 PM to 7:00 PM.",
+          "Dr. Saamarthya Gupta (MBBS, MS, FIJR) attends morning OPD from 11:00 AM to 2:00 PM (no evening OPD). Dr. Himanshu Verma (MBBS, MS Orthopaedics) attends evening OPD from 5:00 PM to 7:00 PM. All OPDs run Monday to Saturday and are closed on Sunday; hospital, emergency, and surgical services remain available 24/7.",
       },
       {
         question: "What is the OPD consultation fee for orthopaedics?",
         answer:
           "The orthopaedic consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only if the patient returns within 7 days of the first visit.",
+      },
+      {
+        question: "What information is helpful to check when choosing an orthopaedic doctor in Saharanpur?",
+        answer:
+          "Patients commonly look at the surgeon's qualifications (such as MS Orthopaedics or Fellowship in Joint Replacement), medical council registration, OPD availability, in-house digital X-ray and laboratory support, pre-surgical medical evaluation, and clear consultation fee information. At Saharanpur Charitable Hospital, both consultants' qualifications, OPD sessions, and consultation fees (₹100 first visit; ₹50 follow-up within 7 days) are listed transparently.",
       },
     ],
   },
