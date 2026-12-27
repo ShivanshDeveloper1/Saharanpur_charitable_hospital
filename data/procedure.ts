@@ -8,6 +8,31 @@ export interface ProcedureFaq {
   answer: string;
 }
 
+export interface RecoveryTimelineStep {
+  timeframe: string;
+  stage: string;
+  summary: string;
+}
+
+export interface ProcedureRecoveryGuide {
+  id: string;
+  insertAfterSectionIndex?: number;
+  heading: string;
+  intro: string[];
+  timelineHeading: string;
+  timeline: RecoveryTimelineStep[];
+  meshBlock: {
+    heading: string;
+    paragraphs: string[];
+  };
+  avoidBlock: {
+    heading: string;
+    intro: string;
+    items: string[];
+  };
+  closingNote: string;
+}
+
 export interface Procedure {
   slug: string;
   heading: string;
@@ -16,6 +41,7 @@ export interface Procedure {
   title: string;
   metaDescription: string;
   sections: ProcedureSection[];
+  recoveryGuide?: ProcedureRecoveryGuide;
   faqs: ProcedureFaq[];
 }
 
@@ -1125,7 +1151,7 @@ export const proceduresData: Procedure[] =
     "shortDescription": "Hernia repair surgery returns protruding tissue to its normal position and reinforces the weakened area of the abdominal wall, often using a surgical mesh. Both open and laparoscopic approaches are performed depending on clinical assessment.",
     "originalName": "Hernia repair, open and laparoscopic",
     "title": "Open and Laparoscopic Hernia Repair in Saharanpur",
-    "metaDescription": "Open and laparoscopic hernia repair for inguinal, umbilical, and ventral hernias at Charitable Hospital General Surgery, Saharanpur. Assessment and aftercare.",
+    "metaDescription": "Hernia surgery recovery time and mesh repair at Saharanpur Charitable Hospital. Dr. Ratnakar explains stitch removal, lifting care and returning to work.",
     "sections": [
       {
         "title": "When hernia repair is recommended",
@@ -1140,13 +1166,65 @@ export const proceduresData: Procedure[] =
         ]
       },
       {
-        "title": "Recovery and risks",
+        "title": "Risks and hospital care",
         "paragraphs": [
           "Patients are advised on wound care, gradual activity progression, and avoiding heavy lifting during healing. Possible risks include wound infection, fluid collection (seroma), bruising, chronic groin or incision pain, mesh-related complications, and hernia recurrence.",
           "Dr. Ratnakar evaluates planned and emergency hernias at Saharanpur Charitable Hospital And Research Institute. Most general surgical procedures are covered under Ayushman Bharat PM-JAY for eligible patients."
         ]
       }
     ],
+    "recoveryGuide": {
+      "id": "hernia-surgery-recovery-time",
+      "insertAfterSectionIndex": 1,
+      "heading": "How Long Does It Take to Recover After Hernia Surgery?",
+      "intro": [
+        "Most patients return to gentle walking within a few days of hernia surgery, have outer stitches checked or removed around 10 to 15 days after the operation, and resume regular routine work within about 1 to 2 months. At Saharanpur Charitable Hospital, Dr. Ratnakar explains that individual recovery time depends on the type and size of the hernia, whether open or laparoscopic repair was used, and how smoothly the wound heals.",
+        "Abdominal wall tissues heal gradually around the surgical repair, so recovery progresses in stages. Following your discharge instructions and attending scheduled follow-up reviews helps protect the repair as you return to everyday tasks."
+      ],
+      "timelineHeading": "Hernia Surgery Recovery Timeline",
+      "timeline": [
+        {
+          "timeframe": "Days 1–7",
+          "stage": "Early wound healing and gentle walking",
+          "summary": "Mild soreness, tightness, or swelling around the incision is common during the first week. Short, gentle walks around the house are usually encouraged while keeping the dressing clean, dry, and undisturbed."
+        },
+        {
+          "timeframe": "Days 10–15",
+          "stage": "Wound check and stitch removal",
+          "summary": "Around 10 to 15 days after the operation, Dr. Ratnakar examines the healing wound at follow-up and removes outer stitches (taanke) when ready. Light desk or household activity that involves no strain is discussed at this visit."
+        },
+        {
+          "timeframe": "Weeks 3–4",
+          "stage": "Gradual return to light daily tasks",
+          "summary": "Surface discomfort usually settles further, allowing more comfortable walking and non-strenuous daily tasks. Deep healing around the surgical site is still underway, so heavy effort, bending with loads, and abdominal straining remain restricted."
+        },
+        {
+          "timeframe": "Months 1–2",
+          "stage": "Return to routine work and normal activities",
+          "summary": "After about 1 to 2 months, once the surgical site has healed well and Dr. Ratnakar confirms clearance at follow-up, most patients return to their usual routine and full daily work. Patients in physically heavy occupations may be advised a slightly longer build-up."
+        }
+      ],
+      "meshBlock": {
+        "heading": "How Surgical Mesh (Jaali) Strengthens the Hernia Repair",
+        "paragraphs": [
+          "During hernia repair in our General Surgery department at Saharanpur Charitable Hospital, Dr. Ratnakar commonly places a sterile surgical mesh (often called a jaali) across the weakened area of the abdominal wall once the protruding tissue is returned to its normal position.",
+          "Over the weeks after surgery, your body's natural tissue grows through and around this mesh. As tissue growth settles, the mesh becomes firmly fixed and forms a strong, supportive reinforcement over the weak spot. This added strength helps reduce the chance of the hernia returning, though long-term durability still depends on smooth healing and following lifting precautions."
+        ]
+      },
+      "avoidBlock": {
+        "heading": "What to Avoid While Recovering From Hernia Surgery",
+        "intro": "Protecting the healing wound and surgical mesh during the early weeks helps prevent strain on the repair. Until Dr. Ratnakar confirms it is safe at follow-up, avoid:",
+        "items": [
+          "Lifting heavy items such as water buckets, gas cylinders, luggage, or shop and farm loads",
+          "Picking up or carrying a child",
+          "Riding a bicycle (cycle chalana) or pushing a two-wheeler",
+          "Straining during bowel movements (drink enough water, eat fibre-rich meals, and use any prescribed stool softener if advised)",
+          "Vigorous exercise, abdominal workouts, or sudden twisting movements",
+          "Returning to heavy manual labour before your surgeon checks the healed repair"
+        ]
+      },
+      "closingNote": "Seek prompt medical review at Saharanpur Charitable Hospital if you notice increasing redness, wound discharge, persistent fever, worsening swelling, or sharp pain during recovery."
+    },
     "faqs": [
       {
         "question": "Is surgical mesh always used in hernia repair?",
@@ -1155,6 +1233,22 @@ export const proceduresData: Procedure[] =
       {
         "question": "When is a hernia considered a medical emergency?",
         "answer": "Come directly to the 24-hour casualty department if a hernia bulge becomes sudden, hard, very tender, discoloured, or accompanied by nausea and vomiting."
+      },
+      {
+        "question": "How long does it take to recover fully after hernia surgery?",
+        "answer": "Recovery happens in stages and varies from person to person. According to Dr. Ratnakar at Saharanpur Charitable Hospital, outer stitches are usually reviewed and removed around 10 to 15 days after the operation, while returning to regular routine work typically takes about 1 to 2 months depending on the surgical method and individual healing."
+      },
+      {
+        "question": "When are stitches removed after a hernia operation?",
+        "answer": "Outer stitches (taanke) that need removal are typically taken out around 10 to 15 days after hernia surgery, once Dr. Ratnakar confirms the wound has closed well. Keep the dressing clean and dry, and attend your scheduled follow-up visit."
+      },
+      {
+        "question": "When can I lift a child, ride a bicycle, or carry heavy items after hernia surgery?",
+        "answer": "Avoid lifting heavy weights, picking up a child, or riding a bicycle during the early weeks after surgery because abdominal pressure can strain healing tissues and surgical mesh. Most patients wait about 1 to 2 months and resume strenuous activities only after Dr. Ratnakar clears them at follow-up."
+      },
+      {
+        "question": "How does the surgical mesh (jaali) heal inside the body after hernia repair?",
+        "answer": "After a surgical mesh (jaali) is placed over the weakened abdominal wall, the body's own tissue gradually grows through and around it over the following weeks. This fixes the mesh firmly in place to support the abdominal wall and helps reduce the chance of the hernia coming back, provided post-operative precautions are followed."
       }
     ]
   },
@@ -1271,7 +1365,7 @@ export const proceduresData: Procedure[] =
       },
       {
         "question": "Will a paediatrician examine my newborn baby?",
-        "answer": "Yes. Our paediatrician reviews every newborn before discharge, and parents are given a day-7 follow-up appointment."
+        "answer": "Yes. Our paediatrician reviews every newborn before discharge, and parents are given a day-7 follow-up appointment . "
       }
     ]
   },

@@ -1,8 +1,9 @@
+import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Phone } from "lucide-react";
-import { getDoctorBySlug } from "@/data/doctors";
+import { getDoctorBySlug, type Doctor } from "@/data/doctors";
 import {
   getProcedureBySlug,
   getProcedureDepartment,
@@ -12,6 +13,58 @@ import {
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.schari.in").replace(/\/+$/, "");
 const HOSPITAL = "Saharanpur Charitable Hospital And Research Institute";
+const INLINE_LINK_CLASS =
+  "font-semibold text-[var(--color-medical-line)] underline decoration-[var(--color-medical-line)]/60 underline-offset-2 transition-colors hover:text-[var(--color-primary-dark)] hover:decoration-[var(--color-primary-dark)]";
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderTextWithInlineLinks(
+  text: string,
+  doctors: Array<Pick<Doctor, "name" | "slug">>,
+  departmentSlug: string
+): ReactNode {
+  const entries: Array<{ href: string; regex: RegExp }> = doctors.map((doc) => {
+    const baseName = doc.name.replace(/^Dr\.?\s+/i, "");
+    return {
+      href: `/doctor/${doc.slug}`,
+      regex: new RegExp(`Dr\\.?\\s+${escapeRegExp(baseName)}`, "g"),
+    };
+  });
+
+  if (departmentSlug === "general-surgery") {
+    entries.push({
+      href: "/services/general-surgery",
+      regex: /General Surgery department/g,
+    });
+  }
+
+  if (!entries.length) return text;
+
+  const combinedSource = entries
+    .map((entry) => entry.regex.source)
+    .join("|");
+  const combinedRegex = new RegExp(`(${combinedSource})`, "g");
+
+  return text.split(combinedRegex).map((part, idx) => {
+    const matched = entries.find((entry) => {
+      entry.regex.lastIndex = 0;
+      const match = entry.regex.exec(part);
+      return Boolean(match && match[0] === part);
+    });
+
+    if (!matched) {
+      return <Fragment key={idx}>{part}</Fragment>;
+    }
+
+    return (
+      <Link key={idx} href={matched.href} className={INLINE_LINK_CLASS}>
+        {part}
+      </Link>
+    );
+  });
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -65,6 +118,11 @@ export default async function ProcedurePage({ params }: Props) {
   const consultants = dept.doctorSlugs
     .map((doctorSlug) => getDoctorBySlug(doctorSlug))
     .filter((doc): doc is NonNullable<typeof doc> => Boolean(doc));
+  const recoveryGuide = procedure.recoveryGuide;
+  const recoveryInsertAfterIndex =
+    typeof recoveryGuide?.insertAfterSectionIndex === "number"
+      ? recoveryGuide.insertAfterSectionIndex
+      : procedure.sections.length - 1;
   const pageUrl = `${SITE}/procedure/${procedure.slug}`;
   const deptProcedures = getProceduresByDepartment(dept.departmentSlug);
   const index = deptProcedures.findIndex((item) => item.slug === procedure.slug);
@@ -171,22 +229,116 @@ export default async function ProcedurePage({ params }: Props) {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8 lg:py-14">
           <div className="min-w-0">
             <div className="space-y-9">
-              {procedure.sections.map((section) => (
-                <section key={section.title} aria-labelledby={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}>
-                  <h2
-                    id={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}
-                    className="mb-3 text-xl font-bold text-[var(--color-text-dark)] sm:text-2xl"
-                  >
-                    {section.title}
-                  </h2>
-                  <div className="space-y-4">
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="text-[15px] leading-7 text-[var(--color-text-muted)] sm:text-base">
-                        {paragraph}
+              {procedure.sections.map((section, sectionIndex) => (
+                <Fragment key={section.title}>
+                  <section aria-labelledby={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}>
+                    <h2
+                      id={`${procedure.slug}-${section.title.replace(/\W+/g, "-").toLowerCase()}`}
+                      className="mb-3 text-xl font-bold text-[var(--color-text-dark)] sm:text-2xl"
+                    >
+                      {section.title}
+                    </h2>
+                    <div className="space-y-4">
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph} className="text-[15px] leading-7 text-[var(--color-text-muted)] sm:text-base">
+                          {renderTextWithInlineLinks(paragraph, consultants, dept.departmentSlug)}
+                        </p>
+                      ))}
+                    </div>
+                  </section>
+
+                  {recoveryGuide && sectionIndex === recoveryInsertAfterIndex && (
+                    <section
+                      id={recoveryGuide.id}
+                      aria-labelledby={`${recoveryGuide.id}-heading`}
+                      className="scroll-mt-24 space-y-6 rounded-2xl border border-[var(--color-medical-line)]/20 bg-[var(--color-surface)] p-5 sm:p-7"
+                    >
+                      <div className="space-y-3">
+                        <h2
+                          id={`${recoveryGuide.id}-heading`}
+                          className="type-h2 text-[var(--color-primary-dark)]"
+                        >
+                          {recoveryGuide.heading}
+                        </h2>
+                        {recoveryGuide.intro.map((paragraph) => (
+                          <p
+                            key={paragraph}
+                            className="type-body text-[var(--color-text-muted)]"
+                          >
+                            {renderTextWithInlineLinks(paragraph, consultants, dept.departmentSlug)}
+                          </p>
+                        ))}
+                      </div>
+
+                      <div className="space-y-3">
+                        <h3 className="type-h3 text-[var(--color-primary-dark)]">
+                          {recoveryGuide.timelineHeading}
+                        </h3>
+                        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          {recoveryGuide.timeline.map((step) => (
+                            <li
+                              key={step.timeframe}
+                              className="flex flex-col gap-2 rounded-xl border border-[var(--color-medical-line)]/15 bg-[var(--background)] p-4"
+                            >
+                              <span className="type-label inline-flex w-fit rounded-full bg-[var(--color-medical-blue)] px-3 py-1 text-[var(--color-primary-dark)]">
+                                {step.timeframe}
+                              </span>
+                              <p className="type-body font-semibold text-[var(--color-text-dark)]">
+                                {step.stage}
+                              </p>
+                              <p className="type-small text-[var(--color-text-muted)]">
+                                {renderTextWithInlineLinks(step.summary, consultants, dept.departmentSlug)}
+                              </p>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+
+                      <div className="space-y-3 rounded-xl border-l-4 border-[var(--color-medical-line)] bg-[var(--color-medical-blue)]/25 p-5">
+                        <h3 className="type-h3 text-[var(--color-primary-dark)]">
+                          {recoveryGuide.meshBlock.heading}
+                        </h3>
+                        {recoveryGuide.meshBlock.paragraphs.map((paragraph) => (
+                          <p
+                            key={paragraph}
+                            className="type-body text-[var(--color-text-dark)]/90"
+                          >
+                            {renderTextWithInlineLinks(paragraph, consultants, dept.departmentSlug)}
+                          </p>
+                        ))}
+                      </div>
+
+                      <div className="space-y-3">
+                        <h3 className="type-h3 text-[var(--color-primary-dark)]">
+                          {recoveryGuide.avoidBlock.heading}
+                        </h3>
+                        <p className="type-body text-[var(--color-text-muted)]">
+                          {renderTextWithInlineLinks(recoveryGuide.avoidBlock.intro, consultants, dept.departmentSlug)}
+                        </p>
+                        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          {recoveryGuide.avoidBlock.items.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 rounded-lg border border-[var(--color-medical-line)]/15 bg-[var(--background)] px-3.5 py-2.5"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent-red)]"
+                              />
+                              <span className="type-small text-[var(--color-text-dark)]">
+                                {item}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <p className="type-small rounded-xl border border-[var(--color-accent-red)]/25 bg-[var(--color-accent-red)]/5 p-4 text-[var(--color-text-dark)]">
+                        {recoveryGuide.closingNote}
                       </p>
-                    ))}
-                  </div>
-                </section>
+                    </section>
+                  )}
+                </Fragment>
               ))}
             </div>
 
@@ -202,7 +354,7 @@ export default async function ProcedurePage({ params }: Props) {
                         {faq.question}
                       </summary>
                       <p className="mt-3 text-sm leading-7 text-[var(--color-text-muted)] sm:text-base">
-                        {faq.answer}
+                        {renderTextWithInlineLinks(faq.answer, consultants, dept.departmentSlug)}
                       </p>
                     </details>
                   ))}

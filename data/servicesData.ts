@@ -1,9 +1,15 @@
 
 import { Bone, User, Baby, Stethoscope, Activity } from 'lucide-react';
 
+export interface ProblemContentLink {
+  text: string;
+  href: string;
+}
+
 export interface ProblemContent {
   heading: string;
   body: string;
+  inlineLinks?: ProblemContentLink[];
 }
 
 export interface ProblemFaq {
@@ -1616,11 +1622,23 @@ steps: {
       },
       {
         heading: "Treatment Options (Open & Laparoscopic Surgery)",
-        body: "Hernias are generally repaired by open or laparoscopic surgery, often using surgical mesh. Symptomatic gallstones are commonly treated by laparoscopic cholecystectomy (gallbladder removal through small incisions with a camera). Suitability, risks, and post-operative diet and activity guidance are discussed individually by your surgeon.",
+        body: "Hernias are generally repaired by open or laparoscopic surgery, often using surgical mesh. Symptomatic gallstones are commonly treated by laparoscopic cholecystectomy (gallbladder removal through small incisions with a camera). Suitability, risks, and post-operative diet and activity guidance are discussed individually by your surgeon. For a stage-by-stage guide on stitch removal, lifting precautions, and hernia surgery recovery time, read our hernia repair procedure guide.",
+        inlineLinks: [
+          {
+            text: "hernia surgery recovery time",
+            href: "/procedure/hernia-repair-surgery#hernia-surgery-recovery-time",
+          },
+        ],
       },
       {
         heading: "Preparing for Your Surgical Consultation",
         body: "Bring your ultrasound report, blood tests, and Ayushman Bharat PM-JAY or health insurance card if applicable. Dr. Ratnakar conducts evening surgical OPD from 4:00 PM to 6:00 PM at Charitable Hospital, Jail Chungi, Dehradun Road.",
+        inlineLinks: [
+          {
+            text: "Dr. Ratnakar",
+            href: "/doctor/dr-ratnakar",
+          },
+        ],
       },
     ],
   },

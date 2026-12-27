@@ -1,660 +1,302 @@
-================================================================================
-SEO & GEO STRATEGY PLAYBOOK: TOTAL HIP & KNEE REPLACEMENT SURGERY & COST PAGES
-Hospital: Saharanpur Charitable Hospital And Research Institute
-Address : Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh,
-          Saharanpur, Uttar Pradesh 247001
-Phone   : +91 89288 72030 | Domain: https://www.schari.in
-Prepared: 23 December 2026
-================================================================================
-
-NOTE ON ACCURACY & COMPLIANCE:
-- All exact hospital-specific package tariffs, ward rates, and TPA lists are
-  marked [CONFIRM WITH HOSPITAL ADMIN]. Never publish unverified prices.
-- Market benchmark ranges mentioned in Section 1 and Section 6 are publicly
-  observed Saharanpur/Tier-2/Tier-3 reference ranges for planning context only.
-- Search volumes and keyword difficulty must be verified in Google Keyword
-  Planner / Google Search Console (do not rely on guessed numbers).
-- Follow NMC advertising guidelines and project AGENTS.md rules throughout:
-  no patient testimonials, no promotional titles, no superlatives, no guaranteed
-  outcomes, no fixed recovery timelines or insurer approval-time promises,
-  no keyword stuffing, use "Saharanpur Charitable Hospital" / "Charitable
-  Hospital" in patient-facing copy, always write "Jail Chungi, Dehradun Road"
-  (never bare street name alone), and keep every SEO title under 70 characters.
-
-
-================================================================================
-SECTION 1: STRATEGIC OVERVIEW — HOW TO OUTRANK HEXAHEALTH & AGGREGATORS
-================================================================================
-
-1.1 What the HexaHealth Reference Page Does
-Reference: https://www.hexahealth.com/treatment/total-hip-replacement-cost-in-saharanpur
-
-Aggregator websites (HexaHealth, Practo, Credihealth, Qurovo) rank for city +
-cost queries using a programmatic template built around:
-- Broad regional cost brackets across three hospital tiers:
-    * Total Hip Replacement (observed city/Tier-2–3 market context):
-      - Smaller clinics / nursing homes : ~Rs. 80,000 – Rs. 1,20,000
-      - Multi-speciality hospitals      : ~Rs. 1,20,000 – Rs. 1,60,000
-      - Super-speciality hospitals      : ~Rs. 1,60,000 – Rs. 2,00,000+
-        (Some local hospital pages quote higher ranges, ~Rs. 1.5L – Rs. 3.5L,
-        depending on implant type and room category.)
-    * Total Knee Replacement (observed Saharanpur market context):
-      - Smaller clinics / nursing homes : ~Rs. 1,75,000 – Rs. 1,90,000
-      - Multi-speciality hospitals      : ~Rs. 1,90,000 – Rs. 2,50,000
-      - Super-speciality hospitals      : ~Rs. 3,00,000 – Rs. 4,50,000+
-        (Bilateral / both knees often quoted around ~Rs. 3.5L – Rs. 6.5L.)
-- Bullet lists of cost-influencing factors (implant, room, surgeon, diagnostics).
-- General overview of health insurance and government schemes.
-- Short FAQ block + call-center lead-generation CTA.
-
-1.2 Why Saharanpur Charitable Hospital Can Outrank Aggregators
-HexaHealth is a lead broker with NO physical hospital in Saharanpur. A real local
-hospital has massive E-E-A-T (Experience, Expertise, Authoritativeness,
-Trustworthiness) and local-pack advantages for BOTH SEO and GEO (Google AI
-Overviews, ChatGPT, Perplexity, Gemini):
-
-1. Verifiable Local Entity: Real street address at Jail Chungi, Dehradun Road,
-   Opposite District Jail, Beribagh, Saharanpur 247001, with matching Google
-   Business Profile and coordinates (29.9651914, 77.5644512).
-2. Named Orthopaedic Consultants (Real Credentials + OPD Hours):
-   - Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR) — OPD 11:00–14:00 &
-     18:00–21:00 (confirm current timings before publishing)
-   - Dr. Himanshu Verma (MBBS, MS Orthopaedics) — OPD 17:00–19:00
-3. Concrete Price Anchors Aggregators Cannot Publish:
-   - First OPD consultation: Rs. 100 | Follow-up within 7 days: Rs. 50
-   - Ayushman Bharat PM-JAY empanelment (eligible cashless treatment)
-   - Free meals (3 meals a day) for every admitted patient
-   - Verified hospital package ranges once confirmed by administration
-4. First-Party Clinical Infrastructure: In-house operating theatres, ICU/HDU,
-   digital X-ray, pathology lab (most reports same day), physiotherapy support,
-   and 24-hour emergency care.
-5. Existing Domain Momentum: Google already surfaces schari.in in local results
-   for hip replacement in Saharanpur. Upgrading existing procedure pages turns
-   that baseline authority into cost-query rankings without starting from zero.
-
-
-================================================================================
-SECTION 2: HOW TO DO HOSPITAL KEYWORD RESEARCH YOURSELF (7-STEP PLAYBOOK)
-================================================================================
-
-Use this exact repeatable workflow for Hip Replacement, Knee Replacement, and
-every future surgery/treatment page (gallbladder, hernia, delivery, cataracts).
-
-STEP 1 — BUILD A SEED KEYWORD MATRIX
-Combine columns in a spreadsheet:
-  [Procedure] x [Money Modifier] x [Location] x [Payment/Scheme] x [Language]
-
-  Column A (Procedure):
-    - total hip replacement, hip replacement surgery, hip joint replacement,
-      total hip arthroplasty, partial hip replacement / bipolar hemiarthroplasty
-    - total knee replacement, knee replacement surgery, knee joint replacement,
-      TKR surgery, bilateral knee replacement, both knee replacement
-
-  Column B (Money / Commercial Modifiers):
-    - cost, price, charges, fees, package, expenses, estimate, rate
-    - affordable, low cost, budget, charitable hospital, reasonable cost
-
-  Column C (Location Modifiers):
-    - in saharanpur, saharanpur, jail chungi saharanpur,
-      jail chungi dehradun road saharanpur, near me, uttar pradesh
-
-  Column D (Scheme / Payment Modifiers):
-    - ayushman bharat, pm-jay, ayushman card, cashless, insurance, TPA,
-      free (ONLY when tied to eligible Ayushman Bharat PM-JAY care)
-
-  Column E (Hindi / Hinglish Patient Terms):
-    - ghutne badalne ka kharcha saharanpur
-    - ghutne ka operation cost saharanpur
-    - ghutne ka operation kitna paisa lagta hai
-    - kulhe ka operation kharcha saharanpur
-    - kulhe badalne ka operation saharanpur
-    - hip replacement mein kitna kharcha aata hai
-
-STEP 2 — GOOGLE AUTOCOMPLETE MINING (FREE)
-Open Chrome in Incognito mode (so history doesn't skew suggestions) and set
-location context to Saharanpur. Type slowly and record every dropdown prompt:
-  - "total hip replacement cost in saharanpur " (note trailing space)
-  - "hip replacement in saharanpur a" ... "b" ... "c" ... through "z"
-  - "total knee replacement cost in saharanpur "
-  - "knee replacement in saharanpur "
-  - "ayushman bharat knee replacement "
-  - "ayushman bharat hip replacement "
-  - "ghutne badalne ka kharcha "
-  - "kulhe ka operation "
-Tip: Also test with "vs" ("knee replacement vs ...", "hip implant vs ...").
-
-STEP 3 — PEOPLE ALSO ASK (PAA) & RELATED SEARCHES (FREE)
-Search each primary keyword on Google mobile/desktop:
-  - Click 3–4 questions in the "People Also Ask" box; Google expands 15–20 real
-    follow-up questions.
-  - Scroll to the bottom for "Related searches" / "People also search for".
-  - Copy every question verbatim into a sheet — these become your H2 headings
-    and FAQ items (with direct, factual 2–4 sentence answers).
-
-STEP 4 — GOOGLE SEARCH CONSOLE (GSC) MINING (MOST ACCURATE FREE DATA)
-This shows exact searches Google ALREADY shows your site for:
-  1. Open Google Search Console -> Performance -> Search Results.
-  2. Set Date range to "Last 3 months" (or 6 months for more data).
-  3. Click "+ New" -> "Page" -> Filter URL containing:
-       - /procedure/total-hip-replacement
-       - /procedure/total-knee-replacement
-       - /services/Orthopaedics
-  4. Look at the "Queries" tab and sort by Impressions (high to low).
-  5. Export to CSV/Google Sheets. Look for:
-       - High impressions + Low CTR (<2%): Improve Title & Meta Description.
-       - Position 5–25: Add a dedicated H2/table/FAQ answering that exact phrase.
-       - Unexpected Hindi/Hinglish or implant terms: Include naturally in copy.
-
-STEP 5 — COMPETITOR REVERSE-ENGINEERING
-Search your two primary keywords and open the top 5 ranking pages (e.g.,
-HexaHealth, Medigram, Saksham, Vardhman, Sushrut, Qurovo). Make a 4-column log:
-  [Competitor URL] | [Exact Title & H1] | [Every H2/Table Used] | [What's Missing]
-Look specifically for gaps you can beat honestly:
-  - Do they list exact OPD consultation fees (Rs. 100 / Rs. 50)? Usually NO.
-  - Do they mention free meals for admitted patients? Usually NO.
-  - Do they explain the real Ayushman Mitra pre-authorisation steps? Often vague.
-  - Do they name actual surgeons with degrees and OPD timings? Often missing.
-  - Do they include a Hindi summary for local families? Almost never.
-
-STEP 6 — CATCHMENT-AREA LOCAL MODIFIERS (NO DOORWAY PAGES)
-Identify nearby towns from which patients travel to Jail Chungi, Dehradun Road,
-Saharanpur:
-  Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Nanauta, Chhutmalpur,
-  and neighbouring Shamli / Muzaffarnagar / Roorkee borders.
-RULE: Do NOT create separate thin pages like /knee-replacement-cost-in-deoband.
-Instead, mention these catchment towns naturally in 1–2 honest sentences on
-each main page (under location/how-to-reach or "Patients We Serve").
-
-STEP 7 — TOOLS & TIER-2 FILTERING RULES
-Recommended free tools:
-  - Google Keyword Planner (set geographic target strictly to "Saharanpur,
-    Uttar Pradesh" — note: requires an Ads account, free to access).
-  - Google Search Console (your #1 source of truth).
-  - Google Trends (compare terms like "knee replacement" vs "ghutne ka
-    operation" in Uttar Pradesh).
-  - AlsoAsked / AnswerThePublic (free daily question trees).
-CRITICAL TIER-2 RULE:
-  In smaller cities like Saharanpur, Keyword Planner frequently reports "0–10"
-  or "10–100" monthly searches even for high-intent terms that bring real
-  surgical patients every month. NEVER delete a clear patient cost/Ayushman
-  keyword just because a tool shows low volume. Prioritise by INTENT & VALUE:
-    Priority 1: Surgery + Cost + Saharanpur / Ayushman Bharat / Package
-    Priority 2: Affordable / Low-cost / Charitable hospital / Implant types
-    Priority 3: Hindi / Hinglish + PAA questions + Comparison queries
-
-
-================================================================================
-SECTION 3: KEYWORD CLUSTERS & SEARCH INTENT (BOTH PAGES)
-================================================================================
-
-NOTE: Exact search volumes and keyword difficulty must be pulled from Google
-Keyword Planner / GSC for Saharanpur, UP. No estimated numbers are fabricated.
-
---------------------------------------------------------------------------------
-3.1 PAGE 1: TOTAL HIP REPLACEMENT SURGERY & COST IN SAHARANPUR
---------------------------------------------------------------------------------
-Primary Target Keywords:
-  - total hip replacement cost in saharanpur
-  - total hip replacement surgery in saharanpur
-
-Money / Commercial Cost Cluster (target via H1, H2, pricing table):
-  - hip replacement surgery cost in saharanpur
-  - hip joint replacement price saharanpur
-  - hip replacement charges in saharanpur
-  - hip replacement package in saharanpur
-  - affordable hip replacement surgery saharanpur
-  - low cost hip replacement in saharanpur
-  - total hip arthroplasty cost saharanpur
-  - hip replacement hospital in saharanpur
-
-Scheme / Insurance / Charitable Cluster:
-  - hip replacement under ayushman bharat saharanpur
-  - pm-jay hip replacement hospital saharanpur
-  - cashless hip replacement surgery saharanpur
-  - charitable hospital hip replacement saharanpur
-  - ayushman card se kulhe ka operation saharanpur
-
-Clinical / Implant / Procedure Modifiers:
-  - cemented vs uncemented hip replacement cost
-  - ceramic vs metal hip implant cost saharanpur
-  - bipolar hemiarthroplasty vs total hip replacement cost
-  - hip replacement for avascular necrosis (AVN) saharanpur
-  - hip fracture replacement surgery saharanpur
-
-Hindi / Hinglish Local Queries:
-  - kulhe ka operation kharcha saharanpur
-  - kulhe badalne ka operation saharanpur
-  - hip replacement mein kitna kharcha aata hai saharanpur
-
-Informational / PAA Questions (map to H2s & FAQs):
-  - What is included in a total hip replacement hospital package?
-  - Is total hip replacement covered under Ayushman Bharat PM-JAY?
-  - How much does the hip implant itself affect total cost?
-  - Which tests are required before hip replacement surgery?
-  - How many days of hospital stay are typically planned?
-  - Are inpatient meals and follow-up visits charged separately?
-
---------------------------------------------------------------------------------
-3.2 PAGE 2: TOTAL KNEE REPLACEMENT SURGERY & COST IN SAHARANPUR
---------------------------------------------------------------------------------
-Primary Target Keywords:
-  - total knee replacement cost in saharanpur
-  - total knee replacement surgery in saharanpur
-
-Money / Commercial Cost Cluster (target via H1, H2, pricing table):
-  - knee replacement surgery cost in saharanpur
-  - knee joint replacement price saharanpur
-  - knee replacement charges in saharanpur
-  - knee replacement package in saharanpur
-  - affordable knee replacement surgery saharanpur
-  - low cost knee replacement in saharanpur
-  - single knee replacement cost saharanpur (unilateral TKR)
-  - both knee replacement cost saharanpur (bilateral TKR)
-  - knee replacement hospital in saharanpur
-
-Scheme / Insurance / Charitable Cluster:
-  - knee replacement under ayushman bharat saharanpur
-  - pm-jay knee replacement hospital saharanpur
-  - ayushman card knee replacement saharanpur
-  - cashless knee replacement surgery saharanpur
-  - charitable hospital knee replacement saharanpur
-
-Clinical / Implant / Procedure Modifiers:
-  - unilateral vs bilateral knee replacement cost
-  - partial vs total knee replacement cost saharanpur
-  - knee implant types and cost (Indian vs imported, high-flex, titanium)
-  - osteoarthritis knee replacement surgery saharanpur
-
-Hindi / Hinglish Local Queries:
-  - ghutne badalne ka kharcha saharanpur
-  - ghutne ka operation cost saharanpur
-  - ghutne ke operation mein kitna paisa lagta hai saharanpur
-  - dono ghutne badalne ka kharcha saharanpur
-
-Informational / PAA Questions (map to H2s & FAQs):
-  - What is the difference in cost between one knee and both knees?
-  - Is knee replacement covered under Ayushman Bharat PM-JAY?
-  - What documents are needed at the Ayushman / TPA desk?
-  - What is typically included vs excluded in a knee replacement package?
-  - How do I know if I need partial vs total knee replacement?
-  - Are meals provided free during the hospital stay?
-
---------------------------------------------------------------------------------
-3.3 4-LAYER SEARCH INTENT MAP (HOW ONE PAGE SERVES THE WHOLE JOURNEY)
---------------------------------------------------------------------------------
-Layer 1 — Informational  : "What is THR/TKR, when is it advised vs physio?"
-Layer 2 — Commercial     : "What does it cost in Saharanpur? What affects the
-                           bill? Unilateral vs bilateral? Implant types?"
-Layer 3 — Trust / Local  : "Which hospital at Jail Chungi, Dehradun Road?
-                           Who is the MS/FIJR surgeon? Ayushman accepted?"
-Layer 4 — Transactional  : "Book Rs. 100 OPD evaluation / Visit Ayushman desk /
-                           Call +91 89288 72030 for an itemized estimate."
-
-
-================================================================================
-SECTION 4: AVOIDING DUPLICATE PAGES & CANNIBALIZATION (ONE PAGE, ALL MONEY TERMS)
-================================================================================
-
-4.1 NEVER Create Separate URLs for Synonym Cost Keywords
-DO NOT build separate pages like:
-  - /low-cost-knee-replacement-saharanpur         (BAD — cannibalizes)
-  - /affordable-knee-replacement-saharanpur       (BAD — thin duplicate)
-  - /knee-replacement-package-saharanpur          (BAD — splits backlinks)
-  - /knee-replacement-price-saharanpur            (BAD — confuses Google)
-  - /knee-replacement-cost-deoband                (BAD — doorway page)
-
-When multiple URLs chase the same intent, Google splits ranking signals across
-them and ranks NONE of them strongly. ONE comprehensive, authoritative page per
-procedure ranks for ALL money synonyms simultaneously.
-
-4.2 Keyword-to-Section Mapping (One Page Covers Every Money Keyword)
-  Keyword Variation               Where It Lives Naturally on the SAME Page
-  ------------------------------  ----------------------------------------------
-  total [hip/knee] replacement    Title, H1, URL/slug, Intro, MedicalProcedure
-    cost in saharanpur              schema
-  surgery / operation             H1, intro paragraph, procedure explanation H2
-  price / charges / expenses      Itemized Cost Components Table H2
-  package                         "What Is Included in the Surgery Package" H2
-  affordable / low cost /         Intro value box (Rs. 100 OPD, free meals,
-    charitable hospital             Ayushman PM-JAY, transparent billing)
-  Ayushman Bharat / PM-JAY /      Dedicated "Ayushman Bharat PM-JAY & Cashless
-    cashless / insurance            Insurance" H2 + FAQ
-  implant cost / cemented vs      "Implant & Procedure Options Comparison" H2
-    uncemented / bilateral          + comparison table
-  hospital in saharanpur /        Surgeons H2 + Location (Jail Chungi, Dehradun
-    Jail Chungi                     Road) + Hospital schema link
-  ghutne / kulhe ka kharcha       Hindi Summary section ("हिन्दी सारांश")
-
-4.3 CRITICAL CODEBASE DECISION FOR YOUR EXISTING NEXT.JS SITE
-Your site ALREADY has these two routes in data/procedure.ts:
-  1. /procedure/total-hip-replacement   (currently ~250 words, NO cost info)
-  2. /procedure/total-knee-replacement  (currently ~250 words, NO cost info;
-                                         NOTE: current title is 74 chars —
-                                         over the 70-char AGENTS.md limit!)
-
-Do NOT leave those thin AND create brand-new competing URLs. Choose ONE option:
-
-  OPTION A — RECOMMENDED (Zero Cannibalization, Keeps Existing Indexing):
-    Upgrade /procedure/total-hip-replacement and
-    /procedure/total-knee-replacement directly into your flagship Surgery + Cost
-    + Ayushman Bharat pages. Update their title, metaDescription, H1, H2
-    sections, pricing tables, Hindi summary, and FAQs.
-
-  OPTION B — IF YOU MUST HAVE "-cost-in-saharanpur" IN THE URL SLUG:
-    Create /procedure/total-hip-replacement-cost-in-saharanpur and
-    /procedure/total-knee-replacement-cost-in-saharanpur (or /treatment/...),
-    AND immediately add permanent 301 redirects in next.config.ts:
-      /procedure/total-hip-replacement  -> new THR cost URL (301)
-      /procedure/total-knee-replacement -> new TKR cost URL (301)
-    Update all internal links to point straight to the new URLs.
-    Never leave both old and new URLs live at the same time.
-
-4.4 Clear Page-Role Boundaries Across Your Website
-  /services/Orthopaedics                    -> Department hub (broad ortho terms)
-  /services/Orthopaedics/knee-pain-arthritis-> Condition guide (early symptoms)
-  /services/Orthopaedics/hip-shoulder-pain  -> Condition guide (early symptoms)
-  /procedure/total-hip-replacement         -> Flagship THR Surgery + Cost page
-  /procedure/total-knee-replacement        -> Flagship TKR Surgery + Cost page
-  /procedure/partial-knee-replacement      -> Distinct surgical option (cross-link
-                                              with TKR, explain who qualifies)
-  /doctor/dr-saamarthya-gupta              -> Surgeon E-E-A-T profile
-  /doctor/dr-himanshu-verma                -> Surgeon E-E-A-T profile
-  /insurance (future recommended page)     -> Full PM-JAY & TPA cashless hub
-
-
-================================================================================
-SECTION 5: EXACT PAGE STRUCTURE, METADATA & SCHEMA BLUEPRINT
-================================================================================
-
---------------------------------------------------------------------------------
-5.1 PAGE 1: TOTAL HIP REPLACEMENT SURGERY & COST IN SAHARANPUR
---------------------------------------------------------------------------------
-Recommended URL   : /procedure/total-hip-replacement  (Option A)
-SEO <title>       : Total Hip Replacement Cost & Surgery in Saharanpur – ₹100 OPD
-                    (61 characters — strictly under 70!)
-Alternative title : Total Hip Replacement Surgery & Cost in Saharanpur (50 chars)
-Meta Description  : Total hip replacement surgery & cost guide at Saharanpur
-                    Charitable Hospital, Jail Chungi. Ayushman Bharat PM-JAY,
-                    ₹100 OPD & free meals for patients.
-                    (150 characters — under 155!)
-H1                : Total Hip Replacement Surgery and Cost in Saharanpur
-
-11-Section Page Wireframe (H2 / H3):
-  1. Hero + At-a-Glance Summary Card
-     - Direct 2–3 sentence intro answering cost, hospital, location
-       (Jail Chungi, Dehradun Road, Saharanpur), OPD fee (Rs. 100), and free meals.
-     - 4 quick cards: First OPD Rs. 100 | Follow-up Rs. 50 (7 days) |
-       Ayushman Bharat PM-JAY Eligible | Free Meals (3x Daily for Inpatients).
-     - Buttons: "Book Rs. 100 OPD Evaluation" + "Call +91 89288 72030".
-  2. H2: How Much Does Total Hip Replacement Cost in Saharanpur?
-     - Direct citable answer paragraph (130–180 words) explaining how total cost
-       depends on implant, room category, surgical complexity, and payment route.
-     - Table: Hospital Package Estimate by Tier / Room Category
-       [CONFIRM WITH HOSPITAL ADMIN] + context note comparing typical Saharanpur
-       city ranges (~Rs. 80,000 – Rs. 2,00,000+ depending on facility/implant).
-  3. H2: Itemized Cost Breakdown — What Is Included vs Billed Separately
-     - Table covering: Pre-op diagnostics/X-ray/ECG, Surgeon & anaesthetist
-       fee, OT & consumables, Implant/prosthesis, Ward/room stay, Routine
-       medicines, Inpatient meals (Rs. 0 — Free), Post-op physiotherapy.
-  4. H2: Key Factors That Affect Total Hip Replacement Charges
-     - H3: Implant Type & Material (metal-on-poly, ceramic, dual mobility)
-     - H3: Procedure Type (Cemented vs Uncemented vs Hybrid vs Bipolar)
-     - H3: Room Category (General Ward vs Semi-Private vs Private)
-     - H3: Medical Fitness, Pre-existing Conditions & Trauma vs Arthritis
-  5. H2: Hip Replacement Options Comparison (Table)
-     - Cemented THR | Uncemented THR | Hybrid THR | Bipolar Hemiarthroplasty
-       (columns: Typical clinical use, Fixation method, Relative cost driver).
-  6. H2: Ayushman Bharat PM-JAY & Cashless Health Insurance
-     - Clear 4-step process: Bring PM-JAY/Insurance card + photo ID -> OPD
-       evaluation & X-ray -> Hospital submits pre-authorisation -> Insurer /
-       PM-JAY authority decides approval & covered amount.
-     - Note: Do NOT promise approval times or zero out-of-pocket charges for
-       upgrades outside scheme guidelines.
-  7. H2: Hospital Facilities & Free Meals for Admitted Patients
-     - Operating theatres, ICU/HDU, inpatient wards, in-house digital X-ray &
-       pathology lab (most reports same day), physiotherapy support, pharmacy,
-       24-hour casualty, and 3 free meals/day for every admitted patient.
-  8. H2: Who May Need Total Hip Replacement & Pre-Surgery Assessment
-     - Conditions (osteoarthritis, avascular necrosis, selected hip fractures,
-       rheumatoid arthritis), when non-surgical care is tried first, required
-       pre-op workup (X-ray, blood panel, ECG, physician fitness).
-  9. H2: Orthopaedic Surgeons & OPD Timings at Saharanpur Charitable Hospital
-     - Dr. Saamarthya Gupta (MBBS, MS Orthopaedics, FIJR) + registration no.
-       [CONFIRM] + OPD hours + link to /doctor/dr-saamarthya-gupta
-     - Dr. Himanshu Verma (MBBS, MS Orthopaedics) + registration no. [CONFIRM]
-       + OPD hours + link to /doctor/dr-himanshu-verma
- 10. H2: Recovery, Physiotherapy & Risks (Factual — No Guarantees)
-     - Individualised rehabilitation plan, mobilisation guidance, honest list of
-       possible risks (infection, blood clots, dislocation, leg-length
-       difference, implant loosening, nerve injury, persistent pain).
- 11. H2: हिन्दी सारांश (Hindi Summary)
-     - 4–5 simple factual sentences mentioning कुलहे का ऑपरेशन / हिप रिप्लेसमेंट,
-       सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड), ₹100 OPD,
-       आयुष्मान भारत PM-JAY, और भर्ती मरीजों के लिए निःशुल्क भोजन।
- 12. H2: Frequently Asked Questions (8–10 PAA-backed Q&As)
-     - Mirrors FAQPage schema 1:1.
- 13. Final CTA Strip: Walk in to OPD, book at /book-appointment, or call
-     +91 89288 72030. Note catchment towns served (Deoband, Behat, Nakur,
-     Gangoh, Rampur Maniharan).
-
---------------------------------------------------------------------------------
-5.2 PAGE 2: TOTAL KNEE REPLACEMENT SURGERY & COST IN SAHARANPUR
---------------------------------------------------------------------------------
-Recommended URL   : /procedure/total-knee-replacement  (Option A)
-SEO <title>       : Total Knee Replacement Cost & Surgery in Saharanpur – ₹100 OPD
-                    (62 characters — strictly under 70!)
-Alternative title : Total Knee Replacement Surgery & Cost in Saharanpur (51 chars)
-Meta Description  : Total knee replacement surgery & cost guide at Saharanpur
-                    Charitable Hospital, Jail Chungi. Unilateral/bilateral,
-                    Ayushman PM-JAY, ₹100 OPD & free meals.
-                    (153 characters — under 155!)
-H1                : Total Knee Replacement Surgery and Cost in Saharanpur
-
-11-Section Page Wireframe (tailored to TKR):
-  Same high-converting structure as Section 5.1, with knee-specific upgrades:
-  - H2 Cost Table: Separate rows for Unilateral (One Knee) vs Bilateral (Both
-    Knees, staged or simultaneous) [CONFIRM WITH HOSPITAL ADMIN], plus public
-    Saharanpur market range context (~Rs. 1.75L–4.5L single / ~Rs. 3.5L–6.5L
-    both, clearly labeled as regional market context, not a hospital quote).
-  - H2 Comparison Table: Total Knee Replacement (TKR) vs Partial Knee
-    Replacement (PKR) vs Non-Surgical Care (physiotherapy, medicines, weight
-    management, injections). Link directly to /procedure/partial-knee-replacement.
-  - H2 Implant Materials & Factors: Standard Indian vs imported implants,
-    cobalt-chrome / titanium options, fixed vs mobile bearing, room category,
-    unilateral vs bilateral, pre-existing conditions (diabetes/BP management
-    with in-house General Medicine support).
-  - H2 Ayushman Bharat PM-JAY & Cashless TPA Process (same accurate wording).
-  - H2 Free Meals & In-House Facilities (3 free meals/day, X-ray, lab, physio).
-  - H2 Orthopaedic Surgeons & OPD Timings (Dr. Saamarthya Gupta & Dr. Himanshu
-    Verma).
-  - H2 Rehabilitation & Risks (no fixed timelines or outcome guarantees).
-  - H2 हिन्दी सारांश: घुटने बदलने का ऑपरेशन (टोटल नी रिप्लेसमेंट), एक व दोनों घुटनों
-    की जांच, जेल चुंगी देहरादून रोड, ₹100 OPD, आयुष्मान भारत PM-JAY, और भर्ती
-    मरीजों के लिए निःशुल्क भोजन।
-  - H2 Frequently Asked Questions (8–10 PAA-backed Q&As) + CTA strip.
-
---------------------------------------------------------------------------------
-5.3 JSON-LD STRUCTURED DATA (SCHEMA.ORG) PLAN
---------------------------------------------------------------------------------
-Reuse the existing @id entity graph so there are zero conflicting hospital
-definitions across pages:
-  1. MedicalWebPage:
-     - "@id": "{pageUrl}#webpage"
-     - "datePublished", "dateModified" (real edit dates only!)
-     - "lastReviewed": "YYYY-MM-DD"
-     - "reviewedBy": { "@type": "Physician", "@id": ".../doctor/dr-saamarthya-gupta#physician", "name": "Dr. Saamarthya Gupta" }
-     - "about": { "@id": "{pageUrl}#procedure" }
-     - "publisher": { "@id": "https://www.schari.in/#hospital" }
-  2. MedicalProcedure:
-     - "@id": "{pageUrl}#procedure"
-     - "name": "Total Hip Replacement" / "Total Knee Replacement"
-     - "alternateName": ["Total Hip Arthroplasty", ...] / ["TKR", "Total Knee Arthroplasty"]
-     - "procedureType": "SurgicalProcedure"
-     - "bodyLocation": "Hip joint" / "Knee joint"
-     - "preparation", "howPerformed", "followup"
-  3. FAQPage (valid for healthcare websites):
-     - Matches the visible on-page FAQ questions & answers word-for-word.
-  4. BreadcrumbList:
-     - Home -> Orthopaedics & Joint Replacement -> Total Hip/Knee Replacement
-
-
-================================================================================
-SECTION 6: PRICING PRESENTATION, FACT-CHECK LIST & COMPLIANCE
-================================================================================
-
-6.1 How to Present Pricing Transparently (Trust = Higher Conversion)
-1. Above-the-Fold At-a-Glance Strip:
-   Show the 4 confirmed facts immediately so patients trust the page fast:
-     - First OPD Consultation   : Rs. 100
-     - Follow-up (within 7 days): Rs. 50
-     - Ayushman Bharat PM-JAY   : Eligible cashless care
-     - Inpatient Meals          : Free (3 meals/day for every admitted patient)
-     - Surgery Package Estimate : [CONFIRM WITH HOSPITAL ADMIN]
-2. Itemized Inclusions vs Exclusions Table:
-   Explicitly mark every line item as [Included] / [Depends on Package] /
-   [Billed Separately] so families do not fear hidden charges.
-3. Payment-Route Comparison Table (4 columns):
-   Self-Pay | Private Health Insurance (Cashless TPA) | Ayushman Bharat PM-JAY
-   (Show: Documents needed, Who decides approval, Upgrade/top-up rule, Meals.)
-4. Written Estimate Rule:
-   State clearly: "An exact, itemised written estimate is provided after an OPD
-   examination and X-ray review by the orthopaedic surgeon. Coverage, approval,
-   and payable amounts under insurance or PM-JAY are decided by the insurer or
-   scheme authority."
-
-6.2 Pre-Publishing Hospital Admin Fact-Check List
-Confirm ALL of these before removing placeholders and publishing:
-  [ ] Verified self-pay package range for Total Hip Replacement (cemented /
-      uncemented) by room category (General Ward vs Private).
-  [ ] Verified self-pay package range for Total Knee Replacement — Unilateral
-      (1 knee) and Bilateral (both knees) — by room category.
-  [ ] Exact list of what IS included vs excluded (implant brand/tier, OT,
-      blood units, ICU if needed, pre-op tests, post-op physiotherapy, meds).
-  [ ] Current list of empanelled health insurers and TPAs.
-  [ ] Exact Ayushman Bharat PM-JAY desk phone number, hours, and location.
-  [ ] Medical registration numbers for Dr. Saamarthya Gupta & Dr. Himanshu Verma.
-  [ ] Confirmation of exact OPD hours for both orthopaedic surgeons.
-  [ ] Real, non-stock photographs of OT, inpatient ward, digital X-ray, and
-      physiotherapy area (do not use stock/copied images).
-
-6.3 Non-Negotiable Compliance Checklist (NMC + AGENTS.md)
-  [x] No patient testimonials, ratings, or quotes on either page.
-  [x] No "Lead Surgeon", "Chief Surgeon", or promotional badges.
-  [x] No superlatives ("best", "#1", "top", "cheapest", "most affordable").
-  [x] No guaranteed outcomes, pain-free promises, fixed recovery/discharge
-      timelines, or fixed insurer approval times.
-  [x] No keyword-stuffed lists or hidden text.
-  [x] Use "Saharanpur Charitable Hospital" / "Charitable Hospital" in visible
-      patient-facing copy (not "SCHARI").
-  [x] Always write "Jail Chungi, Dehradun Road" (never bare road name alone).
-  [x] Every SEO title strictly under 70 characters; meta description <= 155 chars.
-  [x] Every medical disclaimer visible: general information, not medical advice.
-
-
-================================================================================
-SECTION 7: CONTENT STRATEGY FOR BOTH SEO & GEO (AI SEARCH CITATIONS)
-================================================================================
-
-1. Write "Citable Passages" (130–180 words per key H2):
-   Google AI Overviews, ChatGPT, Perplexity, and Gemini prefer self-contained,
-   fact-dense answers written in plain language immediately beneath a question
-   H2. Example pattern:
-     H2: How Much Does Total Knee Replacement Cost in Saharanpur?
-     [First sentence gives the direct answer + hospital name + location + key
-      determinants + Rs. 100 OPD / Ayushman PM-JAY / free meals fact, followed
-      by a clean HTML <table>.]
-2. Use Real HTML Tables (Not Images of Tables):
-   Both Google and AI models parse <table><tr><th><td> reliably for featured
-   snippets and cost comparisons.
-3. Add Visible Authorship, Review Date & Credentials:
-   Display "Medically reviewed by Dr. Saamarthya Gupta (MBBS, MS Orthopaedics,
-   FIJR)" + real "Last updated" date at the top or bottom of each page.
-4. Keep a Crisp Hindi Summary ("हिन्दी सारांश"):
-   Captures regional Hindi/Hinglish and voice searches across Saharanpur.
-5. Core Web Vitals & Mobile Experience:
-   - Use next/image with proper `sizes`, width/height, and descriptive alt text
-     (e.g., alt="Digital X-ray room at Saharanpur Charitable Hospital,
-     Jail Chungi, Dehradun Road").
-   - Only mark the hero/above-fold image `priority`; lazy-load everything below.
-   - Ensure tables scroll horizontally cleanly on 360px mobile screens
-     (`overflow-x-auto`) with zero page-level horizontal overflow.
-   - Keep `MobileBottomBar` clearance so footer/CTAs stay clickable.
-
-
-================================================================================
-SECTION 8: INTERNAL LINKING ARCHITECTURE (EXACT ROUTES IN THIS CODEBASE)
-================================================================================
-
-8.1 Incoming Links -> Joint Replacement Cost Pages (Use Varied Natural Anchors)
-  - /services/Orthopaedics
-      Add prominent procedure cards linking to:
-        -> /procedure/total-hip-replacement  ("Total hip replacement surgery and cost guide")
-        -> /procedure/total-knee-replacement ("Total knee replacement surgery and cost guide")
-  - /services/Orthopaedics/knee-pain-arthritis
-      Contextual paragraph link -> /procedure/total-knee-replacement
-        (anchor: "total knee replacement surgery and cost details")
-  - /services/Orthopaedics/hip-shoulder-pain
-      Contextual paragraph link -> /procedure/total-hip-replacement
-        (anchor: "total hip replacement surgery and cost guide")
-  - /procedure/partial-knee-replacement
-      Comparison section link <-> /procedure/total-knee-replacement
-        (anchor: "total knee replacement options and cost")
-  - /doctor/dr-saamarthya-gupta & /doctor/dr-himanshu-verma
-      "Procedures & Cost Guides" list -> both THR & TKR pages
-  - /blog/* (arthritis, knee pain, AVN, Ayushman Bharat articles)
-      One natural contextual link per relevant article -> matching cost page.
-  - /services/Orthopaedics + / (homepage Services card) -> keep hub accessible in
-    2 clicks from the homepage.
-
-8.2 Outgoing Links <- Joint Replacement Cost Pages
-  - -> /book-appointment           (Book Rs. 100 OPD evaluation)
-  - -> /doctor/dr-saamarthya-gupta (Surgeon profile, qualifications, OPD hours)
-  - -> /doctor/dr-himanshu-verma   (Surgeon profile, qualifications, OPD hours)
-  - -> /services/Orthopaedics       (Full Orthopaedic department hub)
-  - -> /services/Orthopaedics/knee-pain-arthritis (from TKR page)
-  - -> /services/Orthopaedics/hip-shoulder-pain   (from THR page)
-  - -> /procedure/partial-knee-replacement       (from TKR page)
-  - -> THR <-> TKR cross-link ("Related Joint Replacement Cost Guide")
-  - -> /contact (Jail Chungi, Dehradun Road map & directions)
-  - -> /insurance (when published — cashless TPA & Ayushman Bharat hub)
-
-
-================================================================================
-SECTION 9: KEEPING CONTENT FRESH, ACCURATE & MEASURING ROI
-================================================================================
-
-9.1 Real-Change Freshness Cadence (Never Fake-Bump Dates)
-  - Quarterly (every 3 months):
-      Check Google Search Console queries for both URLs. Add 1–2 genuinely new
-      patient questions to the FAQ section whenever searchers ask something the
-      page does not yet answer clearly.
-  - Semi-Annually OR Immediately on Tariff / Scheme Change:
-      Re-verify self-pay package ranges, implant options, Ayushman Bharat PM-JAY
-      package coverage rules, ward tariffs, and the empanelled insurer/TPA list.
-      Update the visible "Last reviewed" date and JSON-LD `dateModified` ONLY
-      when real content changes.
-  - Annually:
-      Clinical accuracy review by Dr. Saamarthya Gupta (MBBS, MS, FIJR) and
-      verification of OPD timings, phone numbers, and facilities photos.
-
-9.2 KPIs to Track (First 90–180 Days After Launch)
-  - GSC Impressions & Avg Position for:
-      * "total hip replacement cost in saharanpur" / "hip replacement cost..."
-      * "total knee replacement cost in saharanpur" / "knee replacement cost..."
-      * "ayushman bharat knee/hip replacement saharanpur"
-  - GSC Click-Through Rate (CTR) on those pages (target steady lift after
-    richer titles, <155-char descriptions, and FAQPage schema go live).
-  - Conversion actions (use existing PhoneClickTracker + GTM):
-      * Phone clicks (+91 89288 72030) from these two URLs
-      * WhatsApp clicks from these two URLs
-      * /book-appointment submissions originating from these two URLs
-  - Qualitative check: Run your top 5 queries in Google AI Overviews / Gemini /
-    ChatGPT / Perplexity quarterly to verify whether Saharanpur Charitable
-    Hospital is cited accurately with the right address, Rs. 100 OPD, Ayushman
-    PM-JAY, and free meals facts.
-
-================================================================================
-END OF PLAN — Next step once approved: confirm [CONFIRM WITH HOSPITAL ADMIN]
-pricing/TPA facts, then upgrade data/procedure.ts + app/procedure/[slug]/page.tsx
-with structured pricing tables, Hindi summary, and FAQPage/MedicalProcedure schema.
-================================================================================
+# Current Keyword and Search-Intent Analysis
+
+## Scope and method
+
+This analysis uses only the existing code and data in this repository. No external pages, keyword tools, analytics, or search results were consulted. The requested literal paths `services/select/page.tsx` and `doctor/select/page.tsx` do not exist; the pages are rendered by the dynamic routes `app/services/[slug]/page.tsx` and `app/doctor/[slug]/page.tsx`. Their content comes primarily from `data/servicesData.ts`, `data/doctors.ts`, and `data/procedure.ts`.
+
+There are no populated keyword lists for these pages: the Orthopaedics service and its five condition records have `keywords: []`, and the doctor data type has no keyword field. Accordingly, “primary” and “secondary” below mean phrases inferred from the actual titles, headings, descriptions, FAQs, and procedure labels. Potential queries are examples constructed from those phrases; they are not measured rankings, volumes, or demand estimates.
+
+The code spells the first doctor's name **Dr. Saamarthya Gupta**. This analysis uses the spelling present in the page data.
+
+## 1. Orthopaedic Services page
+
+**Page name:** Orthopaedics and Joint Replacement  
+**Page path:** `/services/orthopaedics`  
+**Source:** `app/services/[slug]/page.tsx`, `data/servicesData.ts`, and the service section components in `components/(notSure)/`.
+
+### Existing content
+
+- **SEO title:** “Orthopaedic Hospital in Saharanpur – Knee, Hip & Fracture Care”
+- **H1:** “Orthopaedic Hospital in Saharanpur”
+- **Hero:** “Bone, Joint & Spine Care”; short department introduction; highlights for first and follow-up OPD fees, morning/evening OPD times, and in-house digital X-ray; appointment and telephone actions.
+- **Facilities and visit details:** consultant times, in-house digital X-ray and pathology, operating theatres, physiotherapy support, hospital location, and a Hindi summary of orthopaedic conditions, consultants, and OPD information.
+- **Consultants section:** Dr Saamarthya Gupta and Dr Himanshu Verma, with profile links, experience/qualification details, OPD times, condition lists, and clinical-service lists.
+- **Conditions section:** five linked summary cards:
+  1. Knee Pain & Osteoarthritis
+  2. Ligament Tears (ACL/PCL) & Sports Injuries
+  3. Fractures & Trauma
+  4. Back Pain & Sciatica
+  5. Hip & Shoulder Joint Pain
+- **Cross-department context:** pre-surgical diabetes and blood-pressure checks are linked to General Medicine.
+- **Other departments:** cards link to the hospital's other service departments.
+- **FAQs:** appointment requirements, Ayushman Bharat coverage for knee replacement, X-ray availability, consultant names and OPD hours, and orthopaedic consultation fees.
+
+The five cards on this department page show each condition's title and short description. Their detailed symptoms, diagnosis, treatment content, and condition-specific FAQs are on the separate condition routes, not expanded in the department-page body. The data also contains `why` and `steps` fields, but the current department route does not render those fields.
+
+### Primary keywords
+
+- Orthopaedic hospital in Saharanpur
+- Orthopaedics and joint replacement
+- Orthopaedic care in Saharanpur
+- Bone, joint and spine care
+
+These are inferred from the SEO title, H1, subtitle, and department description.
+
+### Secondary keywords
+
+- Knee pain and osteoarthritis
+- Knee arthritis and knee replacement
+- ACL/PCL ligament tears and sports injuries
+- Meniscus injuries
+- Fractures, fracture trauma and fracture fixation
+- Back pain, slipped disc and sciatica
+- Hip pain, shoulder pain and joint stiffness
+- Orthopaedic doctor/specialist in Saharanpur
+- Digital X-ray, physiotherapy and pathology
+- Orthopaedic OPD, consultation fee and opening times
+- Ayushman Bharat / PM-JAY joint replacement
+
+### Procedure-related keywords
+
+The department description, doctor cards, tags, and FAQs include joint replacement, total and partial knee replacement, hip replacement, arthroscopy, fracture fixation, joint injections/PRP, and post-surgical rehabilitation. The two consultant cards display each doctor's listed clinical services (up to six per doctor). The condition cards reinforce the five condition clusters through their titles and short descriptions; the detailed treatment content belongs to the linked condition routes.
+
+### Navigational keywords
+
+- Orthopaedics at Saharanpur Charitable Hospital
+- Orthopaedic consultants at Saharanpur Charitable Hospital
+- Dr Saamarthya Gupta / Dr Himanshu Verma at the hospital
+- Orthopaedic OPD hours, hospital location, phone number, appointment
+- Orthopaedics department and links to its condition pages
+
+### Search intent
+
+- **Overall:** local service discovery with commercial and transactional intent, supported by condition-level information.
+- **Informational:** the condition cards signal topics such as knee arthritis, ligament injury, fractures, sciatica, and joint pain; their linked pages provide the fuller explanatory content.
+- **Commercial investigation:** fees, diagnostic/facility details, consultant availability, procedure options, and PM-JAY coverage.
+- **Transactional:** appointment booking, calling the hospital, and visiting the OPD.
+- **Navigational:** locating the department, its named consultants, and linked condition pages.
+
+### Potential search queries
+
+- “orthopaedic hospital in Saharanpur”
+- “orthopaedics and joint replacement Saharanpur”
+- “knee pain and osteoarthritis treatment Saharanpur”
+- “ACL or PCL ligament injury doctor Saharanpur”
+- “fracture and orthopaedic trauma care Saharanpur”
+- “back pain and sciatica orthopaedic doctor Saharanpur”
+- “hip or shoulder joint pain specialist Saharanpur”
+- “knee replacement consultation Saharanpur”
+- “orthopaedic OPD timings and fees Saharanpur”
+- “is knee replacement covered by Ayushman Bharat at Saharanpur Charitable Hospital”
+
+### Ranking opportunities based on existing content
+
+The title and H1 directly cover the local department query. The five condition cards establish distinct condition clusters, while consultant names, location, times, fees, facilities, and FAQs provide local and visit-related context. The linked condition routes provide more specific informational topics beneath the main department page. These are content-to-query alignments, not measured ranking positions.
+
+## 2. Dr Saamarthya Gupta doctor page
+
+**Page name:** Dr Saamarthya Gupta — Orthopaedic Surgeon  
+**Page path:** `/doctor/dr-saamarthya-gupta`  
+**Source:** `app/doctor/[slug]/page.tsx`, `components/(doctors)/DoctorDisclaimer.tsx`, `components/(doctors)/DoctorFaq.tsx`, `data/doctors.ts`, and `data/procedure.ts`.
+
+### Existing content
+
+- **SEO title:** “Dr. Saamarthya Gupta | Orthopaedic Surgeon in Saharanpur”
+- **Meta description:** consultation with Dr Gupta for knee, hip, and fracture care; morning OPD and first-visit fee.
+- **Profile header:** name, orthopaedic surgeon role, portrait, surgical-experience statement, languages, and medical registration number.
+- **About:** qualifications; adult bone and joint conditions; osteoarthritis, knee/hip pain, ligament injuries, fractures, trauma, spine-related and sciatic back pain; treatment options; individual procedure assessment; morning OPD and fees.
+- **Qualifications and professional background:** degrees/certification, surgical experience, department/specialisation, and registration details.
+- **Conditions treated:** six listed clinical areas.
+- **Procedures and clinical services:** six listed services, plus linked detailed procedure-guide cards.
+- **Hospital connection:** link to the Orthopaedics and Joint Replacement department.
+- **Contact and conversion information:** hospital name/address, email, phone, OPD fee and hours, appointment, telephone, WhatsApp, directions, and link to all doctors.
+- **Media and guidance:** doctor video and medical-information disclaimer.
+- **FAQs:** seven questions covering qualifications, conditions, joint replacement/fractures, OPD and fees, documents to bring, Ayushman Bharat, and appointments.
+
+### Primary keywords
+
+- Dr Saamarthya Gupta
+- Orthopaedic Surgeon in Saharanpur
+- Consult Dr Saamarthya Gupta
+- Dr Saamarthya Gupta at Saharanpur Charitable Hospital
+
+The name and local specialty phrase appear in the page title, role, profile copy, and FAQs.
+
+### Secondary keywords
+
+- Knee pain, knee osteoarthritis and knee arthritis
+- Hip pain and hip replacement
+- ACL/PCL ligament tears
+- Bone fractures, complex trauma and fracture fixation
+- Spine-related pain and sciatica
+- Joint stiffness and bursitis
+- Arthroscopic joint surgery
+- Orthopaedic consultation, morning OPD, timings and fees
+- Medical qualifications, registration, Hindi and English
+
+### Procedure-related keywords
+
+The page's direct “Procedures & Clinical Services” list contains:
+
+- Total and partial knee replacement
+- Hip replacement surgery
+- Arthroscopic joint surgery
+- Trauma and fracture fixation
+- Joint injections and PRP therapy
+- Post-surgical rehabilitation
+
+The profile also displays 27 detailed orthopaedic procedure-guide links. The same 27 guides are attached to Dr Himanshu Verma's page by the current procedure-to-doctor mapping; the shared list is recorded under his page below.
+
+### Navigational keywords
+
+- Dr Saamarthya Gupta
+- Dr Saamarthya Gupta, Orthopaedic Surgeon
+- Dr Saamarthya Gupta at Saharanpur Charitable Hospital
+- Orthopaedics and Joint Replacement department
+- Dr Gupta OPD / morning consultation
+- Hospital address, telephone, appointment, WhatsApp, directions
+
+### Search intent
+
+- **Navigational:** find the named doctor, his hospital profile, department, location, and contact options.
+- **Informational:** review qualifications, stated experience, conditions, treatment scope, and procedure guides.
+- **Commercial investigation:** compare listed treatment options, consultation cost, availability, and hospital location.
+- **Transactional:** book an OPD appointment, call, message, request directions, or visit during the listed morning hours.
+
+### Potential search queries
+
+- “Dr Saamarthya Gupta orthopaedic surgeon Saharanpur”
+- “Dr Saamarthya Gupta knee pain consultation”
+- “Dr Saamarthya Gupta knee replacement”
+- “Dr Saamarthya Gupta hip replacement”
+- “Dr Saamarthya Gupta ACL/PCL ligament injury”
+- “Dr Saamarthya Gupta fracture treatment Saharanpur”
+- “Dr Saamarthya Gupta arthroscopy”
+- “Dr Saamarthya Gupta OPD timing and consultation fee”
+- “Dr Saamarthya Gupta appointment Saharanpur Charitable Hospital”
+- “total knee replacement for advanced knee arthritis Saharanpur”
+- “fracture fixation and orthopaedic trauma Saharanpur”
+
+### Ranking opportunities based on existing content
+
+The profile pairs the doctor's name with the local specialty in its title and body. Its condition list and procedure list create specific associations with joint replacement, trauma, arthroscopy, and rehabilitation. The linked procedure guides extend the profile's subject coverage to named procedures and injury types. The FAQs and contact panel cover question-led and appointment-oriented wording. These are content-to-query alignments, not measured ranking positions.
+
+## 3. Dr Himanshu Verma doctor page
+
+**Page name:** Dr Himanshu Verma — Orthopaedic Surgeon  
+**Page path:** `/doctor/dr-himanshu-verma`  
+**Source:** `app/doctor/[slug]/page.tsx`, `components/(doctors)/DoctorDisclaimer.tsx`, `components/(doctors)/DoctorFaq.tsx`, `data/doctors.ts`, and `data/procedure.ts`.
+
+### Existing content
+
+- **SEO title:** “Dr. Himanshu Verma | Orthopaedic Surgeon in Saharanpur”
+- **Meta description:** consultation with Dr Verma for trauma and joint care; evening OPD and first-visit fee.
+- **Profile header:** name, visiting-consultant role, Orthopaedics and Joint Replacement specialty, portrait, experience statement, and languages.
+- **About:** qualifications and experience; trauma care, joint replacement, arthroscopy, deformity correction, pelvic and acetabular surgery; evening OPD and fees.
+- **Qualifications and professional background:** degrees, clinical-practice experience, and department/specialisation. The profile data has no registration number for this doctor, so no registration-number field is displayed.
+- **Conditions treated:** seven listed clinical areas.
+- **Procedures and clinical services:** eight listed services, plus the same 27 linked detailed orthopaedic procedure-guide cards displayed on Dr Gupta's page.
+- **Hospital connection:** link to the Orthopaedics and Joint Replacement department.
+- **Contact and conversion information:** hospital name/address, email, phone, OPD fee and evening hours, appointment, telephone, WhatsApp, directions, and link to all doctors.
+- **Media and guidance:** doctor video and medical-information disclaimer.
+- **FAQs:** five questions covering qualifications/experience, knee and hip replacement, OPD and fees, orthopaedic conditions, and appointments.
+
+### Primary keywords
+
+- Dr Himanshu Verma
+- Orthopaedic Surgeon in Saharanpur
+- Dr Himanshu Verma trauma care
+- Dr Himanshu Verma joint care
+
+### Secondary keywords
+
+- Bone fractures and complex trauma
+- Knee and hip joint pain
+- Joint stiffness and mobility problems
+- Shoulder and wrist conditions
+- Spine-related conditions
+- Orthopaedic deformities
+- Pelvic and acetabular injuries
+- Evening orthopaedic OPD and consultation fee
+- Orthopaedics and Joint Replacement
+- Medical qualifications, Hindi and English
+
+### Procedure-related keywords
+
+The page's direct “Procedures & Clinical Services” list contains:
+
+- Total and partial knee replacement
+- Hip replacement surgery
+- Arthroscopic joint surgery
+- Hand and wrist surgery
+- Shoulder replacement surgery
+- Pelvic and acetabular surgery
+- Trauma and fracture management
+- Spine surgery
+
+The profile also displays the following 27 detailed orthopaedic procedure-guide links, shared with Dr Gupta:
+
+1. Above-elbow Full Plaster for Arm Fractures in Saharanpur
+2. Above-knee Plaster Cast for Leg and Knee Injuries
+3. Diagnostic Arthroscopy for Unexplained Joint Problems
+4. Keyhole Arthroscopy for Joint Treatment
+5. Joint Aspiration and Intra-articular Injection in Saharanpur
+6. Colles Wrist Fracture Cast and Forearm Immobilisation
+7. Below-knee Plaster Cast for Ankle and Foot Injuries
+8. Bone Grafting for Fracture Healing and Bone Defects
+9. Closed Reduction for a Dislocated Joint
+10. Closed Fracture Reduction with Plaster of Paris
+11. Laminectomy and Disc Excision for Nerve Compression
+12. Multiple Screw or Pin Fixation for Femoral Neck Fractures
+13. Nail and Plate Fixation for Femoral Neck Fractures
+14. Open Surgery and Fixation for Finger or Toe Fractures
+15. Open Reduction and Internal Fixation for Long Bone Fractures
+16. Partial Hip Replacement for Femoral Neck Fracture
+17. Removal of Orthopaedic Nails, Wires, and Screws
+18. Plate Removal After Fracture Healing
+19. Skeletal Traction for Fracture Alignment
+20. Skin Traction for Temporary Limb Alignment
+21. Knee and Ankle Strapping for Ligament Sprains
+22. Tendon Repair or Lengthening for Injury and Tightness
+23. Tension Band Wiring for Patella and Olecranon Fractures
+24. Total Hip Replacement in Saharanpur
+25. Total Knee Replacement for Advanced Knee Arthritis
+26. Shoulder Replacement for Severe Shoulder Arthritis
+27. Partial Knee Replacement for Single-Compartment Knee Arthritis
+
+One linked guide uses the existing slug `removal-orthopedic-plates`.
+
+### Navigational keywords
+
+- Dr Himanshu Verma
+- Dr Himanshu Verma, Orthopaedic Surgeon
+- Dr Himanshu Verma at Saharanpur Charitable Hospital
+- Orthopaedics and Joint Replacement department
+- Dr Verma evening OPD / consultation
+- Hospital address, telephone, appointment, WhatsApp, directions
+
+### Search intent
+
+- **Navigational:** find the named doctor, hospital profile, department, location, and contact options.
+- **Informational:** review the listed conditions, qualifications, experience, treatment areas, and linked procedure guides.
+- **Commercial investigation:** consider the doctor's listed joint, trauma, deformity, pelvic, and spine services alongside consultation cost and availability.
+- **Transactional:** book an appointment, call, message, request directions, or visit during the listed evening hours.
+
+### Potential search queries
+
+- “Dr Himanshu Verma orthopaedic surgeon Saharanpur”
+- “Dr Himanshu Verma trauma care Saharanpur”
+- “Dr Himanshu Verma joint replacement”
+- “Dr Himanshu Verma knee or hip replacement”
+- “Dr Himanshu Verma arthroscopy”
+- “Dr Himanshu Verma pelvic and acetabular surgery”
+- “Dr Himanshu Verma spine surgery”
+- “Dr Himanshu Verma evening OPD timing and fee”
+- “Dr Himanshu Verma appointment Saharanpur Charitable Hospital”
+- “femoral neck fracture fixation Saharanpur”
+- “partial hip replacement for femoral neck fracture”
+- “shoulder replacement for severe shoulder arthritis”
+
+### Ranking opportunities based on existing content
+
+The profile connects the named doctor and local specialty with trauma and joint-care phrases in its title, description, profile, conditions, and FAQs. The procedure list adds joint replacement, arthroscopy, hand/wrist, shoulder, pelvic/acetabular, trauma, and spine clusters. The 27 shared guide cards add procedure-specific and fracture-care topics. The OPD and contact details serve location- and appointment-led searches. These are content-to-query alignments, not measured ranking positions.

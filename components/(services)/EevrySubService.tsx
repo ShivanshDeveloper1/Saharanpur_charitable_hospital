@@ -8,6 +8,7 @@ import { ArrowRight, Clock, Plus } from "lucide-react";
 import type {
   ServiceItem as Service,
   ProblemItem as Problem,
+  ProblemContent,
 } from "@/data/servicesData";
 import type { Doctor } from "@/data/doctors";
 import { Reveal } from "@/components/(notSure)/ServiceMotion";
@@ -70,6 +71,35 @@ function formatDoctorTimings(timings?: Doctor["opdTimings"]): string {
   ]
     .filter(Boolean)
     .join(" · ");
+}
+
+function renderBodyWithLinks(
+  body: string,
+  inlineLinks?: ProblemContent["inlineLinks"]
+): React.ReactNode {
+  if (!inlineLinks || inlineLinks.length === 0) return body;
+
+  const escaped = inlineLinks
+    .map((link) => link.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .filter(Boolean);
+  if (escaped.length === 0) return body;
+
+  const pattern = new RegExp(`(${escaped.join("|")})`, "g");
+  const linkMap = new Map(inlineLinks.map((link) => [link.text, link.href]));
+
+  return body.split(pattern).map((part, idx) => {
+    const href = linkMap.get(part);
+    if (!href) return <React.Fragment key={idx}>{part}</React.Fragment>;
+    return (
+      <Link
+        key={idx}
+        href={href}
+        className="font-semibold text-medical-line underline decoration-medical-line/60 underline-offset-2 transition-colors hover:text-primary-dark hover:decoration-primary-dark"
+      >
+        {part}
+      </Link>
+    );
+  });
 }
 
 export default function SpecialtyPage({
@@ -277,7 +307,7 @@ export default function SpecialtyPage({
                           {section.heading}
                         </h3>
                         <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-                          {section.body}
+                          {renderBodyWithLinks(section.body, section.inlineLinks)}
                         </p>
                       </div>
                     </div>
