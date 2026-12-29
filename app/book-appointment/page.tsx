@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
 import AppointmentBookingClient from '@/components/(booking)/AppointmentBookingClient';
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in').replace(/\/+$/, '');
+const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.schari.in')
+  .trim()
+  .replace(/\/+$/, '');
+const SITE =
+  process.env.NODE_ENV === 'production' && /localhost|127\.0\.0\.1/i.test(RAW_SITE_URL)
+    ? 'https://www.schari.in'
+    : RAW_SITE_URL;
 const HOSPITAL_NAME = 'Saharanpur Charitable Hospital And Research Institute';
-const GOOGLE_MAPS_LINK = 'https://share.google/UxFLqflDo4IQGqR4S';
+const GOOGLE_MAPS_LINK = 'https://share.google/7fMJH3nHPoza07jYj';
 const PHONE = '+91 89288 72030';
 const EMAIL = 'saharanpurcharitablehospital@gmail.com';
 
@@ -12,15 +18,10 @@ export const metadata: Metadata = {
   description:
     'Book an OPD slot online at Saharanpur Charitable Hospital, Jail Chungi, Dehradun Road. 5 departments, ₹100 first visit, ₹50 follow-up within 7 days.',
   keywords: [
-    'online doctor appointment booking Saharanpur',
-    'hospital appointment booking in Saharanpur',
     'book doctor appointment online Saharanpur',
-    'OPD appointment booking Saharanpur Uttar Pradesh',
-    'online OPD slot booking Saharanpur Charitable Hospital',
-    'orthopedic gynaecology Paediatrics appointment Saharanpur',
-    'general physician surgery OPD booking Saharanpur',
+    'hospital OPD appointment booking Saharanpur',
+    'orthopaedic gynaecology paediatrics appointment Saharanpur',
     'SCHARI hospital appointment Saharanpur',
-    'doctor appointment',
   ],
   alternates: {
     canonical: `${SITE}/book-appointment`,
@@ -71,6 +72,9 @@ export default function BookAppointmentPage() {
         about: {
           '@id': `${SITE}/#hospital`,
         },
+        breadcrumb: {
+          '@id': `${SITE}/book-appointment#breadcrumb`,
+        },
       },
       {
         '@type': ['Hospital', 'EmergencyService'],
@@ -84,6 +88,7 @@ export default function BookAppointmentPage() {
         email: EMAIL,
         priceRange: '₹50 - ₹100',
         hasMap: GOOGLE_MAPS_LINK,
+        sameAs: [GOOGLE_MAPS_LINK],
         geo: {
           '@type': 'GeoCoordinates',
           latitude: 29.9651914,
@@ -115,16 +120,102 @@ export default function BookAppointmentPage() {
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '09:00',
-            closes: '21:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Sunday'],
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
             opens: '00:00',
             closes: '23:59',
-            description: 'Emergency Services 24/7',
+            description: 'Hospital, emergency, and surgical services open 24/7',
+          },
+        ],
+        department: [
+          {
+            '@type': 'MedicalClinic',
+            name: 'Orthopaedics OPD',
+            url: `${SITE}/services/orthopaedics`,
+            medicalSpecialty: 'Orthopedic',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '11:00',
+                closes: '14:00',
+              },
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '17:00',
+                closes: '19:00',
+              },
+            ],
+          },
+          {
+            '@type': 'MedicalClinic',
+            name: 'Gynaecology OPD',
+            url: `${SITE}/services/gynaecology`,
+            medicalSpecialty: 'Gynecologic',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '11:00',
+                closes: '18:00',
+              },
+            ],
+          },
+          {
+            '@type': 'MedicalClinic',
+            name: 'Paediatrics OPD',
+            url: `${SITE}/services/paediatrics`,
+            medicalSpecialty: 'Pediatric',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '11:00',
+                closes: '13:00',
+              },
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '18:00',
+                closes: '19:00',
+              },
+            ],
+          },
+          {
+            '@type': 'MedicalClinic',
+            name: 'General Medicine OPD',
+            url: `${SITE}/services/general-physician`,
+            medicalSpecialty: 'InternalMedicine',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '11:00',
+                closes: '14:00',
+              },
+            ],
+          },
+          {
+            '@type': 'MedicalClinic',
+            name: 'General Surgery OPD',
+            url: `${SITE}/services/general-surgery`,
+            medicalSpecialty: 'Surgical',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                opens: '16:00',
+                closes: '18:00',
+              },
+            ],
           },
         ],
         areaServed: [
@@ -147,6 +238,8 @@ export default function BookAppointmentPage() {
       },
       {
         '@type': 'BreadcrumbList',
+        '@id': `${SITE}/book-appointment#breadcrumb`,
+        name: 'Book Appointment Breadcrumb',
         itemListElement: [
           {
             '@type': 'ListItem',
@@ -194,7 +287,7 @@ export default function BookAppointmentPage() {
             name: 'Where is Saharanpur Charitable Hospital located and what are the OPD timings?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Saharanpur Charitable Hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). Routine OPD consultations operate Monday through Saturday during morning and evening shifts. Emergency services and trauma care are open 24/7 every day.',
+              text: 'Saharanpur Charitable Hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). Hospital, emergency, and surgical services are open 24/7. Regular OPDs run Monday to Saturday (closed on Sunday): Orthopaedics 11:00–14:00 and 17:00–19:00, Gynaecology 11:00–18:00, Paediatrics 11:00–13:00 and 18:00–19:00, General Medicine 11:00–14:00, and General Surgery 16:00–18:00.',
             },
           },
         ],

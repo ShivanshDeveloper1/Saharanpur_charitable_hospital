@@ -204,7 +204,7 @@ const BOOKING_FAQS = [
   {
     question: 'Where is Saharanpur Charitable Hospital located and what are the OPD timings?',
     answer:
-      'Saharanpur Charitable Hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). Routine OPD consultations operate Monday through Saturday during morning and evening shifts. Emergency services and trauma care are open 24/7 every day.',
+      'Saharanpur Charitable Hospital is located at Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur, Uttar Pradesh (PIN: 247001). Hospital, emergency, and surgical services are open 24/7. Regular OPDs run Monday to Saturday (closed on Sunday): Orthopaedics 11:00–14:00 and 17:00–19:00, Gynaecology 11:00–18:00, Paediatrics 11:00–13:00 and 18:00–19:00, General Medicine 11:00–14:00, and General Surgery 16:00–18:00.',
   },
 ];
 
@@ -422,46 +422,46 @@ export default function AppointmentBookingClient() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20">
       {/* 1. COMPACT, HIGH-CLARITY HERO BANNER */}
-      <section className="relative bg-primary-dark text-text-light pt-10 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/10">
+      <section className="relative bg-primary-dark text-text-light pt-10 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-primary-border">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[var(--color-medical-blue)]">
-                <Sparkles className="h-3.5 w-3.5 text-accent-red" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary-border bg-primary-surface px-3.5 py-1 type-label text-medical-blue">
+                <Sparkles className="h-3.5 w-3.5 text-accent-red shrink-0" />
                 <span>Instant Online OPD Slot Booking • Jail Chungi, Saharanpur</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h1 className="type-h1 text-text-light">
                 Book Doctor Appointment Online in Saharanpur
               </h1>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Online OPD appointment booking with senior specialists at Saharanpur Charitable Hospital across Orthopaedics, General Medicine, Gynaecology, Paediatrics, and General Surgery. Select your doctor, choose a convenient 2-hour OPD slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
+              <p className="type-body text-text-light/85">
+                Online OPD appointment booking with specialists at Saharanpur Charitable Hospital across Orthopaedics, General Medicine, Gynaecology, Paediatrics, and General Surgery. Select your doctor, choose a convenient 2-hour OPD slot, and receive your digital appointment slip instantly. Pay ₹100 at the hospital reception.
               </p>
             </div>
 
             {/* Key Fee & Emergency Pill Box */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-              <div className="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur-xs">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-medical-blue)]">
+              <div className="rounded-2xl border border-primary-border bg-primary-surface px-4 py-3">
+                <span className="block type-label text-medical-blue">
                   First Visit OPD
                 </span>
-                <span className="text-2xl font-extrabold text-white">₹100</span>
+                <span className="type-h2 text-text-light">₹100</span>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur-xs">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              <div className="rounded-2xl border border-primary-border bg-primary-surface px-4 py-3">
+                <span className="block type-label text-medical-blue">
                   7-Day Follow-Up
                 </span>
-                <span className="text-2xl font-extrabold text-white">₹50</span>
+                <span className="type-h2 text-text-light">₹50</span>
               </div>
               <a
                 href="tel:+918928872030"
-                className="rounded-2xl bg-accent-red hover:bg-rose-700 transition px-4 py-3 text-white shadow-lg flex items-center gap-2.5"
+                className="rounded-2xl bg-accent-red hover:bg-accent-red/90 transition px-4 py-3 text-text-light shadow-lg flex items-center gap-2.5"
               >
                 <Phone className="h-5 w-5 shrink-0" />
                 <div>
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/90">
+                  <span className="block type-label text-text-light/90">
                     24/7 Emergency
                   </span>
-                  <span className="text-xs sm:text-sm font-extrabold">+91 89288 72030</span>
+                  <span className="type-small font-bold text-text-light">+91 89288 72030</span>
                 </div>
               </a>
             </div>
@@ -471,13 +471,13 @@ export default function AppointmentBookingClient() {
 
       {/* MAIN CONTAINER */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-10">
-        {/* 2. FILTER BAR: SPECIALTY TABS + COMMON SYMPTOM CHIPS */}
-        <div className="rounded-2xl border border-slate-200 bg-surface p-5 sm:p-6 shadow-lg space-y-5">
+        {/* 2. FILTER BAR: SPECIALTY TABS */}
+        <div className="rounded-2xl border border-medical-line/20 bg-surface p-5 sm:p-6 shadow-lg space-y-5">
           {/* Specialty Filter Row */}
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-                <Stethoscope className="h-3.5 w-3.5 text-accent-red" />
+              <span className="type-label text-text-muted flex items-center gap-1.5">
+                <Stethoscope className="h-3.5 w-3.5 text-accent-red shrink-0" />
                 <span>Step 1: Filter by Medical Department</span>
               </span>
               {selectedDepartment !== 'all' && (
@@ -487,7 +487,7 @@ export default function AppointmentBookingClient() {
                     setSelectedDepartment('all');
                     setSelectedSymptom(null);
                   }}
-                  className="text-xs font-semibold text-accent-red hover:underline cursor-pointer"
+                  className="type-small font-semibold text-accent-red hover:underline cursor-pointer"
                 >
                   Show All {doctorsData.length} Doctors
                 </button>
@@ -511,52 +511,18 @@ export default function AppointmentBookingClient() {
                     }}
                     className={`flex flex-col items-start rounded-xl border p-3 text-left transition cursor-pointer ${
                       isActive
-                        ? 'border-accent-red bg-primary-dark text-white shadow-md'
-                        : 'border-slate-200 bg-background text-text-dark hover:border-slate-300 hover:bg-slate-100/70'
+                        ? 'border-accent-red bg-primary-dark text-text-light shadow-md'
+                        : 'border-medical-line/20 bg-background text-text-dark hover:border-medical-line/40 hover:bg-medical-blue/30'
                     }`}
                   >
-                    <span className="text-xs sm:text-sm font-bold leading-tight">
+                    <span className="type-small font-bold leading-tight">
                       {item.label}
                     </span>
-                      {/* <span
-                        className={`mt-0.5 text-[11px] ${
-                          isActive ? 'text-slate-300' : 'text-text-muted'
-                        }`}
-                      >
-                        {item.sub}
-                      </span> */}
                   </button>
                 );
               })}
             </div>
           </div>
-
-          {/* Quick Symptom Picker (from servicesData.ts) */}
-          {/* <div className="border-t border-slate-100 pt-4">
-            <span className="text-xs font-semibold text-text-muted flex items-center gap-1.5 mb-2.5">
-              <Search className="h-3.5 w-3.5 text-accent-red" />
-              <span>Not sure which department? Tap your health concern:</span>
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {symptomChips.map((chip) => {
-                const isSelected = selectedSymptom === chip.title;
-                return (
-                  <button
-                    key={chip.title}
-                    type="button"
-                    onClick={() => handleSymptomClick(chip)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer border ${
-                      isSelected
-                        ? 'border-accent-red bg-red-50 text-accent-red'
-                        : 'border-slate-200 bg-white text-text-dark hover:border-accent-red/50'
-                    }`}
-                  >
-                    {chip.title}
-                  </button>
-                );
-              })}
-            </div>
-          </div> */}
         </div>
 
         {/* 3. BENTO DOCTOR GRID */}
@@ -565,16 +531,16 @@ export default function AppointmentBookingClient() {
             <div>
               <h2
                 id="doctors-bento-heading"
-                className="text-xl sm:text-2xl font-extrabold text-text-dark"
+                className="type-h2 text-text-dark"
               >
                 Choose Your Specialist Doctor
               </h2>
-              <p className="text-xs sm:text-sm text-text-muted">
+              <p className="type-small text-text-muted">
                 Tap any doctor card below to view their 2-hour OPD time slots (Monday – Saturday).
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 type-small font-semibold text-medical-line bg-medical-blue/60 border border-medical-line/25 px-3 py-1.5 rounded-full self-start sm:self-auto">
+              <span className="h-2 w-2 rounded-full bg-accent-red animate-pulse" />
               <span>Showing {filteredDoctors.length} Available Specialist(s)</span>
             </span>
           </div>
@@ -583,8 +549,6 @@ export default function AppointmentBookingClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
             {filteredDoctors.map((doc, idx) => {
               const isSelected = selectedDoctor.slug === doc.slug;
-              const eveningNormalized = getNormalizedEveningDisplay(doc.opdTimings?.evening);
-              const totalSlotsCount = generateDoctorSlots(doc).length;
 
               const colSpanClass =
                 filteredDoctors.length === 1
@@ -604,99 +568,62 @@ export default function AppointmentBookingClient() {
                   className={`${colSpanClass} group relative rounded-2xl border-2 p-5 sm:p-6 transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
                       ? 'border-accent-red bg-surface shadow-xl ring-4 ring-accent-red/10'
-                      : 'border-slate-200 bg-surface hover:border-slate-300 hover:shadow-md'
+                      : 'border-medical-line/20 bg-surface hover:border-medical-line/40 hover:shadow-md'
                   }`}
                 >
                   <div>
                     {/* Top Status & Fee Header */}
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 type-label ${
                           isSelected
-                            ? 'bg-accent-red text-white'
-                            : 'bg-slate-100 text-text-dark'
+                            ? 'bg-accent-red text-text-light'
+                            : 'bg-background text-text-dark border border-medical-line/15'
                         }`}
                       >
                         {isSelected ? '✓ Selected Doctor' : doc.departmentName}
                       </span>
-                      <span className="text-xs font-extrabold text-[var(--color-medical-line)] bg-[var(--color-medical-blue)]/50 px-2.5 py-1 rounded-lg">
+                      <span className="type-small font-bold text-medical-line bg-medical-blue/50 px-2.5 py-1 rounded-lg">
                         OPD: {doc.consultationFee || '₹100'}
                       </span>
                     </div>
 
                     {/* Doctor Avatar & Core Info */}
                     <div className="flex items-start gap-4">
-                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-slate-100 shadow-xs bg-slate-100">
+                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-medical-line/15 shadow-xs bg-background">
                         <Image
                           src={doc.image}
-                          alt={doc.name}
+                          alt={`${doc.name}, ${doc.specialty} at Saharanpur Charitable Hospital`}
                           fill
                           sizes="96px"
                           className="object-cover object-top"
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-lg sm:text-xl font-extrabold text-text-dark truncate group-hover:text-accent-red transition">
+                        <h3 className="type-h3 text-text-dark truncate group-hover:text-accent-red transition">
                           {doc.name}
                         </h3>
-                        <p className="text-xs sm:text-sm font-semibold text-accent-red">
+                        <p className="type-small font-semibold text-accent-red">
                           {doc.specialty}
                         </p>
-                        <p className="mt-1 text-xs text-text-muted line-clamp-2">
+                        <p className="mt-1 type-small text-text-muted line-clamp-2">
                           {doc.Qualification}
                         </p>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-text-dark">
+                          <span className="inline-block rounded-md bg-background border border-medical-line/15 px-2 py-0.5 type-label text-text-dark">
                             {doc.Experience} Exp.
                           </span>
-                          {/* <span className="inline-block rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold">
-                            {totalSlotsCount} Daily Slots
-                          </span> */}
                         </div>
                       </div>
                     </div>
-
-                    {/* Conditions Pills */}
-                    {/* {doc.conditionsTreated && doc.conditionsTreated.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {doc.conditionsTreated.slice(0, 3).map((cond) => (
-                          <span
-                            key={cond}
-                            className="rounded-md bg-background border border-slate-200/80 px-2.5 py-1 text-[11px] font-medium text-text-muted"
-                          >
-                            {cond}
-                          </span>
-                        ))}
-                      </div>
-                    )} */}
-
-                    {/* OPD Schedule Box */}
-                    {/* <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs">
-                      <div className="font-bold text-text-dark flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-accent-red" />
-                        <span>Available OPD Timings (Mon – Sat):</span>
-                      </div>
-                      {doc.opdTimings?.morning && (
-                        <div className="flex items-center justify-between text-text-muted">
-                          <span className="font-medium">Morning Shift:</span>
-                          <span className="font-bold text-text-dark">{doc.opdTimings.morning}</span>
-                        </div>
-                      )}
-                      {eveningNormalized && (
-                        <div className="flex items-center justify-between text-text-muted">
-                          <span className="font-medium">Evening Shift:</span>
-                          <span className="font-bold text-text-dark">{eveningNormalized}</span>
-                        </div>
-                      )}
-                    </div> */}
                   </div>
 
                   {/* Select Action Button */}
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="mt-5 pt-3 border-t border-medical-line/15 flex items-center justify-between gap-3">
                     <Link
                       href={`/doctor/${doc.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-xs font-semibold text-text-muted hover:text-text-dark hover:underline"
+                      className="type-small font-semibold text-text-muted hover:text-text-dark hover:underline"
                     >
                       View Profile
                     </Link>
@@ -706,10 +633,10 @@ export default function AppointmentBookingClient() {
                         e.stopPropagation();
                         handleSelectDoctor(doc);
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 type-small font-bold transition cursor-pointer ${
                         isSelected
-                          ? 'bg-accent-red text-white shadow-sm'
-                          : 'bg-primary-dark text-white hover:bg-accent-red'
+                          ? 'bg-accent-red text-text-light shadow-sm'
+                          : 'bg-primary-dark text-text-light hover:bg-accent-red'
                       }`}
                     >
                       <span>{isSelected ? 'Viewing Time Slots Below' : 'Select & Pick Time'}</span>
@@ -730,80 +657,80 @@ export default function AppointmentBookingClient() {
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="rounded-3xl border-2 border-emerald-500 bg-surface p-6 sm:p-10 shadow-2xl"
+              className="rounded-3xl border-2 border-primary-dark bg-surface p-6 sm:p-10 shadow-2xl"
             >
               <div className="max-w-3xl mx-auto">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-medical-line/20 pb-6">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-medical-blue text-primary-dark">
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
                     <div>
-                      <span className="inline-block rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800">
+                      <span className="inline-block rounded-full bg-medical-blue px-3 py-0.5 type-label text-primary-dark">
                         Appointment Confirmed
                       </span>
-                      <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-text-dark">
+                      <h2 className="mt-1 type-h2 text-text-dark">
                         OPD Booking Confirmed!
                       </h2>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-primary-dark text-white px-5 py-3 text-center sm:text-right">
-                    <span className="block text-[10px] uppercase tracking-wider text-slate-300">
+                  <div className="rounded-2xl bg-primary-dark text-text-light px-5 py-3 text-center sm:text-right">
+                    <span className="block type-label text-text-light/80">
                       OPD Token Number
                     </span>
-                    <span className="text-xl sm:text-2xl font-extrabold text-[var(--color-medical-blue)]">
+                    <span className="type-h2 text-medical-blue">
                       #{confirmedBooking.tokenNumber}
                     </span>
                   </div>
                 </div>
 
                 {/* Slip Details Grid */}
-                <div className="my-6 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-5 border border-slate-200">
+                <div className="my-6 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-background p-5 border border-medical-line/20">
                   <div>
-                    <p className="text-xs font-bold uppercase text-text-muted">Patient Details</p>
-                    <p className="mt-1 text-base font-extrabold text-text-dark">
+                    <p className="type-label text-text-muted">Patient Details</p>
+                    <p className="mt-1 type-body font-bold text-text-dark">
                       {confirmedBooking.patientName}
                     </p>
-                    <p className="text-xs font-semibold text-text-muted">
+                    <p className="type-small font-semibold text-text-muted">
                       Phone: +91 {confirmedBooking.patientPhone}
                       {confirmedBooking.patientAge ? ` • Age: ${confirmedBooking.patientAge} Yrs` : ''}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-bold uppercase text-text-muted">Doctor &amp; Department</p>
-                    <p className="mt-1 text-base font-extrabold text-text-dark">
+                    <p className="type-label text-text-muted">Doctor &amp; Department</p>
+                    <p className="mt-1 type-body font-bold text-text-dark">
                       {confirmedBooking.doctor.name}
                     </p>
-                    <p className="text-xs font-semibold text-accent-red">
+                    <p className="type-small font-semibold text-accent-red">
                       {confirmedBooking.doctor.specialty}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-200/80">
-                    <p className="text-xs font-bold uppercase text-text-muted">Date &amp; Time Slot</p>
-                    <p className="mt-1 text-base font-extrabold text-text-dark">
+                  <div className="pt-3 border-t border-medical-line/20">
+                    <p className="type-label text-text-muted">Date &amp; Time Slot</p>
+                    <p className="mt-1 type-body font-bold text-text-dark">
                       {confirmedBooking.dateOption.fullLabel}
                     </p>
-                    <p className="text-sm font-bold text-emerald-700">
+                    <p className="type-small font-bold text-primary-dark">
                       Time Slot: {confirmedBooking.timeSlot}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-200/80">
-                    <p className="text-xs font-bold uppercase text-text-muted">Consultation Fee</p>
-                    <p className="mt-1 text-xl font-extrabold text-text-dark">
+                  <div className="pt-3 border-t border-medical-line/20">
+                    <p className="type-label text-text-muted">Consultation Fee</p>
+                    <p className="mt-1 type-h3 text-text-dark">
                       ₹{confirmedBooking.fee}{' '}
-                      <span className="text-xs font-normal text-text-muted">
+                      <span className="type-small font-normal text-text-muted">
                         ({confirmedBooking.visitType === 'new' ? 'First Visit' : 'Follow-Up within 7 Days'})
                       </span>
                     </p>
-                    <p className="text-[11px] text-text-muted">Payable at Hospital Reception Counter</p>
+                    <p className="type-small text-text-muted">Payable at Hospital Reception Counter</p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[var(--color-medical-blue)]/40 border border-blue-200 p-4 text-xs text-text-dark flex items-start gap-2.5 mb-6">
+                <div className="rounded-xl bg-medical-blue/40 border border-medical-line/25 p-4 type-small text-text-dark flex items-start gap-2.5 mb-6">
                   <MapPin className="h-4 w-4 text-accent-red shrink-0 mt-0.5" />
                   <div>
                     <strong>Hospital Address:</strong> Saharanpur Charitable Hospital &amp; Research Institute, Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. Please arrive 10 minutes prior to your selected slot.
@@ -814,7 +741,7 @@ export default function AppointmentBookingClient() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary-dark px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 transition cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary-dark px-5 py-3 type-small font-bold text-text-light hover:bg-primary-darker transition cursor-pointer"
                   >
                     <Printer className="h-4 w-4" />
                     <span>Print / Save Appointment Slip</span>
@@ -823,7 +750,7 @@ export default function AppointmentBookingClient() {
                   <button
                     type="button"
                     onClick={handleResetBooking}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-xs sm:text-sm font-bold text-text-dark hover:border-accent-red hover:text-accent-red transition cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-medical-line/30 bg-surface px-5 py-3 type-small font-bold text-text-dark hover:border-accent-red hover:text-accent-red transition cursor-pointer"
                   >
                     <RotateCcw className="h-4 w-4" />
                     <span>Book Another Appointment</span>
@@ -838,51 +765,51 @@ export default function AppointmentBookingClient() {
         <section
           ref={bookingPanelRef}
           aria-labelledby="slot-selection-heading"
-          className="scroll-mt-6 rounded-3xl border border-slate-200 bg-surface shadow-xl overflow-hidden"
+          className="scroll-mt-6 rounded-3xl border border-medical-line/20 bg-surface shadow-xl overflow-hidden"
         >
           {/* Selected Doctor Banner Header */}
-          <div className="bg-primary-dark text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-primary-dark text-text-light p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-white/20">
+              <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-primary-border">
                 <Image
                   src={selectedDoctor.image}
-                  alt={selectedDoctor.name}
+                  alt={`${selectedDoctor.name}, ${selectedDoctor.specialty} at Saharanpur Charitable Hospital`}
                   fill
                   sizes="80px"
                   className="object-cover object-top"
                 />
               </div>
               <div>
-                <span className="inline-block rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-semibold text-[var(--color-medical-blue)]">
+                <span className="inline-block rounded-full bg-primary-surface px-3 py-0.5 type-label text-medical-blue">
                   Step 2 &amp; 3: Pick Slot &amp; Confirm Details
                 </span>
                 <h2
                   id="slot-selection-heading"
-                  className="mt-1 text-xl sm:text-2xl font-extrabold text-white"
+                  className="mt-1 type-h2 text-text-light"
                 >
                   Booking with {selectedDoctor.name}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300">
+                <p className="type-small text-text-light/80">
                   {selectedDoctor.specialty} • {selectedDoctor.Qualification}
                 </p>
               </div>
             </div>
 
             {/* Consultation Type Selector (New ₹100 vs Repeat ₹50) */}
-            <div className="bg-white/5 border border-white/15 rounded-2xl p-2 flex items-center gap-2 shrink-0">
+            <div className="bg-primary-surface border border-primary-border rounded-2xl p-2 flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setVisitType('new')}
                 className={`rounded-xl px-4 py-2.5 text-left transition cursor-pointer ${
                   visitType === 'new'
-                    ? 'bg-accent-red text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/10'
+                    ? 'bg-accent-red text-text-light shadow-sm'
+                    : 'text-text-light/80 hover:bg-primary-darker/50'
                 }`}
               >
-                <span className="block text-[10px] font-bold uppercase tracking-wider opacity-90">
+                <span className="block type-label opacity-90">
                   First-Time Visit
                 </span>
-                <span className="text-sm sm:text-base font-extrabold">New OPD • ₹100</span>
+                <span className="type-body font-bold">New OPD • ₹100</span>
               </button>
 
               <button
@@ -890,30 +817,30 @@ export default function AppointmentBookingClient() {
                 onClick={() => setVisitType('followup')}
                 className={`rounded-xl px-4 py-2.5 text-left transition cursor-pointer ${
                   visitType === 'followup'
-                    ? 'bg-accent-red text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/10'
+                    ? 'bg-accent-red text-text-light shadow-sm'
+                    : 'text-text-light/80 hover:bg-primary-darker/50'
                 }`}
               >
-                <span className="block text-[10px] font-bold uppercase tracking-wider opacity-90">
+                <span className="block type-label opacity-90">
                   Only Within 7 Days
                 </span>
-                <span className="text-sm sm:text-base font-extrabold">7-Day Follow-Up • ₹50</span>
+                <span className="type-body font-bold">7-Day Follow-Up • ₹50</span>
               </button>
             </div>
           </div>
 
           {/* Main 2-Column Booking Body */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-            {/* LEFT 7 COLS: DATE SELECTOR & 15-MIN TIME SLOTS */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-medical-line/20">
+            {/* LEFT 7 COLS: DATE SELECTOR & 2-HOUR TIME SLOTS */}
             <div className="lg:col-span-7 p-6 sm:p-8 space-y-8">
               {/* A. 7-Day Date Strip */}
               <div>
                 <div className="flex items-center justify-between mb-3 p-1">
-                  <h3 className="text-sm sm:text-base font-extrabold text-text-dark flex items-center gap-2">
-                    <Calendar className="h-4 w-4  text-accent-red" />
+                  <h3 className="type-h3 text-text-dark flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-accent-red shrink-0" />
                     <span>1. Choose Appointment Date</span>
                   </h3>
-                  <span className="text-xs text-text-muted font-medium">
+                  <span className="type-small text-text-muted font-medium">
                     Mon – Sat Regular OPD
                   </span>
                 </div>
@@ -932,32 +859,32 @@ export default function AppointmentBookingClient() {
                         }}
                         className={`flex flex-col items-center justify-center rounded-xl border p-2.5 text-center transition cursor-pointer ${
                           isSelected
-                            ? 'border-accent-red bg-primary-dark text-white shadow-md'
+                            ? 'border-accent-red bg-primary-dark text-text-light shadow-md'
                             : d.isSunday
-                            ? 'border-amber-200 bg-amber-50/60 text-amber-900 hover:border-amber-300'
-                            : 'border-slate-200 bg-background text-text-dark hover:border-slate-300'
+                            ? 'border-accent-red/30 bg-accent-red/5 text-text-dark hover:border-accent-red/50'
+                            : 'border-medical-line/20 bg-background text-text-dark hover:border-medical-line/40'
                         }`}
                       >
                         <span
-                          className={`text-[10px] font-bold uppercase ${
+                          className={`type-label ${
                             isSelected
-                              ? 'text-[var(--color-medical-blue)]'
+                              ? 'text-medical-blue'
                               : d.isSunday
-                              ? 'text-amber-700'
+                              ? 'text-accent-red'
                               : 'text-text-muted'
                           }`}
                         >
                           {d.dayName}
                         </span>
-                        <span className="text-lg font-extrabold leading-tight my-0.5">
+                        <span className="type-h3 leading-tight my-0.5">
                           {d.dayNumber}
                         </span>
                         <span
-                          className={`text-[10px] font-medium ${
-                            isSelected ? 'text-slate-300' : 'text-text-muted'
+                          className={`type-small ${
+                            isSelected ? 'text-text-light/80' : 'text-text-muted'
                           }`}
                         >
-                          {d.isSunday ? 'Emergency' : d.monthName}
+                          {d.isSunday ? '24/7 ER' : d.monthName}
                         </span>
                       </button>
                     );
@@ -968,43 +895,43 @@ export default function AppointmentBookingClient() {
               {/* B. Time Slots Grid (or Sunday Emergency Notice) */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <h3 className="text-sm sm:text-base font-extrabold text-text-dark flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-accent-red" />
+                  <h3 className="type-h3 text-text-dark flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-accent-red shrink-0" />
                     <span>2. Select 2-Hour OPD Time Slot ({selectedDate.fullLabel})</span>
                   </h3>
 
                   {/* Legend */}
-                  <div className="flex items-center gap-3 text-[11px] font-semibold">
+                  <div className="flex items-center gap-3 type-small font-semibold">
                     <span className="flex items-center gap-1 text-text-dark">
-                      <span className="h-2.5 w-2.5 rounded-xs border border-slate-300 bg-white inline-block" />
+                      <span className="h-2.5 w-2.5 rounded-xs border border-medical-line/30 bg-surface inline-block" />
                       Available
                     </span>
                     <span className="flex items-center gap-1 text-accent-red">
                       <span className="h-2.5 w-2.5 rounded-xs bg-accent-red inline-block" />
                       Selected
                     </span>
-                    <span className="flex items-center gap-1 text-slate-400">
-                      <span className="h-2.5 w-2.5 rounded-xs bg-slate-200 inline-block" />
+                    <span className="flex items-center gap-1 text-text-muted">
+                      <span className="h-2.5 w-2.5 rounded-xs bg-medical-blue/60 inline-block" />
                       Past
                     </span>
                   </div>
                 </div>
 
                 {selectedDate.isSunday ? (
-                  <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-6 text-center space-y-3">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                  <div className="rounded-2xl border-2 border-accent-red/25 bg-accent-red/5 p-6 text-center space-y-3">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-red/10 text-accent-red">
                       <HeartPulse className="h-6 w-6" />
                     </div>
-                    <h4 className="text-base sm:text-lg font-extrabold text-amber-950">
+                    <h4 className="type-h3 text-text-dark">
                       Regular OPD is Closed on Sundays
                     </h4>
-                    <p className="text-xs sm:text-sm text-amber-900 max-w-md mx-auto leading-relaxed">
-                      Routine specialist OPD consultations run Monday through Saturday. However, our <strong>24/7 Emergency, Trauma &amp; Critical Care Unit</strong> is open all day on Sunday.
+                    <p className="type-small text-text-muted max-w-md mx-auto">
+                      Routine specialist OPD consultations run Monday through Saturday. However, our <strong className="text-text-dark">24/7 Emergency, Trauma &amp; Critical Care Unit</strong> is open all day on Sunday.
                     </p>
                     <div className="pt-2 flex flex-wrap justify-center gap-3">
                       <a
                         href="tel:+918928872030"
-                        className="inline-flex items-center gap-2 rounded-xl bg-accent-red px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-rose-700 transition"
+                        className="inline-flex items-center gap-2 rounded-xl bg-accent-red px-5 py-2.5 type-small font-bold text-text-light shadow-sm hover:bg-accent-red/90 transition"
                       >
                         <Phone className="h-4 w-4" />
                         <span>Call 24/7 Emergency: +91 89288 72030</span>
@@ -1015,7 +942,7 @@ export default function AppointmentBookingClient() {
                           const nextWeekday = dates.find((d) => !d.isSunday);
                           if (nextWeekday) setSelectedDate(nextWeekday);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400 bg-white px-4 py-2.5 text-xs font-bold text-amber-950 hover:bg-amber-100 transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-primary-dark/30 bg-surface px-4 py-2.5 type-small font-bold text-primary-dark hover:bg-medical-blue/40 transition cursor-pointer"
                       >
                         <span>Switch to Next Working Day</span>
                       </button>
@@ -1025,14 +952,14 @@ export default function AppointmentBookingClient() {
                   <div className="space-y-6">
                     {/* Morning Slots */}
                     {morningSlots.length > 0 && (
-                      <div className="rounded-2xl border border-slate-200 bg-background p-4 sm:p-5">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-dark mb-3">
-                          <Sun className="h-4 w-4 text-amber-500" />
+                      <div className="rounded-2xl border border-medical-line/20 bg-background p-4 sm:p-5">
+                        <div className="flex items-center gap-2 type-label text-text-dark mb-3">
+                          <Sun className="h-4 w-4 text-accent-red shrink-0" />
                           <span>Morning / Daytime OPD ({selectedDoctor.opdTimings?.morning})</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {morningSlots.map((slot) => {
-                            const { isUnavailable, reason } = checkSlotStatus(slot);
+                            const { isUnavailable } = checkSlotStatus(slot);
                             const isSelected = selectedSlot === slot.time;
                             return (
                               <button
@@ -1043,12 +970,12 @@ export default function AppointmentBookingClient() {
                                   setSelectedSlot(slot.time);
                                   setFormError(null);
                                 }}
-                                className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 px-2 text-xs font-bold transition ${
+                                className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 px-2 type-small font-bold transition ${
                                   isUnavailable
-                                    ? 'border-slate-200 bg-slate-100 text-slate-400 line-through cursor-not-allowed'
+                                    ? 'border-medical-line/15 bg-medical-blue/25 text-text-muted line-through cursor-not-allowed'
                                     : isSelected
-                                    ? 'border-accent-red bg-accent-red text-white shadow-md scale-[1.02] cursor-pointer'
-                                    : 'border-slate-200 bg-white text-text-dark hover:border-accent-red hover:text-accent-red cursor-pointer'
+                                    ? 'border-accent-red bg-accent-red text-text-light shadow-md scale-[1.02] cursor-pointer'
+                                    : 'border-medical-line/20 bg-surface text-text-dark hover:border-accent-red hover:text-accent-red cursor-pointer'
                                 }`}
                               >
                                 {isUnavailable && (
@@ -1064,9 +991,9 @@ export default function AppointmentBookingClient() {
 
                     {/* Evening Slots */}
                     {eveningSlots.length > 0 && (
-                      <div className="rounded-2xl border border-slate-200 bg-background p-4 sm:p-5">
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-dark mb-3">
-                          <Sunset className="h-4 w-4 text-accent-red" />
+                      <div className="rounded-2xl border border-medical-line/20 bg-background p-4 sm:p-5">
+                        <div className="flex items-center gap-2 type-label text-text-dark mb-3">
+                          <Sunset className="h-4 w-4 text-accent-red shrink-0" />
                           <span>
                             Afternoon / Evening OPD (
                             {getNormalizedEveningDisplay(selectedDoctor.opdTimings?.evening) ||
@@ -1076,7 +1003,7 @@ export default function AppointmentBookingClient() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {eveningSlots.map((slot) => {
-                            const { isUnavailable, reason } = checkSlotStatus(slot);
+                            const { isUnavailable } = checkSlotStatus(slot);
                             const isSelected = selectedSlot === slot.time;
                             return (
                               <button
@@ -1087,12 +1014,12 @@ export default function AppointmentBookingClient() {
                                   setSelectedSlot(slot.time);
                                   setFormError(null);
                                 }}
-                                className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 px-2 text-xs font-bold transition ${
+                                className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 px-2 type-small font-bold transition ${
                                   isUnavailable
-                                    ? 'border-slate-200 bg-slate-100 text-slate-400 line-through cursor-not-allowed'
+                                    ? 'border-medical-line/15 bg-medical-blue/25 text-text-muted line-through cursor-not-allowed'
                                     : isSelected
-                                    ? 'border-accent-red bg-accent-red text-white shadow-md scale-[1.02] cursor-pointer'
-                                    : 'border-slate-200 bg-white text-text-dark hover:border-accent-red hover:text-accent-red cursor-pointer'
+                                    ? 'border-accent-red bg-accent-red text-text-light shadow-md scale-[1.02] cursor-pointer'
+                                    : 'border-medical-line/20 bg-surface text-text-dark hover:border-accent-red hover:text-accent-red cursor-pointer'
                                 }`}
                               >
                                 {isUnavailable && (
@@ -1111,43 +1038,43 @@ export default function AppointmentBookingClient() {
             </div>
 
             {/* RIGHT 5 COLS: 3-FIELD PATIENT FORM & SUMMARY */}
-            <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/60 flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 sm:p-8 bg-background/70 flex flex-col justify-between">
               <form onSubmit={handleBookingSubmit} className="space-y-5">
                 <div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-text-dark flex items-center gap-2">
-                    <User className="h-4 w-4 text-accent-red" />
+                  <h3 className="type-h3 text-text-dark flex items-center gap-2">
+                    <User className="h-4 w-4 text-accent-red shrink-0" />
                     <span>3. Enter Patient Details</span>
                   </h3>
-                  <p className="text-xs text-text-muted mt-0.5">
+                  <p className="type-small text-text-muted mt-0.5">
                     Simple 3-step details — no email address needed.
                   </p>
                 </div>
 
                 {/* Live Selection Pill */}
-                <div className="rounded-2xl border border-blue-200 bg-[var(--color-medical-blue)]/40 p-4 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between">
+                <div className="rounded-2xl border border-medical-line/25 bg-medical-blue/40 p-4 space-y-1.5 type-small">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-text-muted font-medium">Selected Doctor:</span>
                     <span className="font-bold text-text-dark">{selectedDoctor.name}</span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-text-muted font-medium">Selected Date:</span>
                     <span className="font-bold text-text-dark">{selectedDate.fullLabel}</span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-text-muted font-medium">Selected Time Slot:</span>
                     <span
-                      className={`font-extrabold ${
-                        selectedSlot ? 'text-accent-red' : 'text-amber-700'
+                      className={`font-bold ${
+                        selectedSlot ? 'text-accent-red' : 'text-primary-dark'
                       }`}
                     >
                       {selectedSlot || '← Tap a time slot'}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pt-1 border-t border-blue-200/70">
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-medical-line/20">
                     <span className="text-text-muted font-medium">OPD Fee (Pay at Hospital):</span>
-                    <span className="text-sm font-extrabold text-text-dark">
+                    <span className="type-body font-bold text-text-dark">
                       ₹{visitType === 'new' ? 100 : 50}{' '}
-                      <span className="text-[11px] font-normal">
+                      <span className="type-small font-normal text-text-muted">
                         ({visitType === 'new' ? 'First Visit' : 'Follow-Up within 7 Days'})
                       </span>
                     </span>
@@ -1171,34 +1098,34 @@ export default function AppointmentBookingClient() {
                 </div>
 
                 {/* Field 2: 10-Digit Mobile Number */}
-       <div>
-  <label htmlFor="booking-phone" className="label">
-    10-Digit Mobile Number *
-  </label>
-  <input
-    id="booking-phone"
-    type="tel"
-    inputMode="numeric"
-    autoComplete="tel-national"
-    required
-    maxLength={10}
-    value={patientPhone}
-    onChange={(e) => {
-      const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
-      setPatientPhone(digits);
-      setFormError(null);
-    }}
-    placeholder="e.g. 8928872030"
-    className="field"
-    aria-invalid={!!formError && patientPhone.length !== 10}
-    aria-describedby="booking-phone-error"
-  />
-  {patientPhone.length > 0 && patientPhone.length !== 10 && (
-    <p id="booking-phone-error" className="text-red-500 text-sm mt-1" role="alert">
-      Please enter exactly 10 digits. {10 - patientPhone.length} digits remaining.
-    </p>
-  )}
-</div>
+                <div>
+                  <label htmlFor="booking-phone" className="label">
+                    10-Digit Mobile Number *
+                  </label>
+                  <input
+                    id="booking-phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    required
+                    maxLength={10}
+                    value={patientPhone}
+                    onChange={(e) => {
+                      const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      setPatientPhone(digits);
+                      setFormError(null);
+                    }}
+                    placeholder="e.g. 8928872030"
+                    className="field"
+                    aria-invalid={!!formError && patientPhone.length !== 10}
+                    aria-describedby="booking-phone-error"
+                  />
+                  {patientPhone.length > 0 && patientPhone.length !== 10 && (
+                    <p id="booking-phone-error" className="type-small text-accent-red mt-1" role="alert">
+                      Please enter exactly 10 digits. {10 - patientPhone.length} digits remaining.
+                    </p>
+                  )}
+                </div>
 
                 {/* Field 3: Optional Age */}
                 <div>
@@ -1220,7 +1147,7 @@ export default function AppointmentBookingClient() {
                 {formError && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-accent-red"
+                    className="flex items-start gap-2 rounded-xl border border-accent-red/30 bg-accent-red/10 p-3 type-small font-semibold text-accent-red"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                     <span>{formError}</span>
@@ -1230,7 +1157,7 @@ export default function AppointmentBookingClient() {
                 <button
                   type="submit"
                   disabled={selectedDate.isSunday || isSubmitting}
-                  className="w-full h-12 rounded-xl bg-accent-red hover:bg-rose-700 disabled:opacity-50 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full h-12 rounded-xl bg-accent-red hover:bg-accent-red/90 disabled:opacity-50 text-text-light font-bold type-small shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -1249,8 +1176,8 @@ export default function AppointmentBookingClient() {
                   )}
                 </button>
 
-                <p className="text-[11px] text-center text-text-muted flex items-center justify-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <p className="type-small text-center text-text-muted flex items-center justify-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-primary-dark shrink-0" />
                   <span>No advance online payment required. Pay ₹{visitType === 'new' ? 100 : 50} at hospital reception.</span>
                 </p>
               </form>
@@ -1264,26 +1191,26 @@ export default function AppointmentBookingClient() {
             Hospital Information and Patient Guidance
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
+            <div className="rounded-2xl border border-medical-line/20 bg-surface p-5 shadow-xs">
               <div className="flex items-center gap-3 mb-2">
-                <div className="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-medical-blue/60 text-primary-dark flex items-center justify-center shrink-0">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-bold text-text-dark">Transparent Charitable OPD</h3>
+                <h3 className="type-h3 text-text-dark">Transparent Charitable OPD</h3>
               </div>
-              <p className="text-xs text-text-muted leading-relaxed">
+              <p className="type-small text-text-muted">
                 Doctor consultation fee is ₹100 for a first visit and ₹50 for a follow-up visit only within 7 days of the first visit. Pay at reception with cash, UPI, or Ayushman Bharat PM-JAY.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
+            <div className="rounded-2xl border border-medical-line/20 bg-surface p-5 shadow-xs">
               <div className="flex items-center gap-3 mb-2">
-                <div className="h-9 w-9 rounded-xl bg-blue-50 text-[var(--color-primary)] flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-medical-blue/60 text-primary-dark flex items-center justify-center shrink-0">
                   <Stethoscope className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-bold text-text-dark">Senior Specialists in Saharanpur</h3>
+                <h3 className="type-h3 text-text-dark">Specialists in Saharanpur</h3>
               </div>
-              <p className="text-xs text-text-muted leading-relaxed">
+              <p className="type-small text-text-muted">
                 Direct OPD consultations with experienced specialists across{' '}
                 <Link href="/services/orthopaedics" className="font-semibold text-primary-dark hover:text-accent-red underline underline-offset-2">
                   Orthopaedics &amp; Joint Replacement
@@ -1308,14 +1235,14 @@ export default function AppointmentBookingClient() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
+            <div className="rounded-2xl border border-medical-line/20 bg-surface p-5 shadow-xs">
               <div className="flex items-center gap-3 mb-2">
-                <div className="h-9 w-9 rounded-xl bg-rose-50 text-accent-red flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-accent-red/10 text-accent-red flex items-center justify-center shrink-0">
                   <MapPin className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-bold text-text-dark">Centrally Located in Saharanpur</h3>
+                <h3 className="type-h3 text-text-dark">Centrally Located in Saharanpur</h3>
               </div>
-              <p className="text-xs text-text-muted leading-relaxed">
+              <p className="type-small text-text-muted">
                 Jail Chungi, Dehradun Road, Opposite District Jail, Beribagh, Saharanpur. 10 minutes from Saharanpur Railway Station. 24/7 Emergency support.
               </p>
             </div>
@@ -1329,24 +1256,24 @@ export default function AppointmentBookingClient() {
         >
           <h2
             id="before-visit-heading"
-            className="text-base sm:text-lg font-extrabold text-primary-dark"
+            className="type-h2 text-primary-dark"
           >
             Before Your Visit: What to Bring &amp; Admission
           </h2>
           <div className="mt-4 grid gap-6 md:grid-cols-2">
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-primary-dark">
+              <h3 className="type-h3 text-primary-dark">
                 What to bring to your OPD appointment
               </h3>
-              <ul className="mt-2 space-y-1.5 text-xs sm:text-sm text-text-muted list-disc pl-5">
+              <ul className="mt-2 space-y-1.5 type-small text-text-muted list-disc pl-5">
                 <li>A photo identity document</li>
                 <li>Previous prescriptions and diagnostic reports</li>
                 <li>The medicines you are taking now</li>
                 <li>Your Ayushman Bharat card or health insurance policy card</li>
               </ul>
             </div>
-            <div className="space-y-2 text-xs sm:text-sm text-text-muted leading-relaxed">
-              <h3 className="text-xs sm:text-sm font-bold text-primary-dark">
+            <div className="space-y-2 type-small text-text-muted">
+              <h3 className="type-h3 text-primary-dark">
                 Admission &amp; Inpatient Support
               </h3>
               <p>
@@ -1363,14 +1290,14 @@ export default function AppointmentBookingClient() {
         </section>
 
         {/* 5. COMPACT PATIENT & AI CITATION FAQ ACCORDION */}
-        <section aria-labelledby="faq-heading" className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-xs">
+        <section aria-labelledby="faq-heading" className="rounded-2xl border border-medical-line/20 bg-surface p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-2.5 mb-4">
-            <HelpCircle className="h-5 w-5 text-accent-red" />
-            <h2 id="faq-heading" className="text-base sm:text-lg font-extrabold text-text-dark">
+            <HelpCircle className="h-5 w-5 text-accent-red shrink-0" />
+            <h2 id="faq-heading" className="type-h2 text-text-dark">
               Frequently Asked Questions About OPD Appointments
             </h2>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-medical-line/15">
             {BOOKING_FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
@@ -1378,7 +1305,7 @@ export default function AppointmentBookingClient() {
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left font-semibold text-xs sm:text-sm text-text-dark hover:text-accent-red transition cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 text-left type-body font-semibold text-text-dark hover:text-accent-red transition cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.question}</span>
@@ -1389,7 +1316,7 @@ export default function AppointmentBookingClient() {
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2.5 text-xs text-text-muted leading-relaxed pr-6">
+                    <p className="mt-2.5 type-small text-text-muted pr-6">
                       {faq.answer}
                     </p>
                   )}

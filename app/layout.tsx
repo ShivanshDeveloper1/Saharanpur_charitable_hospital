@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   title: "Saharanpur Charitable Hospital | 24/7 Hospital in Saharanpur",
 
   description:
-    "24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
+    "24/7 multi-speciality hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.",
 
   keywords: [
     "Saharanpur Charitable Hospital",
     "SCHARI Saharanpur",
     "Hospital in Saharanpur",
-    "Multi specialty hospital in Saharanpur",
+    "multi-speciality hospital in Saharanpur",
     "24/7 hospital in Saharanpur",
     "Charitable hospital Saharanpur",
     "Healthcare in Saharanpur",
