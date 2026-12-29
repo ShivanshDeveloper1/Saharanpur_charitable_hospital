@@ -90,12 +90,12 @@ export const servicesData: ServiceItem[] = [
     keywords: [],
     doctorSlug: "dr-saamarthya-gupta",
     doctorSlugs: ["dr-saamarthya-gupta", "dr-himanshu-verma"],
-    description:
-      "Consult an orthopaedic doctor in Saharanpur for adult bone, joint, and spine conditions — including knee and hip replacement surgery, osteoarthritis, ACL/PCL ligament injuries, fractures, plaster casts, and back pain.",
+ description:
+      "Consult an orthopaedic doctor or joint specialist in Saharanpur for adult bone, joint, and spine conditions, including knee and hip replacement surgery, osteoarthritis, ACL/PCL ligament injuries, fractures, plaster casts, and back pain.",
     introDetails:
       "Consult Dr. Saamarthya Gupta in morning OPD (11:00 AM–2:00 PM) or Dr. Himanshu Verma in evening OPD (5:00 PM–7:00 PM), Monday to Saturday. Pathology, digital X-ray, ECG, and ultrasound are available in-house, with most reports issued the same day, alongside operating theatres, inpatient beds, physiotherapy support, and three meals a day at no charge for every admitted patient. Located on Dehradun Road, the hospital serves patients from Saharanpur, Deoband, Behat, Nakur, Gangoh, Rampur Maniharan, Chhutmalpur, and Roorkee.",
-    metaDescription:
-      "Knee & hip replacement, arthritis, fractures & ligament care at Saharanpur Charitable Hospital. ₹100 OPD, Ayushman Bharat & free meals for patients.",
+     metaDescription:
+  "Orthopaedic hospital in Saharanpur for knee and hip replacement, arthritis, fractures and ligament care. OPD from ₹100 at Saharanpur Charitable Hospital.",
     hindiSummary:
       "सहारनपुर चैरिटेबल हॉस्पिटल (जेल चुंगी, देहरादून रोड) के हड्डी एवं जोड़ रोग (ऑर्थोपेडिक्स) विभाग में हड्डी के डॉक्टर उपलब्ध हैं। यहाँ घुटने व कूल्हे के दर्द, घुटने व कूल्हे का रिप्लेसमेंट, ऑस्टियोआर्थराइटिस, लिगामेंट चोट (ACL/PCL), हड्डी टूटने (फ्रैक्चर), प्लास्टर, स्पोर्ट्स इंजरी और कमर दर्द का परामर्श व उपचार उपलब्ध है। इन-हाउस पैथोलॉजी, डिजिटल एक्स-रे, ECG और अल्ट्रासाउंड की सुविधा है और अधिकांश रिपोर्ट उसी दिन मिल जाती हैं। OPD सोमवार से शनिवार (रविवार बंद): डॉ. सामर्थ्य गुप्ता (सुबह 11:00–2:00) और डॉ. हिमांशु वर्मा (शाम 5:00–7:00); इमरजेंसी व सर्जिकल सेवाएँ 24×7 उपलब्ध हैं। पहली OPD फीस ₹100 और 7 दिनों के भीतर फॉलो-अप ₹50 है।",
     discount: "₹100 First Visit",
