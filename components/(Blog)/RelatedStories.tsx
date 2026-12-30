@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ShieldCheck } from 'lucide-react'
 import { getSafeImageUrl } from '@/lib/image-utils'
 
 export interface Post {
@@ -19,25 +20,23 @@ export default function RelatedStories({ stories }: { stories: Post[] }) {
 
   return (
     <section className="mt-16 border-t border-medical-line/20 pt-10">
-      {/* Header with Subtext */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
         <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground uppercase font-serif">
-            Recommended Medical Insights
+          <h2 className="type-h2 text-primary-dark">
+            Recommended Health Articles
           </h2>
-          <p className="text-xs sm:text-sm text-text-muted mt-1">
-            Explore related clinical guides and doctor-verified resources.
+          <p className="type-small text-text-muted mt-1.5">
+            Explore related patient health guides by our hospital team.
           </p>
         </div>
         <Link
           href="/blog"
-          className="hidden sm:inline-flex text-xs font-bold uppercase tracking-wider text-accent-red hover:underline"
+          className="inline-flex text-xs font-bold uppercase tracking-wider text-accent-red hover:text-primary-dark transition-colors"
         >
           View All Articles →
         </Link>
       </div>
 
-      {/* Grid */}
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {stories.map((story) => {
           const safeImage = getSafeImageUrl(story.image)
@@ -45,49 +44,46 @@ export default function RelatedStories({ stories }: { stories: Post[] }) {
           return (
             <article
               key={story.id}
-              className="group flex flex-col justify-between rounded-xl border border-medical-line/10 bg-surface p-4 transition-all duration-300 hover:border-medical-line/30 hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-medical-line/15 bg-surface p-4 transition-all duration-300 hover:border-medical-line/35 hover:shadow-md"
             >
               <div>
-                {/* Image Container with Hover Scale */}
                 <Link
                   href={`/blog/${story.slug}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted block mb-4 border border-medical-line/10"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-medical-blue/20 block mb-4 border border-medical-line/10"
                 >
                   <Image
                     src={safeImage}
-                    alt={story.title || 'Medical story'}
+                    alt={story.title || 'Health article'}
                     fill
+                    unoptimized={safeImage.startsWith('http')}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </Link>
 
-                {/* Category & Read Time Badge Row */}
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="inline-block bg-accent-red/10 text-accent-red px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded">
-                    {story.category || 'HEALTHCARE'}
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="inline-block rounded bg-medical-blue/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary-dark">
+                    {story.category || 'Healthcare'}
                   </span>
-                  <span className="text-[10px] font-medium text-text-muted uppercase tracking-wider">
-                    {story.readTime || '5 MIN READ'}
+                  <span className="text-xs font-medium text-text-muted">
+                    {story.readTime || '5 min read'}
                   </span>
                 </div>
 
-                {/* Article Title */}
-                <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-accent-red transition-colors line-clamp-2 font-serif">
+                <h3 className="type-h3 text-foreground group-hover:text-accent-red transition-colors line-clamp-2">
                   <Link href={`/blog/${story.slug}`}>{story.title}</Link>
                 </h3>
               </div>
 
-              {/* Author & Clinical Verification */}
-              <div className="mt-4 border-t border-medical-line/10 pt-3 flex items-center justify-between text-[11px] font-medium text-text-muted uppercase tracking-wider">
-                <span>{story.author || 'CLINICAL TEAM'}</span>
+              <div className="mt-4 border-t border-medical-line/10 pt-3 flex items-center justify-between gap-2 type-small text-text-muted">
+                <span className="truncate font-medium">
+                  {story.author || 'Saharanpur Charitable Hospital Team'}
+                </span>
 
                 {story.verifiedBy && (
-                  <span className="flex items-center gap-1 text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    <svg className="w-3 h-3 fill-current" viewBox="0 0 20 20">
-                      <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
-                    </svg>
-                    VERIFIED
+                  <span className="shrink-0 inline-flex items-center gap-1 rounded border border-medical-line/25 bg-medical-blue/40 px-2 py-0.5 text-[11px] font-semibold text-primary-dark">
+                    <ShieldCheck className="h-3 w-3" />
+                    Reviewed
                   </span>
                 )}
               </div>

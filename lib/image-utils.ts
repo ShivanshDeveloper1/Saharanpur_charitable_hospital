@@ -18,6 +18,31 @@ export function isValidHttpUrl(str: string): boolean {
   }
 }
 
+export function optimizeCloudinaryUrl(urlStr: string): string {
+  try {
+    const url = new URL(urlStr)
+    if (url.hostname !== 'res.cloudinary.com') return urlStr
+
+    const uploadMarker = '/image/upload/'
+    const markerIndex = url.pathname.indexOf(uploadMarker)
+    if (markerIndex === -1) return urlStr
+
+    const afterUpload = url.pathname.slice(markerIndex + uploadMarker.length)
+    const firstSegment = afterUpload.split('/')[0] || ''
+    if (firstSegment.includes('f_auto') || firstSegment.includes('q_auto')) {
+      return urlStr
+    }
+
+    url.pathname =
+      url.pathname.slice(0, markerIndex + uploadMarker.length) +
+      'f_auto,q_auto,w_900,c_limit/' +
+      afterUpload
+    return url.toString()
+  } catch {
+    return urlStr
+  }
+}
+
 export function getSafeImageUrl(
   src: unknown,
   fallback: string = DEFAULT_BLOG_FALLBACK_IMAGE
@@ -35,7 +60,7 @@ export function getSafeImageUrl(
   // 2. Absolute URL (e.g. Cloudinary, Unsplash, external domain)
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     if (isValidHttpUrl(trimmed)) {
-      return trimmed
+      return optimizeCloudinaryUrl(trimmed)
     }
   }
 

@@ -1,5 +1,8 @@
 # Saharanpur Charitable Hospital & Research Institute (SCHARI)
 
+<!-- targeting keywords we can use :- 
+"Best Orthopedic Hospital in Saharanpur", "Top General Physician in Saharanpur", and "Saharanpur Hospital OPD timings". -->
+
 **Official Website:** https://www.schari.in/
 
 **Developed by:** Shivansh Singh
