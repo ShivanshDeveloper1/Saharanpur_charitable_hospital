@@ -7,6 +7,8 @@ import ValueWeProvide from '@/components/(Homepage)/ValueWeProvide';
 import TreatmentResults from '@/components/(Homepage)/TreatmentResult';
 import BookingSection from '@/components/(Homepage)/BookAppointment';
 import { SITE_URL } from '@/lib/site';
+import BlogPage from './blog/page';
+import BlogHomePage from '@/components/(Homepage)/BlogHomePage';
 
 const SITE = SITE_URL.replace(/\/+$/, '');
 const HOSPITAL_NAME = 'Saharanpur Charitable Hospital And Research Institute';
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
     '24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.',
   keywords: [
     'Saharanpur Charitable Hospital',
-    'Multi-specialty hospital in Saharanpur',
+    'multi-speciality hospital in Saharanpur',
     'Ayushman Bharat hospital in Saharanpur',
     '24/7 hospital in Saharanpur',
     'Charitable hospital in Saharanpur',
@@ -156,8 +158,10 @@ export default function Home() {
       <ValueWeProvide />
       <GoogleReviews />
       <DoctorsSection />
+      <BlogHomePage />
      
       <BookingSection />
+     
     </>
   );
 }

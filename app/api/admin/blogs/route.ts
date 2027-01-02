@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { connectDB } from '@/lib/db'
 import BlogPost from '@/models/Blog'
 import { getSafeImageUrl } from '@/lib/image-utils'
+import { revalidateBlogCache } from '@/lib/blog-cache'
 
 function slugify(value: string) {
   return value
@@ -179,6 +180,7 @@ export async function POST(req: Request) {
     })
 
     console.log('[Blog API] Blog created successfully:', blog._id, blog.slug)
+    revalidateBlogCache(blog.slug)
     return NextResponse.json({
       success: true,
       blogId: String(blog._id),
@@ -278,6 +280,7 @@ export async function PUT(req: Request) {
 
     await existingBlog.save()
     console.log('[Blog API] Blog updated successfully:', existingBlog._id)
+    revalidateBlogCache(existingBlog.slug)
 
     return NextResponse.json({
       success: true,
@@ -314,6 +317,7 @@ export async function PATCH(req: Request) {
     }
 
     await blog.save()
+    revalidateBlogCache(blog.slug)
     return NextResponse.json({ success: true, blog })
   } catch (error: any) {
     console.error('[Blog API] PATCH failed:', error?.message || error)
@@ -346,6 +350,7 @@ export async function DELETE(req: Request) {
     }
 
     console.log('[Blog API] Blog deleted:', id)
+    revalidateBlogCache(deleted.slug)
     return NextResponse.json({ success: true, message: 'Blog deleted successfully.' })
   } catch (error: any) {
     console.error('[Blog API] Delete failed:', error?.message || error)

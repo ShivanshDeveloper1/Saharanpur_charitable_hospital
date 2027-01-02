@@ -3,13 +3,11 @@ import Link from 'next/link'
 import React from 'react'
 import type { Metadata } from 'next'
 import { ChevronRight } from 'lucide-react'
-import BlogSection, { BlogPostCardItem } from '@/components/(Blog)/BlogSection'
-import { connectDB } from '@/lib/db'
-import BlogPost from '@/models/Blog'
+import BlogSection from '@/components/(Blog)/BlogSection'
+import { getCachedPublishedBlogs } from '@/lib/blog-cache'
 import { SITE } from '@/lib/site'
-import { getSafeImageUrl } from '@/lib/image-utils'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 const PAGE_TITLE = 'Health Guides & Articles | Saharanpur Charitable Hospital'
 const PAGE_DESCRIPTION =
@@ -44,53 +42,8 @@ export const metadata: Metadata = {
   },
 }
 
-async function getPublishedBlogs(): Promise<BlogPostCardItem[]> {
-  try {
-    await connectDB()
-    const dbPosts = await BlogPost.find({ isPublished: true })
-      .sort({ date: -1, createdAt: -1 })
-      .select('title slug category excerpt description image author readTime date publishedAt pageType')
-      .lean<
-        Array<{
-          _id: unknown
-          title: string
-          slug: string
-          category?: string
-          excerpt?: string
-          description?: string
-          image?: string
-          author?: string
-          readTime?: string
-          date?: Date
-          publishedAt?: Date
-          pageType?: string
-        }>
-      >()
-
-    if (dbPosts && dbPosts.length > 0) {
-      return dbPosts.map((doc) => ({
-        _id: String(doc._id),
-        title: doc.title,
-        slug: doc.slug,
-        category: doc.category || 'General',
-        excerpt: doc.excerpt || doc.description || '',
-        image: getSafeImageUrl(doc.image),
-        author: doc.author || 'Saharanpur Charitable Hospital Team',
-        readTime: doc.readTime || '5 min read',
-        date: doc.date ? new Date(doc.date).toISOString() : new Date().toISOString(),
-        publishedAt: doc.publishedAt ? new Date(doc.publishedAt).toISOString() : undefined,
-        pageType: doc.pageType || 'article',
-      }))
-    }
-  } catch (error) {
-    console.error('[Blog Listing] MongoDB fetch failed:', error)
-  }
-
-  return []
-}
-
 export default async function BlogPage() {
-  const posts = await getPublishedBlogs()
+  const posts = await getCachedPublishedBlogs()
 
   const jsonLd = {
     '@context': 'https://schema.org',
