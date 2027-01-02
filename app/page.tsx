@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description:
     '24/7 multi-specialty hospital at Jail Chungi, Saharanpur. Orthopaedics, Gynaecology, Paediatrics, Medicine & Surgery. ₹100 OPD & free meals for patients.',
   keywords: [
-    'Saharanpur Charitable Hospital',
+    'Saharanpur Charitable Hospital' ,
     'multi-speciality hospital in Saharanpur',
     'Ayushman Bharat hospital in Saharanpur',
     '24/7 hospital in Saharanpur',
